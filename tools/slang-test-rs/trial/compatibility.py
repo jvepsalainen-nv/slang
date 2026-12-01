@@ -85,6 +85,38 @@ def report(root):
     aliases = [k for k in default_only_native if k.endswith(" (mtl)") and
                k.removesuffix(" (mtl)")+" (metal)" in default_only_rust]
     alias_matches = sum(default_only_native[k] == default_only_rust[k.removesuffix(" (mtl)")+" (metal)"] for k in aliases)
+    legacy_render={"COMPARE_HLSL_RENDER","COMPARE_HLSL_CROSS_COMPILE_RENDER","COMPARE_HLSL_GLSL_RENDER"}
+    file_for=lambda key: re.sub(r"(?:\.\d+)?(?: \([^()]+\))?$","",key)
+    unqualified={}
+    with ledgers[0].open(encoding="utf-8") as stream:
+        for row in map(json.loads,stream):
+            if row["case"] in default_only_rust and not row["case"].endswith(")"):
+                unqualified[file_for(row["case"])]=row["command"]
+    alias_ids=set(aliases)|{k.removesuffix(" (mtl)")+" (metal)" for k in aliases}
+    groups={}
+    records=[]
+    for arm,missing in (("C++",default_only_native),("Rust",default_only_rust)):
+        for key,status in sorted(missing.items()):
+            file=file_for(key)
+            path=suite/"fixtures-1-A16"/file
+            command=unqualified.get(file)
+            if key in alias_ids:
+                group="Metal route spelling"
+            elif command in legacy_render:
+                group="Legacy render target expansion"
+            elif command=="PERFORMANCE_PROFILE":
+                group="Performance-profile target expansion"
+            elif path.is_file() and path.read_bytes()[:2] in (b"\xff\xfe",b"\xfe\xff"):
+                group="UTF-16 source discovery"
+            elif key.endswith(" (cuda)") and status=="ignored" and path.is_file() and any(
+                "DISABLE_TEST" in line and "-cpu" in line for line in path.read_text(errors="replace").splitlines()
+            ):
+                group="Disabled CPU directive with synthesized CUDA route"
+            else:
+                group="Unclassified"
+            groups.setdefault(group,{}).setdefault(arm,Counter())[status]+=1
+            records.append(dict(case=key,reported_by=arm,status=status,group=group,source=file))
+    (suite/"discovery-differences.jsonl").write_text("".join(json.dumps(r)+"\n" for r in records),encoding="utf-8")
     def outcomes(counts):
         return ", ".join(f"{n} {status}" for status,n in counts.most_common())
     lines.extend(["", "## Which default-suite IDs differed?", "",
@@ -93,8 +125,12 @@ def report(root):
                   "", f"{len(aliases)} native-only IDs ending in (mtl) have a Rust-only counterpart ending in (metal) for the same path and directive. "
                   f"{alias_matches} pairs had the same final disposition on Windows. The native API name table accepts either spelling. "
                   "The main comparison preserves exact identifiers because external skip lists and result consumers can use them.",
-                  "", "The missing native passes include the big- and little-endian UTF-16 BOM fixtures under tests/preprocessor. "
-                  "The Rust discovery path decodes source bytes as UTF-8 before looking for directives. These cases expose an encoding-compatibility gap."])
+                  "", "Native passes omitted by the frozen Rust runner include the big- and little-endian UTF-16 BOM fixtures under tests/preprocessor. "
+                  "That revision decodes source bytes as UTF-8 before looking for directives. The targeted repair replay checks both byte orders."])
+    lines+=["","| Full default suite, 16 workers | C++-only outcomes | Rust-only outcomes |","|---|---|---|"]
+    for group,arms in sorted(groups.items()):
+        lines.append(f"| {group} | {outcomes(arms.get('C++',Counter())) or '—'} | {outcomes(arms.get('Rust',Counter())) or '—'} |")
+    lines+=["","C++ also synthesizes CUDA records from disabled legacy CPU directives. Those records count as ignored. Frozen Rust excludes disabled templates when synthesizing CUDA cases. For the legacy render and profile fixtures, C++ reports API-qualified IDs. Rust reports an unqualified case when it has no render requirement for the directive. [Every unmatched ID and its group](matched-full/discovery-differences.jsonl)"]
     shader = "tests/render/update-failure-propagates.slang"
     if compute_mismatches and all(r["case"].startswith(shader+" (") and r["native"] == ["passed"] and
                                   r["rust_reason"] == "expected exit 0, observed 1" for r in compute_mismatches):
