@@ -45,6 +45,8 @@ Each runner received fresh fixtures and its own empty temporary, CUDA, GL and XD
 
 Persistent Rust returned 67.42 seconds sooner than C++ in this pair. Recycling used 6.43 GiB less peak memory than persistent Rust and added 53.36 seconds. Both Rust modes omitted 73 native IDs and added 25. All three invocations exited with status 1.
 
+The WSL first-launch run selected CPU and LLVM with the same eight-slot limit and empty private directories. Stock C++, persistent Rust and bounded Rust returned in **70.89, 46.99 and 49.91 seconds**. Their cgroup memory peaks were **9.29, 6.40 and 5.82 GiB**, including charged file cache. Each process tree was empty at exit. Both Rust arms omitted 34 native IDs, added 25 and changed 163 shared final verdicts. Windows commit and Linux cgroup memory use different accounting.
+
 ## CPU utilization over elapsed time
 
 ![CPU cores used and active native workers over elapsed seconds for stock C++ and Rust at four, eight and sixteen worker slots](core-utilization.png)
