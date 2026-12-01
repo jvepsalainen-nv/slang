@@ -32,6 +32,8 @@ In the six-case bounded-batch control, a native worker died on its third request
 
 **Compatibility.** Established compute prefix comparisons remain in use. Unsupported handlers emit an explicit gap and fail the run. The local selector defaults to C++ and can switch back to that binary using the same fixture and native tool directories.
 
+The 16-worker default runs illustrate two reasons that passing GPU and CPU readbacks can differ byte-for-byte. In `warped-sampling-1d.slang`, the CUDA, GLSL and Vulkan dumps differed only at two floating-point values. All six pairs of values matched the ranges written in the fixture's FileCheck patterns. In `legalize-defuse-no-zero-init.slang.5 (cpu)`, the four checked values were 0, 1, 2 and 3 in both dumps. A later unchecked value differed. Both runners passed these cases. An exact whole-buffer migration has to preserve these explicit contracts. [Floating-point patterns](../../../tests/autodiff/was/warped-sampling-1d.slang) · [Four-value check](../../../tests/bugs/legalize-defuse-no-zero-init.slang)
+
 ## What the C++ suite exercises
 
 ![Native Slang test flow from fixture directives and registered units through process selection, compiler or device work, result checking and final reporting](native-suite-flow.png)
