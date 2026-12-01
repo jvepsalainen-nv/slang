@@ -1,0 +1,43 @@
+{
+  "arms": [
+    "generated-8-r1-stock.jsonl.gz",
+    "generated-8-r1-prototype.jsonl.gz"
+  ],
+  "manifest_sha256": {
+    "generated-8-r1-stock.jsonl.gz": "f19923f368c42b34dc0a71196319ef5985a980a9db868b36cb70917a9bcb3575",
+    "generated-8-r1-prototype.jsonl.gz": "fd0f8fdcf97aadfdeb4eb71b11465f49e3345f38f96dcc0288f65ebd7254357a"
+  },
+  "raw_paths": {
+    "selected": {
+      "identical": 556,
+      "different": 2
+    },
+    "outside": {
+      "stock_only": 195,
+      "prototype_only": 179
+    }
+  },
+  "timestamped_replay_sessions": {
+    ".slang-replays": {
+      "stock_sessions": 85,
+      "candidate_sessions": 77,
+      "byte_identical_sessions": 36,
+      "unmatched_stock": 49,
+      "unmatched_candidate": 41
+    },
+    ".slang-replays-fs-test": {
+      "stock_sessions": 1,
+      "candidate_sessions": 1,
+      "byte_identical_sessions": 1,
+      "unmatched_stock": 0,
+      "unmatched_candidate": 0
+    },
+    ".slang-replays-test": {
+      "stock_sessions": 4,
+      "candidate_sessions": 4,
+      "byte_identical_sessions": 4,
+      "unmatched_stock": 0,
+      "unmatched_candidate": 0
+    }
+  }
+}

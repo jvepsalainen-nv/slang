@@ -14,7 +14,9 @@ $harness = '../slang-rust-trial/tools/slang-test-rs/trial'
 $archive = '../output/rust-runner/production-trial'
 $dist = Join-Path $env:TEMP 'slang-suite-study-febf6319fcac45ccb72a8a02ee24d532/ci/Release/bin'
 $out = '../output/cpp-runner/reproduction'
-python -B "$trial/build.py" --bin $dist --external ../slang/external --harness $harness --out "$out/candidate"
+$frozen = "$out/coordinator-source"
+git worktree add --detach $frozen 25881a7a2c0b418895a4d7bbd90747aa0bea7eb9
+python -B "$frozen/tools/slang-test-cpp/build.py" --bin $dist --external ../slang/external --harness $harness --out "$out/candidate"
 $exe = "$out/candidate/Release/bin/slang-test-cpp.exe"
 foreach ($suite in 'default', 'generated') {
     $dir = "$out/resources-$suite-8"
@@ -27,6 +29,8 @@ python -B "$trial/matrix.py" --source ../slang --harness $harness --bin $dist --
 Measured cost histories reflect the calibration machine. Supply the archived histories to reproduce the original priority order exactly. Each matrix arm records the executable and history hashes, command line, fixture revision, host topology, affinity and cache policy. The shared workstation mutex covers fixture staging, execution and cleanup. Full-suite timing uses fresh fixture roots scratch-allocated underneath the system temp directory. The Linux SDK build command is documented by `build_linux.py --help`. Linux was used for process-supervision tests.
 
 `verify_measurements.py MATRIX PHYSICAL SERVER OUTPUT` checks the three experiment manifests against their recorded commands, CPU allocations, native binary identities and cleanup. It compares process-launch and verified-empty timestamps across all measured arms. Add `--rehash-harness PATH` on the trial machine to verify the current binaries in each SDK layout under the shared workstation lock. The 13 `EXECUTABLE` test programs are derived from the pinned suite's directives and recorded as generated outputs. [Verification script](verify_measurements.py)
+
+After the matrix completes, generate the paired console, utilization and memory report with `python -B "$trial/results.py" "$out/paired" "$out/review"`. To compare retained outputs across the entire staged fixture, run `python -B "$trial/fixture_outputs.py" "$out/paired" ../slang "$out/whole-fixture" $harness`. This checks the selected test tree and changes elsewhere in each fixture, including the native units’ replay directories. It excludes the external dependency junction installed during staging. Every changed path has its Git blob ID or an explicit absence. Raw differences can include fixture paths, nondeterministic outputs and required test products. The separate output controls examine those causes.
 
 ## Coordinator and native boundary
 
