@@ -12,6 +12,9 @@ from local_report import render
 from reliability import audit
 
 def package(root):
+    from runtime_phases import render as render_phases
+    if (root/"ellie-full"/"B16.json").is_file():
+        render_phases(root)
     render(root)
     audit(root)
     files=[]
@@ -23,7 +26,7 @@ def package(root):
             p = example/("update-failure-propagates.slang"+suffix)
             if p.is_file():files.append(p)
     for p in root.iterdir():
-        if p.is_file() and p.name in {"decision.md","parallelism.md","scaling-costs.md","scaling-costs.json","runtime-activity.md","runtime-live.md","runtime-activity.json","cpp-rust-runtime.png","ellie-comparison.md","matched-limits.md","host.json","local-protocol.txt","repeat-protocol.txt","matched-protocol.txt","protocol.txt","reliability.json","generated-repetitions.json","adapters-windows.log","adapters-linux.log","native-limit-build.log"}:
+        if p.is_file() and p.name in {"decision.md","parallelism.md","scaling-costs.md","scaling-costs.json","runtime-activity.md","runtime-phases.md","runtime-live.md","runtime-activity.json","cpp-rust-runtime.png","ellie-comparison.md","matched-limits.md","host.json","local-protocol.txt","repeat-protocol.txt","matched-protocol.txt","protocol.txt","reliability.json","generated-repetitions.json","adapters-windows.log","adapters-linux.log","native-limit-build.log"}:
             files.append(p)
         if p.name=="native-limit-build" and (p/"build-inputs.json").exists():
             files.extend(p/k for k in ("build-inputs.json","CMakeLists.txt","slang-test-main.cpp","native_gpu_limit.h","build.cmd"))

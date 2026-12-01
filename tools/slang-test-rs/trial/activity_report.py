@@ -87,6 +87,8 @@ def render(root):
                 g=r["gpu"];lines.append(f"| {k} | {g['mean_busy']:.1f}% | {100*g['frac_at_least_90']:.1f}% | {g['sampled_peak_vram_gib']:.1f} | {g['minimum_host_free_gib']:.1f} |")
     if (root/"four-workers"/"pinned"/"parity.json").is_file():
         lines+=["","[Four-worker measurements with and without a four-core processor affinity limit](four-workers/comparison.md)"]
+    if (root/"runtime-phases.md").is_file():
+        lines+=["","[CPU usage and the tests active at each phase](runtime-phases.md)"]
     if (root/"cpp-rust-runtime.png").exists():
         lines+=["","![Process-tree CPU and concurrent workers over elapsed time](cpp-rust-runtime.png)"]
 
