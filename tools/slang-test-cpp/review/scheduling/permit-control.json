@@ -1,0 +1,38 @@
+{
+  "command": [
+    "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate-v3\\Release\\bin\\slang-test-cpp.exe",
+    "-use-test-server",
+    "-server-count",
+    "4",
+    "--cpp-schedule",
+    "resources",
+    "--cpp-device-permits",
+    "1",
+    "--cpp-events",
+    "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\permit-control\\events.jsonl",
+    "-include-list",
+    "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\permit-control\\files.txt"
+  ],
+  "reference": "default-16-r1-stock",
+  "cases": 46,
+  "differences": [],
+  "worker_slots": 4,
+  "device_permits": 1,
+  "cpu_admissions_while_device_held_and_another_queued": 2,
+  "peak_concurrent_cpu_groups_during_device_contention": 2,
+  "schedule": {
+    "admitted_groups": 10,
+    "max_queued": 4,
+    "max_active_groups": 4,
+    "max_device_groups": 1,
+    "distinct_reserved_paths": 0,
+    "paths_reserved_by_multiple_groups": 0,
+    "verified_module_inputs": 0,
+    "selected": 46,
+    "final": 46,
+    "errors": {},
+    "examples": []
+  },
+  "exit": 0,
+  "remaining_after_cleanup": 0
+}
