@@ -39,6 +39,7 @@ def main():
                         faults.write(json.dumps(dict(arm=key,**event))+"\n")
                 schedule=audit.finish(console_ids(directory))
             samples=json.loads((directory/"run.workers.json").read_text())
+            host_available = [s["host_available_bytes"] / 2**30 for s in samples if "host_available_bytes" in s]
             device=[]
             for sample in samples:
                 data=sample.get("nvidia")
@@ -62,6 +63,9 @@ def main():
                 worker_shutdown=shutdown, schedule_audit=schedule,
                 remaining_after_cleanup=run["remaining_after_cleanup"],worker_fault_counts=[
                     dict(event=e,fault=f,count=n) for (e,f),n in sorted(types.items())],
+                host_memory_samples=len(host_available),
+                min_host_available_GiB=min(host_available, default=None),
+                max_host_available_GiB=max(host_available, default=None),
                 gpu_samples=len(device),gpu_samples_at_90pct_vram=sum(r>=.9 for r in ratios),
                 max_device_vram_percent=100*max(ratios) if ratios else None,
                 max_device_used_GiB=max((g["vram_used_bytes"]/2**30 for _,g in device),default=None)))

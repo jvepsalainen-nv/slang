@@ -54,15 +54,12 @@ def model(directory, out):
     protocol = json.loads((directory / "protocol.json").read_text())
     slots, permits = protocol["worker_ceiling"], protocol["gpu_ceiling"]
     catalogue, queued, active, groups = {}, {}, {}, []
-    phase_number = 0
     with (directory / "events.jsonl").open(encoding="utf-8") as stream:
         for line in stream:
             e = json.loads(line)
             t, g, event = e["us"]/1e6, e.get("group"), e["event"]
             if event == "manifest":
-                if e["retry"]:
-                    phase_number = 1
-                catalogue[g] = (e["device_group"],phase(g)+(" retry" if phase_number else ""))
+                catalogue[g] = (e["device_group"], phase(g) + (" retry" if e["retry"] else ""))
             elif event == "queued":
                 queued[g] = t
             elif event == "admitted":
@@ -92,8 +89,10 @@ def model(directory, out):
                        all_ready_feasible_s=all_ready,observed_minus_feasible_s=span-feasible)
     pre = [j for j in groups if protocol["suite"]=="default" and j["group"].startswith("tests/") and j["group"]<"tests/neural/"]
     import hashlib
-    workload = "\n".join(sorted(j["group"] for j in pre)).encode()
-    report=dict(phases=stats,pre_neural_groups=len(pre), pre_neural_group_names_sha256=hashlib.sha256(workload).hexdigest(),
+    initial = [j for j in pre if j["phase"] == "files"]
+    workload = "\n".join(sorted(j["group"] for j in initial)).encode()
+    report=dict(phases=stats,pre_neural_groups=len(initial), pre_neural_group_names_sha256=hashlib.sha256(workload).hexdigest(),
+                pre_neural_initial_groups_done_s=max((j["end"] for j in initial),default=None),
                 pre_neural_last_group_done_s=max((j["end"] for j in pre),default=None))
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(report,indent=2))

@@ -1,15 +1,48 @@
 """Summarize every frozen arm and its predeclared paired decision metrics."""
+from collections import Counter
+import gzip
 import json
 from pathlib import Path
 from statistics import median
+from profile_run import cpu_bins
 
 
 def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def compare_console_signals(stock_dir, candidate_dir, differences):
+    def cases(directory):
+        with (directory / "cases.jsonl").open(encoding="utf-8") as stream:
+            rows = {}
+            for record in map(json.loads, stream):
+                case = record["case"]
+                if case in rows:
+                    raise ValueError(f"{directory.name} has two ledger rows for {case}")
+                rows[case] = record
+            return rows
+
+    stock, candidate = cases(stock_dir), cases(candidate_dir)
+    counts = Counter()
+    for case in sorted(stock.keys() | candidate.keys()):
+        before, after = stock.get(case), candidate.get(case)
+        if before is None or after is None:
+            reasons = ["missing_stock" if before is None else "missing_candidate"]
+        else:
+            reasons = [field for field in ("first", "final", "reports") if before[field] != after[field]]
+            if before["final_reports"] != 1 or after["final_reports"] != 1:
+                reasons.append("final_multiplicity")
+        if reasons:
+            counts.update(reasons)
+            counts["cases"] += 1
+            differences.write(json.dumps(dict(stock_arm=stock_dir.name, candidate_arm=candidate_dir.name,
+                                               case=case, reasons=reasons, stock=before, candidate=after)) + "\n")
+    return dict(stock_ids=len(stock), candidate_ids=len(candidate), differences=dict(counts))
+
+
 def report(root, out):
     manifest = read(root / "matrix.json")
+    reference = read(root / manifest["arms"][0]["key"] / "protocol.json")
     rows = {}
     for arm in manifest["arms"]:
         key = arm["key"]
@@ -17,16 +50,25 @@ def report(root, out):
         metric = read(directory / "run.json")
         protocol = read(directory / "protocol.json")
         assert metric["remaining_after_cleanup"] == 0 and not metric.get("supervisor_intervention")
-        assert metric["job_affinity_mask"] == protocol["mask"] and len(protocol["selected_logical"]) == 8
+        assert metric["job_affinity_mask"] == protocol["mask"] == reference["mask"]
+        assert protocol["host"] == reference["host"]
+        assert sum(1 << n for n in protocol["selected_logical"]) == int(protocol["mask"], 16)
+        assert len(set(protocol["selected_logical"])) == 8
         assert protocol["worker_ceiling"] == arm["slots"] == protocol["gpu_ceiling"]
-        profile = read(directory / "profile.json") if (directory / "profile.json").is_file() else {}
+        activity = read(directory / "run.activity.json")
+        bins = cpu_bins(activity, metric)
+        observed_s = sum(b["seconds"] for b in bins)
+        high_s = sum(b["seconds"] for b in bins if b["cores"] >= 7.6)
         cpu = metric["tree_kernel_cpu_s"] + metric["tree_user_cpu_s"]
         row = dict(key=key, suite=arm["suite"], runner=arm["name"], slots=arm["slots"],
                    parent_s=metric["parent_wall_s"], tree_empty_s=metric["verified_tree_empty_s"],
                    peak_GiB=metric["peak_job_commit_bytes"]/2**30, cores=cpu/metric["parent_wall_s"],
-                   threshold_s=profile.get("seconds_at_95pct_of_eight"),
-                   threshold_percent=100*profile.get("seconds_at_95pct_of_eight",0)/metric["parent_wall_s"] if profile else None,
-                   observed_s=profile.get("observed_s"), exit=metric["exit_code"],
+                   threshold_s=high_s if bins else None,
+                   threshold_percent=100*high_s/metric["parent_wall_s"] if bins else None,
+                   observed_s=observed_s if bins else None,
+                   sampled_mean_cores=activity[-1]["tree_cpu_s"]/observed_s if bins else None,
+                   unsampled_tail_s=metric["parent_wall_s"]-observed_s if bins else None,
+                   exit=metric["exit_code"],
                    survivors_at_grace=[p["name"] for p in metric["survivors"]["sampled"]],
                    affinity=protocol["mask"], retries=protocol["retries"])
         for file in ("cases-summary", "differences", "parity"):
@@ -35,11 +77,23 @@ def report(root, out):
                 row[file] = {k:v for k,v in values.items() if k not in ("transport_faults","discovery_errors")}
         rows[key] = row
     out.mkdir(parents=True, exist_ok=True)
+    signals = {}
+    with gzip.open(out / "paired-console-differences.jsonl.gz", "wt", encoding="utf-8") as stream:
+        for key, row in rows.items():
+            if row["runner"] != "prototype":
+                continue
+            stock_key = key.removesuffix("-prototype") + "-stock"
+            if key.endswith(("-compatible-prototype", "-resources-prototype")):
+                # The two additional scheduling policies use the preselected first stock repetition.
+                stock_key = f"{row['suite']}-8-r1-stock"
+            signals[key] = compare_console_signals(root / stock_key, root / key, stream)
+            signals[key]["stock_arm"] = stock_key
+    (out / "paired-console-signals.json").write_text(json.dumps(signals, indent=2))
     (out / "arm-metrics.json").write_text(json.dumps(list(rows.values()), indent=2))
     lines = ["# Paired workstation results", "",
-             "Elapsed time is measured to coordinator exit. Peak memory is Windows Job Object peak commit across the complete tree. The time to a verified empty tree includes the supervisor’s grace period when a descendant survives. Every primary arm used eight workers, affinity mask 0xc03c03 and normal Release retries.", "",
-             "| Suite | Pair | Stock seconds | Prototype seconds | Time ratio | Stock GiB | Prototype GiB | Memory ratio | Case or verdict differences |",
-             "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+             f"Elapsed time is measured to coordinator exit. Peak memory is Windows Job Object peak commit across the complete tree. The time to a verified empty tree includes the supervisor’s grace period when a descendant survives. Every primary arm used eight workers, affinity mask {reference['mask']} and normal Release retries.", "",
+             "| Suite | Pair | Stock seconds | Prototype seconds | Time ratio | Stock GiB | Prototype GiB | Memory ratio | Differing IDs | Changed first | Changed final |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     summary = {}
     for suite in ("default", "generated"):
         times, peaks, stock, trial = [], [], [], []
@@ -50,17 +104,22 @@ def report(root, out):
             peaks.append(memory)
             stock.append(a)
             trial.append(b)
-            diff_file = root / b["key"] / "differences.jsonl"
-            diff = sum(1 for _ in diff_file.open(encoding="utf-8"))
+            diff = signals[b["key"]]["differences"]
             lines.append(f"| {suite} | {rep} | {a['parent_s']:.2f} | {b['parent_s']:.2f} | {ratio:.4f} | "
-                         f"{a['peak_GiB']:.2f} | {b['peak_GiB']:.2f} | {memory:.4f} | {diff} |")
+                         f"{a['peak_GiB']:.2f} | {b['peak_GiB']:.2f} | {memory:.4f} | "
+                         f"{diff.get('cases', 0)} | {diff.get('first', 0)} | {diff.get('final', 0)} |")
         summary[suite] = dict(median_paired_ratio=median(times), paired_range=[min(times),max(times)],
                               ratio_of_medians=median(r["parent_s"] for r in trial)/median(r["parent_s"] for r in stock),
                               median_stock_s=median(r["parent_s"] for r in stock), median_prototype_s=median(r["parent_s"] for r in trial),
                               median_peak_ratio=median(peaks), max_pair_peak_ratio=max(peaks),
                               max_peak_ratio=max(r["peak_GiB"] for r in trial)/max(r["peak_GiB"] for r in stock))
     (out / "primary-metrics.json").write_text(json.dumps(summary, indent=2))
-    lines += ["", "| Suite | Median stock s | Median prototype s | Median paired ratio (range) | Ratio of median times | Worst paired memory ratio |",
+    lines += ["", "Differing IDs counts cases with a missing ID, a changed sequence of reported outcomes, "
+              "or a final report count other than one. The first and final columns count changed verdicts among shared IDs. "
+              "The ledgers retain the full sequence visible on the native console, including pending-retry reports. "
+              "[Counts for every C++ comparison](paired-console-signals.json) · "
+              "[Per-case discrepancies](paired-console-differences.jsonl.gz)", "",
+              "| Suite | Median stock s | Median prototype s | Median paired ratio (range) | Ratio of median times | Worst paired memory ratio |",
               "|---|---:|---:|---:|---:|---:|"]
     for suite, s in summary.items():
         low, high=s["paired_range"]
@@ -68,7 +127,7 @@ def report(root, out):
                      f"{s['median_paired_ratio']:.4f} ({low:.4f}–{high:.4f}) | {s['ratio_of_medians']:.4f} | "
                      f"{s['max_pair_peak_ratio']:.4f} |")
     lines += ["", "## Utilization and cleanup across all arms", "",
-              "The 7.6-core threshold uses time-weighted five-second means. A partial final bin uses its observed width. Fractions use the entire parent wall time. A dash indicates an arm without a computed CPU occupancy series. The Rust rows retain absolute timing and the outcome differences in their parity ledgers.", "",
+              "The mean-core column divides job CPU seconds by parent wall time. Windows reads final job accounting after allowing descendants up to 15 seconds to exit, so it can include CPU consumed after the parent exits. The 7.6-core threshold uses time-weighted five-second means from samples taken while the parent ran. A partial final bin uses its observed width. Fractions use the entire parent wall time. The machine-readable table also records the sampled mean and the interval from the last sample to parent exit. A dash identifies a run with sampling disabled. The Rust rows retain absolute measurements and the outcome differences in their parity ledgers.", "",
               "| Arm | Parent s | Mean cores | Seconds ≥7.6 | Wall % ≥7.6 | Peak GiB | Tree empty s | Surviving processes before forced cleanup |",
               "|---|---:|---:|---:|---:|---:|---:|---|"]
     for key, r in rows.items():
