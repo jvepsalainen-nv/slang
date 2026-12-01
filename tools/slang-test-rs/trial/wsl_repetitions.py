@@ -37,7 +37,9 @@ def linux_round(args):
         with tempfile.TemporaryDirectory(dir=cache) as tmp:
             snapshot=Path(tmp)
             archive=snapshot/"source.tar"
-            subprocess.run(["git","-c","safe.directory="+str(repo),"-C",str(repo),"archive",
+            # The primary clone and Windows linked worktree share the frozen commit.
+            # The primary clone's Git directory is also readable from WSL.
+            subprocess.run(["git","-c","safe.directory="+str(source),"-C",str(source),"archive",
                             "--format=tar","-o",str(archive),FROZEN,"--","include","source","tools/slang-test","tools/unit-test",
                             "tools/slang-test-rs/src","tools/slang-test-rs/build.rs","tools/slang-test-rs/Cargo.toml",
                             "tools/slang-test-rs/Cargo.lock"],check=True)

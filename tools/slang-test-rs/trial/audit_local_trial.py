@@ -172,6 +172,26 @@ def audit(root):
         evidence(folder,[folder+"/"+name for name in ("inputs.json","A.json","B.json","A.log","B-events.jsonl",
                                                      "parity-B.json","parity-B.jsonl")],verify_repaired_suite)
     evidence("Local switch to Rust and back to C++",["selector-check/verified.json"])
+    for suite in ("docs","default"):
+        for workers in (8,16):
+            folder=f"startup-scheduling/{suite}-{workers}"
+            def verify_startup():
+                rows=read(folder+"/results.json")
+                assert set(rows)=={"cpp","serial","readers","mixed"}
+                assert len({rows[r]["manifest_sha256"] for r in ("serial","readers","mixed")})==1
+                assert all(row["seconds"]>0 and row["peak_gib"]>0 for row in rows.values())
+                for mode in rows:
+                    metric=read(folder+"/"+mode+".json")
+                    cmd=metric["command"]
+                    assert cmd[cmd.index("-server-count")+1]==str(workers)
+                    assert ("-test-dir" in cmd)==(suite=="docs")
+                    assert ("--schedule-order" in cmd)==(mode=="mixed")
+                    assert "-disable-retries" not in cmd
+                    if mode!="cpp":
+                        assert rows[mode]["rust_ids"]==rows["serial"]["rust_ids"]
+                        assert rows[mode]["native_ids"]==rows["serial"]["native_ids"]
+                return {mode:row["seconds"] for mode,row in rows.items()}
+            evidence(folder,[folder+"/results.json",*[folder+"/parity-"+mode+".jsonl" for mode in ("serial","readers","mixed")]],verify_startup)
     evidence("Retained outputs",["retained-outputs.md","matched-full/retained-outputs.jsonl","matched-docs/retained-outputs.jsonl"])
     evidence("Adapters and historical CI inventory",["adapters-windows.log","adapters-linux.log","ci-matrix.json","pinned-jobs.tsv"])
     missing=[r["check"] for r in checks if r["missing"] or "invalid" in r]
