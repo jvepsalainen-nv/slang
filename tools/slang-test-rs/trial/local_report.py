@@ -199,6 +199,21 @@ def render(root):
         fixed=read(root/"candidate-repairs/verified.json")
         out+=["", "## Subsequent candidate repairs", "",
               f"A separately built candidate matched C++ on all {fixed['verified_final_ids']} final IDs in a targeted replay. It reads UTF-16 BOM sources in both byte orders and restores native compute handling for expected tool-error transcripts and empty readbacks. Paired negative controls cover a wrong diagnostic, a nonempty reference with a stale matching buffer, a wrong expected exit and a wrong buffer value. The original timing and parity tables use the frozen binaries. [Targeted checks and binary digest](candidate-repairs/verified.json)"]
+    from check_candidate_repairs import changed_cases
+    for suite, frozen_suite in (("default","full"),("docs","docs")):
+        earlier=root/f"repeat-windows-{frozen_suite}-1"
+        later=root/f"repaired-windows-{suite}"
+        if not all((folder/"parity-B.json").is_file() for folder in (earlier,later)):
+            continue
+        old,new=(read(folder/"inputs.json") for folder in (earlier,later))
+        for key in ("host","os","suite","revision","workers","timeout_ms","cache"):
+            if old[key]!=new[key]:
+                raise ValueError(f"{suite} checker replays differ in {key}")
+        for path,digest in old["hashes"].items():
+            if Path(path).name in ("slang-test.exe","slangc.exe","test-server.exe") and new["hashes"].get(path)!=digest:
+                raise ValueError(f"{suite} checker replays used different native tools")
+        counts=changed_cases(earlier,later)["final"]
+        out+=["",f"On the complete Windows {suite} workload, {counts['now agrees']} case IDs gained final agreement with a stable C++ reference and {counts['new difference']} lost it. The native reference itself changed on {counts['native reference changed']} IDs. [First and final outcomes for every changed case]({later.name}/changes-vs-frozen.jsonl)"]
     from activity_report import render as activity_report
     if activity_report(root):out.extend(["","[CPU occupancy and concurrently executing workers over time](runtime-activity.md)"])
     from ideal_runtime import render as ideal_report

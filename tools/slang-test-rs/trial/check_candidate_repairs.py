@@ -1,5 +1,6 @@
 """Verify post-trial checker and discovery repairs against the authoritative native runner."""
 import hashlib
+from collections import Counter
 import json
 import os
 from pathlib import Path
@@ -11,6 +12,52 @@ from compare import compare
 from controls import CASES
 from host_lock import local_experiment
 from stage import stage
+
+
+def changed_cases(frozen, repaired):
+    """Compare two native/Rust pairs, keeping changes in the native reference visible."""
+    def outcomes(folder):
+        cases = {}
+        with (folder/"parity-B.jsonl").open(encoding="utf-8") as ledger:
+            for row in map(json.loads, ledger):
+                native = row["native"]
+                rust = row["rust"]
+                attempts = row["rust_attempts"]
+                cases[row["case"]] = {
+                    "native": (row["native_first"], native[-1] if native else None),
+                    "rust": (attempts[0] if attempts else None, rust[-1] if rust else None),
+                }
+        return cases
+
+    before, after = outcomes(frozen), outcomes(repaired)
+    absent = {"native": (None,None), "rust": (None,None)}
+    counts = {"first": Counter(), "final": Counter()}
+    changes = []
+    for case in sorted(before.keys() | after.keys()):
+        old, new = before.get(case,absent), after.get(case,absent)
+        if old == new:
+            continue
+        effects = {}
+        for i, stage in enumerate(("first","final")):
+            native, rust = old["native"][i], old["rust"][i]
+            new_native, new_rust = new["native"][i], new["rust"][i]
+            if native != new_native:
+                effect = "native reference changed"
+            elif rust == new_rust:
+                continue
+            elif new_rust == native:
+                effect = "now agrees"
+            elif rust == native:
+                effect = "new difference"
+            else:
+                effect = "different in both"
+            effects[stage] = effect
+            counts[stage][effect] += 1
+        changes.append(dict(case=case, before=old, after=new, effects=effects))
+    with (repaired/"changes-vs-frozen.jsonl").open("w",encoding="utf-8") as stream:
+        for row in changes:
+            stream.write(json.dumps(row)+"\n")
+    return counts
 
 
 def run(root, source, native_bin):
