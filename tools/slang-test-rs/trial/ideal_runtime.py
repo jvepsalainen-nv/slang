@@ -86,6 +86,15 @@ def render(root):
                 lines.append(f"| {rep} | {a['parent_wall_s']:.1f} | {b['parent_wall_s']:.1f} | "
                              f"{100*delta:+.1f}% | {a['peak_job_commit_bytes']/2**30:.1f} / {b['peak_job_commit_bytes']/2**30:.1f} | "
                              f"{len(json.loads(diff.read_text()))} |")
+            for rep in sorted({r["repetition"] for r in rows}):
+                diff = trial/f"{rep}-differences.json"
+                if diff.is_file():
+                    changes = json.loads(diff.read_text())
+                    if changes:
+                        details = ", ".join(f"{case} ({a} → {b})" for case,(a,b) in list(changes.items())[:5])
+                        lines += ["",f"Pair {rep} changed {details}. [Per-ID differences](schedule-order/{diff.name})"]
+                        if "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal" in changes:
+                            lines += ["", "The separately captured native validation worker wrote SPIR-V disassembly into its JSON-RPC response stream. [Direct worker capture](worker-stdout/ValidateWithDownstreamCompiler.wire.json)"]
     startup_rows = []
     for path in sorted(trial.glob("*-events.jsonl")):
         with path.open(encoding="utf-8") as stream:
