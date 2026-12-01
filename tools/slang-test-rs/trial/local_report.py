@@ -240,6 +240,45 @@ def render(root):
     report(root)
     if (root/"parallelism.md").is_file():
         out.extend(["","The full Windows two-factor experiment isolates recycling from the GPU permit limit. A separate mixed-workload experiment measures C++ and Rust at one, four, eight and sixteen workers. [Parallelism measurements](parallelism.md)"])
+    out.extend(followup_comparisons(root))
     (root/"decision.md").write_text("\n".join(out)+"\n",encoding="utf-8")
+
+
+def followup_comparisons(root):
+    out=[]
+    repaired=[]
+    for suite in ("default","docs"):
+        folder=root/("repaired-windows-"+suite)
+        if (folder/"parity-B.json").is_file():
+            native, rust, parity = (read(folder/name) for name in ("A.json","B.json","parity-B.json"))
+            issues=parity["issues"]
+            repaired.append(f"| {suite} | {native['parent_wall_s']:.2f} | {rust['parent_wall_s']:.2f} | "
+                            f"{native['peak_job_commit_bytes']/2**30:.2f} | {rust['peak_job_commit_bytes']/2**30:.2f} | "
+                            f"{issues.get('missing-rust-final',0)} | {issues.get('missing-native-final',0)} | "
+                            f"{issues.get('final-verdict',0)} | [Case ledger]({folder.name}/parity-B.jsonl) |")
+    if repaired:
+        out+=["","## Checker repairs on the complete Windows suites","",
+              "The native tools and fixtures are pinned. The repaired Rust candidate uses serial file discovery. Missing and extra counts refer to Rust final IDs. Verdict differences count shared IDs.","",
+              "| Suite | C++ elapsed (s) | Rust elapsed (s) | C++ peak (GiB) | Rust peak (GiB) | Missing | Extra | Final verdict differences | Evidence |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|---|",*repaired]
+    startup=[]
+    for suite in ("default","docs"):
+        for workers in (4,8,16):
+            folder=root/"startup-scheduling"/f"{suite}-{workers}"
+            if not (folder/"results.json").is_file():
+                continue
+            arms=read(folder/"results.json")
+            serial, parallel=arms["serial"],arms["readers"]
+            times=" | ".join(f"{arms[k]['seconds']:.2f}" for k in ("cpp","serial","readers","mixed"))
+            startup.append(f"| {suite} | {workers} | {times} | {serial['dispatch_s']:.2f} | "
+                           f"{parallel['dispatch_s']:.2f} | [Measurements](startup-scheduling/{folder.name}/results.json) |")
+    if startup:
+        out+=["","## Windows startup and scheduling follow-up","",
+              "Each row uses equal worker limits, normal retries and a fresh fixture for each arm. The parallel-reader arm keeps the serial file order. The reordered arm also uses duration history. Elapsed times end at coordinator exit. Dispatch times use sampled Rust event-file offsets. Each linked measurement includes per-arm peak job memory and per-case parity counts.","",
+              "| Suite | Workers | C++ elapsed (s) | Serial Rust (s) | Parallel readers (s) | Parallel readers and reordering (s) | Serial first dispatch (s) | Parallel first dispatch (s) | Evidence |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|---|",*startup]
+    return out
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("root",type=Path);render(p.parse_args().root)
