@@ -2,6 +2,8 @@
 
 The trial executable drives the same native test servers, compiler DLLs, unit registries, FileCheck expectations and render tools as the pinned stock Release. The production gate is `slang-test`. The review target is opt-in. The [trial plan](PLAN.md) defines the eight-core experiment and the promotion criteria.
 
+The local trial report links the baseline, worker supervision results, native-server investigations and retained-output comparisons. [Trial report](review/comparison.md)
+
 ## Build and reproduce locally
 
 With an initialized Slang source build on Windows or Linux, explicitly build the `slang-test-cpp` target. The measured Windows executable was linked against the archived Release SDK. The following PowerShell builds that configuration and runs the fixed matrix in a new directory. It assumes the workstation checkout names and saved Release distribution recorded in the [stock protocol](review/baseline/default/protocol.json). Run from the C++ review checkout.
