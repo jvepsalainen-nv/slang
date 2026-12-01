@@ -70,4 +70,13 @@ The follow-up scheduling trial keeps files on their original side of the neural 
 
 The trial exercises real compiler, graphics and unit workloads. The current evidence covers local Windows and WSL. Production hardware lanes and multi-revision flake rates remain unverified. A follow-up checker build matched all 16 targeted cases covering UTF-16 discovery, expected compute errors, stale readbacks and deliberate negative controls. The measurements above use the frozen trial binary.
 
+The eight-worker full Windows replay verified the fixes on two UTF-16 sources and all eight routes of `update-failure-propagates`. The repaired runner preserved the ordered manifest records of the original 21,844 cases and added the two encoding cases. One additional native unit, `ValidateWithDownstreamCompiler`, also regained agreement in this run. Its worker-output failure has varied between runs, so it remains a separate reliability issue.
+
+| Eight-worker replay | Elapsed (s) | Peak job memory (GiB) | Final IDs | Failed | Explicit implementation gaps |
+|---|---:|---:|---:|---:|---:|
+| Stock C++ | 422.22 | 42.90 | 21,892 | 233 | — |
+| Rust with checker repairs and serial discovery | 353.79 | 41.47 | 21,846 | 238 | 144 |
+
+The repaired runner still omitted 71 native IDs, added 25 and differed on 143 shared final verdicts. Both commands exited with status 1. This comparison uses serial discovery and isolates the checker build from the parallel-startup experiment.
+
 [Runner design](design.md) · [Build and reproduce the comparisons](../README.md)
