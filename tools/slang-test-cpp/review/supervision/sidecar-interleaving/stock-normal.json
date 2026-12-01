@@ -1,0 +1,545 @@
+{
+  "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+  "rows": [
+    {
+      "repetition": 1,
+      "mode": "serial-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ]
+    },
+    {
+      "repetition": 1,
+      "mode": "parallel-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "2",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ]
+    },
+    {
+      "repetition": 1,
+      "mode": "parallel-isolated",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run0"
+        },
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass"
+          },
+          "evidence": "run1"
+        }
+      ]
+    },
+    {
+      "repetition": 2,
+      "mode": "serial-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ]
+    },
+    {
+      "repetition": 2,
+      "mode": "parallel-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "2",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ]
+    },
+    {
+      "repetition": 2,
+      "mode": "parallel-isolated",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass"
+          },
+          "evidence": "run0"
+        },
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run1"
+        }
+      ]
+    },
+    {
+      "repetition": 3,
+      "mode": "serial-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ]
+    },
+    {
+      "repetition": 3,
+      "mode": "parallel-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "2",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ]
+    },
+    {
+      "repetition": 3,
+      "mode": "parallel-isolated",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run0"
+        },
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass"
+          },
+          "evidence": "run1"
+        }
+      ]
+    },
+    {
+      "repetition": 4,
+      "mode": "serial-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ]
+    },
+    {
+      "repetition": 4,
+      "mode": "parallel-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "2",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ]
+    },
+    {
+      "repetition": 4,
+      "mode": "parallel-isolated",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass"
+          },
+          "evidence": "run0"
+        },
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run1"
+        }
+      ]
+    },
+    {
+      "repetition": 5,
+      "mode": "serial-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ]
+    },
+    {
+      "repetition": 5,
+      "mode": "parallel-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "2",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ]
+    },
+    {
+      "repetition": 5,
+      "mode": "parallel-isolated",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run0"
+        },
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass"
+          },
+          "evidence": "run1"
+        }
+      ]
+    },
+    {
+      "repetition": 6,
+      "mode": "serial-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ]
+    },
+    {
+      "repetition": 6,
+      "mode": "parallel-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "2",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ]
+    },
+    {
+      "repetition": 6,
+      "mode": "parallel-isolated",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass"
+          },
+          "evidence": "run0"
+        },
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {},
+          "cases": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+// Test-only Windows launcher. Delay two real slangc calls to reproduce the native
+// units' shared-current-directory observation. All compiler streams remain inherited.
+#include <windows.h>
+
+#include <algorithm>
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <iterator>
+#include <string>
+#include <vector>
+
+namespace fs = std::filesystem;
+
+int wmain(int argc, wchar_t** argv)
+{
+    const wchar_t* compiler = _wgetenv(L"SLANG_TRIAL_REAL_COMPILER");
+    const wchar_t* control = _wgetenv(L"SLANG_TRIAL_SIDECAR_CONTROL");
+    if (!compiler || !control)
+        return 121;
+    const fs::path directory(control);
+    std::vector<std::wstring> args(argv + 1, argv + argc);
+    auto has = [&](const wchar_t* flag)
+    { return std::find(args.begin(), args.end(), flag) != args.end(); };
+    auto flag = std::find(args.begin(), args.end(), L"-o");
+    const std::wstring output = flag != args.end() && std::next(flag) != args.end()
+                                    ? *std::next(flag)
+                                    : std::wstring();
+    const bool stdoutOutput = output == L"-";
+    const bool reader = has(L"-whole-program") && has(L"-separate-debug-info") &&
+                        !has(L"-separate-debug-info-output") && stdoutOutput && !has(L"-trace-coverage");
+    const bool writer = has(L"-trace-coverage") && has(L"-separate-debug-info") &&
+                        !has(L"-coverage-manifest-output") && !has(L"-separate-debug-info-output") &&
+                        fs::path(output).extension() == L".spv";
+    auto mark = [&](const char* name, DWORD status)
+    {
+        std::ofstream file(directory / name);
+        file << GetTickCount64() << " " << status << "\n";
+    };
+    auto waitFor = [&](const char* name)
+    {
+        auto end = GetTickCount64() + 15000;
+        while (!fs::exists(directory / name))
+        {
+            if (GetTickCount64() >= end)
+                return false;
+            Sleep(5);
+        }
+        return true;
+    };
+    if (reader)
+    {
+        mark("reader-start", 0);
+        if (!waitFor("writer-produced"))
+            return 122;
+    }
+    if (writer && !waitFor("reader-start"))
+        return 123;
+
+    // lpApplicationName selects the untouched compiler. Preserve the command line
+    // verbatim so nested quotes and argument boundaries follow normal Windows rules.
+    std::wstring command(GetCommandLineW());
+    STARTUPINFOW startup{};
+    startup.cb = sizeof(startup);
+    startup.dwFlags = STARTF_USESTDHANDLES;
+    startup.hStdInput = GetStdHandle(STD_INPUT_HANDLE);
+    startup.hStdOutput = GetStdHandle(STD_OUTPUT_HANDLE);
+    startup.hStdError = GetStdHandle(STD_ERROR_HANDLE);
+    PROCESS_INFORMATION process{};
+    if (!CreateProcessW(compiler, command.data(), nullptr, nullptr, TRUE, 0, nullptr, nullptr,
+                        &startup, &process))
+        return 124;
+    CloseHandle(process.hThread);
+    DWORD code = 125;
+    if (WaitForSingleObject(process.hProcess, 30000) != WAIT_OBJECT_0)
+    {
+        TerminateProcess(process.hProcess, code);
+        WaitForSingleObject(process.hProcess, 5000);
+    }
+    else
+        GetExitCodeProcess(process.hProcess, &code);
+    CloseHandle(process.hProcess);
+
+    if (writer)
+    {
+        {
+            std::ofstream paths(directory / "writer-files");
+            for (const auto& entry : fs::directory_iterator(fs::current_path()))
+                if (entry.path().filename().string().ends_with(".dbg.spv"))
+                    paths << entry.path().filename().string() << "\n";
+        }
+        mark("writer-produced", code);
+        // The reader's next explicit-sidecar compilation is issued after the unit
+        // has tested its directory snapshot and reported the result of that check.
+        if (!waitFor("reader-checked"))
+            return 126;
+    }
+    if (reader)
+        mark("reader-return", code);
+    if (has(L"-separate-debug-info-output") && stdoutOutput && fs::exists(directory / "reader-return"))
+        mark("reader-checked", 0);
+    return static_cast<int>(code);
+}
