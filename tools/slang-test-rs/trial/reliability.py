@@ -25,7 +25,7 @@ def audit(root):
               denominator="native console omits successful RPCs",measurement=json.loads((d/"A.json").read_text()))
         for arm in "BC":
             if not (d/(arm+".json")).exists():continue
-            rpc=starts=stops=attempts=retry_passes=0
+            rpc=starts=stops=attempts=retry_passes=replayed_replies=0
             failures=Counter();first=Counter();final=Counter();recycles=Counter();sample=[]
             with (d/(arm+"-events.jsonl")).open(encoding="utf-8") as file:
                 for line in file:
@@ -35,7 +35,11 @@ def audit(root):
                         if e["error"]:
                             failures[classify(e["error"])]+=1
                             sample.append({k:e.get(k) for k in ("case","previous","pid","ordinal","transport","error","worker_exit")})
-                    elif kind=="transport_failure":failures["start"]+=1
+                        elif e.get("transport",1)>1:
+                            replayed_replies+=1
+                    elif kind=="transport_failure":
+                        failures["start"]+=1
+                        sample.append({k:e.get(k) for k in ("case","transport","error")})
                     elif kind=="worker_start":starts+=1
                     elif kind=="worker_stop":
                         stops+=1
@@ -45,10 +49,18 @@ def audit(root):
                         if e["attempt"]==1:first[e["status"]]+=1
                         elif e["status"]=="passed":retry_passes+=1
                     elif kind=="final":final[e["status"]]+=1
+            measurement=json.loads((d/(arm+".json")).read_text())
+            remaining=measurement["surviving_descendants"]
+            survivors=len(remaining) if isinstance(remaining,list) else remaining
+            events_per_case={k:failures[k] for k in ("lost","protocol","timeout","start","other")}
+            events_per_case.update(outer_retries_passed=retry_passes,replayed_rpc_replies=replayed_replies,
+                                   descendants_at_cutoff=survivors)
             row[arm]=dict(rpc_attempts=rpc,case_attempts=attempts,first=first,final=final,outer_retries_passed=retry_passes,
+                replayed_rpc_replies=replayed_replies,observed_worker_exits=dict(Counter(f["worker_exit"] for f in sample if f.get("worker_exit"))),
                 worker_starts=starts,worker_stops=stops,worker_stop_reasons=recycles,faults=failures,
-                faults_per_10000_rpc={k:round(v*10000/rpc,2)for k,v in failures.items()} if rpc else {},
-                fault_records=sample,measurement=json.loads((d/(arm+".json")).read_text()))
+                faults_per_10000_rpc={k:round(v*10000/rpc,2)for k,v in failures.items() if k!="start"} if rpc else {},
+                per_10000_case_attempts={k:round(v*10000/attempts,2) for k,v in events_per_case.items()} if attempts else {},
+                fault_records=sample,measurement=measurement)
         data[d.name]=row
     (root/"reliability.json").write_text(json.dumps(data,indent=2))
 if __name__=="__main__":

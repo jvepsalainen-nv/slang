@@ -143,6 +143,7 @@ def render(root):
             v=arms[arm];f=v["faults"]
             out.append(f"| {lane.removeprefix('local-')} | {arm} | {v['rpc_attempts']} | {f.get('lost',0)} | {f.get('protocol',0)} | {f.get('timeout',0)} | {f.get('start',0)} | {v['worker_stop_reasons'].get('batch boundary',0)} | {v['outer_retries_passed']} |")
     linux=rel.get("local-linux-default",{}).get("B",{})
+    out+=["","The [natural-event ledger](reliability.json) records worker exits observed at the time of a failed RPC and successful replies after a transport replay. Its per-10,000 case-attempt rates cover lost connections, protocol errors, timeouts, worker start failures, recovered outer retries and descendants observed at the cleanup cutoff. RPC rates use requests actually issued. A successful replay confirms a reply and may still produce a failing test verdict."]
     observed=Counter((f.get("worker_exit"),f.get("case","").split("/")[1] if "/" in f.get("case","") else "unit") for f in linux.get("fault_records",[]))
     if observed:
         groups=", ".join(f"{n} {status} exits in {suite}" for (status,suite),n in observed.most_common(3) if status)
@@ -169,7 +170,9 @@ def render(root):
     if (root/"selector-check/verified.json").is_file():
         switch = read(root/"selector-check/verified.json")
         out+=["",f"The local selector ran the C++ default, switched to Rust, then returned to the original C++ binary in the same fixture directory. All three invocations passed the same {len(switch['case_ids'])} cases. [Commands and selected case IDs](selector-check/verified.json)"]
-    from repeat_report import render as repeat_report
+    from repeat_report import first_run_report, render as repeat_report
+    if first_run_report(root):
+        out.extend(["","[First launches with isolated temporary and shader cache directories](first-run.md)"])
     if repeat_report(root):
         out.extend(["", "[Paired default and generated repetitions, failures and peak memory](paired-full-suites.md)"])
     from four_core_report import render as four_core_report

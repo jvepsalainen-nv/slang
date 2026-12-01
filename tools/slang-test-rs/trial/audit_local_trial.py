@@ -56,6 +56,22 @@ def audit(root):
                    "parity-B.json","parity-C.json","parity-B.jsonl","parity-C.jsonl"]
             evidence(folder,[folder+"/"+name for name in names],lambda:round_info(folder,suite,workers,platform))
 
+    for platform, label, suite in (("windows","full","default"),("linux","cpu","cpu")):
+        folder=f"first-run-{platform}-{label}"
+        def verify_first():
+            observed=round_info(folder,suite,8,platform)
+            roots=[]
+            for arm in "ABC":
+                cache=read(f"{folder}/{arm}-first-run.json")
+                assert cache["initial_files"]==0 and set(cache["retained_files"])=={"temp","cuda","gl","xdg"}
+                assert set(cache["environment"])=={"TMP","TEMP","TMPDIR","CUDA_CACHE_PATH","__GL_SHADER_DISK_CACHE_PATH","XDG_CACHE_HOME"}
+                roots.append(set(cache["environment"].values()))
+            assert sum(map(len,roots))==len(set.union(*roots))
+            return observed
+        evidence(folder,["first-run-protocol.json",folder+"/inputs.json",
+                         *(f"{folder}/{arm}{suffix}" for arm in "ABC" for suffix in (".json","-first-run.json")),
+                         *(f"{folder}/parity-{arm}{suffix}" for arm in "BC" for suffix in (".json",".jsonl"))],verify_first)
+
     for folder, workers, rounds in (("matched-full",(4,8,16),2),("matched-docs",(8,16),2),
                                     ("matched-compiler-tree",(4,8,16),3)):
         for n in range(1,rounds):
@@ -95,7 +111,41 @@ def audit(root):
              [f"local-{platform}-default/{name}" for platform in ("windows","linux") for name in
               ("A.json","B.json","C.json","parity-B.json","parity-C.json")])
     evidence("Worker stdout reproduction",["worker-stdout/utf8Decode.wire.json","worker-stdout/ValidateWithDownstreamCompiler.wire.json"])
-    evidence("Post-trial checker and discovery reproduction",["candidate-repairs/verified.json"])
+    def native_replays():
+        protocol=read("natural-worker-faults/protocol.json")
+        observed=read("natural-worker-faults/results.json")
+        assert protocol["fault_injection"] is False and protocol["fresh_worker_per_case"]
+        keys={"control", *(Path(case).stem for case in protocol["cases"])}
+        assert set(observed)==keys and observed["control"]["exit"]==0 and 1 in observed["control"]["reply_ids"]
+        for key in keys:
+            metric=read(f"natural-worker-faults/{key}-supervisor.json")
+            assert metric["exit_code"]==0 and metric["surviving_descendants"]==0
+        return {key:{"exit":r["exit_hex"],"reply_ids":r.get("reply_ids",[]),"unpaired_surrogate":r.get("contains_unpaired_surrogate")} for key,r in observed.items()}
+    evidence("Natural compiler request replay against fresh native workers",
+             ["natural-worker-faults/protocol.json","natural-worker-faults/results.json"],native_replays)
+    def repairs():
+        summary=read("candidate-repairs/verified.json")
+        parity=read("candidate-repairs/repaired-parity.json")
+        assert parity["issues"]=={} and parity["native"]==parity["rust"]
+        assert summary["verified_final_ids"]==parity["native_final_ids"]==parity["rust_final_ids"]
+        return dict(ids=summary["verified_final_ids"],first_and_final_differences=parity["issues"],
+                    outcomes=parity["rust"],binary_sha256=summary["candidate_sha256"])
+    evidence("Post-trial checker and discovery reproduction",
+             ["candidate-repairs/verified.json","candidate-repairs/repaired-parity.json",
+              "candidate-repairs/repaired-parity.jsonl","candidate-repairs/native.log"],repairs)
+    for suite,workers,order in (("default",8,"BA"),("docs",4,"AB")):
+        folder="repaired-windows-"+suite
+        def verify_repaired_suite():
+            config=read(folder+"/inputs.json")
+            assert (config["suite"],config["order"],config["workers"])==(suite,order,workers)
+            expected=read("candidate-repairs/verified.json")["candidate_sha256"]
+            command=read(folder+"/B.json")["command"]
+            assert config["hashes"][command[0]]==expected
+            parity=read(folder+"/parity-B.json")
+            assert parity["native_final_ids"]>0 and parity["rust_final_ids"]>0
+            return dict(ids=parity["rust_final_ids"],native_ids=parity["native_final_ids"],differences=parity["issues"])
+        evidence(folder,[folder+"/"+name for name in ("inputs.json","A.json","B.json","A.log","B-events.jsonl",
+                                                     "parity-B.json","parity-B.jsonl")],verify_repaired_suite)
     evidence("Local switch to Rust and back to C++",["selector-check/verified.json"])
     evidence("Retained outputs",["retained-outputs.md","matched-full/retained-outputs.jsonl","matched-docs/retained-outputs.jsonl"])
     evidence("Adapters and historical CI inventory",["adapters-windows.log","adapters-linux.log","ci-matrix.json","pinned-jobs.tsv"])

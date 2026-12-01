@@ -9,6 +9,33 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def first_run_report(root):
+    rows=[]
+    for label in ("windows-full","linux-cpu"):
+        folder=root/("first-run-"+label)
+        if not all((folder/f"parity-{arm}.json").is_file() for arm in "BC"):
+            continue
+        config=read(folder/"inputs.json")
+        for arm in config["order"]:
+            metric=read(folder/(arm+".json"))
+            cache=read(folder/(arm+"-first-run.json"))
+            comparison=read(folder/("parity-C.json" if arm=="C" else "parity-B.json"))
+            final=comparison["native" if arm=="A" else "rust"]
+            peak=metric.get("peak_job_commit_bytes", metric.get("memory_peak_bytes"))
+            rows.append(f"| {label} | {config['order']} | {arm} | {metric['parent_wall_s']:.2f} | {metric['wall_s']:.2f} | "
+                        f"{peak/2**30:.2f} | {sum(final.values())} | {final.get('failed',0)} | {final.get('gap',0)} | "
+                        f"{metric['exit_code']} | {sum(cache['retained_files'].values())} |")
+    if not rows:return False
+    lines=["# First-launch comparisons", "",
+           "Each invocation starts fresh worker processes and receives independent, empty temporary, CUDA, GL and XDG cache directories. The OS page cache and driver caches outside those directories retain host state. The cache records document the effective environment and files retained after each run.", "",
+           "Windows runs the unfiltered default suite. WSL selects CPU and LLVM. Both include native units and use eight workers. A is stock C++, B uses persistent Rust workers, and C recycles workers at file boundaries after 128 cases. Peak memory is Windows Job Object commit or Linux cgroup memory.peak.", "",
+           "| Platform / suite | Order | Arm | Parent s | Through cleanup s | Peak GiB | Final IDs | Failed | Gaps | Exit | Retained cache and temp files |",
+           "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|", *rows,"",
+           "[First-launch protocol](first-run-protocol.json)"]
+    (root/"first-run.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+    return True
+
+
 def render(root):
     lanes = [("windows","full"),("windows","docs"),("linux","cpu"),("linux","docs")]
     rows = []
@@ -41,18 +68,27 @@ def render(root):
     (root/"paired-full-suites.json").write_text(json.dumps(rows,indent=2))
     lines=["# Repeated local suite comparisons", "",
            "The Windows default and Linux CPU rounds use eight workers. Each generated round uses four. A is stock C++, B is persistent Rust, and C is Rust with worker recycling after 128 cases at file boundaries. All arms in a suite have the same worker ceiling. Every execution gets fresh fixtures and workers with warm OS caches. Both suites include unit registries and overlap in coverage.", "",
-           "| Platform / suite | Arm | Complete rounds | Median parent s (range) | Median through cleanup s | Median peak GiB | Paired parent change | Paired peak change |",
-           "|---|---|---:|---:|---:|---:|---:|---:|"]
+           "| Platform / suite | Arm | Complete rounds | Median parent s (range) | Median through cleanup s | Median peak GiB (range) | Paired parent change | Paired cleanup change | Paired peak change |",
+           "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     for platform, suite in lanes:
         native={r["round"]:r for r in rows if r["platform"]==platform and r["suite"]==suite and r["arm"]=="A"}
         for arm in "ABC":
             group=[r for r in rows if r["platform"]==platform and r["suite"]==suite and r["arm"]==arm]
             if not group:continue
             times=[r["parent_s"] for r in group]
-            changes=[median(100*(r[k]/native[r["round"]][k]-1) for r in group) for k in ("parent_s","peak_gib")]
+            peaks=[r["peak_gib"] for r in group]
+            changes=[median(100*(r[k]/native[r["round"]][k]-1) for r in group) for k in ("parent_s","tree_s","peak_gib")]
             lines.append(f"| {platform} / {suite} | {arm} | {len(group)} | {median(times):.2f} ({min(times):.2f}–{max(times):.2f}) | "
-                         f"{median(r['tree_s'] for r in group):.2f} | {median(r['peak_gib'] for r in group):.2f} | "
-                         f"{changes[0]:+.1f}% | {changes[1]:+.1f}% |")
+                         f"{median(r['tree_s'] for r in group):.2f} | {median(peaks):.2f} ({min(peaks):.2f}–{max(peaks):.2f}) | "
+                         f"{changes[0]:+.1f}% | {changes[1]:+.1f}% | {changes[2]:+.1f}% |")
+    lines+=["","The following totals count measured workstation minutes through process-tree cleanup for the completed pairs. They exclude fixture staging, builds, queueing and report generation. Measuring a production CI critical path requires CI job dependencies and overlapping job timings.","",
+           "| Platform / suite | Paired rounds | C++ runner-minutes | Persistent Rust runner-minutes | Bounded Rust runner-minutes |",
+           "|---|---:|---:|---:|---:|"]
+    for platform, suite in lanes:
+        group=[r for r in rows if r["platform"]==platform and r["suite"]==suite]
+        if group:
+            minutes=[sum(r["tree_s"] for r in group if r["arm"]==arm)/60 for arm in "ABC"]
+            lines.append(f"| {platform} / {suite} | {len(group)//3} | {minutes[0]:.2f} | {minutes[1]:.2f} | {minutes[2]:.2f} |")
     lines+=["","| Platform / suite | Round | Order | Arm | Parent s | Through cleanup s | Peak GiB | First failures | Final failures | Gaps | Final IDs | Exit | Children at cutoff |",
             "|---|---:|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in rows:

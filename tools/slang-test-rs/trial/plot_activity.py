@@ -17,8 +17,8 @@ def plot(root):
     drawing.add(Rect(0,0,width,height,fillColor=HexColor("#ffffff"),strokeColor=None))
     def label(x,y,s,size=10,bold=False,color="#223247"):
         drawing.add(String(x,y,s,fontName="Helvetica-Bold" if bold else "Helvetica",fontSize=size,fillColor=HexColor(color)))
-    label(45,698,"Stock C++ and Rust runner parallelism",25,True)
-    label(45,675,"Full Windows default suite  /  24 logical CPUs  /  five-second averages from 250 ms scheduler snapshots",12)
+    label(45,698,"CPU utilization during the Slang test suite",25,True)
+    label(45,675,"Full Windows default suite  /  retries disabled  /  24 logical CPUs available to each run  /  five-second averages",12)
     colors={"A":"#326498","B":"#be572b"}
     for i,(arm,s) in enumerate((("A","Stock C++"),("B","Independent Rust"))):
         x=45+i*190;drawing.add(Line(x,648,x+24,648,strokeColor=HexColor(colors[arm]),strokeWidth=2.4))
@@ -29,7 +29,8 @@ def plot(root):
     panels=[(limit,sorted(key for key,r in data.items() if r["workers"]==limit and r["arm"] in colors))
             for limit in limits]
     longest=max(data[key]["elapsed_s"] for _,keys in panels for key in keys)
-    xtick=max(10,math.ceil(longest/50)*10)
+    step=10**math.floor(math.log10(longest/7))
+    xtick=min((n*step for n in (1,2,5,10)),key=lambda tick:abs(longest/tick-7))
     xmax=xtick*math.ceil(longest/xtick)
     for column,(limit,keys) in enumerate(panels):
         if not keys:continue
@@ -57,7 +58,7 @@ def plot(root):
                 chart.lines[j].strokeColor=HexColor(colors[data[key]["arm"]]);chart.lines[j].strokeWidth=1.6
             drawing.add(chart)
         label(x+97,50,"Seconds since runner launch",10)
-    label(45,18,"Worker groups include native test-server descendants. A request can be in flight while its worker waits on a GPU.",10)
+    label(45,18,"CPU covers the whole process tree. A worker group is a test-server and its children. Every 250 ms we count groups running at the sample and groups receiving at least 1 ms of CPU since the last sample.",10)
     pdf=pdfium.PdfDocument(renderPDF.drawToString(drawing))
     try:
         page=pdf[0];bitmap=page.render(scale=1.6)

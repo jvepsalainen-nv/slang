@@ -55,13 +55,13 @@ def linux_round(args):
     expected=json.loads(provenance.read_text())
     if expected["source_commit"]!=FROZEN or expected["binary_sha256"]!=hashlib.sha256(candidate.read_bytes()).hexdigest():
         raise ValueError("Frozen WSL binary differs from its build record")
-    destination=root/f"repeat-linux-{args.suite}-{args.round}"
+    destination=root/("first-run-linux-cpu" if args.first_run else f"repeat-linux-{args.suite}-{args.round}")
     if all((destination/f"parity-{arm}.json").is_file() for arm in "BC"):
         return
     subprocess.run([sys.executable,str(repo/"tools/slang-test-rs/trial/local_suite.py"),str(source),str(native),
-                    str(candidate),str(destination),"--suite",args.suite,"--order",ORDERS[args.round-1],
+                    str(candidate),str(destination),"--suite",args.suite,"--order","BAC" if args.first_run else ORDERS[args.round-1],
                     "--fixture-tar",str(root/"linux-fixtures.tar"),"--user",args.linux_user,
-                    "--scratch",str(cache/"repeated-frozen-fixtures")],env=env,check=True)
+                    "--scratch",str(cache/"repeated-frozen-fixtures"),*(["--first-run"] if args.first_run else [])],env=env,check=True)
 
 
 def windows(args):
@@ -69,13 +69,14 @@ def windows(args):
     protocol = dict(source_commit=FROZEN, rounds=ORDERS, suites={"cpu":8, "docs":4}, workers="A, B and C have the same limits",
                     cache="warm OS caches, fresh fixture and workers", retries="normal Release",
                     execution="each A/B/C round holds the same Windows mutex as the Windows timers; fresh cgroup per command")
-    (root/"linux-repeat-protocol.json").write_text(json.dumps(protocol,indent=2))
-    for rep in range(1,6):
-        for suite in ("cpu","docs"):
+    if not args.first_run:
+        (root/"linux-repeat-protocol.json").write_text(json.dumps(protocol,indent=2))
+    for rep in range(1,2 if args.first_run else 6):
+        for suite in (("cpu",) if args.first_run else ("cpu","docs")):
             with local_experiment():
                 subprocess.run(["wsl.exe","-d",args.distro,"-u","root","--","python3",mounted(__file__),
                                 mounted(args.repo),mounted(args.evidence),mounted(args.source),args.linux_area,args.linux_user,
-                                "--suite",suite,"--round",str(rep)],check=True)
+                                "--suite",suite,"--round",str(rep),*(["--first-run"] if args.first_run else [])],check=True)
 
 
 if __name__=="__main__":
@@ -85,6 +86,7 @@ if __name__=="__main__":
     p.add_argument("--round",type=int,choices=range(1,6))
     p.add_argument("--suite",choices=["cpu","docs"])
     p.add_argument("--distro",default="Ubuntu")
+    p.add_argument("--first-run",action="store_true",help="Run the separate first-launch CPU comparison.")
     args=p.parse_args()
     if os.name=="nt":
         windows(args)

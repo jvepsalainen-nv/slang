@@ -9,19 +9,18 @@ from tempfile import NamedTemporaryFile
 from pathlib import Path
 import zipfile
 from local_report import render
-from reliability import audit
 
 def package(root):
     from runtime_phases import render as render_phases
     if (root/"ellie-full"/"B16.json").is_file():
         render_phases(root)
     render(root)
-    audit(root)
     from audit_local_trial import audit as inspect_evidence
     (root/"local-evidence-audit.json").write_text(json.dumps(inspect_evidence(root),indent=2))
     files=[]
     evidence_meta = ("compatibility.md", "retained-outputs.md", "ideal-runtime.md", "ideal-runtime.json", "ci-matrix.json", "ci-matrix.jsonl", "pinned-jobs.tsv")
     files.extend(root/name for name in evidence_meta if (root/name).is_file())
+    files.extend(root/name for name in ("first-run.md","first-run-protocol.json") if (root/name).is_file())
     for arm, suffixes in (("A", ("", ".expected.txt", ".vk.actual.txt")), ("B", (".vk.actual",))):
         example = root/"matched-full"/f"fixtures-1-{arm}16"/"tests/render"
         for suffix in suffixes:
@@ -32,10 +31,10 @@ def package(root):
             files.append(p)
         if p.name=="native-limit-build" and (p/"build-inputs.json").exists():
             files.extend(p/k for k in ("build-inputs.json","CMakeLists.txt","slang-test-main.cpp","native_gpu_limit.h","build.cmd"))
-        if p.is_dir() and (p.name.startswith(("local-windows-","local-linux-","repeat-windows-","repeat-linux-","matched-")) or
+        if p.is_dir() and (p.name.startswith(("local-windows-","local-linux-","repeat-windows-","repeat-linux-","first-run-","repaired-windows-","matched-")) or
                              p.name in {"controls-corrected","controls-frozen","linux-controls-frozen","transport-v4","transport-frozen","linux-transport-frozen","linux-oom-frozen","abort-frozen","local-slice","selector-check","candidate-repairs","four-workers","local-mixed-batches","parallel-full","parallel-scale","ellie-full","worker-stdout","natural-worker-faults","schedule-order"}):
             for base,dirs,names in os.walk(p):
-                dirs[:]=[d for d in dirs if not d.startswith("fixtures-")]
+                dirs[:]=[d for d in dirs if not d.startswith(("fixtures-","cache-"))]
                 for name in names:
                     file=Path(base)/name
                     if file.suffix in {".json",".jsonl",".log",".txt",".tsv",".csv",".md"}:files.append(file)

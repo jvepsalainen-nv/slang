@@ -5,6 +5,38 @@ from pathlib import Path
 import re
 
 
+def repair_replays(root):
+    rows=[]
+    for suite, label in (("default","full"),("docs","docs")):
+        run=root/("repaired-windows-"+suite)
+        frozen=root/f"repeat-windows-{label}-1"
+        if not (run/"parity-B.json").is_file():continue
+        parity=json.loads((run/"parity-B.json").read_text())
+        issues=parity["issues"]
+        rows.append(f"| {suite} | {parity['native_final_ids']} | {parity['rust_final_ids']} | {issues.get('missing-rust-manifest',0)} | "
+                    f"{issues.get('missing-native-final',0)} | {issues.get('first-verdict',0)} | {issues.get('final-verdict',0)} | "
+                    f"[Case ledger]({run.name}/parity-B.jsonl) |")
+        if not (frozen/"parity-B.json").is_file():continue
+        def cases(folder):
+            with (folder/"parity-B.jsonl").open(encoding="utf-8") as stream:
+                return {r["case"]:{k:r[k] for k in ("native","rust","native_first","rust_attempts","flags")}
+                        for r in map(json.loads,stream)}
+        before, after=cases(frozen), cases(run)
+        delta=[]
+        for case in sorted(before.keys() | after.keys()):
+            old,new=before.get(case,{}),after.get(case,{})
+            if old!=new:
+                delta.append(dict(case=case,frozen=old,repaired=new,
+                                  native_final_changed=old.get("native",[])!=new.get("native",[])))
+        (run/"changes-from-frozen.jsonl").write_text("".join(json.dumps(r)+"\n" for r in delta),encoding="utf-8")
+    if not rows:return []
+    return ["","## Full-suite replays after the targeted repairs","",
+            "These Windows runs use the separately built candidate from the 16-case checker verification. The default suite uses eight workers and the generated suite uses four. C++ and Rust use normal Release retries and the same native binaries within each pair.","",
+            "| Suite | C++ IDs | Rust IDs | Missing from Rust | Missing native final | Changed first | Changed shared final | Evidence |",
+            "|---|---:|---:|---:|---:|---:|---:|---|",*rows,"",
+            "Where the frozen round at the same worker limit has finished, changes-from-frozen.jsonl in the replay directory lists changes in individual verdicts and attempts, including changes in the native baseline."]
+
+
 def report(root):
     suite = root / "matched-full"
     source = suite / "fixtures-1-A16/tools/slang-test/slang-test-main.cpp"
@@ -97,6 +129,7 @@ def report(root):
             try:bad.read_bytes().decode("utf-8")
             except UnicodeDecodeError:
                 lines+=["","The character-literal diagnostic fixture contains intentionally malformed UTF-8. Frozen Rust failed while decoding the test source to check its annotations. The separate malformed-input bug case failed in the JSON reply decoder."]
+    lines.extend(repair_replays(root))
     ci = json.loads((root / "ci-matrix.json").read_text())
     flags = Counter()
     for lane in ci["lanes"].values():
