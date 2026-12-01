@@ -34,10 +34,10 @@ def plot(root, generated=False, output=None):
     drawing.add(Rect(0,0,width,height,fillColor=HexColor("#ffffff"),strokeColor=None))
     def label(x,y,s,size=10,bold=False,color="#223247"):
         drawing.add(String(x,y,s,fontName="Helvetica-Bold" if bold else "Helvetica",fontSize=size,fillColor=HexColor(color)))
-    label(45,698,"CPU utilization during the Slang test suite",25,True)
+    label(45,698,"CPU utilization before the Rust startup change",25,True)
     label(45,675,suite+"  /  24 logical CPUs available to each run  /  five-second averages",12)
     colors={"A":"#326498","B":"#be572b"}
-    for i,(arm,s) in enumerate((("A","Stock C++"),("B","Independent Rust"))):
+    for i,(arm,s) in enumerate((("A","Stock C++"),("B","Rust with serial discovery"))):
         x=45+i*190;drawing.add(Line(x,648,x+24,648,strokeColor=HexColor(colors[arm]),strokeWidth=2.4))
         label(x+30,644,s.replace("’","'"),11)
     rows=[("cores","CPU core-equivalents used",24),
