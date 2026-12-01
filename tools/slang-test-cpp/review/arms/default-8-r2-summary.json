@@ -1,0 +1,55 @@
+{
+  "console": {
+    "stock_ids": 21892,
+    "candidate_ids": 21892,
+    "differences": {}
+  },
+  "runs": {
+    "default-8-r2-stock": {
+      "parent_s": 423.9356611999683,
+      "tree_user_cpu_s": 1653.078125,
+      "tree_kernel_cpu_s": 570.75,
+      "peak_job_commit_bytes": 45373411328,
+      "seconds_above_7_6_cores": 80.0,
+      "outcomes": {
+        "unique": 21892,
+        "final_counts": {
+          "pass": 20647,
+          "ignored": 1012,
+          "fail": 233
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "survivors_at_grace": 1,
+      "remaining_after_cleanup": 0,
+      "exit": 1,
+      "mask": "0xc03c03",
+      "workers": 8,
+      "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf"
+    },
+    "default-8-r2-prototype": {
+      "parent_s": 358.68324560002657,
+      "tree_user_cpu_s": 1648.5625,
+      "tree_kernel_cpu_s": 533.75,
+      "peak_job_commit_bytes": 38454435840,
+      "seconds_above_7_6_cores": 75.0,
+      "outcomes": {
+        "unique": 21892,
+        "final_counts": {
+          "pass": 20647,
+          "ignored": 1012,
+          "fail": 233
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "survivors_at_grace": 0,
+      "remaining_after_cleanup": 0,
+      "exit": 1,
+      "mask": "0xc03c03",
+      "workers": 8,
+      "executable_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9"
+    }
+  }
+}

@@ -21,6 +21,57 @@ def quantiles(values):
     return {f"p{pct}": values[round((len(values)-1)*pct/100)] for pct in (50, 95, 99, 100)}
 
 
+def inspect_window(directory, start, end):
+    """Attribute a wall-clock interval to native cases, group occupancy and new arrivals."""
+    run = json.loads((directory / "run.json").read_bytes())
+    if not 0 <= start < end <= run["parent_wall_s"]:
+        raise ValueError("Window must lie within the coordinator's lifetime")
+    origin = None
+    active, calls = {}, {}
+    queue, depth = 0, Counter()
+    native, group_time, event_counts = Counter(), Counter(), Counter()
+    arrivals = []
+    previous = 0
+    for event in trace_rows(directory/"events.jsonl"):
+        if origin is None:
+            origin = (event["run"] - run["launch_utc_ns"]) / 1e9
+        t = origin + event["us"] / 1e6
+        width = max(0, min(t, end) - max(previous, start))
+        if width:
+            depth[queue] += width
+            for case in calls.values():
+                native[case] += width
+            for group in active.values():
+                group_time[group] += width
+        if t >= end:
+            break
+        previous = t
+        kind = event["event"]
+        if start <= t:
+            event_counts[kind] += 1
+        if kind == "queued":
+            queue = event["queued"]
+            if start <= t:
+                arrivals.append(t)
+        elif kind == "admitted":
+            queue = event["queued"]
+            active[event["slot"]] = event["group"]
+        elif kind == "group_done":
+            del active[event["slot"]]
+        elif kind == "dispatch":
+            calls[event["request"]] = event["case"]
+        elif kind in ("ack", "worker_fault", "output_error"):
+            calls.pop(event["request"], None)
+    if abs(sum(depth.values()) - (end-start)) > 1e-5:
+        raise ValueError("Trace does not span the requested window")
+    boundaries = [start, *arrivals, end]
+    return dict(arm=directory.name, start_s=start, end_s=end, event_counts=event_counts,
+                queue_depth_seconds=depth, total_native_slot_s=sum(native.values()),
+                total_group_slot_s=sum(group_time.values()), native_cases=dict(native.most_common()),
+                admitted_groups=dict(group_time.most_common()),
+                longest_gap_between_arrivals_in_window_s=max(b-a for a,b in zip(boundaries,boundaries[1:])))
+
+
 def charge(windows, start_s, end_s, rates):
     while start_s < end_s:
         index = int(start_s // 5)
@@ -168,8 +219,15 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("directory", "out", "harness"):
         p.add_argument(name, type=lambda s: Path(s).resolve())
+    p.add_argument("--window", type=float, nargs=2, metavar=("START", "END"),
+                   help="write one interval of case-level occupancy to the output JSON file")
     args = p.parse_args()
     sys.path.append(str(args.harness))
     from host_lock import local_experiment
     with local_experiment():
-        analyze(args.directory, args.out)
+        if args.window:
+            report = inspect_window(args.directory, *args.window)
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(json.dumps(report, indent=2))
+        else:
+            analyze(args.directory, args.out)

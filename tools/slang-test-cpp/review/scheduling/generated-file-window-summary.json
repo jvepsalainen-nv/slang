@@ -1,0 +1,73 @@
+{
+  "arm": "generated-8-r1-prototype",
+  "window": [
+    35,
+    50
+  ],
+  "events": {
+    "manifest": 2425,
+    "queued": 2393,
+    "admitted": 2329,
+    "dispatch": 2360,
+    "ack": 2356,
+    "disposition": 2213,
+    "group_done": 2325,
+    "pending_retry": 145,
+    "module_produced": 1,
+    "module_input_verified": 1,
+    "discovery_complete": 1
+  },
+  "queue_empty_s": 14.944158899999998,
+  "max_gap_between_enqueues_s": 0.0618780000000001,
+  "native_slot_s": 33.89169739999992,
+  "group_slot_s": 35.23992840000012,
+  "distinct_native_cases": 2364,
+  "distinct_groups": 2333,
+  "max_single_case_rpc_occupancy_s": 0.05765199999999737,
+  "file_discovery_complete_s": 49.9911729,
+  "five_second_windows": [
+    {
+      "native_rpc_slot_s": 12.063235900000045,
+      "all_slots_in_rpc_s": 0.0,
+      "eligible_cpu_group_s": 0.018317999999950985,
+      "eligible_device_group_s": 0.0,
+      "eligible_cpu_while_pool_full_s": 0.0,
+      "eligible_cpu_while_slot_free_s": 0.018317999999950985,
+      "queue_empty_s": 4.981682000000049,
+      "observed_s": 5.0,
+      "mean_cores": 0.38082599608700335,
+      "mean_worker_groups_receiving_cpu": 2.0347189999883994,
+      "gpu_samples": 2,
+      "mean_gpu_busy_sample_percent": 0.0
+    },
+    {
+      "native_rpc_slot_s": 11.568651899999857,
+      "all_slots_in_rpc_s": 0.0,
+      "eligible_cpu_group_s": 0.018175000000127284,
+      "eligible_device_group_s": 0.0,
+      "eligible_cpu_while_pool_full_s": 0.0,
+      "eligible_cpu_while_slot_free_s": 0.018175000000127284,
+      "queue_empty_s": 4.981824999999873,
+      "observed_s": 5.0,
+      "mean_cores": 0.42030597692625316,
+      "mean_worker_groups_receiving_cpu": 2.3837838400737383,
+      "gpu_samples": 3,
+      "mean_gpu_busy_sample_percent": 0.3333333333333333
+    },
+    {
+      "native_rpc_slot_s": 10.259809600000018,
+      "all_slots_in_rpc_s": 0.0016071000000010827,
+      "eligible_cpu_group_s": 0.10064609999984242,
+      "eligible_device_group_s": 0.004153299999998694,
+      "eligible_cpu_while_pool_full_s": 0.0016190999999992073,
+      "eligible_cpu_while_slot_free_s": 0.017715999999921905,
+      "queue_empty_s": 4.980651900000076,
+      "observed_s": 5.0,
+      "mean_cores": 0.36500009236896785,
+      "mean_worker_groups_receiving_cpu": 2.1872832600725816,
+      "gpu_samples": 2,
+      "mean_gpu_busy_sample_percent": 1.5
+    }
+  ],
+  "raw_sha256": "73c7964b789a266eb9e488f01860e17d81ab5803123a1f4beaec2bff9f7866c6"
+}
