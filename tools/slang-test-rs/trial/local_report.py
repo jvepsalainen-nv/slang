@@ -9,8 +9,8 @@ def read(p):
 def render(root):
     host=read(root/"host.json")
     out=["# Slang Rust runner trial on the local workstation","",
-        "**Decision: retain C++ as the test gate.** The Rust runner executes real compiler, reflection, unit and GPU compute tests. The unfiltered corpus has runner compatibility gaps and mismatched verdicts. A faster red invocation cannot qualify for rollout.",
-        "",f"The source revision is \x60{host['source']}\x60. The frozen candidate is \x60{host['candidate']}\x60. Both arms use the same pinned native distribution within each OS. The host has an {host['processor']['Name']} and an NVIDIA GeForce RTX 4090. WSL and Windows share the physical machine. All measured arms in the frozen local series run sequentially.",
+        "**Decision — retain C++ as the test gate.** The Rust runner executes real compiler, reflection, unit and GPU compute tests. The unfiltered corpus has runner compatibility gaps and mismatched verdicts. A faster red invocation cannot qualify for rollout.",
+        "",f"The source revision is \x60{host['source']}\x60. The initial survey candidate is \x60{host['candidate']}\x60. The primary matched and repeated Windows runs use the retry-corrected candidate \x6099cc0732a\x60. Both arms use the same pinned native distribution within each OS. The host has an {host['processor']['Name']} and an NVIDIA GeForce RTX 4090. WSL and Windows share the physical machine. All measured arms in the frozen local series run sequentially.",
         "","## Full local suite runs","",
         "A is the C++ runner. B is Rust with persistent native workers. C is the same Rust executable with recycling after 128 cases at file boundaries and a separate GPU concurrency limit. The pool has eight workers for the default tree and four for the generated tree. The generated run also discovers both unit modules under the native runner's normal semantics.",
         "","| Platform | Suite | Arm | Seconds | Change vs A | Peak tree GiB | Final records | Failed / gaps / aborted | Ignored | Exit | Children at cutoff |",
@@ -183,7 +183,18 @@ def render(root):
     if (root/"scaling-costs.md").exists():out.extend(["","[Eight-to-sixteen worker scaling and backend request durations](scaling-costs.md)"])
     from matched_report import matched_report
     if matched_report(root):
-        out[4:4]=["","[Head-to-head measurements at identical worker limits](matched-limits.md) include 16 workers, the full Windows suite and a compiler-only throughput test. Arm C in the survey had its own GPU cap and serves as a policy experiment."]
+        full = root/"matched-full"
+        docs = root/"matched-docs"
+        def head_to_head(folder):
+            a,b = (read(folder/f"1-{arm}16.json")["parent_wall_s"] for arm in "AB")
+            return a,b,100*(b/a-1)
+        if all((d/f"1-{arm}16.json").is_file() for d in (full,docs) for arm in "AB"):
+            a,b,delta=head_to_head(full)
+            ag,bg,dg=head_to_head(docs)
+            pf=read(full/"1-parity-16.json")
+            pg=read(docs/"1-parity-16.json")
+            out[3:3]=["",f"At 16 workers with normal retries, the Windows default suite took {a:.1f} s with C++ and {b:.1f} s with Rust ({delta:+.1f}%). Rust missed {pf['issues']['missing-rust-manifest']} native IDs and changed {pf['issues']['final-verdict']} shared verdicts. The complete generated suite took {ag:.1f} s with C++ and {bg:.1f} s with Rust ({dg:+.1f}%). Its {pg['native_final_ids']:,} final outcomes had {pg['issues'].get('final-verdict',0)} shared verdict differences. [Matched worker limits and per-case results](matched-limits.md)"]
+        out.extend(["","[Head-to-head measurements at identical worker limits](matched-limits.md) include 16 workers, the full Windows suite and a compiler-only throughput test. Arm C in the survey had its own GPU cap and serves as a policy experiment."])
     from parallel_report import report
     report(root)
     if (root/"parallelism.md").is_file():
