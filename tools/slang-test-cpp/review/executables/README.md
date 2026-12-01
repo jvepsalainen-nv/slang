@@ -1,5 +1,7 @@
 # Frozen trial coordinators
 
+The scored Windows coordinator was built from commit `25881a7a2c0b418895a4d7bbd90747aa0bea7eb9`. Its binary SHA-256 is `322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9`. The timing protocols record that hash independently for each prototype run. [Scored coordinator source](https://github.com/jvepsalainen-nv/slang/tree/25881a7a2c0b418895a4d7bbd90747aa0bea7eb9/tools/slang-test-cpp)
+
 The Windows archive contains the coordinator used for the final workstation matrix. Extract it alongside the pinned Slang Release test-server, compiler, tool DLLs and unit plugins. Run from a fresh fixture root with `slang-test-cpp.exe -use-test-server -server-count 8`. The unfiltered run uses the fixture's normal native expectations. The Linux archive contains the executable tested against the provisioned Linux Release SDK and GCC 15 runtime. Its shared library search path includes `$ORIGIN/../lib`. [Windows executable](windows.zip) · [Linux executable](linux.zip) · [SHA-256 identities](sha256.json) · [Build and measurement procedure](../../README.md)
 
 The worker shutdown grace is the smaller of the configured RPC timeout and 30 seconds. Shutdown runs concurrently across slots, continues consuming stdout to avoid filling a pipe, and retains at most 256 bytes of unsolicited output for diagnosis. An abnormal exit, stray output or expired deadline fails the run while preserving acknowledged test verdicts.

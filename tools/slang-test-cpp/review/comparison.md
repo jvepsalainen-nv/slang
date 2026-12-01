@@ -8,7 +8,24 @@ The initial stock baseline selected 21,892 IDs in the default suite and 6,880 in
 
 Every primary run uses eight physical performance cores on the same Windows workstation. Four, eight and sixteen server slots test the effect of worker concurrency at fixed CPU capacity. Separate one-core and sixteen-core observations change both the hardware allocation and the worker cap. The sixteen-core allocation includes eight efficiency cores. Windows Job Object peak commit measures the maximum committed memory across the process tree. [Stock topology and affinity](baseline/default/protocol.json) · [Early scaling controls](shutdown-stress/README.md)
 
+## First primary pair on eight cores with eight servers
+
+| Suite | Runner | Parent seconds | Mean cores | Seconds ≥7.6 cores | Peak tree commit |
+|---|---|---:|---:|---:|---:|
+| Default | Stock | 424.40 | 5.22 | 70 | 42.09 GiB |
+| Default | Prototype | 359.07 | 6.09 | 65 | 36.17 GiB |
+| Generated | Stock | 78.92 | 4.55 | 0 | 13.67 GiB |
+| Generated | Prototype | 72.95 | 4.55 | 0 | 13.59 GiB |
+
+On default, the prototype finished 65.33 seconds sooner and used 5.92 GiB less peak commit. Its 65 seconds at or above 7.6 cores accounted for 18.1% of its wall time. Stock reached the same threshold for 70 seconds, or 16.5% of its longer run. On generated, the prototype finished 5.97 seconds sooner with essentially the same mean CPU use. These are the preselected first repetitions. The performance gates use five paired repetitions. [Default stock](arms/default-8-r1-stock.zip) · [Default prototype](arms/default-8-r1-prototype.zip) · [Generated stock](arms/generated-8-r1-stock.zip) · [Generated prototype](arms/generated-8-r1-prototype.zip)
+
+Every selected ID received one matching final verdict. On default, stock failed `SlangcSeparateDebugInfoOutput` on its first attempt and passed on retry. Its diagnostic points to the whole-program compile with an explicit stdout path. On generated, the prototype retried `lockFileSync` after the native `lockCounter == 0` assertion. Both stock runs still had one descendant after the supervisor's grace period. Both prototype trees were empty at that point. All four trees were verified empty after cleanup.
+
+On the generated suite, the first stock and prototype runs at each worker cap (`generated-{4,8,16}-r1-{stock,prototype}`) used the same eight performance cores and normal Release retries. With four servers the prototype finished in 107.25 seconds against stock's 140.37. With sixteen servers stock finished in 63.21 seconds against the prototype's 69.88. Doubling the prototype's worker cap from eight to sixteen saved 3.08 seconds on this pair and increased peak tree commit from 13.59 to 26.41 GiB. Every final verdict matched at all three caps. At four servers, stock retried `replayContextLoadLatestReplay`. At sixteen, every first verdict matched.
+
 ## Why eight busy servers can leave cores idle
+
+The scored default prototype had eligible CPU work queued while all eight slots were assigned for **307.13 of 359.07 seconds**. Free slots coincided with individually eligible work for only **0.138 slot-seconds**. Its 5,529 file groups took 332.55 seconds from first enqueue to last completion. Replaying longest-ready-first with their measured service costs and release times also took 332.55 seconds. Making all groups available at the start reduced the model to 320.11 seconds. The latter is a 12.44-second opportunity under fixed costs. Actual native contention can change those costs. All 17,879 pre-neural case IDs and their first and final signals matched stock. [Scored case and scheduling trace](arms/default-8-r1-prototype.zip) · [Feasible schedule calculation](../phase_model.py)
 
 In the first prototype's default run, an eligible CPU job waited while all eight slots were assigned for 309.47 of 361.80 seconds. Eligible work coincided with only 0.139 idle slot-seconds. During seconds 250–255, native RPCs occupied 7.76 slots on average while the entire tree consumed 5.25 cores. Across the run, the coordinator spent about 1.34 cumulative worker-seconds writing requests, reading the remainder of replies and decoding JSON. Waiting for the first reply byte took 2,540 worker-seconds, including native tool execution. Increasing the queue depth alone would leave almost all that time in place. [First full-suite traces](first-candidate/README.md)
 
