@@ -15,6 +15,11 @@ def package(root):
     files=[]
     evidence_meta = ("compatibility.md", "retained-outputs.md", "ci-matrix.json", "ci-matrix.jsonl", "pinned-jobs.tsv")
     files.extend(root/name for name in evidence_meta if (root/name).is_file())
+    for arm, suffixes in (("A", ("", ".expected.txt", ".vk.actual.txt")), ("B", (".vk.actual",))):
+        example = root/"matched-full"/f"fixtures-1-{arm}16"/"tests/render"
+        for suffix in suffixes:
+            p = example/("update-failure-propagates.slang"+suffix)
+            if p.is_file():files.append(p)
     for p in root.iterdir():
         if p.is_file() and p.name in {"decision.md","parallelism.md","scaling-costs.md","scaling-costs.json","runtime-activity.md","runtime-live.md","runtime-activity.json","runtime-activity.png","runtime-activity-relative.png","ellie-comparison.md","matched-limits.md","host.json","local-protocol.txt","repeat-protocol.txt","matched-protocol.txt","protocol.txt","reliability.json","generated-repetitions.json","adapters-windows.log","adapters-linux.log","native-limit-build.log"}:
             files.append(p)

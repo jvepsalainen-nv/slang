@@ -17,6 +17,7 @@ def report(root):
         raise ValueError("pinned native command table not found")
     counts = {name: Counter() for name in handlers}
     default_only_native, default_only_rust = {}, {}
+    compute_mismatches = []
     for path in ledgers:
         with path.open(encoding="utf-8") as file:
             for line in file:
@@ -29,6 +30,8 @@ def report(root):
                     c[record["rust"][-1]] += 1
                 c.update(record["flags"])
                 if path == ledgers[0]:
+                    if name == "COMPARE_COMPUTE" and "final-verdict" in record["flags"]:
+                        compute_mismatches.append(record)
                     if "missing-rust-manifest" in record["flags"]:
                         default_only_native[record["case"]] = record["native"][-1]
                     if "missing-native-final" in record["flags"] and record["rust"]:
@@ -57,6 +60,16 @@ def report(root):
                   "The main comparison preserves exact identifiers because external skip lists and result consumers can use them.",
                   "", "The missing native passes include the big- and little-endian UTF-16 BOM fixtures under tests/preprocessor. "
                   "The Rust discovery path decodes source bytes as UTF-8 before looking for directives. These cases expose an encoding-compatibility gap."])
+    shader = "tests/render/update-failure-propagates.slang"
+    if compute_mismatches and all(r["case"].startswith(shader+" (") and r["native"] == ["passed"] and
+                                  r["rust_reason"] == "expected exit 0, observed 1" for r in compute_mismatches):
+        example = "matched-full/fixtures-1-B16/"+shader+".vk.actual"
+        lines.extend(["", "## Compute verdict differences", "",
+                      f"All {len(compute_mismatches)} changed COMPARE_COMPUTE verdicts come from update-failure-propagates.slang on different backends. "
+                      "This fixture deliberately binds a missing shader parameter and checks the render tool's exit code 1 and diagnostic with FileCheck. "
+                      "Rust rejects exit code 1 before FileCheck examines the transcript. C++ accepts the expected diagnostic and compares the empty readback with the empty reference. "
+                      "The Vulkan transcript contains both the requested exit code and the missing-parameter error.",
+                      "", f"[Recorded Rust Vulkan transcript]({example})"])
     ci = json.loads((root / "ci-matrix.json").read_text())
     flags = Counter()
     for lane in ci["lanes"].values():
