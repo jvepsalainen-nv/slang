@@ -18,6 +18,7 @@ def report(root):
     counts = {name: Counter() for name in handlers}
     default_only_native, default_only_rust = {}, {}
     compute_mismatches = []
+    other_changed = []
     for path in ledgers:
         with path.open(encoding="utf-8") as file:
             for line in file:
@@ -32,6 +33,8 @@ def report(root):
                 if path == ledgers[0]:
                     if name == "COMPARE_COMPUTE" and "final-verdict" in record["flags"]:
                         compute_mismatches.append(record)
+                    if "final-verdict" in record["flags"] and record["rust"] != ["gap"] and name != "COMPARE_COMPUTE":
+                        other_changed.append(record)
                     if "missing-rust-manifest" in record["flags"]:
                         default_only_native[record["case"]] = record["native"][-1]
                     if "missing-native-final" in record["flags"] and record["rust"]:
@@ -70,6 +73,30 @@ def report(root):
                       "Rust rejects exit code 1 before FileCheck examines the transcript. C++ accepts the expected diagnostic and compares the empty readback with the empty reference. "
                       "The Vulkan transcript contains both the requested exit code and the missing-parameter error.",
                       "", f"[Recorded Rust Vulkan transcript]({example})"])
+    if other_changed:
+        lines += ["","## Other changed verdicts on shared default-suite IDs","",
+                  "| Case | C++ → Rust | Rust evidence |","|---|---|---|"]
+        for record in other_changed:
+            reason=(record.get("rust_reason") or "No ignore reason recorded").splitlines()[0].replace("|","/")
+            lines.append(f"| {record['case']} | {record['native'][-1]} → {record['rust'][-1]} | {reason} |")
+        outputs=suite/"fixtures-1-B16/tests"
+        reflection=outputs/"cross-compile/cpp-resource-reflection.slang"
+        actual=Path(str(reflection)+".actual")
+        expected=Path(str(reflection)+".64.expected")
+        if actual.is_file() and expected.is_file() and actual.read_text()==expected.read_text():
+            lines+=["","The CPU reflection transcript matches the checked-in 64-bit reference line for line. C++ selects that reference using pointer width. The frozen Rust runner looked for the unqualified reference."]
+        lexical=outputs/"bugs/preproc-lex-failure-2.slang"
+        actual, expected=(Path(str(lexical)+suffix) for suffix in (".actual",".expected"))
+        if actual.is_file() and expected.is_file():
+            a,b=actual.read_text(),expected.read_text()
+            normalize=lambda v: re.sub(r"(preproc-lex-failure-2[.]slang)\(\d+\)",r"\1(LINE)",v)
+            if a!=b and normalize(a)==normalize(b):
+                lines+=["","The preprocessor transcript differs only at diagnostic line numbers. C++ uses IgnoreLineNos for the legacy DIAGNOSTIC_TEST comparator. Frozen Rust compared the full transcript."]
+        bad=outputs/"diagnostics/char-literal-errors-utf8.slang"
+        if bad.is_file():
+            try:bad.read_bytes().decode("utf-8")
+            except UnicodeDecodeError:
+                lines+=["","The character-literal diagnostic fixture contains intentionally malformed UTF-8. Frozen Rust failed while decoding the test source to check its annotations. The separate malformed-input bug case failed in the JSON reply decoder."]
     ci = json.loads((root / "ci-matrix.json").read_text())
     flags = Counter()
     for lane in ci["lanes"].values():
