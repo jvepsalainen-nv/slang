@@ -1,0 +1,454 @@
+[
+  {
+    "suite": "mixed",
+    "cores": 16,
+    "workers": 16,
+    "identical_console_ledgers": true,
+    "runs": {
+      "stock": {
+        "seconds": 11.858314500015695,
+        "mean_cores": 3.7157472927490396,
+        "mean_percent": 23.2234205796815,
+        "seconds_above_95_percent": 0,
+        "peak_GiB": 28.858104705810547,
+        "exit": 0,
+        "surviving_descendants": 0,
+        "case_ledger_sha256": "8c6fff012812e8b4b27b80b52efbb9311aee281fc17eb0b0cbec914c6a98a737",
+        "case_counts": {
+          "unique": 168,
+          "final_counts": {
+            "pass": 168
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "command": [
+          "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+          "-use-test-server",
+          "-server-count",
+          "16",
+          "tests/autodiff-dstdlib/"
+        ],
+        "mask": "0xc03fff",
+        "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "seconds": 8.045729600009508,
+        "mean_cores": 5.505638046790393,
+        "mean_percent": 34.41023779243996,
+        "seconds_above_95_percent": 0,
+        "peak_GiB": 29.91307830810547,
+        "exit": 0,
+        "surviving_descendants": 0,
+        "case_ledger_sha256": "8c6fff012812e8b4b27b80b52efbb9311aee281fc17eb0b0cbec914c6a98a737",
+        "case_counts": {
+          "unique": 168,
+          "final_counts": {
+            "pass": 168
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "command": [
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate-v3\\Release\\bin\\slang-test-cpp.exe",
+          "-use-test-server",
+          "-server-count",
+          "16",
+          "tests/autodiff-dstdlib/",
+          "--cpp-schedule",
+          "resources",
+          "--cpp-events",
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\physical-scaling\\mixed-16-prototype\\events.jsonl"
+        ],
+        "mask": "0xc03fff",
+        "executable_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+        "remaining_after_cleanup": 0
+      }
+    }
+  },
+  {
+    "suite": "mixed",
+    "cores": 1,
+    "workers": 1,
+    "identical_console_ledgers": true,
+    "runs": {
+      "stock": {
+        "seconds": 26.983653699979186,
+        "mean_cores": 0.7614563701584952,
+        "mean_percent": 76.14563701584952,
+        "seconds_above_95_percent": 0,
+        "peak_GiB": 3.631755828857422,
+        "exit": 0,
+        "surviving_descendants": 0,
+        "case_ledger_sha256": "8c6fff012812e8b4b27b80b52efbb9311aee281fc17eb0b0cbec914c6a98a737",
+        "case_counts": {
+          "unique": 168,
+          "final_counts": {
+            "pass": 168
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "command": [
+          "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+          "-use-test-server",
+          "-server-count",
+          "1",
+          "tests/autodiff-dstdlib/"
+        ],
+        "mask": "0x1",
+        "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "seconds": 23.03026219998719,
+        "mean_cores": 0.881313240107674,
+        "mean_percent": 88.1313240107674,
+        "seconds_above_95_percent": 0,
+        "peak_GiB": 3.677825927734375,
+        "exit": 0,
+        "surviving_descendants": 0,
+        "case_ledger_sha256": "8c6fff012812e8b4b27b80b52efbb9311aee281fc17eb0b0cbec914c6a98a737",
+        "case_counts": {
+          "unique": 168,
+          "final_counts": {
+            "pass": 168
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "command": [
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate-v3\\Release\\bin\\slang-test-cpp.exe",
+          "-use-test-server",
+          "-server-count",
+          "1",
+          "tests/autodiff-dstdlib/",
+          "--cpp-schedule",
+          "resources",
+          "--cpp-events",
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\physical-scaling\\mixed-1-prototype\\events.jsonl"
+        ],
+        "mask": "0x1",
+        "executable_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+        "remaining_after_cleanup": 0
+      }
+    }
+  },
+  {
+    "suite": "compiler",
+    "cores": 16,
+    "workers": 16,
+    "identical_console_ledgers": true,
+    "runs": {
+      "stock": {
+        "seconds": 20.066250700037926,
+        "mean_cores": 5.7302371389082,
+        "mean_percent": 35.81398211817625,
+        "seconds_above_95_percent": 0,
+        "peak_GiB": 7.526317596435547,
+        "exit": 1,
+        "surviving_descendants": 0,
+        "case_ledger_sha256": "cdbbb3c40adf00af9e1bad9f72351c8c241f76b0153593747e870d664a72f973",
+        "case_counts": {
+          "unique": 6133,
+          "final_counts": {
+            "pass": 5818,
+            "ignored": 277,
+            "fail": 38
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "command": [
+          "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+          "-use-test-server",
+          "-server-count",
+          "16",
+          "-include-list",
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\rust-runner\\production-trial\\matched-compiler-tree\\include-files.txt",
+          "-disable-retries"
+        ],
+        "mask": "0xc03fff",
+        "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "seconds": 25.648430300003383,
+        "mean_cores": 4.624430174192155,
+        "mean_percent": 28.90268858870097,
+        "seconds_above_95_percent": 0,
+        "peak_GiB": 7.537578582763672,
+        "exit": 1,
+        "surviving_descendants": 0,
+        "case_ledger_sha256": "cdbbb3c40adf00af9e1bad9f72351c8c241f76b0153593747e870d664a72f973",
+        "case_counts": {
+          "unique": 6133,
+          "final_counts": {
+            "pass": 5818,
+            "ignored": 277,
+            "fail": 38
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "command": [
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate-v3\\Release\\bin\\slang-test-cpp.exe",
+          "-use-test-server",
+          "-server-count",
+          "16",
+          "-include-list",
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\rust-runner\\production-trial\\matched-compiler-tree\\include-files.txt",
+          "-disable-retries",
+          "--cpp-schedule",
+          "resources",
+          "--cpp-events",
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\physical-scaling\\compiler-16-prototype\\events.jsonl"
+        ],
+        "mask": "0xc03fff",
+        "executable_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+        "remaining_after_cleanup": 0
+      }
+    }
+  },
+  {
+    "suite": "compiler",
+    "cores": 1,
+    "workers": 1,
+    "identical_console_ledgers": true,
+    "runs": {
+      "stock": {
+        "seconds": 242.16026939998847,
+        "mean_cores": 0.3090670083306554,
+        "mean_percent": 30.906700833065543,
+        "seconds_above_95_percent": 5.0,
+        "peak_GiB": 1.4932937622070312,
+        "exit": 1,
+        "surviving_descendants": 0,
+        "case_ledger_sha256": "cdbbb3c40adf00af9e1bad9f72351c8c241f76b0153593747e870d664a72f973",
+        "case_counts": {
+          "unique": 6133,
+          "final_counts": {
+            "pass": 5818,
+            "ignored": 277,
+            "fail": 38
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "command": [
+          "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+          "-use-test-server",
+          "-server-count",
+          "1",
+          "-include-list",
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\rust-runner\\production-trial\\matched-compiler-tree\\include-files.txt",
+          "-disable-retries"
+        ],
+        "mask": "0x1",
+        "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "seconds": 139.27442319999682,
+        "mean_cores": 0.5093361607258957,
+        "mean_percent": 50.93361607258957,
+        "seconds_above_95_percent": 0,
+        "peak_GiB": 1.4972610473632812,
+        "exit": 1,
+        "surviving_descendants": 0,
+        "case_ledger_sha256": "cdbbb3c40adf00af9e1bad9f72351c8c241f76b0153593747e870d664a72f973",
+        "case_counts": {
+          "unique": 6133,
+          "final_counts": {
+            "pass": 5818,
+            "ignored": 277,
+            "fail": 38
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "command": [
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate-v3\\Release\\bin\\slang-test-cpp.exe",
+          "-use-test-server",
+          "-server-count",
+          "1",
+          "-include-list",
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\rust-runner\\production-trial\\matched-compiler-tree\\include-files.txt",
+          "-disable-retries",
+          "--cpp-schedule",
+          "resources",
+          "--cpp-events",
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\physical-scaling\\compiler-1-prototype\\events.jsonl"
+        ],
+        "mask": "0x1",
+        "executable_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+        "remaining_after_cleanup": 0
+      }
+    }
+  },
+  {
+    "suite": "generated",
+    "cores": 16,
+    "workers": 16,
+    "identical_console_ledgers": true,
+    "runs": {
+      "stock": {
+        "seconds": 56.07098929997301,
+        "mean_cores": 8.427374938437683,
+        "mean_percent": 52.67109336523552,
+        "seconds_above_95_percent": 0,
+        "peak_GiB": 24.394699096679688,
+        "exit": 1,
+        "surviving_descendants": 1,
+        "case_ledger_sha256": "77f22b96e52dc1f427ca148286167235d05ba6c83fb219a482c399583e0155cb",
+        "case_counts": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "command": [
+          "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+          "-use-test-server",
+          "-server-count",
+          "16",
+          "-test-dir",
+          "docs/generated/tests",
+          "-expected-failure-list",
+          "docs/generated/tests/_meta/expected-failures.txt"
+        ],
+        "mask": "0xc03fff",
+        "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "seconds": 57.50221819995204,
+        "mean_cores": 8.315440081586258,
+        "mean_percent": 51.971500509914115,
+        "seconds_above_95_percent": 0,
+        "peak_GiB": 19.509605407714844,
+        "exit": 1,
+        "surviving_descendants": 0,
+        "case_ledger_sha256": "77f22b96e52dc1f427ca148286167235d05ba6c83fb219a482c399583e0155cb",
+        "case_counts": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "command": [
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate-v3\\Release\\bin\\slang-test-cpp.exe",
+          "-use-test-server",
+          "-server-count",
+          "16",
+          "-test-dir",
+          "docs/generated/tests",
+          "-expected-failure-list",
+          "docs/generated/tests/_meta/expected-failures.txt",
+          "--cpp-schedule",
+          "history",
+          "--cpp-history",
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\resources-generated-8\\history.json",
+          "--cpp-events",
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\physical-scaling\\generated-16-prototype\\events.jsonl"
+        ],
+        "mask": "0xc03fff",
+        "executable_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+        "remaining_after_cleanup": 0
+      }
+    }
+  },
+  {
+    "suite": "generated",
+    "cores": 1,
+    "workers": 1,
+    "identical_console_ledgers": true,
+    "runs": {
+      "stock": {
+        "seconds": 512.050780199992,
+        "mean_cores": 0.5892665076736167,
+        "mean_percent": 58.926650767361664,
+        "seconds_above_95_percent": 55.0,
+        "peak_GiB": 2.988475799560547,
+        "exit": 1,
+        "surviving_descendants": 1,
+        "case_ledger_sha256": "77f22b96e52dc1f427ca148286167235d05ba6c83fb219a482c399583e0155cb",
+        "case_counts": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "command": [
+          "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+          "-use-test-server",
+          "-server-count",
+          "1",
+          "-test-dir",
+          "docs/generated/tests",
+          "-expected-failure-list",
+          "docs/generated/tests/_meta/expected-failures.txt"
+        ],
+        "mask": "0x1",
+        "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "seconds": 386.4412319000112,
+        "mean_cores": 0.7692388918709256,
+        "mean_percent": 76.92388918709257,
+        "seconds_above_95_percent": 70.0,
+        "peak_GiB": 2.839092254638672,
+        "exit": 1,
+        "surviving_descendants": 0,
+        "case_ledger_sha256": "77f22b96e52dc1f427ca148286167235d05ba6c83fb219a482c399583e0155cb",
+        "case_counts": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "command": [
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate-v3\\Release\\bin\\slang-test-cpp.exe",
+          "-use-test-server",
+          "-server-count",
+          "1",
+          "-test-dir",
+          "docs/generated/tests",
+          "-expected-failure-list",
+          "docs/generated/tests/_meta/expected-failures.txt",
+          "--cpp-schedule",
+          "history",
+          "--cpp-history",
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\resources-generated-8\\history.json",
+          "--cpp-events",
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\physical-scaling\\generated-1-prototype\\events.jsonl"
+        ],
+        "mask": "0x1",
+        "executable_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+        "remaining_after_cleanup": 0
+      }
+    }
+  }
+]

@@ -37,6 +37,21 @@ The generated-suite figure shows the first stock and prototype runs at each work
 
 Increasing concurrency also raised GPU memory occupancy on the default suite. With eight servers, RTX 4090 memory use reached 90% in one of 167 prototype samples and zero of 198 stock samples. With sixteen servers on the same cores, it reached that level in 40 of 190 prototype samples and 59 of 209 stock samples. These counters cover the whole device and were sampled roughly every two seconds. They identify periods of high occupancy. Establishing eviction, paging, or a particular worker waiting on memory requires additional telemetry.
 
+## Scaling the hardware allocation
+
+These six pairs each used one worker per physical core. The one-core runs used one performance core. The sixteen-core runs used eight performance and eight efficiency cores. Each stock/prototype pair had a byte-identical per-case console ledger, including every reported attempt and final verdict. The mixed selection had 168 cases, the compiler selection had 6,133, and the complete generated suite had 6,880. Times are single observations on this workstation. [Timings, commands, memory and ledger hashes](physical-scaling/mixed-compiler-generated.json)
+
+| Suite | Physical cores and workers | Stock seconds | Prototype seconds | Mean cores, stock | Mean cores, prototype |
+|---|---:|---:|---:|---:|---:|
+| Mixed | 1 | 26.98 | 23.03 | 0.76 | 0.88 |
+| Mixed | 16 | 11.86 | 8.05 | 3.72 | 5.51 |
+| Compiler | 1 | 242.16 | 139.27 | 0.31 | 0.51 |
+| Compiler | 16 | 20.07 | 25.65 | 5.73 | 4.62 |
+| Generated | 1 | 512.05 | 386.44 | 0.59 | 0.77 |
+| Generated | 16 | 56.07 | 57.50 | 8.43 | 8.32 |
+
+On one core, the prototype spent 70 seconds of the generated run at or above 95% of its allocation. Stock spent 55 seconds there. With sixteen cores, neither runner reached 95% of its allocation in any five-second generated-suite bin.
+
 ## Why eight busy servers can leave cores idle
 
 With history ordering, each of the first eight default-suite requests was a CUDA-labeled neural matrix-layout case. In the first two repetitions, all eight slots received their first request by 1.58 and 1.73 seconds from process launch. The first native reply arrived at 26.75 and 26.59 seconds. The tree used 7.84–7.94 cores in every five-second bin from seconds 5–25 across both runs. The long wait for the first reported result occurred while the workers were executing those expensive cases. In the first generated run, the initial eight slots started by 1.59 seconds and the first native reply arrived at 1.79 seconds. [Case IDs, dispatch and acknowledgement times, and CPU samples](scheduling/history-startup.json)
