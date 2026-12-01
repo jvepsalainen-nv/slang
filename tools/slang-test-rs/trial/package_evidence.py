@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import os
+from tempfile import NamedTemporaryFile
 from pathlib import Path
 import zipfile
 from local_report import render
@@ -20,7 +21,7 @@ def package(root):
         if p.name=="native-limit-build" and (p/"build-inputs.json").exists():
             files.extend(p/k for k in ("build-inputs.json","CMakeLists.txt","slang-test-main.cpp","native_gpu_limit.h","build.cmd"))
         if p.is_dir() and (p.name.startswith(("local-windows-","local-linux-","repeat-windows-docs-","matched-")) or
-                             p.name in {"controls-corrected","controls-frozen","linux-controls-frozen","transport-v4","transport-frozen","linux-transport-frozen","linux-oom-frozen","abort-frozen","local-slice","parallel-full","parallel-scale","ellie-full"}):
+                             p.name in {"controls-corrected","controls-frozen","linux-controls-frozen","transport-v4","transport-frozen","linux-transport-frozen","linux-oom-frozen","abort-frozen","local-slice","local-mixed-batches","parallel-full","parallel-scale","ellie-full","worker-stdout"}):
             for base,dirs,names in os.walk(p):
                 dirs[:]=[d for d in dirs if not d.startswith("fixtures-")]
                 for name in names:
@@ -29,18 +30,35 @@ def package(root):
     # Include the branch's exact reproduction scripts in addition to the artifact IDs and binary hashes.
     scripts=Path(__file__).parent
     destination=root/"local-trial-evidence.zip"
-    stamps={}
-    with zipfile.ZipFile(destination,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=5) as z:
-        for p in sorted(files):
-            name=p.relative_to(root).as_posix()
-            with p.open("rb") as f:stamps[name]=hashlib.file_digest(f,"sha256").hexdigest()
-            z.write(p,name)
-        for p in scripts.glob("*"):
-            if p.is_file() and p.suffix in {".py",".rs",".h"}:z.write(p,"reproduction/"+p.name)
-        z.writestr("sha256.json",json.dumps(stamps,indent=2))
-    with zipfile.ZipFile(destination) as z:
-        failed=z.testzip()
-        if failed:raise OSError(f"archive verification failed for {failed}")
-        print(f"{len(z.namelist())} entries, {destination.stat().st_size} bytes")
+    entries = [(p.relative_to(root).as_posix(), p) for p in files]
+    entries.extend(("reproduction/"+p.name, p) for p in scripts.glob("*")
+                   if p.is_file() and p.suffix in {".py",".rs",".h"})
+    crate = scripts.parent
+    source_files = list((crate/"src").rglob("*")) + [crate/n for n in ("build.rs","Cargo.toml","Cargo.lock","README.md")]
+    entries.extend(("tools/slang-test-rs/"+p.relative_to(crate).as_posix(), p) for p in source_files if p.is_file())
+    with NamedTemporaryFile(dir=root, suffix=".zip.tmp", delete=False) as temp:
+        staging = Path(temp.name)
+    try:
+        stamps = {}
+        with zipfile.ZipFile(staging, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=5) as z:
+            for name, path in sorted(entries):
+                if name in stamps:
+                    raise ValueError(f"duplicate archive entry {name}")
+                digest = hashlib.sha256()
+                with path.open("rb") as source, z.open(name, "w", force_zip64=True) as target:
+                    while chunk := source.read(1024*1024):
+                        digest.update(chunk)
+                        target.write(chunk)
+                stamps[name] = digest.hexdigest()
+            z.writestr("sha256.json", json.dumps(stamps, indent=2))
+        with zipfile.ZipFile(staging) as z:
+            for name, expected in json.loads(z.read("sha256.json")).items():
+                with z.open(name) as member:
+                    if hashlib.file_digest(member, "sha256").hexdigest() != expected:
+                        raise OSError(f"archive SHA-256 verification failed for {name}")
+        staging.replace(destination)
+        print(f"{len(stamps)+1} verified entries, {destination.stat().st_size} bytes")
+    finally:
+        staging.unlink(missing_ok=True)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("root",type=Path);package(p.parse_args().root)

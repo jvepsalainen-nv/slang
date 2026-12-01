@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import concurrent.futures
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -21,7 +22,7 @@ def native_batches(args):
     def work(entry):
         idx,files=entry
         base=args.out/f"batch-{idx}"
-        cli=[str(args.bin/"slang-test.exe"),"-api","cpu+llvm","-disable-retries","-use-test-server","-server-count","1",*files]
+        cli=[str(args.bin/"slang-test.exe"),"-api",args.api_mask,"-disable-retries","-use-test-server","-server-count","1",*files]
         with base.with_suffix(".log").open("wb") as stream:
             return subprocess.run(cli,stdout=stream,stderr=subprocess.STDOUT).returncode
     args.out.mkdir()
@@ -35,15 +36,23 @@ def native_batches(args):
 def run(args):
     args.source=args.source.resolve();args.rust=args.rust.resolve();args.bin=args.bin.resolve();args.out=args.out.resolve()
     args.out.mkdir(parents=True,exist_ok=False)
+    orders=["ABCN","NCBA","BCNA","ANCB","CNAB"]
+    hashes={}
+    for binary in (args.bin/"slang-test.exe",args.bin/"test-server.exe",args.rust):
+        with binary.open("rb") as stream:hashes[str(binary)]=hashlib.file_digest(stream,"sha256").hexdigest()
+    (args.out/"protocol.json").write_text(json.dumps(dict(prefix=args.prefix,api_mask=args.api_mask,
+        workers=4,gpu_limit=4,batch_size=BATCH_SIZE,orders=orders,retries=False,binary_sha256=hashes,
+        source=subprocess.check_output(["git","-C",str(args.source),"rev-parse","HEAD"],text=True).strip(),
+        fixtures="separate by arm, reused for that arm across warm-cache repetitions"),indent=2))
     for arm in "ABCN":stage(args.source,args.out/("fixtures-"+arm))
-    dry=subprocess.check_output([str(args.bin/"slang-test.exe"),"-dry-run","-api","cpu+llvm",PREFIX],
+    dry=subprocess.check_output([str(args.bin/"slang-test.exe"),"-dry-run","-api",args.api_mask,args.prefix],
         cwd=args.out/"fixtures-A").decode(errors="replace")
     keyed={}
     for line in dry.splitlines():
         case=line.strip().replace("\\","/")
         # Native dry-run spells the first directive ".0". The actual reporter omits that suffix.
         case=re.sub(r"(\.slang)\.0(?=\s+\(|$)",r"\1",case)
-        if case.startswith(PREFIX):keyed.setdefault(case.split(".slang",1)[0]+".slang",[]).append(case)
+        if case.startswith(args.prefix):keyed.setdefault(case.split(".slang",1)[0]+".slang",[]).append(case)
     batches=[];current=[];count=0
     for path,ids in sorted(keyed.items()):
         if count>=BATCH_SIZE:batches.append(current);current=[];count=0
@@ -54,16 +63,16 @@ def run(args):
     (args.out/"native-ids.json").write_text(json.dumps(keyed,indent=2))
     expected={case for ids in keyed.values() for case in ids}
     rows=[];outcomes={}
-    for n,order in enumerate(["ABCN","NCBA","BCNA","ANCB","CNAB"],1):
+    for n,order in enumerate(orders,1):
         for arm in order:
             root=args.out/("fixtures-"+arm)
             stem=args.out/f"{n}-{arm}"
-            cli=["-api","cpu+llvm","-disable-retries","-use-test-server","-server-count","4",PREFIX]
+            cli=["-api",args.api_mask,"-disable-retries","-use-test-server","-server-count","4",args.prefix]
             if arm=="A":cmd=[str(args.bin/"slang-test.exe"),*cli]
-            elif arm=="N":cmd=[sys.executable,str(Path(__file__).resolve()),"batch",str(args.bin),str(manifest),str(args.out/f"{n}-native-batches")]
+            elif arm=="N":cmd=[sys.executable,str(Path(__file__).resolve()),"batch",str(args.bin),str(manifest),str(args.out/f"{n}-native-batches"),"--api-mask",args.api_mask]
             else:
                 cmd=[str(args.rust),"--bin-dir",str(args.bin),*cli,"--events",str(stem.with_suffix(".jsonl"))]
-                if arm=="C":cmd+=["--batch-size",str(BATCH_SIZE),"--cpu-workers","4","--gpu-workers","2"]
+                if arm=="C":cmd+=["--batch-size",str(BATCH_SIZE),"--cpu-workers","4","--gpu-workers","4"]
             subprocess.run([sys.executable,str(Path(__file__).with_name("measure_windows.py")),str(root),str(stem),*cmd])
             metric=json.loads(stem.with_suffix(".json").read_text())
             log=stem.with_suffix(".log").read_text(encoding="utf-8",errors="replace")
@@ -83,4 +92,9 @@ if __name__=="__main__":
     b=subs.add_parser("batch");r=subs.add_parser("run")
     for arg in ("bin","manifest","out"):b.add_argument(arg,type=Path)
     for arg in ("source","bin","rust","out"):r.add_argument(arg,type=Path)
-    a=p.parse_args();sys.exit(native_batches(a) if a.action=="batch" else run(a))
+    for sub in (b,r):sub.add_argument("--api-mask",default="cpu+llvm")
+    r.add_argument("--prefix",default=PREFIX)
+    a=p.parse_args()
+    if a.action=="batch":sys.exit(native_batches(a))
+    from host_lock import local_experiment
+    with local_experiment():sys.exit(run(a))

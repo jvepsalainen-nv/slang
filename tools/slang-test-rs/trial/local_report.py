@@ -26,6 +26,7 @@ def render(root):
                 target=directory/"A.json";a=read(target) if target.exists() else None
                 duration=r["wall_s"];ratio=f"{100*(duration/a['wall_s']-1):+.1f}%" if a else "pending"
                 if arm=="C" and suite!="cpu":ratio="different GPU limit"
+                if osname=="linux" and suite=="default":ratio="time to abort"
                 rem=r["surviving_descendants"];rem=rem if isinstance(rem,int) else len(rem)
                 ledger=directory/("parity-"+arm+".json" if arm!="A" else "parity-B.json")
                 states=None
@@ -86,14 +87,20 @@ def render(root):
         (root/"generated-repetitions.json").write_text(json.dumps(observations,indent=2))
         out+=["","The Windows Job Object records the image name of any process still alive after the 15-second cleanup grace period. In the first round, C++ left mspdbsrv.exe, the Microsoft program-database server. Persistent Rust released its worker jobs. The difference between parent exit and process-tree completion should be retained when estimating developer wait time.",
               "","## Matched CPU/LLVM workload",""]
-    slice_path=root/"local-slice"/"results.json"
-    if slice_path.exists():
-        s=read(slice_path); out+=["Five alternate-order repetitions of the initializer-list directory use four workers. N launches native batches. Each batch has a target of four cases and preserves whole files. All four arms use the same CPU and LLVM selection and disable outer retries.",
+    for folder in ("local-slice","local-mixed-batches"):
+        slice_path=root/folder/"results.json"
+        if not slice_path.exists():continue
+        if folder=="local-slice":
+            description="Five alternate-order repetitions of the initializer-list directory use four workers and the CPU and LLVM selection."
+        else:
+            out+=["","## Mixed CPU/GPU native batch control",""]
+            description="The same 21-file autodiff-dstdlib selection as the parallel scaling experiment uses all available APIs, four total slots and up to four GPU cases."
+        s=read(slice_path); out+=[description+" N launches concurrent native C++ batches. C recycles workers at file boundaries. Both have a target of four cases per batch. All four arms disable outer retries.",
             "","| Arm | Median seconds | Range seconds | Median peak tree GiB | Matching native outcome sets |","|---|---:|---:|---:|---:|"]
         for arm in "ABCN":
             rs=[r for r in s["rows"] if r["arm"]==arm];v=s["summary"][arm]
             out.append(f"| {arm} | {v['median_wall_s']:.2f} | {min(r['wall_s'] for r in rs):.2f}–{max(r['wall_s'] for r in rs):.2f} | {v['median_peak_job_commit_bytes']/2**30:.3f} | {sum(r['manifest_match'] and r['matches_native_verdicts'] for r in rs)}/5 |")
-    else:out.append("The fixed-workload repetition series has no completed summary yet.")
+    if not (root/"local-slice/results.json").is_file():out.append("The fixed-workload repetition series has no completed summary yet.")
     out+=["","## Recovery and failure detection","",
         "Disposable paired controls cover a passing prefix readback with trailing data, a wrong readback value, a missing baseline, a wrong expected exit, an annotated compiler diagnostic, two directives in one file, a known skip, an expected failure and an empty selection. The fault workload injects loss on request three and repeatable loss or malformed replies on request one. The outer retry policy is disabled for these controls.",
         ""]
@@ -109,7 +116,14 @@ def render(root):
     if p.exists():
         a=read(p)
         out.append(f"- Windows abort control: C++ charged {a['A']['charged']} deferred failures. Rust charged {a['B']['charged']} and explicitly marked {a['B']['explicitly_aborted']} unstarted cases. Both process exit codes were {a['A']['exit']} and {a['B']['exit']}.")
-    out.append("- In the first Windows generated round, ValidateWithDownstreamCompiler.internal returned raw SPIR-V disassembly at the beginning of a JSON-RPC header. Bounded Rust saw it four times, including request one on two fresh workers. This distinguishes protocol corruption from worker memory growth. The emitting component has not been identified.")
+    out.append("- In the first Windows generated round, ValidateWithDownstreamCompiler.internal returned raw SPIR-V disassembly at the beginning of a JSON-RPC header. Bounded Rust saw it four times, including request one on two fresh workers.")
+    clean=root/"worker-stdout/utf8Decode.wire.json"
+    validation=root/"worker-stdout/ValidateWithDownstreamCompiler.wire.json"
+    if clean.is_file() and validation.is_file():
+        c,v=read(clean),read(validation)
+        out.append(f"- Direct RPC to a fresh native test-server produced {v['unframed_bytes']} unframed stdout bytes for the validation unit and {c['unframed_bytes']} for the UTF-8 control. No Rust or C++ coordinator was involved. [Captured validation stream](worker-stdout/ValidateWithDownstreamCompiler.stdout.log)")
+        if not c["unframed_bytes"] and v["spirv_header"] and v["invalid_instruction"]:
+            out.append("- The rejected unit input contains OpConvertSToF. On this failure path slang-emit.cpp calls the downstream disassembler, and glslang_disassembleSPIRV writes the returned text to stdout. The capture contains that instruction outside the JSON-RPC reply. Redirecting this diagnostic into a diagnostic sink would preserve the protocol framing.")
     out.append("- On WSL, forced coordinator termination left both the synthetic worker and its synthetic child alive when run standalone. The control explicitly cleaned them up. The outer cgroup supervisor supplies an additional containment boundary for measured runs.")
     p=root/"linux-oom-frozen"/"summary.json"
     if p.exists():
