@@ -39,7 +39,7 @@ Increasing concurrency also raised GPU memory occupancy on the default suite. Wi
 
 ## Scaling the hardware allocation
 
-These six pairs each used one worker per physical core. The one-core runs used one performance core. The sixteen-core runs used eight performance and eight efficiency cores. Each stock/prototype pair had a byte-identical per-case console ledger, including every reported attempt and final verdict. The mixed selection had 168 cases, the compiler selection had 6,133, and the complete generated suite had 6,880. Times are single observations on this workstation. [Timings, commands, memory and ledger hashes](physical-scaling/mixed-compiler-generated.json)
+Each of these eight pairs used one worker per physical core. The one-core runs used one performance core. The sixteen-core runs used eight performance and eight efficiency cores. The mixed selection had 168 cases, the compiler selection had 6,133, the complete generated suite had 6,880, and the default suite had 21,892. Seven pairs had byte-identical per-case console ledgers, including every reported attempt and final verdict. The sixteen-core default pair differed on one case. Times are single observations on this workstation. [All eight pairs](physical-scaling/progress.json) · [Mixed, compiler and generated ledger hashes](physical-scaling/mixed-compiler-generated.json)
 
 | Suite | Physical cores and workers | Stock seconds | Prototype seconds | Mean cores, stock | Mean cores, prototype |
 |---|---:|---:|---:|---:|---:|
@@ -49,6 +49,10 @@ These six pairs each used one worker per physical core. The one-core runs used o
 | Compiler | 16 | 20.07 | 25.65 | 5.73 | 4.62 |
 | Generated | 1 | 512.05 | 386.44 | 0.59 | 0.77 |
 | Generated | 16 | 56.07 | 57.50 | 8.43 | 8.32 |
+| Default | 1 | 2519.98 | 2148.41 | 0.77 | 0.90 |
+| Default (one differing final) | 16 | 383.26 | 306.05 | 7.92 | 10.01 |
+
+With one worker on one performance core, the prototype saved 371.57 seconds (14.7%) on default. It spent 755 seconds at or above 95% CPU (35.1% of wall time), against 575 seconds for stock (22.8%). Peak process-tree commit was 12.20 GiB for the prototype and 12.65 GiB for stock. Both reported 20,647 passes, 233 failures and 1,012 ignored. Both complete case ledgers have SHA-256 `6e515c54a42d7f21314eec0ee00fef8f9e387981eb2d247a9dc1d256489f19d5`. The prototype tree exited within the grace period. Stock left two compiler helpers, `mspdbsrv.exe` and `vctip.exe`, which the external supervisor cleaned up. [One-core timings and cleanup counts](physical-scaling/progress.json)
 
 On one core, the prototype spent 70 seconds of the generated run at or above 95% of its allocation. Stock spent 55 seconds there. With sixteen cores, neither runner reached 95% of its allocation in any five-second generated-suite bin.
 
