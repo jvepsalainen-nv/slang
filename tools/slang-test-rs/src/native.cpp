@@ -2,6 +2,16 @@
 #include "slang-test/filecheck.h"
 using Factory = SlangResult (*)(const SlangUUID&, void**);
 using RegisterUnit = void (*)(void*, const char*, uint32_t);
+extern "C" uint32_t probe_backends(decltype(&slang_createGlobalSession) factory)
+{
+    slang::IGlobalSession* session = nullptr;
+    if (SLANG_FAILED(factory(SLANG_API_VERSION, &session)) || !session) return 0;
+    uint32_t mask = 0;
+    for (int i = 1; i < SLANG_PASS_THROUGH_COUNT_OF; ++i)
+        if (SLANG_SUCCEEDED(session->checkPassThroughSupport(SlangPassThrough(i)))) mask |= 1u << i;
+    session->release();
+    return mask;
+}
 extern "C" int check_text(Factory factory, const char* file, const char* prefix,
                           const char* output, Slang::IFileCheck::ReportDiagnostic callback, void* context)
 {
