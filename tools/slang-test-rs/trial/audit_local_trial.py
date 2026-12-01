@@ -173,7 +173,7 @@ def audit(root):
                                                      "parity-B.json","parity-B.jsonl")],verify_repaired_suite)
     evidence("Local switch to Rust and back to C++",["selector-check/verified.json"])
     for suite in ("docs","default"):
-        for workers in (8,16):
+        for workers in (4,8,16):
             folder=f"startup-scheduling/{suite}-{workers}"
             def verify_startup():
                 rows=read(folder+"/results.json")

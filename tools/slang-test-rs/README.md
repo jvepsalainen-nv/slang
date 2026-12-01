@@ -63,6 +63,7 @@ New-Item -ItemType Directory -Force "$evidence/startup-scheduling"
 python trial/make_schedule.py "$evidence/matched-full" 1-B8 "$evidence/startup-scheduling/default-order.json" --split-before tests/neural/
 python trial/make_schedule.py "$evidence/matched-docs" 1-B8 "$evidence/startup-scheduling/docs-order.json"
 python trial/startup_trial.py $evidence $source $nativeBin $serialRust $parallelRust
+python trial/startup_trial.py $evidence $source $nativeBin $serialRust $parallelRust --four-workers
 python trial/startup_report.py "$evidence/startup-scheduling" review
 ```
 

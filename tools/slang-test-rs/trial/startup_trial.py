@@ -18,6 +18,10 @@ ORDERS = [
     ("default", 8, ["cpp", "readers", "serial", "mixed"]),
     ("default", 16, ["mixed", "serial", "readers", "cpp"]),
 ]
+FOUR_WORKER_ORDERS = [
+    ("docs", 4, ["cpp", "serial", "mixed", "readers"]),
+    ("default", 4, ["readers", "mixed", "serial", "cpp"]),
+]
 DOC_FLAGS = ["-test-dir", "docs/generated/tests", "-expected-failure-list",
              "docs/generated/tests/_meta/expected-failures.txt"]
 
@@ -77,7 +81,7 @@ def summarize(folder, mode, workers):
     return row
 
 
-def run(root, source, native_bin, serial, parallel):
+def run(root, source, native_bin, serial, parallel, four_workers=False):
     out = root/"startup-scheduling"
     original = read(root/"matched-docs/protocol.json")
     revision = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
@@ -88,14 +92,15 @@ def run(root, source, native_bin, serial, parallel):
         if digest(native_bin/name) != frozen[name]:
             raise ValueError(f"Different reference executable {name}")
     binaries = {"cpp": native_bin/"slang-test.exe", "serial":serial, "readers":parallel, "mixed":parallel}
-    protocol = dict(orders=ORDERS, source=revision, docs_flags=DOC_FLAGS,
+    orders = FOUR_WORKER_ORDERS if four_workers else ORDERS
+    protocol = dict(orders=orders, source=revision, docs_flags=DOC_FLAGS,
                     binaries={mode:digest(path) for mode,path in binaries.items()},
                     schedules={s:digest(out/(s+"-order.json")) for s in ("docs","default")})
-    protocol_path = out/"protocol.json"
+    protocol_path = out/("four-worker-protocol.json" if four_workers else "protocol.json")
     if protocol_path.exists() and read(protocol_path) != json.loads(json.dumps(protocol)):
         raise ValueError("Existing experiment has a different protocol")
     write(protocol_path, protocol)
-    for suite, workers, modes in ORDERS:
+    for suite, workers, modes in orders:
         folder = out/f"{suite}-{workers}"
         folder.mkdir(exist_ok=True)
         with local_experiment():
@@ -140,4 +145,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("root", "source", "native_bin", "serial", "parallel"):
         parser.add_argument(key, type=Path)
-    run(*(p.resolve() for p in vars(parser.parse_args()).values()))
+    parser.add_argument("--four-workers",action="store_true",help="Run the four-slot comparison for both suites.")
+    args=parser.parse_args()
+    run(args.root.resolve(),args.source.resolve(),args.native_bin.resolve(),args.serial.resolve(),
+        args.parallel.resolve(),args.four_workers)
