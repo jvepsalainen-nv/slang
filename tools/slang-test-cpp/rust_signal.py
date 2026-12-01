@@ -18,9 +18,16 @@ def compare(matrix, suite, out):
                 row = json.loads(line)
                 cases[row["case"]][name] = dict(first=names.get(row["first"]),final=names.get(row["final"]),
                                                 finals=row["final_reports"])
+    cpp_calls, rust_calls = defaultdict(list), defaultdict(list)
+    with (cpp[1] / "events.jsonl").open(encoding="utf-8") as stream:
+        for row in map(json.loads, stream):
+            if row["event"] == "dispatch":
+                cpp_calls[row["case"]].append(row["method"])
     with (rust / "rust-events.jsonl").open(encoding="utf-8") as stream:
         for line in stream:
             row = json.loads(line)
+            if row["event"] == "dispatch":
+                rust_calls[row["case"]].append(row["method"])
             if row["event"] not in ("attempt","manifest","final"):
                 continue
             signals = cases[row["case"]].setdefault("rust",dict(first=None,final=None,finals=0,manifests=0))
@@ -33,24 +40,39 @@ def compare(matrix, suite, out):
                 signals["final"] = row["status"]
     issues = {name:Counter() for name in ("stock","prototype")}
     counts = Counter()
+    workload = Counter()
     out.mkdir(parents=True,exist_ok=True)
     with gzip.open(out/(suite+"-signals.jsonl.gz"),"wt",encoding="utf-8") as stream:
-        for case,row in sorted(cases.items()):
+        for case in sorted(cases.keys() | cpp_calls.keys() | rust_calls.keys()):
+            row = cases[case]
             counts.update(row.keys())
+            cpp_methods, rust_methods = cpp_calls[case], rust_calls[case]
+            workload["prototype_dispatches"] += len(cpp_methods)
+            workload["rust_dispatches"] += len(rust_methods)
+            if cpp_methods != rust_methods:
+                workload["differing_dispatch_sequence_cases"] += 1
+            if (cpp_methods and "prototype" not in row) or (rust_methods and "rust" not in row):
+                workload["dispatch_without_case_ledger"] += 1
             for name in issues:
                 cpp_case,rust_case = row.get(name),row.get("rust")
+                if cpp_case is None and rust_case is None:
+                    continue
                 if not cpp_case or not rust_case:
-                    issues[name]["missing-"+("rust" if cpp_case else name)] += 1
+                    if not cpp_case:
+                        issues[name]["missing-"+name] += 1
+                    if not rust_case:
+                        issues[name]["missing-rust"] += 1
                 else:
                     for field in ("first","final"):
-                        if cpp_case[field] != rust_case[field]:
+                        if cpp_case[field] is None or rust_case[field] is None or cpp_case[field] != rust_case[field]:
                             issues[name][field] += 1
                     if rust_case["manifests"] != 1 or rust_case["finals"] != 1 or cpp_case["finals"] != 1:
                         issues[name]["multiplicity"] += 1
-            stream.write(json.dumps(dict(case=case,**row))+"\n")
+            stream.write(json.dumps(dict(case=case, **row, prototype_rpc_methods=cpp_methods,
+                                         rust_rpc_methods=rust_methods))+"\n")
     times = {key:json.loads((directory/"run.json").read_text())["parent_wall_s"]
              for key,directory in zip(("stock","prototype","rust"),[*cpp,rust])}
-    return dict(suite=suite,counts=counts,issues=issues,parent_seconds=times)
+    return dict(suite=suite,counts=counts,issues=issues,parent_seconds=times,rpc_workload=workload)
 
 
 if __name__=="__main__":
