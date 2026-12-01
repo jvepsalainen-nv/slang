@@ -62,14 +62,18 @@ def package(root):
                 stamps[name] = digest.hexdigest()
             prefix="tools/slang-test-rs/"
             inputs=[prefix+path for path in ("src","Cargo.toml","Cargo.lock","build.rs")]
-            frozen=subprocess.check_output(["git","-C",str(crate.parent.parent),"archive","--format=zip","99cc0732a","--",*inputs])
-            with zipfile.ZipFile(io.BytesIO(frozen)) as snapshot:
-                for file in snapshot.infolist():
-                    if file.is_dir():continue
-                    name="frozen-99cc0732a/"+file.filename
-                    content=snapshot.read(file)
-                    z.writestr(name,content)
-                    stamps[name]=hashlib.sha256(content).hexdigest()
+            revisions = {"frozen-99cc0732a": "99cc0732a"}
+            if (root/"schedule-order/binary-sha256.txt").is_file():
+                revisions["schedule-order-54dfe28da"] = "54dfe28da"
+            for label,revision in revisions.items():
+                frozen=subprocess.check_output(["git","-C",str(crate.parent.parent),"archive","--format=zip",revision,"--",*inputs])
+                with zipfile.ZipFile(io.BytesIO(frozen)) as snapshot:
+                    for file in snapshot.infolist():
+                        if file.is_dir():continue
+                        name=label+"/"+file.filename
+                        content=snapshot.read(file)
+                        z.writestr(name,content)
+                        stamps[name]=hashlib.sha256(content).hexdigest()
             z.writestr("sha256.json", json.dumps(stamps, indent=2))
         with zipfile.ZipFile(staging) as z:
             for name, expected in json.loads(z.read("sha256.json")).items():
