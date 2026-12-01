@@ -58,6 +58,7 @@ def package(root,require_complete=False):
                    if p.is_file() and p.suffix in {".py",".rs",".h"})
     crate = scripts.parent
     source_files = list((crate/"src").rglob("*")) + [crate/n for n in ("build.rs","Cargo.toml","Cargo.lock","README.md")]
+    source_files.extend(p for p in (crate/"review").glob("*") if p.suffix in {".md",".png"})
     entries.extend(("tools/slang-test-rs/"+p.relative_to(crate).as_posix(), p) for p in source_files if p.is_file())
     with NamedTemporaryFile(dir=root, suffix=".zip.tmp", delete=False) as temp:
         staging = Path(temp.name)
