@@ -55,3 +55,15 @@ Run `python tools/slang-test-rs/trial/repeat_full.py EVIDENCE_ROOT SOURCE NATIVE
 Add `--suite docs` to the repeated Windows comparison to run five complete generated suites at four workers. To reproduce the separate Windows first-launch experiment, invoke `local_suite.py SOURCE NATIVE_BIN FROZEN_RUST_EXE OUTPUT --suite default --order ACB --first-run`. Each arm starts with empty private temp, CUDA, GL and XDG directories. The OS page cache and driver caches outside those directories retain host state. The WSL equivalent is `wsl_repetitions.py TRIAL_REPO EVIDENCE_ROOT SOURCE LINUX_SDK_AREA LINUX_USER --first-run` from Windows. This runs the CPU/LLVM suite in BAC order while sharing the workstation measurement lock with the Windows trials.
 
 For the full-suite checker replays, pass the repaired binary that `check_candidate_repairs.py` leaves in its output directory to `local_suite.py`. Use `--suite default --order BA` and `--suite docs --order AB` in separate directories. Each pair produces a native log, Rust event stream, process-tree measurements and a per-case comparison.
+
+To reproduce the startup comparison on Windows, use the completed `matched-full` and `matched-docs` eight-worker traces with their corresponding event offsets. Build the serial Release runner from `db6884e04` and the parallel Release runner from the branch. Use the same native bin directory for both.
+
+```powershell
+New-Item -ItemType Directory -Force "$evidence/startup-scheduling"
+python trial/make_schedule.py "$evidence/matched-full" 1-B8 "$evidence/startup-scheduling/default-order.json" --split-before tests/neural/
+python trial/make_schedule.py "$evidence/matched-docs" 1-B8 "$evidence/startup-scheduling/docs-order.json"
+python trial/startup_trial.py $evidence $source $nativeBin $serialRust $parallelRust
+python trial/startup_report.py "$evidence/startup-scheduling" review
+```
+
+Run these commands from the crate directory with the path variables set to the local artifacts. The report renderer uses ReportLab and PDFium. Each comparison uses four separate fixtures for stock C++, serial Rust discovery, parallel Rust discovery with the original file order, and parallel Rust discovery with history order.

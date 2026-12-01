@@ -1,6 +1,6 @@
 # C++ and Rust runner comparison
 
-**Initial review decision — retain C++ as the test gate.** Rust finished the Windows default suite sooner at all three worker limits. It also missed cases and changed verdicts. The complete generated suite ran slower with Rust. These observations measure the two implementations with their current coverage.
+**Initial review decision — retain C++ as the test gate.** Rust finished the Windows default suite sooner at all three worker limits. It also missed cases and changed verdicts. On the generated documentation suite, Rust finished sooner at four workers and later at eight and sixteen workers.
 
 ## Full Windows suites
 

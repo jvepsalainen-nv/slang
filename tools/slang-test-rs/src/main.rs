@@ -226,30 +226,52 @@ fn execute() -> Result<i32, String> {
     plan::files(&o.root, &mut files)?;
     files.sort();
     let directive_parsing = Instant::now();
-    let mut groups = Vec::new();
-    let mut parse_errors = vec![];
-    for file in files {
-        if !o.prefixes.is_empty()
-            && !o
-                .prefixes
+    if !o.prefixes.is_empty() {
+        files.retain(|file| {
+            o.prefixes
                 .iter()
-                .any(|p| p.starts_with(&file) || file.starts_with(p))
-        {
-            continue;
-        }
-        match plan::gather(&file, o.synth) {
-            Ok(v) => {
-                let v = v
-                    .into_iter()
-                    .filter(|c| selected(c, &o))
-                    .collect::<Vec<_>>();
-                if !v.is_empty() {
-                    groups.push(v)
-                }
-            }
-            Err(e) => parse_errors.push((file, e)),
-        }
+                .any(|p| p.starts_with(file) || file.starts_with(p))
+        });
     }
+    let read_files = |paths: &[String]| {
+        let mut groups = Vec::new();
+        let mut errors = Vec::new();
+        for file in paths {
+            match plan::gather(file, o.synth) {
+                Ok(mut cases) => {
+                    cases.retain(|case| selected(case, &o));
+                    if !cases.is_empty() {
+                        groups.push(cases);
+                    }
+                }
+                Err(error) => errors.push((file.clone(), error)),
+            }
+        }
+        (groups, errors)
+    };
+    let readers = thread::available_parallelism()
+        .map_or(1, |n| n.get())
+        .min(o.workers)
+        .min(files.len());
+    let (mut groups, parse_errors) = if readers <= 1 {
+        read_files(&files)
+    } else {
+        thread::scope(|scope| {
+            let handles: Vec<_> = files
+                .chunks(files.len().div_ceil(readers))
+                .map(|chunk| scope.spawn(move || read_files(chunk)))
+                .collect();
+            let mut groups = Vec::new();
+            let mut errors = Vec::new();
+            // Merge contiguous slices in path order, regardless of which reader finishes first.
+            for handle in handles {
+                let (batch, failures) = handle.join().expect("directive reader panicked");
+                groups.extend(batch);
+                errors.extend(failures);
+            }
+            (groups, errors)
+        })
+    };
     let unit_enumeration = Instant::now();
     let file_count = groups.len();
     for module in ["slang-unit-test-tool", "gfx-unit-test-tool"] {
@@ -373,7 +395,7 @@ fn execute() -> Result<i32, String> {
         }
     }
     if o.events.is_some() {
-        tx.send(json!({"event": "startup", "seconds": {
+        tx.send(json!({"event": "startup", "discovery_readers": readers, "seconds": {
             "options": (traversal - started).as_secs_f64(),
             "walk_and_sort_paths": (directive_parsing - traversal).as_secs_f64(),
             "read_parse_and_select_files": (unit_enumeration - directive_parsing).as_secs_f64(),
