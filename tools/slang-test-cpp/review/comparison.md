@@ -43,6 +43,8 @@ With four worker slots and a single device permit, a separate functional control
 
 ## Correctness and recovery
 
+The separate sixteen-physical-core default pair differed on one final verdict out of 21,892. Stock encountered a denied LLVM output write in `gh-7522`. It skipped file retries after 229 failures exceeded its Release limit of 16. The prototype wrote the expected four bytes and passed. This pair is excluded from equal-outcome runtime claims. [Case ledger, console excerpts and retained files](outputs/denied-write/README.md)
+
 Two native units have a second shared-directory dependency. One snapshots the fixture's `*.dbg.spv` files while another creates and removes a debug sidecar. Holding the real writer's file across the reader's snapshots reproduced the full-suite stock assertion in three of three runs on stock and three of three on the scored prototype. All ordinary shared and isolated control pairs passed. [Source, controlled runs and raw diagnostics](supervision/sidecar-interleaving/README.md)
 
 - **Test isolation.** The coordinator reserves shared paths across production and consumption and keeps each file's directives ordered. Native depfiles and module hashes identify what the DXIL and SPIR-V consumers actually loaded. Three units sharing a replay directory serialize within a fixture and can run concurrently in independent fixtures. A deliberate FileCheck mismatch failed on both runners. The prototype also rejected ostensibly successful replies with a missing or stale output. [Module dependency controls](outputs/module-chain/summary.json) · [Replay, freshness and rollback](supervision/README.md)

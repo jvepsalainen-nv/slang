@@ -1,0 +1,217 @@
+{
+  "stock": {
+    "arm": "default-16-stock",
+    "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+    "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+    "case": {
+      "case": "tests/bugs/gh-7522.slang (llvm)",
+      "first": "fail",
+      "final": "fail",
+      "reports": [
+        "pending-failure",
+        "fail"
+      ],
+      "final_reports": 1
+    },
+    "all_cases": {
+      "unique": 21892,
+      "final_counts": {
+        "pass": 20646,
+        "ignored": 1012,
+        "fail": 234
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "outputs": [
+      {
+        "path": "tests/bugs/gh-7522.slang.llvm.actual",
+        "sha256": "6c487c58818479ef601155a91395c7f1d0e702f06eb93422864d828ee7bf4679",
+        "size": 64,
+        "bytes_hex": "726573756c7420636f6465203d20310d0a7374616e64617264206572726f72203d207b0d0a7d0d0a7374616e64617264206f7574707574203d207b0d0a7d0d0a"
+      },
+      {
+        "path": "tests/bugs/gh-7522.slang.llvm.actual.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0,
+        "bytes_hex": ""
+      }
+    ],
+    "console": [
+      {
+        "line": 4118,
+        "text": "error: failed to open output file 'tests/bugs/gh-7522.slang.llvm.actual.txt' for writing: Permission denied (errno 13)"
+      },
+      {
+        "line": 4119,
+        "text": "[tests/bugs/gh-7522.slang (llvm)] ERROR:"
+      },
+      {
+        "line": 4120,
+        "text": "EXPECTED{{{"
+      },
+      {
+        "line": 4121,
+        "text": "result code = 0"
+      },
+      {
+        "line": 4122,
+        "text": "standard error = {"
+      },
+      {
+        "line": 4123,
+        "text": "}"
+      },
+      {
+        "line": 4124,
+        "text": "standard output = {"
+      },
+      {
+        "line": 4125,
+        "text": "}"
+      },
+      {
+        "line": 4126,
+        "text": "}}}"
+      },
+      {
+        "line": 4127,
+        "text": "ACTUAL{{{"
+      },
+      {
+        "line": 4128,
+        "text": "result code = 1"
+      },
+      {
+        "line": 4129,
+        "text": "standard error = {"
+      },
+      {
+        "line": 4130,
+        "text": "}"
+      },
+      {
+        "line": 4131,
+        "text": "standard output = {"
+      },
+      {
+        "line": 4132,
+        "text": "}"
+      },
+      {
+        "line": 4133,
+        "text": "}}}"
+      },
+      {
+        "line": 4134,
+        "text": ""
+      },
+      {
+        "line": 4135,
+        "text": "[tests/bugs/gh-7522.slang (llvm)] slang-test: tests/bugs/gh-7522.slang:13:63: error: CHECK: expected string not found in input"
+      },
+      {
+        "line": 4136,
+        "text": " outputBuffer[0] = __alignOf<float2>() > 0 ? 1 : 0; // CHECK: 1"
+      },
+      {
+        "line": 4137,
+        "text": "                                                              ^"
+      },
+      {
+        "line": 4138,
+        "text": ""
+      },
+      {
+        "line": 4139,
+        "text": "[tests/bugs/gh-7522.slang (llvm)] slang-test: actual-output:1:1: note: scanning from here"
+      },
+      {
+        "line": 4140,
+        "text": ""
+      },
+      {
+        "line": 4141,
+        "text": "^"
+      },
+      {
+        "line": 4142,
+        "text": ""
+      },
+      {
+        "line": 4143,
+        "text": "failed(pending retry) 'tests/bugs/gh-7522.slang (llvm)'"
+      },
+      {
+        "line": 4144,
+        "text": "passed test: 'tests/bugs/gh-7522.slang (cuda)' "
+      },
+      {
+        "line": 4145,
+        "text": "passed test: 'tests/bugs/gh-7522.slang (cpu)' "
+      },
+      {
+        "line": 30035,
+        "text": "Too many failed tests for retry(229) - setting all to failed"
+      },
+      {
+        "line": 30068,
+        "text": "error: test 'tests/bugs/gh-7522.slang (llvm)' failed and its retry never produced a verdict, so the failure was about to go unreported; counting it now (as a failure, or an expected failure if it is on the expected-failure list). Either the retry did not run the test, or it ran and reported it ignored -- the retry's own line above says which"
+      },
+      {
+        "line": 30069,
+        "text": "FAILED test: 'tests/bugs/gh-7522.slang (llvm)' "
+      },
+      {
+        "line": 30522,
+        "text": "tests/bugs/gh-7522.slang (llvm)"
+      }
+    ]
+  },
+  "prototype": {
+    "arm": "default-16-prototype",
+    "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+    "executable_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+    "case": {
+      "case": "tests/bugs/gh-7522.slang (llvm)",
+      "first": "pass",
+      "final": "pass",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1
+    },
+    "all_cases": {
+      "unique": 21892,
+      "final_counts": {
+        "pass": 20647,
+        "ignored": 1012,
+        "fail": 233
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "outputs": [
+      {
+        "path": "tests/bugs/gh-7522.slang.llvm.actual.txt",
+        "sha256": "ad0fadf63cc7cd779ce475e345bf4063565b63a3c2efef1eebc89790aaa6acba",
+        "size": 4,
+        "bytes_hex": "310a310a"
+      }
+    ],
+    "console": [
+      {
+        "line": 18520,
+        "text": "passed test: 'tests/bugs/gh-7522.slang (llvm)' "
+      },
+      {
+        "line": 18621,
+        "text": "passed test: 'tests/bugs/gh-7522.slang (cuda)' "
+      },
+      {
+        "line": 18632,
+        "text": "passed test: 'tests/bugs/gh-7522.slang (cpu)' "
+      }
+    ]
+  }
+}
