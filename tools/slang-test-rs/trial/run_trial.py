@@ -40,7 +40,7 @@ def main():
     flags=args.flags[1:] if args.flags[:1]==["--"] else args.flags
     executables={"A":args.bin/("slang-test"+exe),"B":args.rust}
     meta=dict(host=platform.platform(),hostname=platform.node(),source=str(args.source),
-        revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=args.source,text=True).strip(),
+        revision=subprocess.check_output(["git","-c","safe.directory="+str(args.source),"rev-parse","HEAD"],cwd=args.source,text=True).strip(),
         suite=args.suite,order=args.order,default_flags=base,extra_flags=flags,
         hashes={str(f):sha(f) for f in [*executables.values(),args.bin/("test-server"+exe),args.bin/("slangc"+exe)]})
     (args.out/"inputs.json").write_text(json.dumps(meta,indent=2))

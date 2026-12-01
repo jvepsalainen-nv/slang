@@ -15,7 +15,7 @@ from compare import compare
 from stage import stage
 
 PREFIX="tests/initializer-list/"
-BATCH_SIZE=16
+BATCH_SIZE=4
 def native_batches(args):
     groups=json.loads(args.manifest.read_text())
     def work(entry):
@@ -41,6 +41,8 @@ def run(args):
     keyed={}
     for line in dry.splitlines():
         case=line.strip().replace("\\","/")
+        # Native dry-run spells the first directive ".0". The actual reporter omits that suffix.
+        case=re.sub(r"(\.slang)\.0(?=\s+\(|$)",r"\1",case)
         if case.startswith(PREFIX):keyed.setdefault(case.split(".slang",1)[0]+".slang",[]).append(case)
     batches=[];current=[];count=0
     for path,ids in sorted(keyed.items()):

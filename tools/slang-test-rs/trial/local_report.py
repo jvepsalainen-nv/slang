@@ -54,9 +54,32 @@ def render(root):
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|",*parity,"",
         "The comparison ledger retains separate first and final outcomes, expected failures, skips, runner gaps and incomplete cases. A native pending-retry message records a failed first attempt. Native first-attempt inference uses its console output. Rust records each RPC and attempt directly. Ignore, failure and expected failure are separate dispositions.",
         "",*gaps,*examples,"","## Matched CPU/LLVM workload",""]
+    series=[p for p in (root/f"repeat-windows-docs-{i}" for i in range(1,6)) if (p/"parity-B.json").exists() and (p/"parity-C.json").exists()]
+    if series:
+        out[-2:]=["## Repeated Windows generated suite",""]
+        out+=["The initial Windows generated run matched all final C++ and persistent Rust results, but Rust retried 187 files which native Release finalized without another attempt. The repeated series uses revision 99cc0732a, which implements the native file-retry ceiling (16 in Release, 100 in Debug). It also narrows legacy CUDA synthesis to render commands. Each row below uses only this follow-up series. The earlier survey remains in the first table.",
+              "","| Arm | Runs | Median tree seconds | Min–max tree seconds | Median parent seconds | Median peak GiB | Runs matching all native final IDs and verdicts |",
+              "|---|---:|---:|---:|---:|---:|---:|"]
+        observations=[]
+        import statistics
+        for arm in "ABC":
+            rows=[read(p/(arm+".json")) for p in series]
+            times=[r["wall_s"] for r in rows];parents=[r["parent_wall_s"] for r in rows];peaks=[r["peak_job_commit_bytes"]/2**30 for r in rows]
+            matches=len(rows) if arm=="A" else sum(not any(read(p/("parity-"+arm+".json"))["issues"].get(k,0) for k in ("final-verdict","missing-rust-manifest","missing-rust-final","missing-native-final","duplicate-rust")) for p in series)
+            out.append(f"| {arm} | {len(rows)} | {statistics.median(times):.2f} | {min(times):.2f}–{max(times):.2f} | {statistics.median(parents):.2f} | {statistics.median(peaks):.2f} | {matches}/{len(rows)} |")
+        for p in series:
+            entry=dict(path=p.name,order=read(p/"inputs.json")["order"])
+            for arm in "ABC":
+                mt=read(p/(arm+".json"))
+                entry[arm]={k:mt.get(k) for k in ("wall_s","parent_wall_s","peak_job_commit_bytes","surviving_descendants","survivors","exit_code")}
+                if arm!="A":entry[arm]["parity"]=read(p/("parity-"+arm+".json"))["issues"]
+            observations.append(entry)
+        (root/"generated-repetitions.json").write_text(json.dumps(observations,indent=2))
+        out+=["","The Windows Job Object records the image name of any process still alive after the 15-second cleanup grace period. In the first round, C++ left mspdbsrv.exe, the Microsoft program-database server. Persistent Rust released its worker jobs. The difference between parent exit and process-tree completion should be retained when estimating developer wait time.",
+              "","## Matched CPU/LLVM workload",""]
     slice_path=root/"local-slice"/"results.json"
     if slice_path.exists():
-        s=read(slice_path); out+=["Five alternate-order repetitions of the initializer-list directory use four workers. N launches native batches. Each batch has a target of sixteen cases and preserves whole files. All four arms use the same CPU and LLVM selection and disable outer retries.",
+        s=read(slice_path); out+=["Five alternate-order repetitions of the initializer-list directory use four workers. N launches native batches. Each batch has a target of four cases and preserves whole files. All four arms use the same CPU and LLVM selection and disable outer retries.",
             "","| Arm | Median seconds | Range seconds | Median peak tree GiB | Matching native outcome sets |","|---|---:|---:|---:|---:|"]
         for arm in "ABCN":
             rs=[r for r in s["rows"] if r["arm"]==arm];v=s["summary"][arm]
@@ -65,23 +88,44 @@ def render(root):
     out+=["","## Recovery and failure detection","",
         "Disposable paired controls cover a passing prefix readback with trailing data, a wrong readback value, a missing baseline, a wrong expected exit, an annotated compiler diagnostic, two directives in one file, a known skip, an expected failure and an empty selection. The fault workload injects loss on request three and repeatable loss or malformed replies on request one. The outer retry policy is disabled for these controls.",
         ""]
-    for label,rel in [("Windows paired controls","controls-corrected"),("Linux paired controls","linux-controls-frozen")]:
+    for label,rel in [("Windows paired controls","controls-frozen" if (root/"controls-frozen/summary.json").exists() else "controls-corrected"),("Linux paired controls","linux-controls-frozen")]:
         p=root/rel/"summary.json"
         if p.exists():
             ss=read(p);out.append(f"- {label}: {sum(not v['discrepancies'] for v in ss.values())}/{len(ss)} invocations matched the declared outcomes.")
-    for label,rel in [("Windows transport controls","transport-v4"),("Linux transport controls","linux-transport-frozen")]:
+    for label,rel in [("Windows transport controls","transport-frozen" if (root/"transport-frozen/summary.json").exists() else "transport-v4"),("Linux transport controls","linux-transport-frozen")]:
         p=root/rel/"summary.json"
         if p.exists():
             ss=read(p);failed=[k for k,v in ss.items() if not v["passed"]];out.append(f"- {label}: {sum(v['passed'] for v in ss.values())}/{len(ss)} passed. "+(f"Investigate {', '.join(failed)}." if failed else "Startup failure, wrong IDs, truncation, a hung worker and coordinator cancellation all produced the declared outcome."))
+    p=root/"abort-frozen"/"summary.json"
+    if p.exists():
+        a=read(p)
+        out.append(f"- Windows abort control: C++ charged {a['A']['charged']} deferred failures. Rust charged {a['B']['charged']} and explicitly marked {a['B']['explicitly_aborted']} unstarted cases. Both process exit codes were {a['A']['exit']} and {a['B']['exit']}.")
+    out.append("- In the first Windows generated round, ValidateWithDownstreamCompiler.internal returned raw SPIR-V disassembly at the beginning of a JSON-RPC header. Bounded Rust saw it four times, including request one on two fresh workers. This distinguishes protocol corruption from worker memory growth. The emitting component has not been identified.")
+    out.append("- On WSL, forced coordinator termination left both the synthetic worker and its synthetic child alive when run standalone. The control explicitly cleaned them up. The outer cgroup supervisor supplies an additional containment boundary for measured runs.")
     p=root/"linux-oom-frozen"/"summary.json"
     if p.exists():
         s=read(p);out.append(f"- Linux resource limit: the disposable 96 MiB worker cgroup recorded {s['memory_events']['oom_kill']} OOM kills. Coordinator exit {s['exit']}.")
-    out+=["","## Reproduction and decision","",
+    from reliability import audit
+    audit(root)
+    rel=read(root/"reliability.json")
+    out+=["","### Natural worker events","","| Local suite | Arm | RPC attempts | Lost | Protocol | Timed out | Start failures | Planned batch restarts | Outer retries that passed |","|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for lane,arms in sorted(rel.items()):
+        for arm in "BC":
+            if arm not in arms:continue
+            v=arms[arm];f=v["faults"]
+            out.append(f"| {lane.removeprefix('local-')} | {arm} | {v['rpc_attempts']} | {f.get('lost',0)} | {f.get('protocol',0)} | {f.get('timeout',0)} | {f.get('start',0)} | {v['worker_stop_reasons'].get('batch boundary',0)} | {v['outer_retries_passed']} |")
+    linux=rel.get("local-linux-default",{}).get("B",{})
+    observed=Counter((f.get("worker_exit"),f.get("case","").split("/")[1] if "/" in f.get("case","") else "unit") for f in linux.get("fault_records",[]))
+    if observed:
+        groups=", ".join(f"{n} {status} exits in {suite}" for (status,suite),n in observed.most_common(3) if status)
+        out.append(f"\nOn the unfiltered WSL run the persistent Rust coordinator recorded {groups}. This failure cluster survived worker restarts. The recorded signals locate the failure in the native execution process. They do not establish which compiler or driver component caused it.")
+    out+=["","C++ console output reports worker problems and pending retries but does not identify every successful RPC. Per-RPC rate comparisons against C++ would need equivalent native instrumentation. The JSON ledger keeps each Rust fault's case, previous case, PID, request ordinal and recorded exit status.",
+        "","## Reproduction and decision","",
         "The local branch is \x60trial/rust-slang-test\x60. Build the runner with \x60cargo build --release --locked --manifest-path tools/slang-test-rs/Cargo.toml\x60 in the trial worktree. When its submodules are supplied by another checkout, set \x60SLANG_EXTERNAL_DIR\x60 to that checkout's external directory.",
         "","From the trial worktree, use the following command with the four absolute paths for your machine. Choose a new output directory for each run.","",
         "\x60\x60\x60text","python tools/slang-test-rs/trial/local_suite.py SOURCE NATIVE_BIN RUST_EXE OUTPUT --suite default --order CAB","\x60\x60\x60","",
         "Use \x60--suite docs\x60 for the generated corpus. On Linux, run the cgroup supervisor with permission to create a fresh memory-accounted cgroup and pass \x60--user USER\x60 so the tested tools run unprivileged. Each output directory contains inputs.json, the native log, B/C JSONL events, measurement JSON for all arms, and per-case parity JSONL. The initial diagnostic iterations are preserved separately in the parent directory.",
-        "","C++ remains authoritative. Local standalone selectors provide rollback by invoking the original slang-test binary with the same fixture and native tool directories. Promotion requires closing executable coverage gaps, resolving changed verdicts, and rerunning full equivalent workloads. The measured times combine scheduling, subprocess lifetime, result handling and the work each runner actually performed."]
+        "","C++ remains authoritative. Local standalone selectors provide rollback by invoking the original slang-test binary with the same fixture and native tool directories. Promotion requires closing executable coverage gaps, resolving changed verdicts, and rerunning full equivalent workloads. The measured times include scheduling, worker lifetime, result handling and the work each runner actually performed. Both arms capture console output. Rust also writes a detailed JSONL event stream with dispatch and final-record flushes. Its I/O cost is included. These experiments cannot isolate the effect of the implementation language."]
     (root/"decision.md").write_text("\n".join(out)+"\n",encoding="utf-8")
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("root",type=Path);render(p.parse_args().root)

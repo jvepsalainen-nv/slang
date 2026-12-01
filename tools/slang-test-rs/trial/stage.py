@@ -11,7 +11,7 @@ def stage(repo, dest):
     dest.mkdir(parents=True)
     with tempfile.TemporaryDirectory() as tmp:
         archive = Path(tmp) / 'source.zip'
-        subprocess.run(['git', 'archive', '--format=zip', '-o', str(archive), 'HEAD', '--',
+        subprocess.run(['git', '-c', 'safe.directory='+str(repo.resolve()), 'archive', '--format=zip', '-o', str(archive), 'HEAD', '--',
                         '.', ':(exclude)external'], cwd=repo, check=True)
         with zipfile.ZipFile(archive) as source:
             source.extractall(dest)
