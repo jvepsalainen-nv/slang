@@ -63,6 +63,8 @@ def report(root, out):
         row = dict(key=key, suite=arm["suite"], runner=arm["name"], slots=arm["slots"],
                    parent_s=metric["parent_wall_s"], tree_empty_s=metric["verified_tree_empty_s"],
                    peak_GiB=metric["peak_job_commit_bytes"]/2**30, cores=cpu/metric["parent_wall_s"],
+                   tree_cpu_s=cpu, tree_user_cpu_s=metric["tree_user_cpu_s"],
+                   tree_kernel_cpu_s=metric["tree_kernel_cpu_s"], coordinator_cpu_s=metric.get("parent_cpu_s"),
                    threshold_s=high_s if bins else None,
                    threshold_percent=100*high_s/metric["parent_wall_s"] if bins else None,
                    observed_s=observed_s if bins else None,
