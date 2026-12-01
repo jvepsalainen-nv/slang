@@ -18,6 +18,25 @@ The first diagnostic overlay omitted the native executable's Windows application
 
 With this corrected server, one full generated-suite pair used 80.11 s on the stock coordinator with polling and 69.17 s with blocking input. The first prototype took 69.41 s and 68.31 s respectively. All four runs agreed with the authoritative stock run on all 6,880 final verdicts. The stock polling arm retried lockFileSync and the stock blocking arm retried replayContextLoadLatestReplay. Both passed on retry. Both prototype arms matched the original stock run on every first and final verdict. These diagnostic comparisons use the same instrumented native server on each side.
 
+## Completed pipe comparison
+
+The 32 local runs used eight workers on the same eight physical performance cores. The prototype in this diagnostic is the first coordinator build. The primary Windows trial uses the original Release server and the later hardened coordinator. Full suites have one pair per coordinator. The smaller controls have three pairs, with medians shown below. [Results, per-case differences and native stage measurements](paired/summary.json)
+
+| Workload | Coordinator | Polling s | Blocking read s | Median paired time ratio |
+|---|---|---:|---:|---:|
+| Default | Stock | 424.21 | 407.89 | 0.962 |
+| Default | First prototype | 363.55 | 359.83 | 0.990 |
+| Generated | Stock | 80.11 | 69.17 | 0.864 |
+| Generated | First prototype | 69.41 | 68.31 | 0.984 |
+| Compiler-only | Stock | 33.30 | 22.56 | 0.677 |
+| Compiler-only | First prototype | 26.06 | 19.74 | 0.772 |
+| Mixed | Stock | 9.42 | 8.40 | 0.892 |
+| Mixed | First prototype | 6.95 | 6.99 | 1.002 |
+
+Every poll-versus-blocking pair selected the same cases and agreed on final verdicts. The compiler-only and mixed pairs also agreed on every first attempt. On default, the two stock runs matched on first attempts. In the prototype pair, `lockFileSync` failed once under polling and passed on retry. The two generated stock first-attempt differences are listed above. All 32 jobs had zero descendants after external cleanup.
+
+On default, the prototype's median interval from finishing a request write to the reused server entering the call fell from **1.105 ms to 0.036 ms**. Its p95 fell from **12.666 ms to 0.063 ms**. The polling run recorded 2,176 cumulative worker-seconds inside native tool execution outside the separately timed compiler and unit stages. Its JSON serialization, result conversion and reply writes totaled 1.15 worker-seconds. A targeted change to the idle read is worth evaluating in stock. Replacing the JSON-RPC framing or adopting libuv across both processes would require separate evidence of benefit beyond that change. [Per-process evidence and join method](../../server-profile/README.md)
+
 ## Device work in selected CUDA cases
 
 Nine CUDA-labeled cases accounted for the longest individual overlapping requests in seconds 250–255 of the first prototype trace. A diagnostic replay selected their source files with the CUDA API, eight slots and eight physical cores. The traced and control invocations each passed all ten selected case IDs and exited zero. CUPTI driver and device timestamps joined to nine acknowledged CUDA cases in eight worker processes. Every process confirmed a successful flush with no reported lost records. The additional diagnostic server hook flushes CUPTI before native driver teardown. [Per-case timings](cuda/summary.json) · [Raw process and device timelines](cuda/capture.zip)
