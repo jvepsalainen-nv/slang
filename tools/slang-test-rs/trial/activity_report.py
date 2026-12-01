@@ -48,9 +48,17 @@ def render(root):
     data={}
     for row in load(d/"results.json"):
         key=row["key"];raw=d/(key+".activity.json")
+        if key=="S8-cold" and (d/"S8-cold.stop-request.json").exists():continue
         if not raw.exists():continue
         profile=summarize(load(raw),row["metric"])
         if profile:
+            samples=load(d/(key+".workers.json"))
+            gpu=[g for s in samples for g in s.get("nvidia",[]) if g.get("index")==0 and "gpu_busy_percent" in g]
+            if gpu:
+                profile["gpu"]=dict(mean_busy=sum(x["gpu_busy_percent"] for x in gpu)/len(gpu),
+                    frac_at_least_90=sum(x["gpu_busy_percent"]>=90 for x in gpu)/len(gpu),
+                    sampled_peak_vram_gib=max(x.get("vram_used_bytes",0) for x in gpu)/2**30,
+                    minimum_host_free_gib=min(s["host_available_bytes"] for s in samples if "host_available_bytes" in s)/2**30)
             data[key]=dict(workers=row["workers"],arm=row["arm"],**profile)
     if not data:return False
     (root/"runtime-activity.json").write_text(json.dumps(data,indent=2))
@@ -68,8 +76,18 @@ def render(root):
     for key,r in data.items():
         v=r["distribution"];lines.append(f"| {key} | {v['job_live']['mean']:.2f} | {v['job_running']['mean']:.2f} | {v['job_ready_or_running']['mean']:.2f} | {v['job_cpu_active_interval']['mean']:.2f} |")
     lines+=["","The raw .activity.json files contain every snapshot. The companion runtime-activity.json contains five-second time bins, sampled group counts and CPU summaries. The measurement process is outside each Job Object. Its own CPU is reported separately. [Request-level timing by backend](scaling-costs.md)"]
+    if any("gpu" in r for r in data.values()):
+        lines+=["","The NVIDIA samples measure the whole RTX 4090, including other host activity. GPU busy means the fraction of the interval when work ran on the GPU. It does not measure host-side driver waits or the occupancy of individual kernels.","",
+                "| Run | Mean GPU busy | Samples at least 90% busy | Peak sampled VRAM GiB | Minimum free host RAM GiB |",
+                "|---|---:|---:|---:|---:|"]
+        for k,r in data.items():
+            if "gpu" in r:
+                g=r["gpu"];lines.append(f"| {k} | {g['mean_busy']:.1f}% | {100*g['frac_at_least_90']:.1f}% | {g['sampled_peak_vram_gib']:.1f} | {g['minimum_host_free_gib']:.1f} |")
+    if (d/"intervention.json").exists():
+        lines+=["","S16-cold includes an observed nonterminating requeue tail prior to supervisor intervention. Filtered STI runs use the published binary and exclude only the confirmed non-test diagnostic line. S8-cold was withdrawn and is omitted."]
     if (root/"runtime-activity.png").exists():
         lines+=["","![Process-tree CPU and concurrent workers over elapsed time](runtime-activity.png)"]
+        if (root/"runtime-activity-relative.png").exists():lines+=["","[The same observations aligned by percent of each run's elapsed time](runtime-activity-relative.png)."]
     (root/"runtime-activity.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     return True
 

@@ -106,4 +106,6 @@ def main(source,dist,out):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for arg in ("source","dist","out"):p.add_argument(arg,type=Path)
-    a=p.parse_args();main(a.source,a.dist,a.out)
+    a=p.parse_args()
+    from host_lock import local_experiment
+    with local_experiment():main(a.source,a.dist,a.out)

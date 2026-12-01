@@ -67,4 +67,6 @@ def main():
         for candidate in "BC":
             if (args.out/"A.json").exists() and (args.out/(candidate+".json")).exists():
                 compare(args.out/"A.log",args.out/(candidate+"-events.jsonl"),args.out/("parity-"+candidate))
-if __name__=="__main__":main()
+if __name__=="__main__":
+    from host_lock import local_experiment
+    with local_experiment():main()

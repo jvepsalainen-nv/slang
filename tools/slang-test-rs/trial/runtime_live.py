@@ -23,6 +23,11 @@ def render(root):
             except (ValueError,UnicodeDecodeError):pass
         if not point:continue
         state="finished" if (d/(key+".json")).is_file() else "running"
+        if state=="finished":
+            if key=="S16-cold" and (d/"intervention.json").is_file():
+                state="stopped in requeue loop"
+            elif (d/(key+".stop-request.json")).is_file():
+                state="withdrawn" if key=="S8-cold" else "supervisor stopped"
         gpu=[g["gpu_busy_percent"] for g in point.get("nvidia",[]) if g.get("index")==0 and "gpu_busy_percent" in g]
         lines.append(f"| {key} | {state} | {point['t_s']:.1f} | {point['core_equivalents']:.1f} | {point['avg_cores_so_far']:.2f} | {point['alive_native_workers']} | {point['mean_native_workers_running']:.2f} | {point['mean_groups_receiving_cpu']:.2f} | {str(gpu[0])+'%' if gpu else '—'} |")
     lines+=["","The end of a run often consists of a few slow tests or teardown. Use [the full time series and run averages](runtime-activity.md) to compare complete invocations."]
@@ -37,6 +42,7 @@ if __name__=="__main__":
     if "--watch" in sys.argv:
         while not (root/"local-trial-evidence.zip").exists():
             render(root)
-            if (root/"ellie-full"/"A16.json").is_file():break
+            if (root/"ellie-full"/"compatibility-complete.json").is_file():break
+            if (root/"ellie-full"/"A16.json").is_file() and not (root/"ellie-full"/"intervention.json").exists():break
             time.sleep(5)
     else:render(root)

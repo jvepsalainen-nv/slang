@@ -93,6 +93,8 @@ def measure(cwd, path, command):
             live=path.with_suffix(".activity-live.jsonl").open("w",encoding="utf-8",buffering=1)
             window_begin=0;last_stamp=last_usage=0.0
             observer_start=time.process_time()
+            stop_request=path.with_suffix(".stop-request.json")
+            interrupted=None
             sti=Path(command[0]).name.lower()=="sti.exe"
             while _winapi.WaitForSingleObject(hp, 250) == 258:
                 cpu=Accounting();ids=ProcessIdList()
@@ -103,6 +105,9 @@ def measure(cwd, path, command):
                 scheduler_samples.append(dict(t_s=t,tree_cpu_s=usage,
                     **activity.sample(set(ids.pids[:ids.count]),pid,sti)))
                 if t>=next_memory:
+                    if interrupted is None and stop_request.exists():
+                        interrupted=json.loads(stop_request.read_text(encoding="utf-8-sig"))
+                        _winapi.TerminateProcess(hp,125)
                     samples.append(dict(t_s=t,tree_cpu_s=usage,**sample(k,job),**telemetry.sample()))
                     window=scheduler_samples[window_begin:]
                     point=dict(t_s=t,core_equivalents=(usage-last_usage)/(t-last_stamp),
@@ -128,6 +133,7 @@ def measure(cwd, path, command):
             record = dict(command=command, pid=pid, exit_code=rc, wall_s=time.perf_counter()-start,
                           parent_wall_s=parent_wall,peak_job_commit_bytes=extended.peak_job, processes=accounting.total,
                           surviving_descendants=accounting.active)
+            if interrupted is not None:record["supervisor_intervention"]=interrupted
             record["observer_cpu_s"]=time.process_time()-observer_start
             record["logical_cpus"]=os.cpu_count()
             record["tree_user_cpu_s"] = accounting.times[0] / 10_000_000

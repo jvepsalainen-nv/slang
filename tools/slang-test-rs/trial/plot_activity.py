@@ -9,7 +9,7 @@ from reportlab.lib.colors import HexColor
 import pypdfium2 as pdfium
 
 
-def plot(root):
+def plot(root,normalized=False):
     data=json.loads((root/"runtime-activity.json").read_text())
     width,height=1010,735
     drawing=Drawing(width,height)
@@ -27,17 +27,25 @@ def plot(root):
           ("worker_cpu_active_interval","Native worker groups receiving CPU in each interval",None)]
     for column,limit in enumerate((8,16)):
         keys=[key for key,v in data.items() if v["workers"]==limit and v["arm"]!="S"]
-        sti=next((k for k in (f"S{limit}-warm",f"S{limit}-cold") if k in data),None)
+        sti=next((k for k in (f"S{limit}-warm-argv-capped",f"S{limit}-warm",f"S{limit}-filtered-cold",f"S{limit}-cold") if k in data),None)
         if sti:keys.append(sti)
         if not keys:continue
         x=57+column*500
         label(x,611,f"{limit} worker slots",17,True)
+        if sti:
+            condition=sti.partition("-")[2].replace("-", " ")
+            if (root/"ellie-full"/(sti+".stop-request.json")).is_file() or (
+                sti=="S16-cold" and (root/"ellie-full"/"intervention.json").is_file()
+            ):
+                condition+=" (interrupted)"
+            label(x+145,612,"STI: "+condition,10,color=colors["S"])
         longest=max(data[k]["elapsed_s"] for k in keys)
-        xtick=max(30,math.ceil(longest/5/30)*30);xmax=xtick*math.ceil(longest/xtick)
+        xtick=20 if normalized else max(30,math.ceil(longest/5/30)*30)
+        xmax=100 if normalized else xtick*math.ceil(longest/xtick)
         for i,(field,title,fixed) in enumerate(rows):
             bottom=452-i*188
             label(x,bottom+129,title,11,True)
-            vals=[[(b["t"],b[field]) for b in data[k]["bins"]] for k in keys]
+            vals=[[(b["t"]*100/data[k]["elapsed_s"] if normalized else b["t"],b[field]) for b in data[k]["bins"]] for k in keys]
             maxval=max(y for series in vals for _,y in series)
             ystep=4 if fixed or limit==16 else 2
             ymax=max(fixed or limit,ystep*math.ceil(maxval/ystep))
@@ -51,15 +59,16 @@ def plot(root):
             for j,key in enumerate(keys):
                 chart.lines[j].strokeColor=HexColor(colors[data[key]["arm"]]);chart.lines[j].strokeWidth=1.6
             drawing.add(chart)
-        label(x+119,50,"Elapsed command time (seconds)",10)
+        label(x+97,50,"Percent of each command's elapsed time" if normalized else "Elapsed command time (seconds)",10)
     label(45,18,"Worker groups include native test-server descendants. A request can be in flight while its worker waits on a GPU.",10)
     pdf=pdfium.PdfDocument(renderPDF.drawToString(drawing))
     try:
-        page=pdf[0];bitmap=page.render(scale=1.6);bitmap.to_pil().save(root/"runtime-activity.png")
+        page=pdf[0];bitmap=page.render(scale=1.6)
+        bitmap.to_pil().save(root/("runtime-activity-relative.png" if normalized else "runtime-activity.png"))
         bitmap.close();page.close()
     finally:pdf.close()
 
 
 if __name__=="__main__":
     import sys
-    plot(Path(sys.argv[1]))
+    plot(Path(sys.argv[1]));plot(Path(sys.argv[1]),normalized=True)

@@ -74,12 +74,16 @@ def trace(events, offsets=None):
                 rpc_slot_seconds=durations if offsets else None)
 
 
-def measure(cwd, stem, cmd, events=None, env=None):
+def measure(cwd, stem, cmd, events=None, env=None, observe=None):
     supervisor = [sys.executable, str(HERE/"measure_windows.py"), str(cwd), str(stem), *cmd]
     offsets = []
     start = time.perf_counter()
+    next_observation=start
     with subprocess.Popen(supervisor, env=env) as child:
         while child.poll() is None:
+            if observe and time.perf_counter()>=next_observation:
+                observe()
+                next_observation=time.perf_counter()+2
             if events and events.exists():
                 size = events.stat().st_size
                 if size and (not offsets or offsets[-1][0] != size):

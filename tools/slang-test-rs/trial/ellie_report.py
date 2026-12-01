@@ -28,11 +28,15 @@ def report(root):
                 s=json.loads(ledger.read_text())
                 if arm=="A":n=s["native_final_ids"];changed=missing=dups=0
                 else:n=s["rust_final_ids"];changed=s["issues"].get("final-verdict",0);missing=s["issues"].get("missing-rust-manifest",0);dups=s["issues"].get("duplicate-rust",0)
-        label={"A":"Stock C++","B":"Independent Rust","S":"STI "+key.rsplit("-",1)[-1]}[arm]
+        label={"A":"Stock C++","B":"Independent Rust","S":"STI "+key.partition("-")[2]}[arm]
+        if key=="S16-cold" and (d/"intervention.json").exists():label="STI original, stopped in requeue loop"
+        if key=="S8-cold" and (d/"S8-cold.stop-request.json").exists():continue
         cores=(m["tree_user_cpu_s"]+m["tree_kernel_cpu_s"])/m["parent_wall_s"]
         lines.append(f"| {label} | {w} | {m['parent_wall_s']:.2f} | {m['wall_s']:.2f} | {m['peak_job_commit_bytes']/2**30:.2f} | {m['parent_cpu_s']:.1f} | {cores:.1f} | {n} | {changed} | {missing} | {dups} | {m['exit_code']} | {m['surviving_descendants']} |")
     lines+=["","The per-case STI reconciliation preserves each test event from the published binary, including duplicates. An unmatched native verdict does not automatically mean the test was skipped: a wrapper can filter it, fail to parse it, or lose it after a worker crash. The raw event CSV, process logs, per-ID differences, cache hashes and native/Rust attempt records are archived. Use the same-case ledger before interpreting elapsed differences. A missing terminal report is itself a rollout issue.",
             "","STI’s longest-first timing history and its GPU launch staggering can be evaluated independently in the replacement runner. Reusing the C++ interpreter has a different migration boundary from replacing it. The original C++ binary remains necessary for every STI batch. [Scheduler implementation](https://github.com/expipiplus1/slang-test-interceptor/blob/0308da67cd6a904a839c28cd661c1b8f2098c9d8/src/scheduler.rs)"]
+    if (d/"intervention.json").exists():
+        lines+=["","The unmodified, unfiltered 16-worker STI invocation did not terminate. It repeatedly scheduled the native Metal-compiler warning as a test ID after genuine jobs drained. A supervisor stopped that run. Its seconds are time to intervention. The unfiltered eight-worker repeat was withdrawn. The compatibility runs add only STI’s exact-match ignore expression for that non-test line, verified against every native case ID. The released binary and pinned native tools are unchanged."]
     from ellie_trial import batch_accounting
     audits={}
     for r in rows:
