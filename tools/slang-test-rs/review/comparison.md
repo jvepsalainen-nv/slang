@@ -29,6 +29,8 @@ Rust recorded its first test dispatch at approximately 18.9 and 25.5 seconds res
 
 A separate four-worker repetition of the same generated workload with the same frozen executables finished in 141.15 seconds with C++ and 130.07 seconds with persistent Rust. All 6,880 first and final verdicts agreed. The shorter eight- and sixteen-worker runs leave less elapsed time to recover a startup delay.
 
+![Generated documentation tests and native units on Windows. The CPU and worker traces show the serial Rust discovery interval at four, eight and sixteen workers.](generated-core-utilization.png)
+
 The retained outputs provide another check on the generated comparison. At sixteen workers the two debug IR transcripts for `debug-info-skipped-for-synthesized-member-init` matched across all 10,347 lines after accounting for line endings and the escaped absolute fixture paths. One shared binary output, `embed-downstream-ir-spirv.slang-module`, differed at three bytes. That same four-byte region also varied between independent stock C++ runs. Across seven retained module files from the 4-, 8- and 16-worker comparisons, every byte outside that region agreed. The field’s meaning is unverified. Each runner also left two output paths absent from the other fixture.
 
 At 16 workers the default suite reported 21,892 native IDs and 21,844 Rust IDs. Rust omitted 73 native IDs, added 25 and changed 152 shared final verdicts. All 6,880 generated-suite final verdicts agreed at 16 workers, with one first-attempt difference. In a separate eight-worker default-suite round, stock C++, persistent Rust and Rust recycling after 128 cases took 420.10, 370.94 and 410.97 seconds. Their peak memory was 42.66, 41.02 and 33.43 GiB.

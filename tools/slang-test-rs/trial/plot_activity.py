@@ -1,4 +1,5 @@
 """Make the C++ and Rust runtime chart with ReportLab's LinePlot and PDFium rasterization."""
+import argparse
 import json
 import math
 from pathlib import Path
@@ -9,8 +10,24 @@ from reportlab.lib.colors import HexColor
 import pypdfium2 as pdfium
 
 
-def plot(root):
-    data=json.loads((root/"runtime-activity.json").read_text())
+def plot(root, generated=False, output=None):
+    if generated:
+        from activity_report import load, summarize
+        data={}
+        for slots in (4,8,16):
+            folder=root/("repeat-windows-docs-1" if slots==4 else "matched-docs")
+            for arm in "AB":
+                key=arm if slots==4 else f"1-{arm}{slots}"
+                raw=load(folder/(key+".activity.json"))
+                metric=load(folder/(key+".json"))
+                assert metric["command"][metric["command"].index("-server-count")+1]==str(slots)
+                data[arm+str(slots)]=dict(summarize(raw,metric),arm=arm,workers=slots)
+        suite="Generated documentation suite and native units  /  normal retries"
+        default_output=root/"generated-core-utilization.png"
+    else:
+        data=json.loads((root/"runtime-activity.json").read_text())
+        suite="Full Windows default suite  /  retries disabled"
+        default_output=root/"cpp-rust-runtime.png"
     limits=sorted({r["workers"] for r in data.values() if r["arm"] in ("A","B")})
     width,height=10+500*len(limits),735
     drawing=Drawing(width,height)
@@ -18,7 +35,7 @@ def plot(root):
     def label(x,y,s,size=10,bold=False,color="#223247"):
         drawing.add(String(x,y,s,fontName="Helvetica-Bold" if bold else "Helvetica",fontSize=size,fillColor=HexColor(color)))
     label(45,698,"CPU utilization during the Slang test suite",25,True)
-    label(45,675,"Full Windows default suite  /  retries disabled  /  24 logical CPUs available to each run  /  five-second averages",12)
+    label(45,675,suite+"  /  24 logical CPUs available to each run  /  five-second averages",12)
     colors={"A":"#326498","B":"#be572b"}
     for i,(arm,s) in enumerate((("A","Stock C++"),("B","Independent Rust"))):
         x=45+i*190;drawing.add(Line(x,648,x+24,648,strokeColor=HexColor(colors[arm]),strokeWidth=2.4))
@@ -62,11 +79,15 @@ def plot(root):
     pdf=pdfium.PdfDocument(renderPDF.drawToString(drawing))
     try:
         page=pdf[0];bitmap=page.render(scale=1.6)
-        bitmap.to_pil().save(root/"cpp-rust-runtime.png")
+        bitmap.to_pil().save(output or default_output)
         bitmap.close();page.close()
     finally:pdf.close()
 
 
 if __name__=="__main__":
-    import sys
-    plot(Path(sys.argv[1]))
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("root",type=Path)
+    parser.add_argument("--generated",action="store_true")
+    parser.add_argument("--output",type=Path)
+    args=parser.parse_args()
+    plot(args.root,args.generated,args.output)
