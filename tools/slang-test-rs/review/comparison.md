@@ -16,6 +16,17 @@ The fixture revision was `783706505` and the measured Rust executable was `99cc0
 
 The generated-suite command selects `docs/generated/tests`, uses its nightly expected-failure list, and also runs the two registered native unit-test modules. Both runners finished this workload sooner at 16 workers than at 8. Rust took 10.37 seconds longer than C++ at 8 workers and 12.72 seconds longer at 16.
 
+The generated workload contains 6,063 file-based cases and 817 native units. Both coordinators called the same native tools. The Windows sampler recorded the first interval in which at least half the worker pool received CPU. Splitting each elapsed time at that common milestone shows where the gap arose.
+
+| Worker limit | C++ to half the pool active (s) | Rust to half the pool active (s) | C++ from milestone to exit (s) | Rust from milestone to exit (s) |
+|---|---:|---:|---:|---:|
+| 8 | 0.52 | 19.19 | 80.50 | 72.20 |
+| 16 | 0.79 | 25.76 | 55.40 | 43.15 |
+
+Rust recorded its first test dispatch at approximately 18.9 and 25.5 seconds respectively. The frozen prototype reads and selects every file before dispatch. C++ workers can read and execute files concurrently. Rust finished the remainder sooner at both limits. Each pair is a single observation with roughly 250 ms worker samples. The milestone includes worker startup and does not measure individual compiler calls. At unchanged subsequent throughput, cutting startup by 10.37 or 12.72 seconds respectively would close the observed gap.
+
+A separate four-worker repetition of the same generated workload with the same frozen executables finished in 141.15 seconds with C++ and 130.07 seconds with persistent Rust. All 6,880 first and final verdicts agreed. The shorter eight- and sixteen-worker runs leave less elapsed time to recover a startup delay.
+
 At 16 workers the default suite reported 21,892 native IDs and 21,844 Rust IDs. Rust omitted 73 native IDs, added 25 and changed 152 shared final verdicts. All 6,880 generated-suite final verdicts agreed at 16 workers, with one first-attempt difference. In a separate eight-worker default-suite round, stock C++, persistent Rust and Rust recycling after 128 cases took 420.10, 370.94 and 410.97 seconds. Their peak memory was 42.66, 41.02 and 33.43 GiB.
 
 ## CPU utilization over elapsed time
