@@ -40,7 +40,7 @@ To investigate a full Windows run, use `trial/parallel_study.py full SOURCE NATI
 
 `trial/matched_limits.py compile SOURCE NATIVE_BIN RUST_EXE OUTPUT --manifest FULL_RUST_EVENTS` measures compiler-only cases from the full default tree at 4, 8 and 16 workers with the stock C++ coordinator as baseline. Its `full` action measures both coordinators on the full tree at 4, 8 and 16 workers. The `docs` action runs the complete generated corpus and both unit modules at 8 and 16 workers. For an equal mixed CPU/GPU limit, build a side-by-side C++ coordinator with `trial/build_native_limit.py SOURCE NATIVE_BIN BUILD_OUTPUT`, then use `matched_limits.py class SOURCE NATIVE_BIN RUST_EXE OUTPUT --gpu 4 --native BUILD_OUTPUT/Release/bin/slang-test-capped.exe`. The latter runs an uncapped C++ calibration and validates the enforced limit.
 
-`trial/ellie_trial.py SOURCE NATIVE_BIN RUST_EXE STI_EXE OUTPUT` compares the published Slang Test Interceptor to both coordinators on the full Windows default suite with outer retries disabled. The run records every 250 ms scheduler snapshot and two-second live CPU and GPU samples in the supervision logs. Use `trial/activity_report.py EVIDENCE_ROOT` to summarize the full runs and `trial/plot_activity.py EVIDENCE_ROOT` with ReportLab and PDFium installed to draw the stock C++ and independent Rust CPU and concurrency histories against elapsed seconds.
+The Windows supervisor samples worker activity about every 250 ms and writes two-second CPU and GPU summaries. Use `trial/activity_report.py EVIDENCE_ROOT` to summarize the full runs and `trial/plot_activity.py EVIDENCE_ROOT` with ReportLab and PDFium installed to draw the C++ and Rust CPU and worker histories against elapsed seconds.
 
 ## Scheduling experiment
 
