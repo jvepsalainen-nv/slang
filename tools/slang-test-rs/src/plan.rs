@@ -330,7 +330,14 @@ pub fn gather(file: &str, api: u32) -> Result<Vec<Case>, String> {
         let mut next = index + expanded;
         let mut synthesized = vec![];
         for c in &cases {
-            if c.required != 16
+            if !matches!(
+                c.cmd.as_str(),
+                "COMPARE_COMPUTE"
+                    | "COMPARE_COMPUTE_EX"
+                    | "COMPARE_RENDER_COMPUTE"
+                    | "HLSL_COMPUTE"
+                    | "PERFORMANCE_PROFILE"
+            ) || c.required != 16
                 || !c.target.is_empty()
                 || c.disabled
                 || c.args.windows(2).any(|p| {

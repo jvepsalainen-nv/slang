@@ -11,6 +11,7 @@ struct Work {
     case: Case,
     prerequisite: bool,
     attempt: u32,
+    last_failure: String,
 }
 struct Scheduler<'a> {
     opts: &'a Options,
@@ -63,7 +64,7 @@ impl Scheduler<'_> {
                                 else if status=="failed"&&self.consecutive.fetch_add(1,Ordering::SeqCst)+1>=32{self.abort.store(true,Ordering::Release)}
                             }
                             if status=="failed"&&self.opts.retry&&work.attempt==1&&!reason.starts_with("transport"){
-                                work.attempt+=1;retry_group.push(work)
+                                work.last_failure=reason; work.attempt+=1;retry_group.push(work)
                             }else{
                                 self.log.send(json!({"event":"final","case":c.id,"status":status,"reason":reason})).unwrap();
                             }
@@ -111,6 +112,7 @@ pub fn run(
                         prerequisite: has_api && c.cmd == "COMPILE",
                         case: c,
                         attempt: 1,
+                        last_failure: String::new(),
                     })
                     .collect()
             })
@@ -119,5 +121,19 @@ pub fn run(
     let pending_files = scheduler.phase(prepare(files), true);
     let pending_units = scheduler.phase(prepare(units), false);
     scheduler.phase(pending_units, false);
-    scheduler.phase(pending_files, false);
+    let debug = o.bin.ancestors().any(|p| {
+        p.file_name()
+            .is_some_and(|s| s.eq_ignore_ascii_case("Debug"))
+    });
+    let limit = if debug { 100 } else { 16 };
+    let count: usize = pending_files.iter().map(Vec::len).sum();
+    if count > limit && !scheduler.abort.load(Ordering::Acquire) {
+        log.send(json!({"event":"retry_limit","deferred":count,"limit":limit}))
+            .unwrap();
+        for w in pending_files.into_iter().flatten() {
+            log.send(json!({"event":"final","case":w.case.id,"status":"failed","reason":w.last_failure,"retry_suppressed":"file failure limit"})).unwrap();
+        }
+    } else {
+        scheduler.phase(pending_files, false);
+    }
 }
