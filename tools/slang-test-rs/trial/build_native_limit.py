@@ -26,9 +26,17 @@ def overlay(source,out):
 
 
 CMAKE=r'''cmake_minimum_required(VERSION 3.24)
-project(slang_trial_capped_cpp LANGUAGES CXX)
+project(slang_trial_capped_cpp LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreaded)
+# The pinned core.lib calls mi_malloc/mi_free. Use Slang's own mimalloc submodule.
+set(MI_OVERRIDE OFF)
+set(MI_BUILD_SHARED OFF)
+set(MI_BUILD_STATIC ON)
+set(MI_BUILD_OBJECT OFF)
+set(MI_BUILD_TESTS OFF)
+set(MI_INSTALL_TOPLEVEL OFF)
+add_subdirectory("${SOURCE}/external/mimalloc" mimalloc EXCLUDE_FROM_ALL)
 if(SLANG_RHI_AGILITY_SDK_VERSION)
     set(SLANG_RHI_ENABLE_AGILITY_SDK ON)
 endif()
@@ -47,7 +55,7 @@ target_compile_definitions(slang-test-capped PRIVATE SLANG_ENABLE_SPVDB=1 SPVDB_
     _CRT_SECURE_NO_WARNINGS)
 target_compile_options(slang-test-capped PRIVATE /bigobj /Zc:__cplusplus /utf-8)
 target_link_directories(slang-test-capped PRIVATE "${DIST}/../lib")
-target_link_libraries(slang-test-capped PRIVATE compiler-core core slang
+target_link_libraries(slang-test-capped PRIVATE compiler-core core slang mimalloc-static
     advapi32 user32 psapi dbghelp ws2_32 ole32 oleaut32 shlwapi shell32 bcrypt version)
 '''
 
