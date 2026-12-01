@@ -114,10 +114,12 @@ def summarize(directory):
                 dispatches.append(t)
                 if half is None and len(in_flight) >= (slots + 1) // 2:
                     half = t
-            elif kind in ("ack", "worker_fault"):
+            elif kind in ("ack", "worker_fault", "output_error"):
                 in_flight.discard(e["request"])
                 if kind == "worker_fault":
                     faults[e["fault"]] += 1
+                elif kind == "output_error":
+                    faults["output freshness"] += 1
             elif kind == "disposition" and first_completion is None:
                 first_completion = t
     if ready or active or in_flight:
