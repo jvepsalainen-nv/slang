@@ -29,7 +29,7 @@ def profile(directory,key):
             mid=(e["pid"],e["ordinal"])
             if kind=="dispatch":
                 c=manifest[e["case"]]
-                phase="files" if e["case"].startswith("tests/") else "units"
+                phase="units" if c["command"]=="UNIT" else "files"
                 tool=e["params"].get("toolName",e["method"])
                 route=c["target"] or ",".join(k for k,bit in
                     (("vk",1),("dx12",2),("dx11",4),("metal",8),("cpu",16),("cuda",32),("wgpu",64),("llvm",128))
