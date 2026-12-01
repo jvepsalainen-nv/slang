@@ -26,11 +26,11 @@ def package(root):
             p = example/("update-failure-propagates.slang"+suffix)
             if p.is_file():files.append(p)
     for p in root.iterdir():
-        if p.is_file() and p.name in {"decision.md","parallelism.md","scaling-costs.md","scaling-costs.json","runtime-activity.md","runtime-phases.md","runtime-live.md","runtime-activity.json","cpp-rust-runtime.png","ellie-comparison.md","matched-limits.md","host.json","local-protocol.txt","repeat-protocol.txt","matched-protocol.txt","protocol.txt","reliability.json","generated-repetitions.json","paired-full-suites.md","paired-full-suites.json","full-repeat-protocol.json","docs-repeat-protocol.json","native-limit-rebuild.log","adapters-windows.log","adapters-linux.log","native-limit-build.log"}:
+        if p.is_file() and p.name in {"decision.md","parallelism.md","scaling-costs.md","scaling-costs.json","runtime-activity.md","runtime-phases.md","runtime-live.md","runtime-activity.json","cpp-rust-runtime.png","ellie-comparison.md","matched-limits.md","host.json","local-protocol.txt","repeat-protocol.txt","matched-protocol.txt","protocol.txt","reliability.json","generated-repetitions.json","paired-full-suites.md","paired-full-suites.json","full-repeat-protocol.json","docs-repeat-protocol.json","linux-repeat-protocol.json","linux-99cc0732a-build.json","linux-99cc0732a-build.log","native-limit-rebuild.log","adapters-windows.log","adapters-linux.log","native-limit-build.log"}:
             files.append(p)
         if p.name=="native-limit-build" and (p/"build-inputs.json").exists():
             files.extend(p/k for k in ("build-inputs.json","CMakeLists.txt","slang-test-main.cpp","native_gpu_limit.h","build.cmd"))
-        if p.is_dir() and (p.name.startswith(("local-windows-","local-linux-","repeat-windows-","matched-")) or
+        if p.is_dir() and (p.name.startswith(("local-windows-","local-linux-","repeat-windows-","repeat-linux-","matched-")) or
                              p.name in {"controls-corrected","controls-frozen","linux-controls-frozen","transport-v4","transport-frozen","linux-transport-frozen","linux-oom-frozen","abort-frozen","local-slice","selector-check","candidate-repairs","four-workers","local-mixed-batches","parallel-full","parallel-scale","ellie-full","worker-stdout","schedule-order"}):
             for base,dirs,names in os.walk(p):
                 dirs[:]=[d for d in dirs if not d.startswith("fixtures-")]

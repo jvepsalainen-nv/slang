@@ -12,7 +12,7 @@ def classify(msg):
     return "other"
 def audit(root):
     data={}
-    runs = [*root.glob("local-*-*"), *root.glob("repeat-windows-*")]
+    runs = [*root.glob("local-*-*"), *root.glob("repeat-windows-*"), *root.glob("repeat-linux-*")]
     for d in sorted(runs):
         if not d.is_dir() or not (d/"inputs.json").exists():continue
         row={}
