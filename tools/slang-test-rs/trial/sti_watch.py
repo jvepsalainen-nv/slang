@@ -3,6 +3,9 @@ import csv
 import json
 import re
 
+# A trained STI batch can log thousands of native selectors in one CSV field.
+csv.field_size_limit(8 * 1024 * 1024)
+
 
 class Watch:
     def __init__(self,stem,events):

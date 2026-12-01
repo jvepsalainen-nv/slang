@@ -27,16 +27,18 @@ def plot(root,normalized=False):
           ("worker_cpu_active_interval","Native worker groups receiving CPU in each interval",None)]
     for column,limit in enumerate((8,16)):
         keys=[key for key,v in data.items() if v["workers"]==limit and v["arm"]!="S"]
-        sti=next((k for k in (f"S{limit}-warm-argv-capped",f"S{limit}-warm",f"S{limit}-filtered-cold",f"S{limit}-cold") if k in data),None)
+        options=[k for k in (f"S{limit}-warm-argv-capped",f"S{limit}-warm",f"S{limit}-filtered-cold",f"S{limit}-cold") if k in data]
+        def interrupted(k):
+            return ((root/"ellie-full"/(k+".stop-request.json")).is_file() or
+                    k=="S16-cold" and (root/"ellie-full"/"intervention.json").is_file())
+        sti=next((k for k in options if not interrupted(k)),options[0] if options else None)
         if sti:keys.append(sti)
         if not keys:continue
         x=57+column*500
         label(x,611,f"{limit} worker slots",17,True)
         if sti:
             condition=sti.partition("-")[2].replace("-", " ")
-            if (root/"ellie-full"/(sti+".stop-request.json")).is_file() or (
-                sti=="S16-cold" and (root/"ellie-full"/"intervention.json").is_file()
-            ):
+            if interrupted(sti):
                 condition+=" (interrupted)"
             label(x+145,612,"STI: "+condition,10,color=colors["S"])
         longest=max(data[k]["elapsed_s"] for k in keys)
