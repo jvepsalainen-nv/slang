@@ -5,20 +5,32 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import tempfile
+import zipfile
 
 from host_lock import local_experiment
 
 
-def tracked_blobs(repo, revision, subtree):
-    result = subprocess.check_output(["git", "-C", str(repo), "ls-tree", "-r", "-z", revision, "--", subtree])
-    blobs = {}
-    for entry in result.split(b"\0"):
-        if entry:
-            header, name = entry.split(b"\t", 1)
-            mode, kind, blob = header.split()
-            if kind == b"blob":
-                blobs[name.decode("utf-8")] = blob.decode("ascii")
-    return blobs
+def blob_id(stream, size):
+    digest = hashlib.sha1(f"blob {size}\0".encode("ascii"))
+    while chunk := stream.read(1024 * 1024):
+        digest.update(chunk)
+    return digest.hexdigest()
+
+
+def staged_blobs(repo, revision, subtree):
+    # Match stage.py: git archive applies the checkout's attributes and line endings.
+    with tempfile.TemporaryDirectory() as tmp:
+        archive = Path(tmp) / "inputs.zip"
+        subprocess.run(["git", "-C", str(repo), "archive", "--format=zip", "-0", "-o",
+                        str(archive), revision, "--", subtree], check=True)
+        with zipfile.ZipFile(archive) as source:
+            blobs = {}
+            for entry in source.infolist():
+                if not entry.is_dir():
+                    with source.open(entry) as stream:
+                        blobs[entry.filename] = blob_id(stream, entry.file_size)
+            return blobs
 
 
 def retained_files(fixture, subtree, tracked):
@@ -31,11 +43,8 @@ def retained_files(fixture, subtree, tracked):
             key = p.relative_to(fixture).as_posix()
             present.add(key)
             size = p.stat().st_size
-            git_hash = hashlib.sha1(f"blob {size}\0".encode("ascii"))
             with p.open("rb") as stream:
-                while chunk := stream.read(1024 * 1024):
-                    git_hash.update(chunk)
-            digest = git_hash.hexdigest()
+                digest = blob_id(stream, size)
             if digest != tracked.get(key):
                 changes[key] = {"change": "modified" if key in tracked else "created",
                                 "git_blob": digest, "bytes": size}
@@ -57,7 +66,7 @@ def normalized(path, fixture):
 
 def audit(root, repo):
     lines = ["# Retained output files after full-suite runs", "",
-             "The audit compares each fixture with its pinned Git tree and then compares the two arms. The default and generated measurements used 16 workers and normal Release retries. Counts include newly created files and modifications or removals of tracked files under the selected test directory. Unchanged tracked references are excluded. The ledger contains each relative path, change type, byte size and Git blob ID. The comparison covers retained artifacts. It cannot observe an in-memory result, a file overwritten by a later target, or a temporary output outside the fixture directory.", "",
+             "The audit compares each fixture with the bytes staged by git archive at the pinned revision and then compares the two arms. The default and generated measurements used 16 workers and normal Release retries. Counts include newly created files and modifications or removals of tracked files under the selected test directory. Unchanged tracked references are excluded. The ledger contains each relative path, change type, byte size and Git blob ID. The comparison covers retained artifacts. It cannot observe an in-memory result, a file overwritten by a later target, or a temporary output outside the fixture directory.", "",
              "| Suite | C++ only | Rust only | Same change and bytes | Equivalent text | Different |",
              "|---|---:|---:|---:|---:|---:|"]
     for folder, subtree in [("matched-full", "tests"), ("matched-docs", "docs/generated/tests")]:
@@ -66,7 +75,7 @@ def audit(root, repo):
         fixtures = [directory / ("fixtures-1-" + key) for key in ("A16", "B16")]
         if not all((directory / (f"1-{arm}16.json")).is_file() for arm in "AB"):
             raise ValueError(f"{folder} has no completed pair")
-        tracked = tracked_blobs(repo, revision, subtree)
+        tracked = staged_blobs(repo, revision, subtree)
         native, rust = [retained_files(f, subtree, tracked) for f in fixtures]
         counts = Counter()
         examples = {}

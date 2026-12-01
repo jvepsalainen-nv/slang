@@ -86,6 +86,26 @@ def render(root):
                 lines.append(f"| {rep} | {a['parent_wall_s']:.1f} | {b['parent_wall_s']:.1f} | "
                              f"{100*delta:+.1f}% | {a['peak_job_commit_bytes']/2**30:.1f} / {b['peak_job_commit_bytes']/2**30:.1f} | "
                              f"{len(json.loads(diff.read_text()))} |")
+    startup_rows = []
+    for path in sorted(trial.glob("*-events.jsonl")):
+        with path.open(encoding="utf-8") as stream:
+            for line in stream:
+                if '"event":"startup"' in line:
+                    startup_rows.append((path.name.removesuffix("-events.jsonl"), json.loads(line)["seconds"]))
+                    break
+    if startup_rows:
+        lines += ["", "## Time before the first case", "",
+                  "The runner records elapsed time for each sequential startup phase. File discovery is recursive and the runner reads and parses each selected source file serially before dispatch.",
+                  "", "| Run | Walk and sort s | Read, parse and select s | Enumerate units s | Prepare manifest s | Load checker and probe backends s | Probe render APIs s | Order groups s | Total startup s |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        for key, times in startup_rows:
+            fields = ["walk_and_sort_paths", "read_parse_and_select_files", "enumerate_unit_modules",
+                      "validate_and_queue_manifest", "load_checker_and_probe_backends", "probe_render_apis", "order_groups"]
+            cells = " | ".join(f"{times[name]:.2f}" for name in fields)
+            lines.append(f"| {key} | {cells} | {sum(times.values()):.2f} |")
+        lines += ["", "The read-and-parse timer covers file I/O, directive parsing, expansion and selection together. A parallel-reader experiment would need to retain sorted file order and prove identical manifests before attributing a speedup to it."]
+        result["measured_startup_seconds"] = dict(startup_rows)
+        (root/"ideal-runtime.json").write_text(json.dumps(result,indent=2))
     (root/"ideal-runtime.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
 
 
