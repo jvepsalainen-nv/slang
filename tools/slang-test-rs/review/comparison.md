@@ -33,6 +33,8 @@ The process-tree samples show why the startup trace looks flat. At 28.93 seconds
 
 A separate four-worker repetition of the same generated workload with the same frozen executables finished in 141.15 seconds with C++ and 130.07 seconds with persistent Rust. All 6,880 first and final verdicts agreed. The shorter eight- and sixteen-worker runs leave less elapsed time to recover a startup delay.
 
+The four-worker generated-suite replay with the repaired serial reader measured discovery directly. Reading, parsing and selecting 4,258 files took **17.22 seconds** and render API probes took **1.64 seconds**. At 16.92 seconds, before the probes, the tree had accumulated **0.58 CPU seconds** and the sampler had seen no native worker. C++ finished in **139.52 seconds** at **8.20 GiB** peak and Rust in **124.44 seconds** at **7.94 GiB**. Both reported 6,603 passes, 67 expected failures, 18 ignores and 192 failures. All 6,880 first and final verdicts agreed.
+
 ![Generated documentation tests and native units on Windows. The CPU and worker traces show the serial Rust discovery interval at four, eight and sixteen workers.](generated-core-utilization.png)
 
 The retained outputs provide another check on the generated comparison. At sixteen workers the two debug IR transcripts for `debug-info-skipped-for-synthesized-member-init` matched across all 10,347 lines after accounting for line endings and the escaped absolute fixture paths. One shared binary output, `embed-downstream-ir-spirv.slang-module`, differed at three bytes. That same four-byte region also varied between independent stock C++ runs. Across seven retained module files from the 4-, 8- and 16-worker comparisons, every byte outside that region agreed. The field’s meaning is unverified. Each runner also left two output paths absent from the other fixture.
@@ -85,6 +87,8 @@ An earlier experiment scheduled long files from anywhere in the default suite fi
 | Repetition 2 | 337.45 | 292.92 | 169.98 | 227.95 |
 
 The follow-up scheduling trial keeps files on their original side of the neural directory. It measures elapsed time to complete the same early cases alongside utilization and whole-suite time.
+
+Both earlier history-order runs also overlapped compiler requests from two files writing the same target-specific Slang module. The corresponding original-order 16-worker runs executed those module producers in sequence. Both producers passed in both orders. Their verdicts alone cannot establish that their consumers imported the intended artifact. [Scheduler design and affected paths](design.md)
 
 ## Review scope
 

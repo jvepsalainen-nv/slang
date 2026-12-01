@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 
 from activity_report import summarize
+from shared_outputs import audit as shared_outputs
 from startup_trial import FOUR_WORKER_ORDERS, ORDERS, read
 
 
@@ -153,6 +154,16 @@ def report(root, dest):
             total,p90,last=pre_neural_completions(root/f"default-{workers}",mode)
             start=rows_by_block["default",workers][mode]["dispatch_s"]
             lines.append(f"| {workers} | {NAMES[mode]} | {total:,} | {p90-start:.2f} | {last-start:.2f} |")
+    lines+=["","## Concurrent compiler outputs","",
+        "Each row counts explicit slangc `-o` paths named by different source files on Windows. The overlap count uses dispatch and reply records from separate workers. It identifies requests in flight together. Filesystem writes and implicit module inputs are outside this measurement.","",
+        "| Default suite workers | Rust configuration | Shared paths | Overlapping request pairs per path |",
+        "|---:|---|---:|---|"]
+    for workers in limits:
+        folder=root/f"default-{workers}"
+        for mode in ("serial","readers","mixed"):
+            result=shared_outputs(folder/(mode+"-events.jsonl"))
+            (folder/(mode+"-shared-outputs.json")).write_text(json.dumps(result,indent=2),encoding="utf-8")
+            lines.append(f"| {workers} | {NAMES[mode]} | {len(result['shared_paths'])} | {len(result['overlaps'])} |")
     lines+=["","## Correctness","","The serial and parallel Rust arms emitted identical ordered manifests within each worker and suite combination. Each verdict column counts case IDs. The native reference and candidate may also differ in which IDs they emit.","",
         "| Suite | Workers | Runner | Native IDs | Rust IDs | First verdict differences vs. C++ | Final verdict differences vs. C++ | Any first or final difference vs. serial Rust | Final differences vs. serial Rust |","|---|---:|---|---:|---:|---:|---:|---:|---:|",*diffs,"",
         "[Initial measurements and trial decision](comparison.md) · [Runner design](design.md)"]
