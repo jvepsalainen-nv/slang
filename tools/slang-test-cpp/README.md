@@ -26,6 +26,8 @@ python -B "$trial/matrix.py" --source ../slang --harness $harness --bin $dist --
 
 Measured cost histories reflect the calibration machine. Supply the archived histories to reproduce the original priority order exactly. Each matrix arm records the executable and history hashes, command line, fixture revision, host topology, affinity and cache policy. The shared workstation mutex covers fixture staging, execution and cleanup. Full-suite timing uses fresh fixture roots scratch-allocated underneath the system temp directory. The Linux SDK build command is documented by `build_linux.py --help`. Linux was used for process-supervision tests.
 
+`verify_measurements.py MATRIX PHYSICAL SERVER OUTPUT` checks the three experiment manifests against their recorded commands, CPU allocations, native binary identities and cleanup. It compares process-launch and verified-empty timestamps across all measured arms. Add `--rehash-harness PATH` on the trial machine to verify the current binaries in each SDK layout under the shared workstation lock. The 13 `EXECUTABLE` test programs are derived from the pinned suite's directives and recorded as generated outputs. [Verification script](verify_measurements.py)
+
 ## Coordinator and native boundary
 
 | Responsibility | Implementation |
