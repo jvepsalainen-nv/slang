@@ -74,6 +74,11 @@ std::vector<std::string> reservations(const FileGroup& group)
         id.endsWith("/replayContextLoadLatestReplay.internal") ||
         id.endsWith("/replayContextFindLatestFolder.internal"))
         result.push_back(".slang-replays-test");
+    // Both units snapshot the current directory. The coverage unit also creates
+    // and removes an automatically named sidecar during one of its compilations.
+    if (id == "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal" ||
+        id == "slang-unit-test-tool/SlangcCoverageManifestOutput.internal")
+        result.push_back("*.dbg.spv");
     return result;
 }
 

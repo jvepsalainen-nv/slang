@@ -1,0 +1,881 @@
+{
+  "executable_sha256": "075c8d8390866ce88ca896678b8508817933058a899321ab19b143bc9d1a675f",
+  "rows": [
+    {
+      "repetition": 1,
+      "mode": "serial-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\1-serial-shared\\run\\events.jsonl",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 218003,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 7232569
+            },
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 7232581,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 11167770
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ],
+      "overlap_us": 0
+    },
+    {
+      "repetition": 1,
+      "mode": "parallel-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "2",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\1-parallel-shared\\run\\events.jsonl",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 213144,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 8156956
+            },
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 8156968,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 11993608
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ],
+      "overlap_us": 0
+    },
+    {
+      "repetition": 1,
+      "mode": "parallel-isolated",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\1-parallel-isolated\\run0\\events.jsonl",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 220299,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 6281049
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run0"
+        },
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\1-parallel-isolated\\run1\\events.jsonl",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 220589,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 4316861
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass"
+          },
+          "evidence": "run1"
+        }
+      ]
+    },
+    {
+      "repetition": 2,
+      "mode": "serial-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\2-serial-shared\\run\\events.jsonl",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 222852,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 6261077
+            },
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 6261084,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 10072531
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ],
+      "overlap_us": 0
+    },
+    {
+      "repetition": 2,
+      "mode": "parallel-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "2",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\2-parallel-shared\\run\\events.jsonl",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 214454,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 6575981
+            },
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 6576098,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 10378795
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ],
+      "overlap_us": 0
+    },
+    {
+      "repetition": 2,
+      "mode": "parallel-isolated",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\2-parallel-isolated\\run0\\events.jsonl",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 219687,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 4309809
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass"
+          },
+          "evidence": "run0"
+        },
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\2-parallel-isolated\\run1\\events.jsonl",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 219736,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 6272407
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run1"
+        }
+      ]
+    },
+    {
+      "repetition": 3,
+      "mode": "serial-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\3-serial-shared\\run\\events.jsonl",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 202139,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 6175705
+            },
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 6175713,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 9958552
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ],
+      "overlap_us": 0
+    },
+    {
+      "repetition": 3,
+      "mode": "parallel-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "2",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\3-parallel-shared\\run\\events.jsonl",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 215961,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 7536724
+            },
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 7536737,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 11382871
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ],
+      "overlap_us": 0
+    },
+    {
+      "repetition": 3,
+      "mode": "parallel-isolated",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\3-parallel-isolated\\run0\\events.jsonl",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 222647,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 6351825
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run0"
+        },
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\3-parallel-isolated\\run1\\events.jsonl",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 222606,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 4334086
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass"
+          },
+          "evidence": "run1"
+        }
+      ]
+    },
+    {
+      "repetition": 4,
+      "mode": "serial-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\4-serial-shared\\run\\events.jsonl",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 197137,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 6112884
+            },
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 6112893,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 9956386
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ],
+      "overlap_us": 0
+    },
+    {
+      "repetition": 4,
+      "mode": "parallel-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "2",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\4-parallel-shared\\run\\events.jsonl",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 212231,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 6125548
+            },
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 6125560,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 9913414
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ],
+      "overlap_us": 0
+    },
+    {
+      "repetition": 4,
+      "mode": "parallel-isolated",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\4-parallel-isolated\\run0\\events.jsonl",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 234057,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 4236588
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass"
+          },
+          "evidence": "run0"
+        },
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\4-parallel-isolated\\run1\\events.jsonl",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 231196,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 8676371
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run1"
+        }
+      ]
+    },
+    {
+      "repetition": 5,
+      "mode": "serial-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\5-serial-shared\\run\\events.jsonl",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 209891,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 6484719
+            },
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 6484727,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 10333718
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ],
+      "overlap_us": 0
+    },
+    {
+      "repetition": 5,
+      "mode": "parallel-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "2",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\5-parallel-shared\\run\\events.jsonl",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 206847,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 6167094
+            },
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 6167107,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 10016022
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ],
+      "overlap_us": 0
+    },
+    {
+      "repetition": 5,
+      "mode": "parallel-isolated",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\5-parallel-isolated\\run0\\events.jsonl",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 217406,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 6824187
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run0"
+        },
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\5-parallel-isolated\\run1\\events.jsonl",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 217519,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 4377063
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass"
+          },
+          "evidence": "run1"
+        }
+      ]
+    },
+    {
+      "repetition": 6,
+      "mode": "serial-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\6-serial-shared\\run\\events.jsonl",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 204006,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 6601714
+            },
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 6601721,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 10440504
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ],
+      "overlap_us": 0
+    },
+    {
+      "repetition": 6,
+      "mode": "parallel-shared",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "2",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\6-parallel-shared\\run\\events.jsonl",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 214789,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 6979780
+            },
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 6979791,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 10935893
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run"
+        }
+      ],
+      "overlap_us": 0
+    },
+    {
+      "repetition": 6,
+      "mode": "parallel-isolated",
+      "runs": [
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\6-parallel-isolated\\run0\\events.jsonl",
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+              "start": 214913,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 4298107
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": "pass"
+          },
+          "evidence": "run0"
+        },
+        {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-build\\Release\\bin\\slang-test-cpp.exe",
+            "-use-test-server",
+            "-server-count",
+            "1",
+            "-skip-api-detection",
+            "-disable-retries",
+            "--cpp-events",
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\sidecar-protected\\6-parallel-isolated\\run1\\events.jsonl",
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal"
+          ],
+          "exit": 0,
+          "admissions": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+              "start": 223429,
+              "keys": [
+                "*.dbg.spv"
+              ],
+              "end": 7799960
+            }
+          },
+          "cases": {
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": "pass"
+          },
+          "evidence": "run1"
+        }
+      ]
+    }
+  ]
+}

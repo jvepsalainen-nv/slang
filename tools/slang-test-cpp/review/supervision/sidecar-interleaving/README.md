@@ -13,6 +13,10 @@ The first scored default pair on eight cores reported a stock first-attempt fail
 
 For the coordinated runs, a test-only launcher in a private SDK layout delayed the two relevant compiler invocations. It called the original compiler with the original command line, standard streams and working directory. After the reader took its first snapshot, the writer's compiler exited zero and left a real `.dbg.spv` file. The launcher held the writer until the reader's compiler exited with status 2 and its unit checked the directory again. Both coordinators reported the same reader assertion as the original full-suite stock run. The writer passed each time. This reproduces a sufficient cause for the observed failure. The original run did not trace those compiler invocations. [Marker times, filenames, binary hashes and outcomes](coordinated.json) · [Verification](verification.json) · [All six native logs](native-logs.zip)
 
+## Corrected coordinator
+
+The supplemental coordinator reserves the shared `*.dbg.spv` directory scan for the two affected unit IDs before assigning a worker. It releases that reservation when the complete unit group finishes. In six Windows repetitions of each arrangement and one Linux repetition of each arrangement, both tests passed in every run. When both tests used the same fixture, the admission and release times showed zero overlap even with two available workers. The independently launched private-fixture tests also passed. The 56-run measurement matrix uses the earlier frozen prototype. [Windows case and admission records](sidecar-protected.json) · [Linux case and admission records](sidecar-linux-protected.json)
+
 ## Reproduce on Windows
 
 Use the frozen Windows executable alongside its matching SDK and name a fresh output directory for each command. The first two commands use the original compiler throughout. The third builds a private compiler launcher with Visual Studio and runs the two coordinators under the same controlled conditions. Each experiment acquires the workstation measurement mutex. The launcher delays affect elapsed time, so these runs contribute correctness evidence only. [Control driver](../../../debug_sidecar_control.py) · [Test-only compiler launcher](../../../sidecar-interleave.cpp.in)
@@ -21,4 +25,5 @@ Use the frozen Windows executable alongside its matching SDK and name a fresh ou
 python -B tools/slang-test-cpp/debug_sidecar_control.py $stockExe "$out/stock-normal" $harness --stock
 python -B tools/slang-test-cpp/debug_sidecar_control.py $frozenExe "$out/prototype-normal" $harness
 python -B tools/slang-test-cpp/debug_sidecar_control.py $frozenExe "$out/coordinated" $harness --interleave --repetitions 3
+python -B tools/slang-test-cpp/debug_sidecar_control.py $correctedExe "$out/protected" $harness --require-reservation
 ```
