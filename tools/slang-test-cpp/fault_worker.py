@@ -11,7 +11,8 @@ mode = os.environ["SLANG_FAULT_MODE"]
 with (root / "workers.txt").open("a") as out:
     print(os.getpid(), file=out)
 if mode in ("death", "orphan"):
-    child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"])
+    child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"],
+                             start_new_session=os.name == "posix" and os.environ.get("SLANG_FAULT_DETACH") == "1")
     with (root / "children.txt").open("a") as out:
         print(child.pid, file=out)
 if mode == "write":

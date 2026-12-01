@@ -6,6 +6,7 @@
 #include <array>
 #include <cerrno>
 #include <csignal>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <fcntl.h>
@@ -124,7 +125,10 @@ int runWorkerGuardian(const char* executable, const char* ownerText)
         if (::read(wake, &signal, sizeof(signal)) != sizeof(signal) || signal.ssi_signo == SIGTERM)
             break;
     }
-    kill(-child, SIGKILL);
+    // While unreaped, the worker still owns its PID. After reaping the leader
+    // use our adopted children below, since the original PGID can be reused.
+    if (!exited)
+        kill(-child, SIGKILL);
     auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(3);
     for (;;)
     {
@@ -132,10 +136,23 @@ int runWorkerGuardian(const char* executable, const char* ownerText)
         pid_t reaped = waitpid(-1, &unused, WNOHANG);
         if (reaped < 0 && errno == ECHILD)
             break;
+        if (reaped < 0 && errno != EINTR)
+            return 125;
         if (std::chrono::steady_clock::now() >= deadline)
             return 125;
         if (!reaped)
+        {
+            // A tool may start a new session. Once orphaned, it is our direct child
+            // even though it no longer belongs to the original worker process group.
+            if (FILE* children = std::fopen("/proc/thread-self/children", "r"))
+            {
+                int pid;
+                while (std::fscanf(children, "%d", &pid) == 1)
+                    kill(pid, SIGKILL);
+                std::fclose(children);
+            }
             std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        }
     }
     if (exited && WIFSIGNALED(status))
     {
