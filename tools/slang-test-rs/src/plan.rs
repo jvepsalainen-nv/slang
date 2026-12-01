@@ -1,5 +1,5 @@
 use regex::Regex;
-use std::{collections::BTreeMap, fs, path::Path, sync::OnceLock};
+use std::{borrow::Cow, collections::BTreeMap, fs, path::Path, sync::OnceLock};
 pub const ROUTES: [(&str, u32); 9] = [
     ("llvm", 128),
     ("wgpu", 64),
@@ -180,7 +180,28 @@ pub fn gather(file: &str, api: u32) -> Result<Vec<Case>, String> {
     static RE: OnceLock<Regex> = OnceLock::new();
     let re=RE.get_or_init(||Regex::new(r"^(DISABLE_)?(DIAGNOSTIC_TEST|TEST)\s*(?:\(([^)]*)\))?\s*:\s*([A-Z_0-9]+)\s*(?:\(([^)]*)\))?\s*:(.*)$").unwrap());
     let data = fs::read(file).map_err(|e| format!("{file}: {e}"))?;
-    let contents = String::from_utf8_lossy(&data);
+    let contents = match data.as_slice() {
+        [0xff, 0xfe, bytes @ ..] | [0xfe, 0xff, bytes @ ..] => {
+            if bytes.len() % 2 != 0 {
+                return Err(format!("{file}: incomplete UTF-16 code unit"));
+            }
+            let little_endian = data[0] == 0xff;
+            let words = bytes.chunks_exact(2).map(|pair| {
+                let bytes = [pair[0], pair[1]];
+                if little_endian {
+                    u16::from_le_bytes(bytes)
+                } else {
+                    u16::from_be_bytes(bytes)
+                }
+            });
+            Cow::Owned(
+                char::decode_utf16(words)
+                    .map(|ch| ch.unwrap_or(char::REPLACEMENT_CHARACTER))
+                    .collect(),
+            )
+        }
+        _ => String::from_utf8_lossy(&data),
+    };
     let mut cases = vec![];
     let mut index = 0;
     let mut categories = vec![];

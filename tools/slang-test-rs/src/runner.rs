@@ -1,6 +1,6 @@
 use crate::{check, native::FileCheck, plan::Case, rpc::Server, Options};
 use serde_json::{json, Value};
-use std::{fs, io::ErrorKind, sync::mpsc::Sender};
+use std::{fs, sync::mpsc::Sender};
 pub struct Worker<'a> {
     pub options: &'a Options,
     pub checker: &'a FileCheck,
@@ -383,11 +383,8 @@ impl Worker<'_> {
                 }
                 if compute {
                     let out = format!("{}.actual.txt", c.stem);
-                    match fs::remove_file(&out) {
-                        Ok(()) => (),
-                        Err(e) if e.kind() == ErrorKind::NotFound => (),
-                        Err(e) => return Err(e.to_string()),
-                    }
+                    // Native compute tests start with an empty readback, including expected tool failures.
+                    fs::write(&out, []).map_err(|e| format!("{out}: {e}"))?;
                     args.extend(["-o".into(), out]);
                 }
             }

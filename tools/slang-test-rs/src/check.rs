@@ -165,7 +165,12 @@ pub fn output(
     text: &str,
     default: Option<&str>,
 ) -> Result<(), String> {
-    if c.opts.contains_key("diag") || c.opts.contains_key("filecheck") {
+    // These native handlers apply an exit-code gate before matching the transcript.
+    let checks_exit = matches!(
+        c.cmd.as_str(),
+        "SIMPLE" | "SIMPLE_EX" | "REFLECTION" | "CPU_REFLECTION" | "INTERPRET"
+    );
+    if checks_exit && (c.opts.contains_key("diag") || c.opts.contains_key("filecheck")) {
         let default_code = if c.opts.contains_key("diag") { 2 } else { 0 };
         let expected = match c.opts.get("exit-code") {
             None => default_code,

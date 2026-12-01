@@ -163,6 +163,10 @@ def render(root):
         out.extend(["", "[Full and generated suite output-file differences](retained-outputs.md)"])
     from four_core_report import render as four_core_report
     four_core_report(root)
+    if (root/"candidate-repairs/verified.json").is_file():
+        fixed=read(root/"candidate-repairs/verified.json")
+        out+=["", "## Subsequent candidate repairs", "",
+              f"A separately built candidate matched C++ on all {fixed['verified_final_ids']} final IDs in a targeted replay. It reads UTF-16 BOM sources in both byte orders and restores native compute handling for expected tool-error transcripts and empty readbacks. Paired negative controls cover a wrong diagnostic, a nonempty reference with a stale matching buffer, a wrong expected exit and a wrong buffer value. The original timing and parity tables use the frozen binaries. [Targeted checks and binary digest](candidate-repairs/verified.json)"]
     from activity_report import render as activity_report
     if activity_report(root):out.extend(["","[CPU occupancy and concurrently executing workers over time](runtime-activity.md)"])
     from ideal_runtime import render as ideal_report

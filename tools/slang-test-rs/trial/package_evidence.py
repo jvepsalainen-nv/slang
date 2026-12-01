@@ -31,7 +31,7 @@ def package(root):
         if p.name=="native-limit-build" and (p/"build-inputs.json").exists():
             files.extend(p/k for k in ("build-inputs.json","CMakeLists.txt","slang-test-main.cpp","native_gpu_limit.h","build.cmd"))
         if p.is_dir() and (p.name.startswith(("local-windows-","local-linux-","repeat-windows-docs-","matched-")) or
-                             p.name in {"controls-corrected","controls-frozen","linux-controls-frozen","transport-v4","transport-frozen","linux-transport-frozen","linux-oom-frozen","abort-frozen","local-slice","four-workers","local-mixed-batches","parallel-full","parallel-scale","ellie-full","worker-stdout","schedule-order"}):
+                             p.name in {"controls-corrected","controls-frozen","linux-controls-frozen","transport-v4","transport-frozen","linux-transport-frozen","linux-oom-frozen","abort-frozen","local-slice","candidate-repairs","four-workers","local-mixed-batches","parallel-full","parallel-scale","ellie-full","worker-stdout","schedule-order"}):
             for base,dirs,names in os.walk(p):
                 dirs[:]=[d for d in dirs if not d.startswith("fixtures-")]
                 for name in names:
