@@ -65,4 +65,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     for arg in ("rust","bin","out"):p.add_argument(arg,type=Path)
     p.add_argument("--rustc",default="rustc")
-    raise SystemExit(run(p.parse_args()))
+    from host_lock import local_experiment
+    with local_experiment():
+        raise SystemExit(run(p.parse_args()))

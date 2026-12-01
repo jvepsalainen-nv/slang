@@ -82,4 +82,6 @@ def run(options):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for arg in ("bin_dir","rust","output"):p.add_argument(arg,type=Path)
-    run(p.parse_args())
+    from host_lock import local_experiment
+    with local_experiment():
+        run(p.parse_args())

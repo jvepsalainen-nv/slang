@@ -25,15 +25,24 @@ def render(root):
         directory = out / mode
         if not (directory / "parity.json").is_file():
             continue
-        parity = read(directory / "parity.json")
+        native_directory = directory
+        if mode == "pinned" and (out/"pinned-overlap.json").is_file():
+            if (out/"pinned-repeat/parity.json").is_file():
+                native_directory = out/"pinned-repeat"
+                notes.append("The first pinned C++ measurement overlapped the fault and adapter controls during startup. The table uses the separate clean C++ repetition. [Incident timestamps](pinned-overlap.json)")
+            else:
+                label += " (preliminary)"
+                notes.append("The pinned C++ measurement overlapped other trial controls during its first 44 seconds. The clean baseline repetition is pending. [Incident timestamps](pinned-overlap.json)")
+        parity = read(native_directory / "parity.json")
         elapsed = []
         for arm, name, key in (("A", "C++", "native"), ("B", "Rust", "rust")):
-            metric = read(directory / (arm+"4.json"))
+            arm_dir = native_directory if arm == "A" else directory
+            metric = read(arm_dir / (arm+"4.json"))
             if mode == "pinned":
                 assert metric["job_affinity_mask"] == metric["coordinator_affinity_mask"] == protocol["pinned_job_mask"]
             else:
                 assert "job_affinity_mask" not in metric
-            profile = summarize(read(directory / (arm+"4.activity.json")), metric)
+            profile = summarize(read(arm_dir / (arm+"4.activity.json")), metric)
             workers = profile["distribution"]["worker_running"]
             elapsed.append(metric["parent_wall_s"])
             status = parity[key]
@@ -47,7 +56,7 @@ def render(root):
                      f"The shared IDs had {issues.get('final-verdict',0)} changed final verdicts. "
                      f"{issues.get('missing-rust-manifest',0)} native IDs were absent from the Rust manifest and "
                      f"{issues.get('missing-native-final',0)} IDs had no native final record. "
-                     f"[Per-case comparison]({mode}/parity.jsonl)")
+                     f"[Per-case comparison]({native_directory.name}/parity.jsonl)")
     for note in notes:
         lines += ["", note]
     lines += ["", "Command time ends when the coordinator returns. Cleanup time includes waiting for descendants, with a 15-second cutoff. CPU means use accumulated process-tree CPU seconds divided by command time. Peak memory is whole-job committed memory. The timing differences include differences in executed cases and verdicts."]

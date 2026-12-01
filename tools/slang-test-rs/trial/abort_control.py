@@ -37,4 +37,6 @@ def run(a):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for arg in ("bin","rust","out"):p.add_argument(arg,type=Path)
-    raise SystemExit(run(p.parse_args()))
+    from host_lock import local_experiment
+    with local_experiment():
+        raise SystemExit(run(p.parse_args()))

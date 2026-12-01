@@ -41,7 +41,7 @@ def performance_cores(count):
     return topology, list(selected.values())[:count]
 
 
-def run(root, source, native_bin):
+def run(root, source, native_bin, repeat_pinned=False):
     out = root / "four-workers"
     out.mkdir(exist_ok=True)
     topology, cpus = performance_cores(4)
@@ -63,6 +63,17 @@ def run(root, source, native_bin):
                     cache="warm OS caches, fresh fixture and workers per invocation")
     (out / "protocol.json").write_text(json.dumps(protocol, indent=2))
     with local_experiment():
+        if repeat_pinned:
+            directory = out/"pinned-repeat"
+            directory.mkdir(exist_ok=True)
+            fixture = directory/"fixtures-A4"
+            stage(source, fixture)
+            args = ["-use-test-server", "-server-count", "4", "-disable-retries"]
+            measure(fixture, directory/"A4", [str(binaries[1]), *args], affinity=mask)
+            compare(directory/"A4.log", out/"pinned/B4-events.jsonl", directory/"parity")
+            from four_core_report import render
+            render(root)
+            return
         for condition, arm in runs:
             directory = out / condition
             directory.mkdir(exist_ok=True)
@@ -84,4 +95,10 @@ def run(root, source, native_bin):
 
 
 if __name__ == "__main__":
-    run(*(Path(s).resolve() for s in sys.argv[1:]))
+    import argparse
+    parser = argparse.ArgumentParser()
+    for arg in ("root", "source", "native_bin"):
+        parser.add_argument(arg, type=lambda s: Path(s).resolve())
+    parser.add_argument("--repeat-pinned-baseline", action="store_true")
+    args = parser.parse_args()
+    run(args.root, args.source, args.native_bin, args.repeat_pinned_baseline)
