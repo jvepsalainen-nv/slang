@@ -1,0 +1,81 @@
+"""Run one invocation in a fresh Windows Job Object and record whole-tree peak commit."""
+import ctypes as C
+from ctypes import wintypes as W
+import json
+import msvcrt
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+class Basic(C.Structure):
+    _fields_ = [('process_time', C.c_int64), ('job_time', C.c_int64), ('flags', W.DWORD),
+                ('min_ws', C.c_size_t), ('max_ws', C.c_size_t), ('process_limit', W.DWORD),
+                ('affinity', C.c_size_t), ('priority', W.DWORD), ('schedule', W.DWORD)]
+class Extended(C.Structure):
+    _fields_ = [('basic', Basic), ('io', C.c_uint64 * 6), ('process_memory', C.c_size_t),
+                ('job_memory', C.c_size_t), ('peak_process', C.c_size_t), ('peak_job', C.c_size_t)]
+class Accounting(C.Structure):
+    _fields_ = [('times', C.c_int64 * 4), ('faults', W.DWORD), ('total', W.DWORD),
+                ('active', W.DWORD), ('terminated', W.DWORD)]
+
+def measure(cwd, path, command):
+    import _winapi
+    k = C.WinDLL("kernel32", use_last_error=True)
+    k.CreateJobObjectW.restype = W.HANDLE
+    job = W.HANDLE(k.CreateJobObjectW(None, None))
+    if not job.value:
+        raise C.WinError(C.get_last_error())
+    def check(result):
+        if not result:
+            raise C.WinError(C.get_last_error())
+    extended = Extended()
+    extended.basic.flags = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    hp = ht = None
+    try:
+        check(k.SetInformationJobObject(job, 9, C.byref(extended), C.sizeof(extended)))
+        with path.with_suffix('.log').open('wb') as log, open('NUL','rb') as null:
+            si = subprocess.STARTUPINFO()
+            si.dwFlags = subprocess.STARTF_USESTDHANDLES
+            si.hStdOutput = si.hStdError = msvcrt.get_osfhandle(log.fileno())
+            si.hStdInput = msvcrt.get_osfhandle(null.fileno())
+            import os
+            handles = [si.hStdOutput, si.hStdInput]
+            for handle in handles:
+                os.set_handle_inheritable(handle, True)
+            si.lpAttributeList = {'handle_list': handles}
+            start = time.perf_counter()
+            hp, ht, pid, _ = _winapi.CreateProcess(None, subprocess.list2cmdline(command), None, None,
+                True, 4 | subprocess.CREATE_NO_WINDOW,
+                None, str(cwd), si)
+            try:
+                check(k.AssignProcessToJobObject(job, W.HANDLE(hp)))
+            except BaseException:
+                _winapi.TerminateProcess(hp, 2)
+                raise
+            if k.ResumeThread(W.HANDLE(ht)) == -1:
+                raise C.WinError(C.get_last_error())
+            while _winapi.WaitForSingleObject(hp, 500) == 258:
+                pass
+            rc = _winapi.GetExitCodeProcess(hp)
+            accounting = Accounting()
+            deadline = time.monotonic() + 15
+            while True:
+                check(k.QueryInformationJobObject(job, 1, C.byref(accounting), C.sizeof(accounting), None))
+                if not accounting.active or time.monotonic() >= deadline:
+                    break
+                time.sleep(.05)
+            check(k.QueryInformationJobObject(job, 9, C.byref(extended), C.sizeof(extended), None))
+            record = dict(command=command, pid=pid, exit_code=rc, wall_s=time.perf_counter()-start,
+                          peak_job_commit_bytes=extended.peak_job, processes=accounting.total,
+                          surviving_descendants=accounting.active)
+            path.with_suffix('.json').write_text(json.dumps(record, indent=2))
+            return rc or int(bool(accounting.active))
+    finally:
+        if ht: _winapi.CloseHandle(ht)
+        if hp: _winapi.CloseHandle(hp)
+        k.CloseHandle(job)
+if __name__ == '__main__':
+    sys.exit(measure(sys.argv[1], sys.argv[2], sys.argv[3:]))

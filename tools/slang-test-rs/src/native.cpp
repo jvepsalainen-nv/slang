@@ -1,0 +1,23 @@
+// The C++ side of the two test-plugin interfaces. The Rust host owns library lifetimes.
+#include "slang-test/filecheck.h"
+using Factory = SlangResult (*)(const SlangUUID&, void**);
+using RegisterUnit = void (*)(void*, const char*, uint32_t);
+extern "C" int check_text(Factory factory, const char* file, const char* prefix,
+                          const char* output, Slang::IFileCheck::ReportDiagnostic callback, void* context)
+{
+    Slang::IFileCheck* checker = nullptr;
+    if (SLANG_FAILED(factory(Slang::IFileCheck::getTypeGuid(), reinterpret_cast<void**>(&checker))) || !checker)
+        return int(TestResult::Fail);
+    const auto result = checker->performTest("slang-test", file, prefix, output, "actual-output",
+                                              callback, context, false);
+    checker->release();
+    return int(result);
+}
+extern "C" bool list_units(UnitTestGetModuleFunc factory, RegisterUnit callback, void* context)
+{
+    auto module = factory();
+    if (!module) return false;
+    for (SlangInt i = 0; i < module->getTestCount(); ++i)
+        callback(context, module->getTestName(i), module->getTestUsedApis(i));
+    return true;
+}
