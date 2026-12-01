@@ -1,0 +1,13 @@
+tests/bugs/gh-7499.slang
+tests/bugs/interface-lvalue.slang
+tests/cpu-program/class-com.slang
+tests/cpu-program/class-new-single-arg.slang
+tests/cpu-program/class.slang
+tests/cpu-program/cpu-hello-world-test.slang
+tests/cpu-program/gfx-smoke.slang
+tests/cpu-program/pointer-basics.slang
+tests/cpu-program/pointer-deref.slang
+tests/cpu-program/string-passing.slang
+tests/front-end/raw-string-literal.slang
+tests/interop/type-prelude.slang
+tests/language-feature/extensions/ptr-extension.slang

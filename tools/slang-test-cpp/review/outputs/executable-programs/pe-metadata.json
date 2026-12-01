@@ -1,0 +1,706 @@
+{
+  "gh-7499.exe": {
+    "images": [
+      {
+        "raw_sha256": "b917af47ae807f94bdbc2e68640aa846f45ab3654000082a24f8028c73670633",
+        "normalized_sha256": "973eaf4a0608c281708f69678982d64d571510cd0728cad825899ce6c2c10d62",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "822d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 89924,
+            "original_hex": "822d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "034c9b898a2ba4955f2809eec3bdb4643034838f315c8e0f70dc4124f7cd7fa5",
+        "normalized_sha256": "973eaf4a0608c281708f69678982d64d571510cd0728cad825899ce6c2c10d62",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "d22d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 89924,
+            "original_hex": "d22d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "09f94fc9c0cb8d5c20a2deb24a932c5aa3ebebf90af69d94da98ed6de3da31e2",
+        "normalized_sha256": "973eaf4a0608c281708f69678982d64d571510cd0728cad825899ce6c2c10d62",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "e92d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 89924,
+            "original_hex": "e92d0f6b"
+          }
+        ]
+      }
+    ],
+    "equal_after_metadata": true
+  },
+  "interface-lvalue.exe": {
+    "images": [
+      {
+        "raw_sha256": "8d23c65c0920b4017dc52f9a1613eb6b450a4bbf546635e4037704910c33959e",
+        "normalized_sha256": "7d0e2bf5cc915c873c4984c7233bbe013b60a62933126b31978ad1d90530d4c6",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "962d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 136532,
+            "original_hex": "962d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "8671670e83638c8311439c63e1876461927d516c2b8a9eebee503052f2158119",
+        "normalized_sha256": "7d0e2bf5cc915c873c4984c7233bbe013b60a62933126b31978ad1d90530d4c6",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "dc2d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 136532,
+            "original_hex": "dc2d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "0946bee4bcd65f51859fb24b234c0f0e961167f29d274b44fca679918aff5f3d",
+        "normalized_sha256": "7d0e2bf5cc915c873c4984c7233bbe013b60a62933126b31978ad1d90530d4c6",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "f02d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 136532,
+            "original_hex": "f02d0f6b"
+          }
+        ]
+      }
+    ],
+    "equal_after_metadata": true
+  },
+  "class-com.exe": {
+    "images": [
+      {
+        "raw_sha256": "ad10a39df0b00393b548851b668499683ccdc4515c31ba41ed45a539330c6d65",
+        "normalized_sha256": "e15d60ecedd9791e3726ef9513bfe6779d8357ee8b731b356b631befb96fb56e",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 264,
+            "original_hex": "7f2d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 137076,
+            "original_hex": "7f2d0f6b"
+          },
+          {
+            "field": "export temporary image name",
+            "offset": 146562,
+            "original_hex": "736c61373933332e746d702e657865"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "6b9d9f2a3629c2553cc7074158386637d2c227eca1315cbd594db900e450f048",
+        "normalized_sha256": "e15d60ecedd9791e3726ef9513bfe6779d8357ee8b731b356b631befb96fb56e",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 264,
+            "original_hex": "d92d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 137076,
+            "original_hex": "d92d0f6b"
+          },
+          {
+            "field": "export temporary image name",
+            "offset": 146562,
+            "original_hex": "736c61443846312e746d702e657865"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "b4f38e7bd77a82ddce2ab67e1aa21070f58875126b4f42dea890a64d87fd2e33",
+        "normalized_sha256": "e15d60ecedd9791e3726ef9513bfe6779d8357ee8b731b356b631befb96fb56e",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 264,
+            "original_hex": "ed2d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 137076,
+            "original_hex": "ed2d0f6b"
+          },
+          {
+            "field": "export temporary image name",
+            "offset": 146562,
+            "original_hex": "736c61323733312e746d702e657865"
+          }
+        ]
+      }
+    ],
+    "equal_after_metadata": true
+  },
+  "class-new-single-arg.exe": {
+    "images": [
+      {
+        "raw_sha256": "29e914af12b115a02c88c9b98e65b420d00f327b0708cdcdf089680a67071ed8",
+        "normalized_sha256": "0147701e72e7a011d1c19961b0eb98b4ec35cc62b74e7615b6e44772147e40bd",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "892d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 137028,
+            "original_hex": "892d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "7dc33a72dc8611f48ea81468763c724f188d261574e5c0015a420ae721744984",
+        "normalized_sha256": "0147701e72e7a011d1c19961b0eb98b4ec35cc62b74e7615b6e44772147e40bd",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "c52d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 137028,
+            "original_hex": "c52d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "5b7df541c2ed2c1c39455070729f1a2f48798e9edd0a636d2b79c0bd10781db7",
+        "normalized_sha256": "0147701e72e7a011d1c19961b0eb98b4ec35cc62b74e7615b6e44772147e40bd",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "f72d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 137028,
+            "original_hex": "f72d0f6b"
+          }
+        ]
+      }
+    ],
+    "equal_after_metadata": true
+  },
+  "class.exe": {
+    "images": [
+      {
+        "raw_sha256": "0c25817d1fa9a964604787ae90fc197c995e72d0a5731be23c13d77b6e42384f",
+        "normalized_sha256": "5d90892f98083b5db7dd6aa0911af0ad28bafbb4097b711b8b153940a8a1a000",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "932d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 133812,
+            "original_hex": "932d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "3308a8dff68619bfa9db3d3f54fc252053c00ce09393592664272c22524f1364",
+        "normalized_sha256": "5d90892f98083b5db7dd6aa0911af0ad28bafbb4097b711b8b153940a8a1a000",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "be2d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 133812,
+            "original_hex": "be2d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "137122aec0cb94304f464cbdc4c191aa9827c4b308ada67fbacf587e2cb4d33e",
+        "normalized_sha256": "5d90892f98083b5db7dd6aa0911af0ad28bafbb4097b711b8b153940a8a1a000",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "fd2d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 133812,
+            "original_hex": "fd2d0f6b"
+          }
+        ]
+      }
+    ],
+    "equal_after_metadata": true
+  },
+  "cpu-hello-world-test.exe": {
+    "images": [
+      {
+        "raw_sha256": "86a8a1b52c5a0bc6f5f61ed6c93bee2ed84f0c050877c615f0308f1b1b58afe8",
+        "normalized_sha256": "b54d85832968e0a4429db7e62d8e9b24e7f4cc55ba607ab44808c1c979cff8ca",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "8c2d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 120708,
+            "original_hex": "8c2d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "48bd7b92d88c03b0b763ea731c873ac4028ee5cfa455e77e5a256403fc09aff0",
+        "normalized_sha256": "b54d85832968e0a4429db7e62d8e9b24e7f4cc55ba607ab44808c1c979cff8ca",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "cc2d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 120708,
+            "original_hex": "cc2d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "976e53c689022f8c7454e6be3aebfc1521350f89312a7243659b4c6bfdeb244c",
+        "normalized_sha256": "b54d85832968e0a4429db7e62d8e9b24e7f4cc55ba607ab44808c1c979cff8ca",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "f32d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 120708,
+            "original_hex": "f32d0f6b"
+          }
+        ]
+      }
+    ],
+    "equal_after_metadata": true
+  },
+  "gfx-smoke.exe": {
+    "images": [
+      {
+        "raw_sha256": "f7e7badc01d704dc078a0cfc880fca1091afb16046a81044412c4417de549c3d",
+        "normalized_sha256": "e146b3a1bc2aeab64ee038847f509a678af449030ba5257ce6c63b48bdd5609a",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 272,
+            "original_hex": "902d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 142196,
+            "original_hex": "902d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "6801fda812e3a74ec8e9f05f2a67205b92f509ee9728b523aebbc986f2ba6480",
+        "normalized_sha256": "e146b3a1bc2aeab64ee038847f509a678af449030ba5257ce6c63b48bdd5609a",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 272,
+            "original_hex": "b82d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 142196,
+            "original_hex": "b82d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "8c9cf1563052b94ef1f492b9cf369a6ec109bf645fe42d8c6be904024a1484be",
+        "normalized_sha256": "e146b3a1bc2aeab64ee038847f509a678af449030ba5257ce6c63b48bdd5609a",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 272,
+            "original_hex": "012e0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 142196,
+            "original_hex": "012e0f6b"
+          }
+        ]
+      }
+    ],
+    "equal_after_metadata": true
+  },
+  "pointer-basics.exe": {
+    "images": [
+      {
+        "raw_sha256": "0338fc883d7f866ebf3499fce66376e07647546d69b66b52768af1de203eb448",
+        "normalized_sha256": "895d0ed521653575b5c2d65d3bf7ebae65daa2af78c7e9dad6605b4cf0ff0496",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "852d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 121236,
+            "original_hex": "852d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "d40fef22a125eef6f54bacc51ec35cf3607dda97771bc89f2c5fd624c8582acc",
+        "normalized_sha256": "895d0ed521653575b5c2d65d3bf7ebae65daa2af78c7e9dad6605b4cf0ff0496",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "c22d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 121236,
+            "original_hex": "c22d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "f95c967fb5c86012db90ef618eb03372e17ddde92f8ccf2062dc7ab7475b48b6",
+        "normalized_sha256": "895d0ed521653575b5c2d65d3bf7ebae65daa2af78c7e9dad6605b4cf0ff0496",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "fa2d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 121236,
+            "original_hex": "fa2d0f6b"
+          }
+        ]
+      }
+    ],
+    "equal_after_metadata": true
+  },
+  "pointer-deref.exe": {
+    "images": [
+      {
+        "raw_sha256": "4ea737050fcdc156d03d771c2ffcb018249f93bbf08a93452c745aee8c314244",
+        "normalized_sha256": "910ec163e64c6991ea01f5cdee8377bc077936110f32403b8a6a459e5eb26e80",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "a02d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 121236,
+            "original_hex": "a02d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "3f4a492b96e0f41d6b67c289ee44159ecbfb9be3b316867dfda1545a921148c4",
+        "normalized_sha256": "910ec163e64c6991ea01f5cdee8377bc077936110f32403b8a6a459e5eb26e80",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "b42d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 121236,
+            "original_hex": "b42d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "ac7f2f2a4b75bdc263370bf59aed176dae3367c5b3e7bb1edeb46fddd48a72f0",
+        "normalized_sha256": "910ec163e64c6991ea01f5cdee8377bc077936110f32403b8a6a459e5eb26e80",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "0a2e0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 121236,
+            "original_hex": "0a2e0f6b"
+          }
+        ]
+      }
+    ],
+    "equal_after_metadata": true
+  },
+  "string-passing.exe": {
+    "images": [
+      {
+        "raw_sha256": "dd5f05f5d9d21378956e9c2ebfb1ad55ec638ec7ae06540eaccd1ccbe22e0f54",
+        "normalized_sha256": "aa48a52478c4bddc8623253978c9733910a1fd20dd07e56076c5396ea3f186f2",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "9d2d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 132692,
+            "original_hex": "9d2d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "42a9a38f60d05a6f698c69f42160f0a62a49f8b871df7628c96668fb3b6cf2f5",
+        "normalized_sha256": "aa48a52478c4bddc8623253978c9733910a1fd20dd07e56076c5396ea3f186f2",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "bb2d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 132692,
+            "original_hex": "bb2d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "12966a5430df79a3fd9511d7f0400a677c4854a1195a228fc2fb9818f4c8bc7e",
+        "normalized_sha256": "aa48a52478c4bddc8623253978c9733910a1fd20dd07e56076c5396ea3f186f2",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "072e0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 132692,
+            "original_hex": "072e0f6b"
+          }
+        ]
+      }
+    ],
+    "equal_after_metadata": true
+  },
+  "raw-string-literal.exe": {
+    "images": [
+      {
+        "raw_sha256": "9d2f244a6766ca064898c879ec4c61db87f7d5ab528264e9ed3b1354fdaddfaa",
+        "normalized_sha256": "ad33b577c9701e3c1b5b2b84b680e9cea3f5d47e4672f8906620968f834c8578",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 248,
+            "original_hex": "a32d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 121300,
+            "original_hex": "a32d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "9b7f5c3a19839cd9f40502e41f3e406b9565b6c82b05fb37a086dfca0adab3eb",
+        "normalized_sha256": "ad33b577c9701e3c1b5b2b84b680e9cea3f5d47e4672f8906620968f834c8578",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 248,
+            "original_hex": "d52d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 121300,
+            "original_hex": "d52d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "78ba607ff3e79856e0c34610ff7ee93d1d1395b8ad8d57bbd162c9cf836b2343",
+        "normalized_sha256": "ad33b577c9701e3c1b5b2b84b680e9cea3f5d47e4672f8906620968f834c8578",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 248,
+            "original_hex": "0e2e0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 121300,
+            "original_hex": "0e2e0f6b"
+          }
+        ]
+      }
+    ],
+    "equal_after_metadata": true
+  },
+  "type-prelude.exe": {
+    "images": [
+      {
+        "raw_sha256": "ba749891b0fc74929298964f588f142ca1678711350da031cb8a305e21e3ba2a",
+        "normalized_sha256": "16b4b09e6b8725817bbf73797e579bb39f843648a30af53472c5ddc272534331",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "9a2d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 121220,
+            "original_hex": "9a2d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "20cdbe064cf234088fa1e3131c0a6e712eb4921e877f67a1842d1ed9a36384c0",
+        "normalized_sha256": "16b4b09e6b8725817bbf73797e579bb39f843648a30af53472c5ddc272534331",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "cf2d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 121220,
+            "original_hex": "cf2d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "e9aa398db5794687f4d34995823700466180808b369812218aa4d25feee7f180",
+        "normalized_sha256": "16b4b09e6b8725817bbf73797e579bb39f843648a30af53472c5ddc272534331",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "112e0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 121220,
+            "original_hex": "112e0f6b"
+          }
+        ]
+      }
+    ],
+    "equal_after_metadata": true
+  },
+  "ptr-extension.exe": {
+    "images": [
+      {
+        "raw_sha256": "a356fd7cdca58b962bceb1aac4bda7a03794be7d4941a506e9d3a858608a7da7",
+        "normalized_sha256": "e4e28b88eefd9382f983d231d52ac6ca2619a27c90ad51900092ce52d155cb79",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "a72d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 121220,
+            "original_hex": "a72d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "bda7389a2c975b57ece8a2763f04814353a92585e4f82c22d352af90e9209850",
+        "normalized_sha256": "e4e28b88eefd9382f983d231d52ac6ca2619a27c90ad51900092ce52d155cb79",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "c82d0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 121220,
+            "original_hex": "c82d0f6b"
+          }
+        ]
+      },
+      {
+        "raw_sha256": "1a30e79fd56abc526ecbbe9e35fd36e6878cefde79ca62988b950add60dc64a9",
+        "normalized_sha256": "e4e28b88eefd9382f983d231d52ac6ca2619a27c90ad51900092ce52d155cb79",
+        "fields": [
+          {
+            "field": "COFF timestamp",
+            "offset": 256,
+            "original_hex": "042e0f6b"
+          },
+          {
+            "field": "debug directory timestamp",
+            "offset": 121220,
+            "original_hex": "042e0f6b"
+          }
+        ]
+      }
+    ],
+    "equal_after_metadata": true
+  }
+}
