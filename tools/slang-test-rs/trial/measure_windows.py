@@ -19,10 +19,37 @@ class Accounting(C.Structure):
     _fields_ = [('times', C.c_int64 * 4), ('faults', W.DWORD), ('total', W.DWORD),
                 ('active', W.DWORD), ('terminated', W.DWORD)]
 
+class ProcessIdList(C.Structure):
+    _fields_ = [('assigned',W.DWORD),('count',W.DWORD),('pids',C.c_size_t*2048)]
+class MemoryCounters(C.Structure):
+    _fields_ = [('cb',W.DWORD),('faults',W.DWORD),('peak_ws',C.c_size_t),('ws',C.c_size_t),
+                ('quota',C.c_size_t*4),('pagefile',C.c_size_t),('peak_pagefile',C.c_size_t),('private',C.c_size_t)]
+def sample(k,job,include_all=False):
+    ids=ProcessIdList()
+    if not k.QueryInformationJobObject(job,3,C.byref(ids),C.sizeof(ids),None):
+        return dict(error=C.get_last_error())
+    rows=[]
+    for pid in ids.pids[:ids.count]:
+        handle=k.OpenProcess(0x1000|0x10,False,pid)
+        if not handle:continue
+        handle=W.HANDLE(handle)
+        try:
+            path=C.create_unicode_buffer(1024)
+            length=W.DWORD(len(path))
+            if not k.QueryFullProcessImageNameW(handle,0,path,C.byref(length)):continue
+            name=Path(path.value).name
+            if include_all or name.lower()=='test-server.exe':
+                mem=MemoryCounters();mem.cb=C.sizeof(mem)
+                ok=k.K32GetProcessMemoryInfo(handle,C.byref(mem),mem.cb)
+                rows.append(dict(pid=pid,name=name,private_bytes=mem.private if ok else None))
+        finally:k.CloseHandle(handle)
+    return dict(processes=ids.assigned,sampled=rows)
+
 def measure(cwd, path, command):
     import _winapi
     k = C.WinDLL("kernel32", use_last_error=True)
     k.CreateJobObjectW.restype = W.HANDLE
+    k.OpenProcess.restype = W.HANDLE
     job = W.HANDLE(k.CreateJobObjectW(None, None))
     if not job.value:
         raise C.WinError(C.get_last_error())
@@ -57,8 +84,9 @@ def measure(cwd, path, command):
                 raise
             if k.ResumeThread(W.HANDLE(ht)) == -1:
                 raise C.WinError(C.get_last_error())
-            while _winapi.WaitForSingleObject(hp, 500) == 258:
-                pass
+            samples=[]
+            while _winapi.WaitForSingleObject(hp, 2000) == 258:
+                samples.append(dict(t_s=time.perf_counter()-start,**sample(k,job)))
             parent_wall = time.perf_counter()-start
             rc = _winapi.GetExitCodeProcess(hp)
             accounting = Accounting()
@@ -72,6 +100,8 @@ def measure(cwd, path, command):
             record = dict(command=command, pid=pid, exit_code=rc, wall_s=time.perf_counter()-start,
                           parent_wall_s=parent_wall,peak_job_commit_bytes=extended.peak_job, processes=accounting.total,
                           surviving_descendants=accounting.active)
+            record["survivors"]=sample(k,job,include_all=True)
+            path.with_suffix('.workers.json').write_text(json.dumps(samples))
             path.with_suffix('.json').write_text(json.dumps(record, indent=2))
             return rc or int(bool(accounting.active))
     finally:

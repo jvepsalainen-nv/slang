@@ -27,7 +27,10 @@ fn main(){
                 // Only enabled inside the controller's explicitly size-limited disposable cgroup.
                 let cap=env::var("SLANG_TRIAL_MEMORY_CGROUP").expect("owned cgroup required");
                 assert_eq!(fs::read_to_string(format!("{cap}/memory.max")).unwrap().trim(),"100663296");
-                assert!(fs::read_to_string(format!("{cap}/cgroup.procs")).unwrap().lines().any(|id|id==std::process::id().to_string()));
+                let attached=||fs::read_to_string(format!("{cap}/cgroup.procs")).unwrap().lines().any(|id|id==std::process::id().to_string());
+                let deadline=std::time::Instant::now()+Duration::from_secs(5);
+                while !attached() && std::time::Instant::now()<deadline {thread::sleep(Duration::from_millis(20))}
+                assert!(attached());
                 loop{let mut b=vec![0u8;1024*1024];for i in (0..b.len()).step_by(4096){b[i]=1}blocks.push(b);std::hint::black_box(&blocks);}
             }
             _=>{}

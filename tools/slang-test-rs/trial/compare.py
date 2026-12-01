@@ -17,6 +17,7 @@ def compare(log, events, out):
         # Native workers share stdout and stderr. A diagnostic prefix may precede another worker's verdict.
         line = re.sub(r"^(?:\[[^\]\r\n]+\] )+(?=(?:passed|FAILED|failed\(|ignored))", "", line)
         line = re.sub(r"^\[[^\]]+\] expected exit code \d+, but the exit code is \d+(?=(?:passed|FAILED|failed\(|ignored))", "", line)
+        line = re.sub(r"^\[[^\]]+\] retrying once on a freshly spawned test server; a second loss will be reported against this test(?=(?:passed|FAILED|failed\(|ignored))", "", line)
         p = PENDING.match(line)
         if p:
             native_first[p[1]].append("failed")

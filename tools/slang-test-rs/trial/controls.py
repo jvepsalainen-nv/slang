@@ -45,8 +45,10 @@ def run(options):
         faults.mkdir()
         for i in range(6):
             (faults/f"{i}.slang").write_text("//TEST:SIMPLE(filecheck=OUT):-target spirv-asm -entry main -stage compute\n//OUT: OpEntryPoint\n[numthreads(1,1,1)] void main(){}\n")
-        for label,hook,ordinal in [("controls",None,None),("empty",None,None),("clean",None,None),
-                           ("transient","DIE",3),("repeated","DIE",1),("malformed","GARBLE",1)]:
+        hooks=[("controls",None,None),("empty",None,None),("clean",None,None),
+               ("transient","DIE",3),("repeated","DIE",1),("malformed","GARBLE",1)]
+        if os.name!="nt":hooks += [("signal-transient","KILL",3),("signal-repeated","KILL",1)]
+        for label,hook,ordinal in hooks:
             control=label=="controls"
             target="controls" if control else "faults"
             args=[str(runner),"-test-dir",target,"-use-test-server","-server-count","1","-api","cpu","-disable-retries"]
@@ -71,9 +73,9 @@ def run(options):
                     got=[v for k,v in rows.items() if k.startswith(f"controls/{key}.slang")]
                     if got!=[want]*(2 if key=="sequence" else 1):mismatches.append(dict(key=key,want=want,got=got))
             else:
-                want="failed" if label in ("malformed","repeated") else "passed"
+                want="failed" if label in ("malformed","repeated","signal-repeated") else "passed"
                 if len(rows)!=(0 if label=="empty" else 6) or any(v!=want for v in rows.values()): mismatches.append(dict(want=want,got=rows))
-            if (p.returncode!=0)!=(control or label in ("repeated","malformed")): mismatches.append(dict(exit=p.returncode))
+            if (p.returncode!=0)!=(control or label in ("repeated","malformed","signal-repeated")): mismatches.append(dict(exit=p.returncode))
             summary[f"{arm}-{label}"]=dict(exit=p.returncode,results=rows,discrepancies=mismatches)
     (options.output/"summary.json").write_text(json.dumps(summary,indent=2))
     print(json.dumps({k:v["discrepancies"] for k,v in summary.items()}))
