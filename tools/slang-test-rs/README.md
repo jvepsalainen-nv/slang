@@ -2,6 +2,8 @@
 
 [Runner design and test flow](review/design.md) · [Full-suite comparison and CPU utilization chart](review/comparison.md)
 
+[Paused Rust trial checkpoint](review/checkpoint.md) · [C++ successor trial plan](https://github.com/jvepsalainen-nv/slang/blob/trial/cpp-slang-test/tools/slang-test-cpp/PLAN.md)
+
 Build this experimental runner in a checkout with the Slang submodules populated. The C++ test runner remains the production entry point.
 
 ```sh

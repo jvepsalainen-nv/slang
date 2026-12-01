@@ -1,3 +1,4 @@
+mod artifacts;
 mod check;
 mod native;
 mod plan;

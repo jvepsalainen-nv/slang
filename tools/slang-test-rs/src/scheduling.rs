@@ -1,4 +1,4 @@
-use crate::{native::FileCheck, plan::Case, runner::Worker, Options};
+use crate::{artifacts::SharedArtifacts, native::FileCheck, plan::Case, runner::Worker, Options};
 use serde_json::{json, Value};
 use std::collections::VecDeque;
 use std::sync::{
@@ -19,6 +19,7 @@ struct Scheduler<'a> {
     log: &'a Sender<Value>,
     mask: u32,
     backends: u32,
+    artifacts: SharedArtifacts,
     gpu: Mutex<usize>,
     cpu: Mutex<usize>,
     capacity: Condvar,
@@ -37,6 +38,8 @@ impl Scheduler<'_> {
                     let mut batch=0;
                     loop{
                         let Some(group)=queue.lock().unwrap().pop_front() else{break};
+                        // Protect the producing directive and later consumers in this same file.
+                        let artifact_guards = self.artifacts.acquire(&group[0].case.file);
                         let mut retry_group=Vec::new();
                         for mut work in group{
                             let c=&work.case;
@@ -70,6 +73,7 @@ impl Scheduler<'_> {
                             }
                             batch+=1;
                         }
+                        drop(artifact_guards);
                         if !retry_group.is_empty(){pending.lock().unwrap().push(retry_group)}
                         if self.opts.batch>0&&batch>=self.opts.batch{worker.close("batch boundary");batch=0}
                     }
@@ -95,6 +99,7 @@ pub fn run(
         log,
         mask,
         backends,
+        artifacts: SharedArtifacts::collect(files.iter().chain(&units).flatten()),
         gpu: Mutex::new(0),
         cpu: Mutex::new(0),
         capacity: Condvar::new(),
