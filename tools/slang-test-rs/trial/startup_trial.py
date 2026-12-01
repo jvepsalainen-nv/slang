@@ -120,13 +120,17 @@ def run(root, source, native_bin, serial, parallel, four_workers=False):
                     if events and not stem.with_suffix(".offsets.json").exists():
                         raise ValueError(f"Missing event timestamps {stem}")
                     continue
-                fixture = folder/("fixtures-"+mode)
+                # The longest generated source name and its native outputs must fit Win32 paths.
+                # Keep the fixtures independent and the evidence under its descriptive directory.
+                name = f"{suite[0:2]}-{workers}-{mode[0]}"
+                fixture = root/"fx"/name
                 attempt = 1
                 while fixture.exists():
                     attempt += 1
-                    fixture = folder/f"fixtures-{mode}-{attempt}"
+                    fixture = root/"fx"/f"{name}-{attempt}"
                 print(f"Staging {suite} {workers} {mode}", flush=True)
                 stage(source, fixture)
+                (folder/(mode+"-fixture.txt")).write_text(str(fixture), encoding="utf-8")
                 metric, _ = measure(fixture, stem, cmd, events)
                 print(f"{suite} {workers} {mode} {metric['parent_wall_s']:.2f} s", flush=True)
             rows = {mode:summarize(folder, mode, workers) for mode in modes}

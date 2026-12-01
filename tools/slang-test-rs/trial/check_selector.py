@@ -21,7 +21,7 @@ def verify(root, source, native_bin, rust):
     outcomes=[]
     with local_experiment():
         attempt = Path(tempfile.mkdtemp(prefix="attempt-",dir=out))
-        fixture=attempt/"fixtures-selector"
+        fixture=root/"fx"/("sel-"+attempt.name.removeprefix("attempt-"))
         stage(source, fixture)
         for i, mode in enumerate((None,"rust","cpp")):
             env=dict(os.environ, SLANG_TEST_BIN=str(native_bin), SLANG_TEST_RUST_EXE=str(rust))
