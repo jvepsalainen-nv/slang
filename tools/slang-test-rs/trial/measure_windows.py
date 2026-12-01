@@ -59,6 +59,7 @@ def measure(cwd, path, command):
                 raise C.WinError(C.get_last_error())
             while _winapi.WaitForSingleObject(hp, 500) == 258:
                 pass
+            parent_wall = time.perf_counter()-start
             rc = _winapi.GetExitCodeProcess(hp)
             accounting = Accounting()
             deadline = time.monotonic() + 15
@@ -69,7 +70,7 @@ def measure(cwd, path, command):
                 time.sleep(.05)
             check(k.QueryInformationJobObject(job, 9, C.byref(extended), C.sizeof(extended), None))
             record = dict(command=command, pid=pid, exit_code=rc, wall_s=time.perf_counter()-start,
-                          peak_job_commit_bytes=extended.peak_job, processes=accounting.total,
+                          parent_wall_s=parent_wall,peak_job_commit_bytes=extended.peak_job, processes=accounting.total,
                           surviving_descendants=accounting.active)
             path.with_suffix('.json').write_text(json.dumps(record, indent=2))
             return rc or int(bool(accounting.active))

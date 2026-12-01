@@ -1,6 +1,6 @@
 use crate::{check, native::FileCheck, plan::Case, rpc::Server, Options};
 use serde_json::{json, Value};
-use std::{fs, io::ErrorKind, sync::mpsc::Sender, time::Duration};
+use std::{fs, io::ErrorKind, sync::mpsc::Sender};
 pub struct Worker<'a> {
     pub options: &'a Options,
     pub checker: &'a FileCheck,
@@ -53,9 +53,10 @@ impl Worker<'_> {
         }
     }
     fn call(&mut self, c: &Case, method: &str, params: Value) -> Result<Value, String> {
+        let mut first_cause = None;
         for transport in 1..=2 {
             if self.server.is_none() {
-                match Server::start(&self.options.bin) {
+                match Server::start(&self.options.bin, self.options.trial_worker.as_deref()) {
                     Ok(s) => {
                         self.event(json!({"event":"worker_start","pid":s.pid(),"case":c.id}));
                         self.server = Some(s)
@@ -65,7 +66,7 @@ impl Worker<'_> {
                         if transport == 1 {
                             continue;
                         }
-                        return Err(e);
+                        return Err(format!("transport: {e}"));
                     }
                 }
             }
@@ -74,15 +75,36 @@ impl Worker<'_> {
             let ord = s.ordinal + 1;
             let prev = s.previous.clone();
             s.previous = c.id.clone();
-            let result = s.call(method, &params, Duration::from_secs(self.options.timeout));
-            self.event(json!({"event":"rpc","case":c.id,"pid":pid,"ordinal":ord,"previous":prev,"method":method,"params":params,"transport":transport,"error":result.as_ref().err(),"return_code":result.as_ref().ok().and_then(|r|r["returnCode"].as_i64()).or_else(||result.is_ok().then_some(0))}));
+            self.log.send(json!({"event":"dispatch","case":c.id,"pid":pid,"ordinal":ord,"previous":prev,"method":method,"params":params,"transport":transport})).expect("event recorder stopped");
+            let result = s.call(method, &params, self.options.timeout);
+            let termination = if result.is_err() {
+                s.termination()
+            } else {
+                None
+            };
+            self.event(json!({"event":"rpc","case":c.id,"pid":pid,"ordinal":ord,"previous":prev,"method":method,"params":params,"transport":transport,"error":result.as_ref().err(),"worker_exit":termination,"return_code":result.as_ref().ok().and_then(|r|r["returnCode"].as_i64()).or_else(||result.is_ok().then_some(0))}));
             match result {
                 Ok(r) => return Ok(r),
                 Err(e) => {
                     self.close(&e);
-                    if transport == 2 || e.contains("timed out") {
+                    if e.contains("timed out") {
+                        return Err(format!("worker timeout: {e}"));
+                    }
+                    if e.starts_with("worker write:") {
                         return Err(format!("transport: {e}"));
                     }
+                    let cause = if e.starts_with("EOF") || e.starts_with("truncated worker frame") {
+                        "loss"
+                    } else {
+                        "protocol error"
+                    };
+                    if transport == 2 {
+                        if first_cause == Some(cause) {
+                            return Err(format!("repeated worker {cause}: {e}"));
+                        }
+                        return Err(format!("transport: {e}"));
+                    }
+                    first_cause = Some(cause);
                 }
             }
         }
@@ -191,10 +213,16 @@ impl Worker<'_> {
         }
         Ok("passed")
     }
-    pub fn run(&mut self, c: &Case) -> Result<&'static str, String> {
+    pub fn run(&mut self, c: &Case, prerequisite: bool) -> Result<&'static str, String> {
         if c.disabled
             || c.required != 0 && c.required & self.mask == 0
-            || c.required == 0 && !self.options.compile
+            || c.required == 0
+                && !self.options.compile
+                && !prerequisite
+                && !c
+                    .args
+                    .windows(2)
+                    .any(|p| p[0] == "-target" && p[1] == "ptx")
         {
             return Ok("ignored");
         }

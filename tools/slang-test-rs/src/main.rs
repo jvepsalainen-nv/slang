@@ -3,14 +3,15 @@ mod native;
 mod plan;
 mod rpc;
 mod runner;
+mod scheduling;
 use plan::{Case, ROUTES};
 use serde_json::{json, Value};
 use std::{
-    collections::{HashSet, VecDeque},
+    collections::HashSet,
     env, fs,
     io::{BufWriter, Write},
     path::PathBuf,
-    sync::{mpsc, Mutex},
+    sync::mpsc,
     thread,
     time::Duration,
 };
@@ -21,12 +22,16 @@ struct Options {
     workers: usize,
     batch: usize,
     gpu_limit: usize,
-    timeout: u64,
+    cpu_limit: usize,
+    timeout: Duration,
     api: u32,
     synth: u32,
     compile: bool,
     cache: bool,
     debug: bool,
+    show_adapter: bool,
+    skip_images: bool,
+    trial_worker: Option<PathBuf>,
     dry: bool,
     retry: bool,
     opt: String,
@@ -55,12 +60,16 @@ impl Options {
             workers: 1,
             batch: 0,
             gpu_limit: usize::MAX,
-            timeout: 300,
+            cpu_limit: usize::MAX,
+            timeout: Duration::ZERO,
             api: 255,
             synth: 255,
             compile: true,
             cache: true,
             debug: false,
+            show_adapter: false,
+            skip_images: false,
+            trial_worker: None,
             dry: false,
             retry: true,
             opt: "-O0".into(),
@@ -86,7 +95,8 @@ impl Options {
                 "-server-count" => o.workers = number(val()?)?,
                 "--batch-size" => o.batch = number(val()?)?,
                 "--gpu-workers" => o.gpu_limit = number(val()?)?,
-                "--timeout-seconds" => o.timeout = number(val()?)? as u64,
+                "--cpu-workers" => o.cpu_limit = number(val()?)?,
+                "--timeout-seconds" => o.timeout = Duration::from_secs(number(val()?)? as u64),
                 "-api" | "-synthesizedTestApi" => {
                     let v = val()?;
                     let mask = if k == "-api" {
@@ -118,6 +128,15 @@ impl Options {
                     }
                 }
                 "-dry-run" => o.dry = true,
+                "-show-adapter-info" => o.show_adapter = true,
+                "-skip-reference-image-generation" => o.skip_images = true,
+                "--trial-worker" => {
+                    o.trial_worker = Some(
+                        PathBuf::from(val()?)
+                            .canonicalize()
+                            .map_err(|e| e.to_string())?,
+                    )
+                }
                 "-enable-debug-layers" => {
                     o.debug = val()?
                         .parse::<bool>()
@@ -140,6 +159,27 @@ impl Options {
             return Err("set SLANG_TEST_BIN or pass --bin-dir".into());
         }
         o.bin = o.bin.canonicalize().map_err(|e| e.to_string())?;
+        if o.timeout.is_zero() {
+            let debug = o.bin.ancestors().any(|p| {
+                p.file_name()
+                    .is_some_and(|s| s.eq_ignore_ascii_case("Debug"))
+            });
+            let default = if debug && (cfg!(target_arch = "arm") || cfg!(target_arch = "aarch64")) {
+                600_000
+            } else if debug && cfg!(windows) {
+                300_000
+            } else {
+                120_000
+            };
+            let mut millis = default;
+            if let Ok(value) = env::var("SLANG_TEST_RPC_TIMEOUT_MS") {
+                match value.parse::<u64>() {
+                    Ok(n) if (1..=86_400_000).contains(&n) => millis = n,
+                    _ => eprintln!("ignoring invalid SLANG_TEST_RPC_TIMEOUT_MS {value:?}"),
+                }
+            }
+            o.timeout = Duration::from_millis(millis);
+        }
         let platform = if cfg!(target_os = "windows") {
             255 & !8
         } else if cfg!(target_os = "macos") {
@@ -231,12 +271,15 @@ fn execute() -> Result<i32, String> {
         for event in rx {
             if let Some(w) = &mut sink {
                 serde_json::to_writer(&mut *w, &event)?;
-                w.write_all(b"\n")?
+                w.write_all(b"\n")?;
+                if event["event"] == "dispatch" || event["event"] == "final" {
+                    w.flush()?
+                }
             }
             if event["event"] == "final" {
                 total += 1;
                 let status = event["status"].as_str().unwrap();
-                if status == "failed" || status == "gap" {
+                if matches!(status, "failed" | "gap" | "aborted") {
                     failed += 1
                 }
                 println!(
@@ -286,46 +329,24 @@ fn execute() -> Result<i32, String> {
         let r = probe.call(
             "tool",
             &json!({"toolName":"render-test","args":["-only-startup",format!("-{name}")]}),
-            Duration::from_secs(o.timeout),
+            o.timeout,
         )?;
         let code = r["returnCode"].as_i64().unwrap_or(0);
         if code == 0 {
-            mask |= bit
+            mask |= bit;
+            if o.show_adapter {
+                let adapter=probe.call("tool",&json!({"toolName":"render-test","args":[format!("-{name}"),"-show-adapter-info","-only-startup"]}),o.timeout)?;
+                println!("{}", adapter["stdOut"].as_str().unwrap_or(""));
+                tx.send(json!({"event":"adapter","name":name,"result":adapter}))
+                    .unwrap()
+            }
         }
         tx.send(json!({"event":"api_probe","name":name,"result":r}))
             .unwrap()
     }
     drop(probe);
     let units = groups.split_off(file_count);
-    let gate = (Mutex::new(0usize), std::sync::Condvar::new());
-    for phase in [groups, units] {
-        let queue = Mutex::new(VecDeque::from(phase));
-        thread::scope(|scope| {
-            for _ in 0..o.workers {
-                let tx = tx.clone();
-                let queue = &queue;
-                let o = &o;
-                let gate = &gate;
-                let checker = &checker;
-                scope.spawn(move||{let mut worker=runner::Worker{options:o,checker,log:tx.clone(),server:None,mask,backends};let mut batch_count=0;
-            loop{let group=queue.lock().unwrap().pop_front();let Some(group)=group else{break};
-            for c in group{
-                let gpu=c.required & (1|2|4|8|32|64)!=0;
-                if gpu{let v=gate.0.lock().unwrap();let mut v=gate.1.wait_while(v,|v|*v>=o.gpu_limit).unwrap();*v+=1}
-                let mut status="failed";let mut reason=String::new();
-                for attempt in 1..=if o.retry{2}else{1}{
-                    let result=worker.run(&c);reason=result.as_ref().err().cloned().unwrap_or_default();
-                    status=match result{Ok("ignored") if attempt>1=>{reason="retry ignored a previous failure".into();"failed"},Ok(s)=>s,Err(_) if reason.starts_with("unimplemented")=>"gap",Err(_) if !reason.starts_with("transport")&&o.expected.contains(&c.id)=>"expected-failure",Err(_)=>"failed"};
-                    tx.send(json!({"event":"attempt","case":c.id,"attempt":attempt,"status":status,"reason":reason})).unwrap();
-                    if status!="failed"||reason.starts_with("transport"){break}
-                }
-                if gpu{*gate.0.lock().unwrap()-=1;gate.1.notify_one()}
-                tx.send(json!({"event":"final","case":c.id,"status":status,"reason":reason})).unwrap();batch_count+=1;
-            }if o.batch>0&&batch_count>=o.batch{worker.close("batch boundary");batch_count=0}
-            }worker.close("phase complete");});
-            }
-        });
-    }
+    scheduling::run(&o, &checker, &tx, mask, backends, groups, units);
     drop(tx);
     let (failed, total) = record.join().unwrap().map_err(|e| e.to_string())?;
     println!(

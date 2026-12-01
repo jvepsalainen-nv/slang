@@ -57,20 +57,30 @@ fn frame(r: &mut impl BufRead) -> Result<Value, String> {
 }
 pub struct Server {
     child: Child,
+    #[cfg(windows)]
+    job: Option<std::os::windows::io::OwnedHandle>,
     input: ChildStdin,
     replies: Receiver<Result<Value, String>>,
     pub ordinal: u64,
     pub previous: String,
 }
 impl Server {
-    pub fn start(dir: &Path) -> Result<Self, String> {
-        Self::spawn(dir, false)
+    pub fn start(dir: &Path, replacement: Option<&Path>) -> Result<Self, String> {
+        Self::launch(dir, false, replacement)
     }
     pub fn spawn(dir: &Path, probe: bool) -> Result<Self, String> {
-        let mut cmd =
-            Command::new(dir.join(format!("test-server{}", std::env::consts::EXE_SUFFIX)));
+        Self::launch(dir, probe, None)
+    }
+    fn launch(dir: &Path, probe: bool, replacement: Option<&Path>) -> Result<Self, String> {
+        let default_path = dir.join(format!("test-server{}", std::env::consts::EXE_SUFFIX));
+        let mut cmd = Command::new(replacement.unwrap_or(&default_path));
+        #[cfg(unix)]
+        {
+            use std::os::unix::process::CommandExt;
+            cmd.process_group(0);
+        }
         if probe {
-            for name in ["DIE", "GARBLE", "SIGNAL"] {
+            for name in ["DIE", "GARBLE", "KILL"] {
                 cmd.env_remove(format!("SLANG_TEST_SERVER_{name}_ON_REQUEST"));
             }
         }
@@ -81,6 +91,21 @@ impl Server {
             .stderr(Stdio::inherit())
             .spawn()
             .map_err(|e| format!("worker start: {e}"))?;
+        #[cfg(windows)]
+        let job = {
+            use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle, RawHandle};
+            extern "C" {
+                fn own_worker_tree(process: RawHandle) -> RawHandle;
+            }
+            let job = unsafe { own_worker_tree(child.as_raw_handle()) };
+            if job.is_null() {
+                let e = std::io::Error::last_os_error();
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err(format!("worker containment: {e}"));
+            }
+            Some(unsafe { OwnedHandle::from_raw_handle(job) })
+        };
         let input = child.stdin.take().unwrap();
         let mut reader = BufReader::new(child.stdout.take().unwrap());
         let (tx, replies) = mpsc::channel();
@@ -93,11 +118,20 @@ impl Server {
         });
         Ok(Self {
             child,
+            #[cfg(windows)]
+            job,
             input,
             replies,
             ordinal: 0,
             previous: String::new(),
         })
+    }
+    pub fn termination(&mut self) -> Option<String> {
+        self.child
+            .try_wait()
+            .ok()
+            .flatten()
+            .map(|status| status.to_string())
     }
     pub fn pid(&self) -> u32 {
         self.child.id()
@@ -145,6 +179,17 @@ impl Server {
 }
 impl Drop for Server {
     fn drop(&mut self) {
+        #[cfg(windows)]
+        drop(self.job.take());
+        #[cfg(unix)]
+        {
+            extern "C" {
+                fn kill(pid: i32, signal: i32) -> i32;
+            }
+            unsafe {
+                kill(-(self.child.id() as i32), 9);
+            }
+        }
         let _ = self.child.kill();
         let _ = self.child.wait();
     }

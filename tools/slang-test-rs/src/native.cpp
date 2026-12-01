@@ -1,5 +1,24 @@
 // The C++ side of the two test-plugin interfaces. The Rust host owns library lifetimes.
 #include "slang-test/filecheck.h"
+#if defined(_WIN32)
+#include <windows.h>
+extern "C" HANDLE own_worker_tree(HANDLE process)
+{
+    HANDLE job = CreateJobObjectW(nullptr, nullptr);
+    if (!job) return nullptr;
+    JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits = {};
+    limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+    if (!SetInformationJobObject(job, JobObjectExtendedLimitInformation, &limits, sizeof(limits)) ||
+        !AssignProcessToJobObject(job, process))
+    {
+        const auto error = GetLastError();
+        CloseHandle(job);
+        SetLastError(error);
+        return nullptr;
+    }
+    return job;
+}
+#endif
 using Factory = SlangResult (*)(const SlangUUID&, void**);
 using RegisterUnit = void (*)(void*, const char*, uint32_t);
 extern "C" uint32_t probe_backends(decltype(&slang_createGlobalSession) factory)

@@ -13,6 +13,10 @@ def compare(log, events, out):
     finals, first, manifests, attempts, native, native_first = (defaultdict(list) for _ in range(6))
     faults, parse_errors = [], []
     for line in log.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = re.sub(r"\x1b\[[0-9;]*m", "", line)
+        # Native workers share stdout and stderr. A diagnostic prefix may precede another worker's verdict.
+        line = re.sub(r"^(?:\[[^\]\r\n]+\] )+(?=(?:passed|FAILED|failed\(|ignored))", "", line)
+        line = re.sub(r"^\[[^\]]+\] expected exit code \d+, but the exit code is \d+(?=(?:passed|FAILED|failed\(|ignored))", "", line)
         p = PENDING.match(line)
         if p:
             native_first[p[1]].append("failed")
