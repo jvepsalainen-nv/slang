@@ -30,6 +30,14 @@ def package(root,require_complete=False):
         for suffix in suffixes:
             p = example/("update-failure-propagates.slang"+suffix)
             if p.is_file():files.append(p)
+    sample_root=root/"matched-full/fixtures-1-B16/tests"
+    for stem,suffixes in (("ir/string-literal-hash-reflection",("",".actual")),
+                          ("cross-compile/cpp-resource-reflection",("",".32.expected",".64.expected",".actual")),
+                          ("bugs/preproc-lex-failure-2",("",".expected",".actual")),
+                          ("diagnostics/char-literal-errors-utf8",("",".actual"))):
+        for suffix in suffixes:
+            p=sample_root/(stem+".slang"+suffix)
+            if p.is_file():files.append(p)
     for p in root.iterdir():
         if p.is_file() and p.name in {"decision.md","parallelism.md","scaling-costs.md","scaling-costs.json","runtime-activity.md","runtime-phases.md","runtime-live.md","runtime-activity.json","cpp-rust-runtime.png","ellie-comparison.md","matched-limits.md","host.json","local-protocol.txt","repeat-protocol.txt","matched-protocol.txt","protocol.txt","reliability.json","generated-repetitions.json","local-evidence-audit.json","paired-full-suites.md","paired-full-suites.json","full-repeat-protocol.json","docs-repeat-protocol.json","linux-repeat-protocol.json","linux-99cc0732a-build.json","linux-99cc0732a-build.log","native-limit-rebuild.log","adapters-windows.log","adapters-linux.log","native-limit-build.log"}:
             files.append(p)
