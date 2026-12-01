@@ -107,6 +107,16 @@ def audit(root):
              "schedule-order/results.json","ideal-runtime.md","runtime-phases.md"])
     for folder in ("abort-frozen","controls-frozen","transport-frozen","linux-controls-frozen","linux-transport-frozen","linux-oom-frozen"):
         evidence(folder,[folder+"/summary.json"])
+    def bounded_faults():
+        results=read("bounded-worker-faults/summary.json")
+        assert results["transient"]==results["same-order"]
+        assert results["transient"]["transport_replays"]!=results["different-order"]["transport_replays"]
+        assert len(results["repeated"]["transport_replays"])==6 and results["repeated"]["exit"]==1
+        bad=results["bad-result-on-replay"]
+        assert bad["exit"]==1 and bad["final"][bad["transport_replays"][0]]=="failed"
+        return {name:{"exit":r["exit"],"final_ids":len(r["final"]),"replayed":r["transport_replays"]} for name,r in results.items()}
+    evidence("Bounded-batch worker loss, replay identity and output checking",
+             ["bounded-worker-faults/protocol.json","bounded-worker-faults/summary.json"],bounded_faults)
     evidence("Local unfiltered Windows and Linux comparisons",
              [f"local-{platform}-default/{name}" for platform in ("windows","linux") for name in
               ("A.json","B.json","C.json","parity-B.json","parity-C.json")])

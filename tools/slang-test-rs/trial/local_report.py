@@ -116,6 +116,9 @@ def render(root):
     if p.exists():
         a=read(p)
         out.append(f"- Windows abort control: C++ charged {a['A']['charged']} deferred failures. Rust charged {a['B']['charged']} and explicitly marked {a['B']['explicitly_aborted']} unstarted cases. Both process exit codes were {a['A']['exit']} and {a['B']['exit']}.")
+    if (root/"bounded-worker-faults/summary.json").is_file():
+        faults=read(root/"bounded-worker-faults/summary.json")
+        out.append(f"- Six bounded-batch controls used a four-case batch and one worker. Loss on request three replayed {faults['transient']['transport_replays'][0]} on a fresh worker. The original order reproduced that identity, and changing the order moved the replay to {faults['different-order']['transport_replays'][0]}. After a successful transport replay, the deliberately incorrect output check still failed. [Per-case recovery results](bounded-worker-faults/summary.json)")
     out.append("- In the first Windows generated round, ValidateWithDownstreamCompiler.internal returned raw SPIR-V disassembly at the beginning of a JSON-RPC header. Bounded Rust saw it four times, including request one on two fresh workers.")
     clean=root/"worker-stdout/utf8Decode.wire.json"
     validation=root/"worker-stdout/ValidateWithDownstreamCompiler.wire.json"

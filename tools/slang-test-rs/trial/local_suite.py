@@ -8,6 +8,8 @@ import platform
 import subprocess
 import sys
 import tarfile
+import time
+from datetime import datetime, timezone
 from compare import compare
 from host_lock import local_experiment
 from stage import stage
@@ -23,11 +25,12 @@ def main():
     p.add_argument("--gpu-workers",type=int,help="GPU limit for C. Defaults to the total worker count for matched parallelism.")
     p.add_argument("--first-run",action="store_true",help="Give each runner empty private temp, CUDA, GL and XDG cache directories.")
     args=p.parse_args()
+    queued=time.monotonic()
     with local_experiment():
-        run(args)
+        run(args,time.monotonic()-queued if os.name=="nt" else None)
 
 
-def run(args):
+def run(args,queue_s):
     args.out=args.out.resolve();args.source=args.source.resolve();args.native=args.native.resolve();args.rust=args.rust.resolve()
     args.out.mkdir(parents=True,exist_ok=False)
     if args.user:
@@ -51,7 +54,9 @@ def run(args):
         meta["cache"]="first process launch on fresh fixtures; isolated empty temp and named shader cache directories; OS page cache and other driver caches uncontrolled"
     (args.out/"inputs.json").write_text(json.dumps(meta,indent=2))
     scratch=(args.scratch.resolve()/args.out.name) if args.scratch else args.out
+    timings=dict(windows_lock_wait_s=queue_s,arms={})
     for arm in args.order:
+        staging_start=time.monotonic()
         cwd=scratch/("fixtures-"+arm)
         if args.fixture_tar:
             cwd.mkdir(parents=True,exist_ok=False)
@@ -86,7 +91,12 @@ def run(args):
             config=dict(environment=private,initial_files=0)
             cache_record=args.out/(arm+"-first-run.json")
             cache_record.write_text(json.dumps(config,indent=2))
+        timing=dict(fixture_and_environment_s=time.monotonic()-staging_start,
+                    supervisor_start_utc=datetime.now(timezone.utc).isoformat())
         ret=subprocess.run([*supervisor,str(cwd),str(args.out/arm),str(exe),*cli],env=env).returncode
+        timing["supervisor_exit_utc"]=datetime.now(timezone.utc).isoformat()
+        timings["arms"][arm]=timing
+        (args.out/"staging-times.json").write_text(json.dumps(timings,indent=2))
         if not (args.out/(arm+".json")).is_file():raise RuntimeError(f"{arm} supervisor failed ({ret})")
         if args.first_run:
             config["retained_files"]={d.name:sum(f.is_file() for f in d.rglob("*")) for d in cache.iterdir()}
