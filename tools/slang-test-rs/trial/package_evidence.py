@@ -10,17 +10,21 @@ from pathlib import Path
 import zipfile
 from local_report import render
 
-def package(root):
+def package(root,require_complete=False):
     from runtime_phases import render as render_phases
     if (root/"ellie-full"/"B16.json").is_file():
         render_phases(root)
     render(root)
     from audit_local_trial import audit as inspect_evidence
-    (root/"local-evidence-audit.json").write_text(json.dumps(inspect_evidence(root),indent=2))
+    audit=inspect_evidence(root)
+    (root/"local-evidence-audit.json").write_text(json.dumps(audit,indent=2))
+    if require_complete and audit["outstanding"]:
+        raise RuntimeError("Measurements still outstanding: "+", ".join(audit["outstanding"]))
     files=[]
     evidence_meta = ("compatibility.md", "retained-outputs.md", "ideal-runtime.md", "ideal-runtime.json", "ci-matrix.json", "ci-matrix.jsonl", "pinned-jobs.tsv")
     files.extend(root/name for name in evidence_meta if (root/name).is_file())
-    files.extend(root/name for name in ("first-run.md","first-run-protocol.json","worker-memory.md","worker-memory.json") if (root/name).is_file())
+    files.extend(root/name for name in ("first-run.md","first-run-protocol.json","worker-memory.md","worker-memory.json",
+                                        "candidate-first-failures.md","candidate-first-failures.jsonl") if (root/name).is_file())
     for arm, suffixes in (("A", ("", ".expected.txt", ".vk.actual.txt")), ("B", (".vk.actual",))):
         example = root/"matched-full"/f"fixtures-1-{arm}16"/"tests/render"
         for suffix in suffixes:
@@ -31,7 +35,7 @@ def package(root):
             files.append(p)
         if p.name=="native-limit-build" and (p/"build-inputs.json").exists():
             files.extend(p/k for k in ("build-inputs.json","CMakeLists.txt","slang-test-main.cpp","native_gpu_limit.h","build.cmd"))
-        if p.is_dir() and (p.name.startswith(("local-windows-","local-linux-","repeat-windows-","repeat-linux-","first-run-","repaired-windows-","matched-")) or
+        if p.is_dir() and (p.name=="replay-directory-race" or p.name.startswith(("local-windows-","local-linux-","repeat-windows-","repeat-linux-","first-run-","repaired-windows-","matched-")) or
                              p.name in {"controls-corrected","controls-frozen","bounded-worker-faults","linux-controls-frozen","transport-v4","transport-frozen","linux-transport-frozen","linux-oom-frozen","abort-frozen","local-slice","selector-check","candidate-repairs","four-workers","local-mixed-batches","parallel-full","parallel-scale","ellie-full","worker-stdout","natural-worker-faults","schedule-order"}):
             for base,dirs,names in os.walk(p):
                 dirs[:]=[d for d in dirs if not d.startswith(("fixtures-","cache-"))]
@@ -64,9 +68,14 @@ def package(root):
             prefix="tools/slang-test-rs/"
             inputs=[prefix+path for path in ("src","Cargo.toml","Cargo.lock","build.rs")]
             revisions = {"frozen-99cc0732a": "99cc0732a"}
+            revisions["initial-survey-a35c4d844"]="a35c4d844"
             if (root/"schedule-order/binary-sha256.txt").is_file():
                 revisions["schedule-order-54dfe28da"] = "54dfe28da"
+            if (root/"candidate-repairs/verified.json").is_file():
+                revisions["checker-repairs-b1ff416ec"]="b1ff416ec"
+            source_commits={}
             for label,revision in revisions.items():
+                source_commits[label]=subprocess.check_output(["git","-C",str(crate.parent.parent),"rev-parse","--verify",revision+"^{commit}"],text=True).strip()
                 frozen=subprocess.check_output(["git","-C",str(crate.parent.parent),"archive","--format=zip",revision,"--",*inputs])
                 with zipfile.ZipFile(io.BytesIO(frozen)) as snapshot:
                     for file in snapshot.infolist():
@@ -75,6 +84,10 @@ def package(root):
                         content=snapshot.read(file)
                         z.writestr(name,content)
                         stamps[name]=hashlib.sha256(content).hexdigest()
+            name="candidate-source-revisions.json"
+            content=json.dumps(source_commits,indent=2).encode()
+            z.writestr(name,content)
+            stamps[name]=hashlib.sha256(content).hexdigest()
             z.writestr("sha256.json", json.dumps(stamps, indent=2))
         with zipfile.ZipFile(staging) as z:
             for name, expected in json.loads(z.read("sha256.json")).items():
@@ -87,5 +100,7 @@ def package(root):
         staging.unlink(missing_ok=True)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("root",type=Path)
+    p.add_argument("--require-complete",action="store_true",help="Require all local trial evidence before publishing this archive.")
+    args=p.parse_args()
     from host_lock import local_experiment
-    with local_experiment():package(p.parse_args().root)
+    with local_experiment():package(args.root,args.require_complete)

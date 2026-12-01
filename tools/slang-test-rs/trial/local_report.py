@@ -183,6 +183,9 @@ def render(root):
         out.extend(["","[First launches with isolated temporary and shader cache directories](first-run.md)"])
     if repeat_report(root):
         out.extend(["", "[Paired default and generated repetitions, failures and peak memory](paired-full-suites.md)"])
+    from first_failure_report import report as first_failure_report
+    if first_failure_report(root):
+        out+=["","[Candidate-only first failures and the outcomes of their retries](candidate-first-failures.md)"]
     from four_core_report import render as four_core_report
     four_core_report(root)
     from worker_memory import report as worker_memory_report

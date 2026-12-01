@@ -165,6 +165,30 @@ def report(root):
             try:bad.read_bytes().decode("utf-8")
             except UnicodeDecodeError:
                 lines+=["","The character-literal diagnostic fixture contains intentionally malformed UTF-8. Frozen Rust failed while decoding the test source to check its annotations. The separate malformed-input bug case failed in the JSON reply decoder."]
+        hash_case="tests/ir/string-literal-hash-reflection.slang"
+        transcript=suite/"fixtures-1-B16"/(hash_case+".actual")
+        if transcript.is_file() and any(r["case"]==hash_case and r["native"]==["passed"] for r in other_changed):
+            output=transcript.read_text(encoding="utf-8").partition("standard output = {\n")[2].removesuffix("}\n")
+            try:json.loads(output)
+            except json.JSONDecodeError as err:
+                token=r"\0x083"
+                if token in output[max(0,err.pos-1):err.pos+8] and token in (suite/"fixtures-1-A16"/hash_case).read_text():
+                    lines+=["",r"The reflection tool returned success and emitted the nonstandard escape `\0x083` inside a hashed string. The fixture explicitly checks for those bytes. Stock C++ accepted the transcript with Slang's JSON parser and FileCheck. Frozen Rust's strict JSON parser rejected it before FileCheck."]
+        skip_case="tests/language-feature/switch-fallthrough/fallthrough-target-legalization.slang.1"
+        if any(r["case"]==skip_case and r["rust"]==["ignored"] for r in other_changed):
+            manifest=None
+            dispatched=False
+            mask=None
+            with (suite/"1-B16-events.jsonl").open(encoding="utf-8") as stream:
+                for event in map(json.loads,stream):
+                    if event["event"]=="backend_probe":mask=event["mask"]
+                    if event.get("case")!=skip_case:continue
+                    if event["event"]=="manifest":manifest=event
+                    if event["event"]=="dispatch":dispatched=True
+            if manifest and not dispatched and mask is not None and mask&1==0:
+                args=manifest["args"]
+                if any(a=="-pass-through" and b=="none" for a,b in zip(args,args[1:])):
+                    lines+=["","The Rust manifest for the HLSL 5 switch-fallthrough case specifies `-pass-through none`. Its backend probe starts at index one, leaving the bit for `none` clear. The Rust requirement check interprets that clear bit as an unavailable tool and returns ignored before dispatch. The C++ case passed."]
     lines.extend(repair_replays(root))
     ci = json.loads((root / "ci-matrix.json").read_text())
     flags = Counter()

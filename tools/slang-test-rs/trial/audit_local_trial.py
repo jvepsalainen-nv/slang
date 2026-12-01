@@ -133,6 +133,21 @@ def audit(root):
         return {key:{"exit":r["exit_hex"],"reply_ids":r.get("reply_ids",[]),"unpaired_surrogate":r.get("contains_unpaired_surrogate")} for key,r in observed.items()}
     evidence("Natural compiler request replay against fresh native workers",
              ["natural-worker-faults/protocol.json","natural-worker-faults/results.json"],native_replays)
+    def replay_directories():
+        rows=read("replay-directory-race/observations.json")
+        summary=read("replay-directory-race/summary.json")
+        reps=summary["repetitions"]
+        assert reps==12 and len(rows)==3*reps
+        assert set(summary["failures"])=={"sequential-shared","parallel-shared","parallel-isolated"}
+        for mode,failures in summary["failures"].items():
+            group=[r for r in rows if r["mode"]==mode]
+            assert {r["repetition"] for r in group}==set(range(reps))
+            for case,n in failures.items():
+                assert n==sum(r["responses"][case]["reply"]["returnCode"]!=0 for r in group)
+        return summary
+    evidence("Shared replay-directory native unit controls",
+             ["replay-directory-race/summary.json","replay-directory-race/observations.json",
+              "replay-directory-race/protocol.json","replay-directory-race/supervisor.json"],replay_directories)
     def repairs():
         summary=read("candidate-repairs/verified.json")
         parity=read("candidate-repairs/repaired-parity.json")
