@@ -1,0 +1,469 @@
+{
+  "inputs": {
+    "tests/autodiff/was/warped-sampling-1d.slang": "41d103157372a7f2974473439d7c89d3bf20d6f2ad048593ed3f4411cb3562d2",
+    "tests/bugs/legalize-defuse-no-zero-init.slang": "2a51ce9d5176e43477e789c3267dc8fb4744f3ae1caba36987fad87b4f258e5d"
+  },
+  "checked_prefixes": {
+    "CHECK": [
+      "type: float",
+      "-0.{{9[4-9][0-9]}}000",
+      "0.{{9[4-9][0-9]}}000",
+      "0.000000",
+      "0.004000",
+      "0.000000",
+      "0.000000",
+      "0.000000",
+      "0.000000",
+      "0.000000",
+      "0.000000"
+    ],
+    "BUF": [
+      "0.0",
+      "1.0",
+      "2.0",
+      "3.0"
+    ]
+  },
+  "cases": [
+    {
+      "arm": "default-16-r1-prototype",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (cuda)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.cuda.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "3b203d65980a4763d6eba19057681a24d85931da7e15bf2199463d0c178ac2d2",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977876\n973867\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-16-r1-prototype",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (glsl)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.glsl.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "2afca6a91d74f5a068365fd4dc55ca4a224a732b567a8eb48f294f95a699a507",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977873\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-16-r1-prototype",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (vk)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.vk.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "2afca6a91d74f5a068365fd4dc55ca4a224a732b567a8eb48f294f95a699a507",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977873\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-16-r1-prototype",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (dx12)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.dx12.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "cf7456ef796e1c491285750058f8b41db26017e8cf95165ad1fe935ac5866394",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977874\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-16-r1-prototype",
+      "case": "tests/bugs/legalize-defuse-no-zero-init.slang.5 (cpu)",
+      "path": "tests/bugs/legalize-defuse-no-zero-init.slang.5.cpu.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "2073594ae1fdac54706b7616a9dc59673428f8599c24c792744c6294e12b13fe",
+      "output": "type: float\n0.000000\n1.000000\n2.000000\n3.000000\n0.000000\n0.000610\n0.000000\n272008302207532160516096.000000\n"
+    },
+    {
+      "arm": "default-16-r1-stock",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (cuda)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.cuda.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "3b203d65980a4763d6eba19057681a24d85931da7e15bf2199463d0c178ac2d2",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977876\n973867\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-16-r1-stock",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (glsl)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.glsl.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "19876529eac2c83b8e7ff4f454a1e86380a599a6c6d335ab44c62393d891f297",
+      "output": "type: float\n-0.975000\n0.972000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977873\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-16-r1-stock",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (vk)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.vk.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "4c97f2ebc5f057f0e99ba781d95da6656672b410c57ce5994c28c3ebd0a2aa9d",
+      "output": "type: float\n-0.972000\n0.961000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977873\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-16-r1-stock",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (dx12)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.dx12.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "cf7456ef796e1c491285750058f8b41db26017e8cf95165ad1fe935ac5866394",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977874\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-16-r1-stock",
+      "case": "tests/bugs/legalize-defuse-no-zero-init.slang.5 (cpu)",
+      "path": "tests/bugs/legalize-defuse-no-zero-init.slang.5.cpu.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "f3313cb7946d79bdb2285ee2b6804007b62a3dc49cf6c269fac5952269dc249c",
+      "output": "type: float\n0.000000\n1.000000\n2.000000\n3.000000\n0.000000\n-109673750355439158729344286720000.000000\n0.000000\n272008302207532160516096.000000\n"
+    },
+    {
+      "arm": "default-4-r1-prototype",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (cuda)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.cuda.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "3b203d65980a4763d6eba19057681a24d85931da7e15bf2199463d0c178ac2d2",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977876\n973867\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-4-r1-prototype",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (glsl)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.glsl.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "867c3431212ceb285f8f3710861dd0d74793966496f7c110fce1fe6a00190c6c",
+      "output": "type: float\n-0.977000\n0.975000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977873\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-4-r1-prototype",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (vk)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.vk.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "2afca6a91d74f5a068365fd4dc55ca4a224a732b567a8eb48f294f95a699a507",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977873\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-4-r1-prototype",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (dx12)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.dx12.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "cf7456ef796e1c491285750058f8b41db26017e8cf95165ad1fe935ac5866394",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977874\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-4-r1-prototype",
+      "case": "tests/bugs/legalize-defuse-no-zero-init.slang.5 (cpu)",
+      "path": "tests/bugs/legalize-defuse-no-zero-init.slang.5.cpu.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "ebe7ebe6a2381cd667544e95321e38e4a92f8e6418ea923baa74c6c32e9c3ddf",
+      "output": "type: float\n0.000000\n1.000000\n2.000000\n3.000000\n0.000000\n-0.000000\n0.000000\n272008302207532160516096.000000\n"
+    },
+    {
+      "arm": "default-4-r1-stock",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (cuda)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.cuda.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "7e7ed6a61511f30adf655a330fe61c16ec2b582e30579435ef02765eafdc9ae4",
+      "output": "type: float\n-0.966000\n0.994000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977876\n973867\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-4-r1-stock",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (glsl)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.glsl.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "2afca6a91d74f5a068365fd4dc55ca4a224a732b567a8eb48f294f95a699a507",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977873\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-4-r1-stock",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (vk)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.vk.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "881ef88d869802bcf944bf12ee14c8369cc94280a7945e6c3079ca6f0b842e04",
+      "output": "type: float\n-0.953000\n0.962000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977873\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-4-r1-stock",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (dx12)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.dx12.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "cf7456ef796e1c491285750058f8b41db26017e8cf95165ad1fe935ac5866394",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977874\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-4-r1-stock",
+      "case": "tests/bugs/legalize-defuse-no-zero-init.slang.5 (cpu)",
+      "path": "tests/bugs/legalize-defuse-no-zero-init.slang.5.cpu.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "82a8034bd252a4340444215a3a0b29b26bc8ea89f2d70ccd30526373779a62a2",
+      "output": "type: float\n0.000000\n1.000000\n2.000000\n3.000000\n0.000000\n-3199823582761160030703058944.000000\n0.000000\n272008302207532160516096.000000\n"
+    },
+    {
+      "arm": "default-8-r1-prototype",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (cuda)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.cuda.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "edd7079eeaa68f03c056446bd08ee58282b4b55d9da3305e5dba2d45e4b9ab1c",
+      "output": "type: float\n-0.980000\n0.968000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977876\n973867\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-8-r1-prototype",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (glsl)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.glsl.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "6a4da759107567da3b394b4765f87ae1982bf2512ed1c579009605f1dbb91701",
+      "output": "type: float\n-0.976000\n0.978000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977873\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-8-r1-prototype",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (vk)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.vk.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "34fe334a6b6f87b21cf3af7d36d822fed5dab1d9a5f3a5e7b4f20347b1b37dfc",
+      "output": "type: float\n-0.966000\n0.958000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977873\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-8-r1-prototype",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (dx12)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.dx12.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "cf7456ef796e1c491285750058f8b41db26017e8cf95165ad1fe935ac5866394",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977874\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-8-r1-prototype",
+      "case": "tests/bugs/legalize-defuse-no-zero-init.slang.5 (cpu)",
+      "path": "tests/bugs/legalize-defuse-no-zero-init.slang.5.cpu.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "5bdd70d498636d8b0d7fa23446c19312c89c21f7a472b682ab9c1e407aad6cb8",
+      "output": "type: float\n0.000000\n1.000000\n2.000000\n3.000000\n0.000000\n0.000000\n0.000000\n272008302207532160516096.000000\n"
+    },
+    {
+      "arm": "default-8-r1-stock",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (cuda)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.cuda.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "821bc487c0ce67fe44df331b2e7deee91ee4f1ba71f3a0b016bb4cf7b0834595",
+      "output": "type: float\n-0.974000\n0.982000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977876\n973867\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-8-r1-stock",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (glsl)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.glsl.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "2afca6a91d74f5a068365fd4dc55ca4a224a732b567a8eb48f294f95a699a507",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977873\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-8-r1-stock",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (vk)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.vk.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "2afca6a91d74f5a068365fd4dc55ca4a224a732b567a8eb48f294f95a699a507",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977873\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-8-r1-stock",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (dx12)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.dx12.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "cf7456ef796e1c491285750058f8b41db26017e8cf95165ad1fe935ac5866394",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977874\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-8-r1-stock",
+      "case": "tests/bugs/legalize-defuse-no-zero-init.slang.5 (cpu)",
+      "path": "tests/bugs/legalize-defuse-no-zero-init.slang.5.cpu.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "5365cdaf30f0a95e70b05436da0fdaab745de8994290e7663e74edca17ede00f",
+      "output": "type: float\n0.000000\n1.000000\n2.000000\n3.000000\n0.000000\n23097269135323382677504.000000\n0.000000\n272008302207532160516096.000000\n"
+    },
+    {
+      "arm": "default-8-r2-prototype",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (cuda)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.cuda.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "3b203d65980a4763d6eba19057681a24d85931da7e15bf2199463d0c178ac2d2",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977876\n973867\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-8-r2-prototype",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (glsl)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.glsl.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "2afca6a91d74f5a068365fd4dc55ca4a224a732b567a8eb48f294f95a699a507",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977873\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-8-r2-prototype",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (vk)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.vk.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "6e8cc1b3990d518bfe61d7937f8e37cd465ec6d2ac87825684f1c3d7af9331b0",
+      "output": "type: float\n-0.979000\n0.978000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977873\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-8-r2-prototype",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (dx12)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.dx12.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "cf7456ef796e1c491285750058f8b41db26017e8cf95165ad1fe935ac5866394",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977874\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-8-r2-prototype",
+      "case": "tests/bugs/legalize-defuse-no-zero-init.slang.5 (cpu)",
+      "path": "tests/bugs/legalize-defuse-no-zero-init.slang.5.cpu.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "04cbaeee3cfc9e8284015ffde2058400b06fa18982b8f74f72efbc6316573717",
+      "output": "type: float\n0.000000\n1.000000\n2.000000\n3.000000\n0.000000\n1809761874591847419198878290804736.000000\n0.000000\n272008302207532160516096.000000\n"
+    },
+    {
+      "arm": "default-8-r2-stock",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (cuda)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.cuda.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "d12e40315a9755cf9291734fae0eb2e50d7165d67e0b00cdd81907bcbdd28583",
+      "output": "type: float\n-0.975000\n0.974000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977876\n973867\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-8-r2-stock",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (glsl)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.glsl.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "f57cf87ea068a49bb1564161937f7171926ded21f1f009c2101f2e892d47a9fd",
+      "output": "type: float\n-0.973000\n0.967000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977873\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-8-r2-stock",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (vk)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.vk.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "2afca6a91d74f5a068365fd4dc55ca4a224a732b567a8eb48f294f95a699a507",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977873\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-8-r2-stock",
+      "case": "tests/autodiff/was/warped-sampling-1d.slang (dx12)",
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.dx12.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "cf7456ef796e1c491285750058f8b41db26017e8cf95165ad1fe935ac5866394",
+      "output": "type: float\n-0.977000\n0.973000\n0.000000\n0.004000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\n0.000000\ntype: int32_t\n-977874\n973869\n-625\n4615\n0\n0\n0\n0\n0\n0\n"
+    },
+    {
+      "arm": "default-8-r2-stock",
+      "case": "tests/bugs/legalize-defuse-no-zero-init.slang.5 (cpu)",
+      "path": "tests/bugs/legalize-defuse-no-zero-init.slang.5.cpu.actual.txt",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1,
+      "sha256": "ebe7ebe6a2381cd667544e95321e38e4a92f8e6418ea923baa74c6c32e9c3ddf",
+      "output": "type: float\n0.000000\n1.000000\n2.000000\n3.000000\n0.000000\n-0.000000\n0.000000\n272008302207532160516096.000000\n"
+    }
+  ]
+}
