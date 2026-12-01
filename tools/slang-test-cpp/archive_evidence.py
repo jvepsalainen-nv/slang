@@ -80,22 +80,16 @@ def arms(root, dest):
         directory = matrix / arm["key"]
         if not (directory / "run.json").exists():
             raise ValueError(f"Incomplete matrix arm {directory.name}")
-        representative = (arm["suite"] in ("default", "generated") and arm["rep"] == 1
-                          and "-r1-" in directory.name)
-        # All arms retain native logs, attempts, outcomes, protocols and CPU snapshots.
-        # Full event streams are large. Publish representative 8-slot streams and a digest
-        # of every other stream so that local raw evidence can be checked.
-        files = []
-        raw = {}
-        for path in directory.iterdir():
-            if not path.is_file():
-                continue
-            if path.name in ("events.jsonl", "rust-events.jsonl"):
-                raw[path.name] = digest(path)
-                if (representative and arm["slots"] == 8) or arm["name"] == "rust":
-                    files.append(path)
-            elif path.name not in ("history.json", "run.activity-live.jsonl"):
-                files.append(path)
+        files = [path for path in directory.iterdir() if path.is_file() and
+                 path.name not in ("history.json", "run.activity-live.jsonl")]
+        raw = {path.name: digest(path) for path in files if path.name in ("events.jsonl", "rust-events.jsonl")}
+        expected = set()
+        if arm["name"] == "rust":
+            expected.add("rust-events.jsonl")
+        elif arm["name"] == "prototype" and arm.get("events", True):
+            expected.add("events.jsonl")
+        if set(raw) != expected:
+            raise ValueError(f"{directory.name} has event streams {sorted(raw)}, expected {sorted(expected)}")
         entry = bundle(dest / (directory.name + ".zip"), files, directory)
         entry.update(arm=arm, event_sha256=raw)
         index.append(entry)
