@@ -1,0 +1,684 @@
+[
+  {
+    "suite": "generated",
+    "runs": {
+      "stock": {
+        "arm": "generated-16-r1-stock",
+        "command": [
+          "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+          "-use-test-server",
+          "-server-count",
+          "16",
+          "-test-dir",
+          "docs/generated/tests",
+          "-expected-failure-list",
+          "docs/generated/tests/_meta/expected-failures.txt"
+        ],
+        "runner_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+        "server_sha256": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25",
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "parent_s": 63.20746030000737,
+        "peak_commit_bytes": 26059628544,
+        "cores": 6.084873101600558,
+        "seconds_at_7_6_cores": 0,
+        "survivors_at_grace": {
+          "processes": 1,
+          "sampled": [
+            {
+              "pid": 17976,
+              "name": "mspdbsrv.exe",
+              "private_bytes": 16404480
+            }
+          ]
+        },
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "arm": "generated-16-r1-prototype",
+        "command": [
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate-v3\\Release\\bin\\slang-test-cpp.exe",
+          "-use-test-server",
+          "-server-count",
+          "16",
+          "-test-dir",
+          "docs/generated/tests",
+          "-expected-failure-list",
+          "docs/generated/tests/_meta/expected-failures.txt",
+          "--cpp-schedule",
+          "history",
+          "--cpp-history",
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\resources-generated-8\\history.json",
+          "--cpp-events",
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\paired\\generated-16-r1-prototype\\events.jsonl"
+        ],
+        "runner_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+        "server_sha256": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25",
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "parent_s": 69.87699160003103,
+        "peak_commit_bytes": 28359610368,
+        "cores": 5.138046755862921,
+        "seconds_at_7_6_cores": 10.0,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "remaining_after_cleanup": 0
+      }
+    },
+    "shutdown": [
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "fault": "unsolicited stdout during shutdown",
+        "generation": 10,
+        "last_acknowledged_case": "gfx-unit-test-tool/precompiledModuleVulkan.internal",
+        "ordinal": 432,
+        "pid": 17660,
+        "run": 1796156540328647600,
+        "shutdown_elapsed_us": 207902,
+        "shutdown_grace_ms": 30000,
+        "stderr": "skipped metal: the downstream tool is not available\r\nerror: line 36: Expected input to be int scalar or vector: ConvertSToF\r\n  %r = OpConvertSToF %float %float_1\r\n\r\n",
+        "stdout_bytes": 2571,
+        "stdout_excerpt": "; SPIR-V\r\n; Version: 1.5\r\n; Generator: Khronos Slang Compiler; 0\r\n; Bound: 24\r\n; Schema: 0\r\n               OpCapability Shader\r\n               OpExtension \"SPV_KHR_storage_buffer_storage_class\"\r\n               OpMemoryModel Logical GLSL450\r\n               ",
+        "us": 69743845
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "fault": "unsolicited stdout during shutdown",
+        "generation": 9,
+        "last_acknowledged_case": "gfx-unit-test-tool/pointerInBufferRoundtripVulkan.internal",
+        "ordinal": 456,
+        "pid": 43776,
+        "run": 1796156540328647600,
+        "shutdown_elapsed_us": 218246,
+        "shutdown_grace_ms": 30000,
+        "stderr": "",
+        "stdout_bytes": 138,
+        "stdout_excerpt": "  Stripped SPIR-V size: 3877 bytes\r\n  Debug SPIR-V size: 15471 bytes\r\n  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c\r\n",
+        "us": 69754339
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 2,
+        "last_acknowledged_case": "gfx-unit-test-tool/computeSmokeD3D11.internal",
+        "ordinal": 363,
+        "pid": 42280,
+        "run": 1796156540328647600,
+        "shutdown_elapsed_us": 222749,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 69758668
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 11,
+        "last_acknowledged_case": "slang-unit-test-tool/spirvValidationUnavailableDiagnosesMissingValidator.internal",
+        "ordinal": 466,
+        "pid": 2428,
+        "run": 1796156540328647600,
+        "shutdown_elapsed_us": 223004,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 69758723
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 14,
+        "last_acknowledged_case": "gfx-unit-test-tool/uint16BufferTestD3D12.internal",
+        "ordinal": 386,
+        "pid": 8120,
+        "run": 1796156540328647600,
+        "shutdown_elapsed_us": 237813,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 69773998
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 16,
+        "last_acknowledged_case": "gfx-unit-test-tool/samplerArrayVulkan.internal",
+        "ordinal": 464,
+        "pid": 19816,
+        "run": 1796156540328647600,
+        "shutdown_elapsed_us": 240742,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 69776869
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 12,
+        "last_acknowledged_case": "gfx-unit-test-tool/precompiledModuleCacheD3D12.internal",
+        "ordinal": 391,
+        "pid": 41204,
+        "run": 1796156540328647600,
+        "shutdown_elapsed_us": 240613,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 69776925
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 5,
+        "last_acknowledged_case": "gfx-unit-test-tool/linkTimeConstantArraySizeD3D12.internal",
+        "ordinal": 457,
+        "pid": 33920,
+        "run": 1796156540328647600,
+        "shutdown_elapsed_us": 241659,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 69777938
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 19,
+        "last_acknowledged_case": "gfx-unit-test-tool/getCmdQueueHandleD3D12.internal",
+        "ordinal": 383,
+        "pid": 26388,
+        "run": 1796156540328647600,
+        "shutdown_elapsed_us": 243178,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 69779397
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 8,
+        "last_acknowledged_case": "slang-unit-test-tool/separateDebugAtO0WithValidationDoesNotCallOptimizer.internal",
+        "ordinal": 510,
+        "pid": 23056,
+        "run": 1796156540328647600,
+        "shutdown_elapsed_us": 245302,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 69781101
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 6,
+        "last_acknowledged_case": "gfx-unit-test-tool/linkTimeLogicalOperatorsD3D12.internal",
+        "ordinal": 407,
+        "pid": 29800,
+        "run": 1796156540328647600,
+        "shutdown_elapsed_us": 249978,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 69785612
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 15,
+        "last_acknowledged_case": "gfx-unit-test-tool/mutableShaderObjectD3D12.internal",
+        "ordinal": 388,
+        "pid": 21044,
+        "run": 1796156540328647600,
+        "shutdown_elapsed_us": 252026,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 69787983
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 13,
+        "last_acknowledged_case": "slang-unit-test-tool/spirvValidationRejectionStillDiagnosesValidationFailure.internal",
+        "ordinal": 502,
+        "pid": 40392,
+        "run": 1796156540328647600,
+        "shutdown_elapsed_us": 259229,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 69795082
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 4,
+        "last_acknowledged_case": "slang-unit-test-tool/optixMultipleDefinition.internal",
+        "ordinal": 386,
+        "pid": 42384,
+        "run": 1796156540328647600,
+        "shutdown_elapsed_us": 262547,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 69798637
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 7,
+        "last_acknowledged_case": "gfx-unit-test-tool/pointerInParamBlockRoundtripVulkan.internal",
+        "ordinal": 490,
+        "pid": 42116,
+        "run": 1796156540328647600,
+        "shutdown_elapsed_us": 262897,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 69798915
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 20,
+        "last_acknowledged_case": "slang-unit-test-tool/spirvValidationAcceptingValidatorReportsNothing.internal",
+        "ordinal": 362,
+        "pid": 7612,
+        "run": 1796156540328647600,
+        "shutdown_elapsed_us": 268446,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 69804012
+      }
+    ],
+    "case_differences": [],
+    "schedule": {
+      "admitted_groups": 5070,
+      "max_queued": 128,
+      "max_active_groups": 16,
+      "max_device_groups": 16,
+      "distinct_reserved_paths": 13,
+      "paths_reserved_by_multiple_groups": 1,
+      "verified_module_inputs": 8,
+      "selected": 6880,
+      "final": 6880,
+      "errors": {},
+      "examples": []
+    }
+  },
+  {
+    "suite": "default",
+    "runs": {
+      "stock": {
+        "arm": "default-16-r1-stock",
+        "command": [
+          "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+          "-use-test-server",
+          "-server-count",
+          "16"
+        ],
+        "runner_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+        "server_sha256": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25",
+        "cases": {
+          "unique": 21892,
+          "final_counts": {
+            "pass": 20647,
+            "ignored": 1012,
+            "fail": 233
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "parent_s": 453.31396250001853,
+        "peak_commit_bytes": 70231384064,
+        "cores": 5.87296464533649,
+        "seconds_at_7_6_cores": 45.0,
+        "survivors_at_grace": {
+          "processes": 1,
+          "sampled": [
+            {
+              "pid": 26972,
+              "name": "mspdbsrv.exe",
+              "private_bytes": 28217344
+            }
+          ]
+        },
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "arm": "default-16-r1-prototype",
+        "command": [
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate-v3\\Release\\bin\\slang-test-cpp.exe",
+          "-use-test-server",
+          "-server-count",
+          "16",
+          "--cpp-schedule",
+          "history",
+          "--cpp-history",
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\resources-default-8\\history.json",
+          "--cpp-events",
+          "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\paired\\default-16-r1-prototype\\events.jsonl"
+        ],
+        "runner_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+        "server_sha256": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25",
+        "cases": {
+          "unique": 21892,
+          "final_counts": {
+            "pass": 20647,
+            "ignored": 1012,
+            "fail": 233
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "parent_s": 408.30958040000405,
+        "peak_commit_bytes": 59188584448,
+        "cores": 6.451446712123177,
+        "seconds_at_7_6_cores": 50.0,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "remaining_after_cleanup": 0
+      }
+    },
+    "shutdown": [
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 3,
+        "last_acknowledged_case": "gfx-unit-test-tool/linkTimeConstantNestedStructOffsetsD3D12.internal",
+        "ordinal": 1357,
+        "pid": 18876,
+        "run": 1796157526655078000,
+        "shutdown_elapsed_us": 2447985,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 406843463
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 12,
+        "last_acknowledged_case": "slang-unit-test-tool/optixMultipleDefinition.internal",
+        "ordinal": 1321,
+        "pid": 41220,
+        "run": 1796157526655078000,
+        "shutdown_elapsed_us": 2448650,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 406843672
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 2,
+        "last_acknowledged_case": "slang-unit-test-tool/spirvValidationUnavailableDiagnosesMissingValidator.internal",
+        "ordinal": 1305,
+        "pid": 30936,
+        "run": 1796157526655078000,
+        "shutdown_elapsed_us": 2481365,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 406876695
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 16,
+        "last_acknowledged_case": "gfx-unit-test-tool/precompiledModuleCacheD3D12.internal",
+        "ordinal": 1415,
+        "pid": 43264,
+        "run": 1796157526655078000,
+        "shutdown_elapsed_us": 2501074,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 406896518
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 10,
+        "last_acknowledged_case": "gfx-unit-test-tool/computeTrivialD3D11.internal",
+        "ordinal": 1450,
+        "pid": 28252,
+        "run": 1796157526655078000,
+        "shutdown_elapsed_us": 2505372,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 406900490
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "fault": "unsolicited stdout during shutdown",
+        "generation": 4,
+        "last_acknowledged_case": "gfx-unit-test-tool/getTextureResourceHandleD3D12.internal",
+        "ordinal": 1259,
+        "pid": 24300,
+        "run": 1796157526655078000,
+        "shutdown_elapsed_us": 2520719,
+        "shutdown_grace_ms": 30000,
+        "stderr": "error: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/fp8-cuda-e5m2.slang:39:6\r\n   |\r\n39 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'glsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nskipped metal: the downstream tool is not available\r\nerror: line 36: Expected input to be int scalar or vector: ConvertSToF\r\n  %r = OpConvertSToF %float %float_1\r\n\r\n",
+        "stdout_bytes": 2571,
+        "stdout_excerpt": "; SPIR-V\r\n; Version: 1.5\r\n; Generator: Khronos Slang Compiler; 0\r\n; Bound: 24\r\n; Schema: 0\r\n               OpCapability Shader\r\n               OpExtension \"SPV_KHR_storage_buffer_storage_class\"\r\n               OpMemoryModel Logical GLSL450\r\n               ",
+        "us": 406916182
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "fault": "unsolicited stdout during shutdown",
+        "generation": 15,
+        "last_acknowledged_case": "gfx-unit-test-tool/precompiledModuleD3D12.internal",
+        "ordinal": 1326,
+        "pid": 28736,
+        "run": 1796157526655078000,
+        "shutdown_elapsed_us": 2535395,
+        "shutdown_grace_ms": 30000,
+        "stderr": "[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=0000057D7AE20D40, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=0000057D7AE20D40, handle=0]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=0000057D9B4A0440, handle=0]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=0000057D9B893300, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=0000057D8E3DAE80, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=0000057D8E3DAE80, handle=256]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=0000057D8FFC83C0, handle=258]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=0000057D7D3D2300, handle=259]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::getDownstreamCompilerPath [this=0000057D72CBC0A0, handle=0]\r\n[REPLAY] GlobalSessionProxy::getDownstreamCompilerPath [this=0000057D72CBC0A0, handle=0]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::getSessionDescDigest [this=0000057D727F9F60, handle=0]\r\ngetEntryPointCode failed:\r\nnvrtc 13.0: : error : Failed to locate OptiX headers (optix.h) required for OptiX ray tracing support. Please install OptiX SDK.\r\n\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000001C7AD5CB2B0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000001C7AD5CB2B0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::enumeratePathContents [this=000001C7AD5CB2F0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::enumeratePathContents [this=000001C7AD5CB2F0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000001C7AD5CB730, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000001C7AD5CB730, handle=0]\r\n[REPLAY] MutableFileSystemProxy::clearCache [this=000001C7AD5CBB30, handle=0]\r\n[REPLAY] MutableFileSystemProxy::clearCache [this=000001C7AD5CBB30, handle=0]\r\n",
+        "stdout_bytes": 138,
+        "stdout_excerpt": "  Stripped SPIR-V size: 3877 bytes\r\n  Debug SPIR-V size: 15471 bytes\r\n  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c\r\n",
+        "us": 406930831
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 7,
+        "last_acknowledged_case": "slang-unit-test-tool/spirvValidationRejectionStillDiagnosesValidationFailure.internal",
+        "ordinal": 1370,
+        "pid": 43144,
+        "run": 1796157526655078000,
+        "shutdown_elapsed_us": 2538370,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 406933440
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 6,
+        "last_acknowledged_case": "gfx-unit-test-tool/createBufferFromHandleD3D12.internal",
+        "ordinal": 1437,
+        "pid": 34244,
+        "run": 1796157526655078000,
+        "shutdown_elapsed_us": 2575841,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 406971043
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 8,
+        "last_acknowledged_case": "gfx-unit-test-tool/linkTimeOptionD3D12.internal",
+        "ordinal": 1328,
+        "pid": 40108,
+        "run": 1796157526655078000,
+        "shutdown_elapsed_us": 2588785,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 406983716
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 5,
+        "last_acknowledged_case": "gfx-unit-test-tool/mutableShaderObjectD3D11.internal",
+        "ordinal": 1226,
+        "pid": 29800,
+        "run": 1796157526655078000,
+        "shutdown_elapsed_us": 2595936,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 406991235
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/spirvValidationAcceptingValidatorReportsNothing.internal",
+        "ordinal": 1169,
+        "pid": 32860,
+        "run": 1796157526655078000,
+        "shutdown_elapsed_us": 2608161,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 407003326
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 11,
+        "last_acknowledged_case": "gfx-unit-test-tool/uint16BufferTestD3D12.internal",
+        "ordinal": 1205,
+        "pid": 30168,
+        "run": 1796157526655078000,
+        "shutdown_elapsed_us": 2608486,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 407003370
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 9,
+        "last_acknowledged_case": "gfx-unit-test-tool/linkTimeLogicalOperatorsD3D12.internal",
+        "ordinal": 1353,
+        "pid": 22700,
+        "run": 1796157526655078000,
+        "shutdown_elapsed_us": 2624391,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 407019911
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 13,
+        "last_acknowledged_case": "slang-unit-test-tool/separateDebugAtO0WithValidationDoesNotCallOptimizer.internal",
+        "ordinal": 1401,
+        "pid": 33628,
+        "run": 1796157526655078000,
+        "shutdown_elapsed_us": 2730397,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 407125167
+      },
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 14,
+        "last_acknowledged_case": "gfx-unit-test-tool/rootShaderParameterD3D12.internal",
+        "ordinal": 1356,
+        "pid": 37208,
+        "run": 1796157526655078000,
+        "shutdown_elapsed_us": 2739523,
+        "shutdown_grace_ms": 30000,
+        "stdout_bytes": 0,
+        "us": 407134760
+      }
+    ],
+    "case_differences": [
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "stock": {
+          "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+          "first": "fail",
+          "final": "pass",
+          "reports": [
+            "pending-failure",
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        "prototype": {
+          "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        "reasons": [
+          "first"
+        ]
+      }
+    ],
+    "schedule": {
+      "admitted_groups": 6351,
+      "max_queued": 128,
+      "max_active_groups": 16,
+      "max_device_groups": 16,
+      "distinct_reserved_paths": 164,
+      "paths_reserved_by_multiple_groups": 6,
+      "verified_module_inputs": 103,
+      "selected": 21892,
+      "final": 21892,
+      "errors": {},
+      "examples": []
+    }
+  }
+]
