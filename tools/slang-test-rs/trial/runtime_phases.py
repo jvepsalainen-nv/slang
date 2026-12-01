@@ -1,6 +1,7 @@
 """Align full-suite CPU and GPU samples with time spent in native Rust-runner RPCs."""
 from bisect import bisect_left
 from collections import Counter
+from datetime import datetime
 import json
 from pathlib import Path
 from statistics import mean
@@ -98,6 +99,12 @@ def render(root):
               "", "| Run | Mean CPU cores, first 20 s | First native group sampled on CPU, s | First recorded test dispatch, s |",
               "|---|---:|---:|---:|", *startup_rows, "",
               "Four instrumented full runs break down this time by phase. Serial file reading, parsing and selection dominated. The low CPU time indicates waiting during startup. The timer combines these operations and cannot identify the specific filesystem or OS component. [Measured startup phase breakdown](ideal-runtime.md)"]
+    io_path=root/"four-workers/pinned/B4-startup-io-second.json"
+    if io_path.is_file():
+        io=read(io_path)
+        age=(datetime.fromisoformat(io["observed"])-datetime.fromisoformat(io["CreationDate"])).total_seconds()
+        cpu=(io["UserModeTime"]+io["KernelModeTime"])/1e7
+        lines+=["",f"At {age:.1f} s in the separate four-core Rust run, Windows reported {io['ReadOperationCount']:,} read operations, {io['ReadTransferCount']/2**20:.2f} MiB transferred and {cpu:.2f} s of coordinator CPU time. The adjacent 250 ms worker snapshots still showed zero native workers. These are process I/O counters across all handles. They do not measure physical disk reads or reveal which filesystem filter handled them. [Windows process counters](four-workers/pinned/B4-startup-io-second.json)"]
     (root/"runtime-phases.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
 
 
