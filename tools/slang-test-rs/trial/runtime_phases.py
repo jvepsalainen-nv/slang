@@ -70,6 +70,7 @@ def render(root):
         trial = root / "schedule-order"
         if (trial/(key+".json")).is_file():
             configs.append((trial, key, "Rust 16, "+key, [(50,150),(200,250)]))
+    startup_rows = []
     for directory, key, name, windows in configs:
         metric = read(directory/(key+".json"))
         wall = metric["parent_wall_s"]
@@ -80,6 +81,10 @@ def render(root):
         spans = requests(directory,key) if (directory/(key+"-events.jsonl")).is_file() else []
         if name == key:
             name = ("C++ " if key[0]=="A" else "Rust ")+key[1:]
+            early = window(0,20,samples,gpus,spans)
+            first_worker = next(r["t_s"] for r in samples if r["worker_running"])
+            first_request = f"{min(s for s,_,_ in spans):.1f}" if spans else "—"
+            startup_rows.append(f"| {name} | {early['cores']:.2f} | {first_worker:.1f} | {first_request} |")
             windows = [(0,wall/2),(wall/2,wall),*windows]
         for start,end in windows:
             row = window(start,end,samples,gpus,spans)
@@ -88,6 +93,11 @@ def render(root):
                          f"{row['on_cpu']:.2f} | {rpc} | {row['gpu']:.0f}% |")
     lines += ["", "A test can execute compilation, host-side driver code and GPU work within one render-test request. The traces measure those requests end to end. Per-function CPU stacks would be needed to assign the host cost between the compiler, the driver and other native code.",
               "", "The baseline chart uses disabled outer retries. The optional history-order experiment uses normal retries and its own Rust binary in both modes. Within each experiment, look at how the same worker ceiling behaves as the mix of tests changes. GPU busy samples cover the entire adapter. The CPU and worker snapshots are sampled roughly every 250 ms, the GPU every two seconds, and Rust request boundaries are estimated from event log sizes sampled every 100 ms. Native C++ has no equivalent per-request timing trace in this series."]
+    lines += ["", "## Why Rust dispatch starts later", "",
+              "C++ enumerates filenames and starts its worker pool. Each worker reads the directives and executes the file it claims. The Rust prototype walks and sorts paths, then one coordinator thread reads, parses and filters the whole tree before any tests dispatch. At eight and sixteen workers the first native server observed may be the capability probe. The separate first-dispatch column comes from the Rust request ledger.",
+              "", "| Run | Mean CPU cores, first 20 s | First native group sampled on CPU, s | First recorded test dispatch, s |",
+              "|---|---:|---:|---:|", *startup_rows, "",
+              "Four instrumented full runs break down this time by phase. Serial file reading, parsing and selection dominated. The low CPU time indicates waiting during startup. The timer combines these operations and cannot identify the specific filesystem or OS component. [Measured startup phase breakdown](ideal-runtime.md)"]
     (root/"runtime-phases.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
 
 
