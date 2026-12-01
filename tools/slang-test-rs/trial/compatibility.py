@@ -1,0 +1,66 @@
+"""Summarize command and caller coverage against the pinned source and executed ledgers."""
+from collections import Counter
+import json
+from pathlib import Path
+import re
+
+
+def report(root):
+    suite = root / "matched-full"
+    source = suite / "fixtures-1-A16/tools/slang-test/slang-test-main.cpp"
+    ledgers = [suite / "1-parity-16.jsonl", root / "matched-docs/1-parity-16.jsonl"]
+    if not source.exists() or not all(p.is_file() for p in ledgers):
+        return False
+    table = source.read_text(encoding="utf-8-sig").split("s_testCommandInfos[] = {", 1)[1].split("};", 1)[0]
+    handlers = dict(re.findall(r'\{"(\w+)",\s*&(\w+),', table))
+    if not handlers:
+        raise ValueError("pinned native command table not found")
+    counts = {name: Counter() for name in handlers}
+    for path in ledgers:
+        with path.open(encoding="utf-8") as file:
+            for line in file:
+                record = json.loads(line)
+                name = record["command"] or "(missing Rust manifest)"
+                c = counts.setdefault(name, Counter())
+                c["native"] += bool(record["native"])
+                c["rust"] += bool(record["rust"])
+                if record["rust"]:
+                    c[record["rust"][-1]] += 1
+                c.update(record["flags"])
+    lines = ["# Command and caller compatibility", "",
+             "The command list comes from the pinned C++ dispatch table. Counts cover one 16-worker Windows default run and one 16-worker generated run with Release retries. They count invocations, including both unit registries in each run. Each row uses the command in the Rust manifest and compares the two final verdicts for the same ID. A skip may prevent the handler from running. A passing count demonstrates only the cases exercised.", "",
+             "| Command | C++ callback | Native IDs | Rust IDs | Rust passes | Rust ignored | Explicit gaps | Changed shared verdicts |",
+             "|---|---|---:|---:|---:|---:|---:|---:|"]
+    for name in sorted(counts):
+        c = counts[name]
+        callback = handlers.get(name, "unit registry" if name == "UNIT" else "unattributed")
+        lines.append(f"| {name} | {callback} | {c['native']} | {c['rust']} | {c['passed']} | "
+                     f"{c['ignored']} | {c['gap']} | {c['final-verdict']} |")
+    ci = json.loads((root / "ci-matrix.json").read_text())
+    flags = Counter()
+    for lane in ci["lanes"].values():
+        for command in lane["commands"]:
+            args = command["argv"]
+            if args is None:
+                raise ValueError(f"unparsed CI command: {command['raw']}")
+            flags.update(set(a for a in args[1:] if a.startswith("-")))
+    lines.extend(["", "## Production callers", "",
+                  "These flags occur in the archived native CI invocations. The count is the number of invocations containing each spelling. Historical commands, adapter probes, job IDs and case membership are in [the pinned matrix](ci-matrix.json). Local Release measurements establish behavior only on the workstation.",
+                  "", "| Flag | Recorded invocations |", "|---|---:|"])
+    lines.extend(f"| {flag} | {n} |" for flag, n in sorted(flags.items()))
+    lines.extend(["", "## Replacement boundary", "",
+                  "| Behavior | Evidence and limits |", "|---|---|",
+                  "| Discovery, selection and target expansion | The implementation reads categories, include/exclude lists, prefixes, expected failures and synthesized targets. The full-suite ledger retains path, directive number and backend in each case ID. Missing and extra IDs remain visible in the matched comparison. |",
+                  "| Execution order | Each file is scheduled as an ordered group. The unit phase follows file completion. Stateful language-server directives return an explicit gap. Rust has no shared slangd session for them. |",
+                  "| Result checking | The checker resolves numbered references. Paired controls exercise expected exits, multi-directive sources, diagnostics and prefix-buffer behavior. The output audit compares retained files independently of final verdicts. |",
+                  "| Reporting and transport | The Rust runner emits console verdicts and JSONL manifest, RPC, attempt, final and lifecycle events. Tool failures, transport replays and outer retries remain distinguishable. Compatibility with every native reporting format remains unverified. |",
+                  "| Native adapters | Rust calls the compiler backend probe, unit registry and FileCheck through the native bridge. Native test-server workers invoke the compiler and test tools. Native units may themselves launch other processes. |",
+                  "| Local rollout | C++ stays authoritative. The M:N scheduler comparison uses identical native tools. Multi-revision production shadow rates and hardware-specific CI coverage are outside this local trial. |",
+                  "", "[Matched results and case differences](matched-limits.md) · [Trial decision and fault controls](decision.md)"])
+    (root / "compatibility.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return True
+
+
+if __name__ == "__main__":
+    import sys
+    report(Path(sys.argv[1]))

@@ -16,6 +16,7 @@ from compare import compare
 from host_lock import local_experiment
 from parallel_study import measure, read, trace
 from stage import stage
+from sti_watch import Watch
 
 REV="0308da67cd6a904a839c28cd661c1b8f2098c9d8"
 ASSET_SHA="91b8567fda73a4b36ed5d7fcd58bbd7a30de73093d0efb5e25c846b9018708ba"
@@ -153,7 +154,15 @@ def run(args):
                     if arm=="B":
                         rust_events=out/f"{key}-events.jsonl"
                         cmd+=["--bin-dir",str(args.bin),"--events",str(rust_events)]
-                metric,offsets=measure(cwd,stem,cmd,rust_events)
+                watcher=Watch(stem,out/f"{key}-events.csv") if arm=="S" else None
+                metric,offsets=measure(cwd,stem,cmd,rust_events,observe=watcher)
+                intervention=metric.get("supervisor_intervention") or {}
+                item=intervention.get("item")
+                known_warning="warning: Metal compiler not found; -validate-with-downstream-compiler is removed from SIMPLE tests with -target metal"
+                if key=="S16-cold" and item==known_warning:
+                    (out/"intervention.json").write_text(json.dumps(dict(run=key,warning=item,
+                        outcome="stopped after repeated assignment of a discovery diagnostic",
+                        reason=intervention["reason"]),indent=2))
                 row=dict(key=key,arm=arm,workers=w,metric=metric)
                 if arm=="B":row["trace"]=trace(rust_events,offsets)
                 if arm=="S":
@@ -167,8 +176,14 @@ def run(args):
                         # Keep independent reference measurements and avoid calling a cache-less rerun warm.
                         orders[:]=[k for k in orders if not k.endswith("-warm")]
                         if "S8-cold" not in orders:orders.append("S8-cold")
+                    if key=="S16-cold" and (out/"intervention.json").exists():
+                        orders[:]=[k for k in orders if k==key or not k.startswith("S")]
                 rows.append(row);reconcile(out,rows)
                 (out/"results.json").write_text(json.dumps(rows,indent=2))
+    (out/"reference-complete.json").write_text(json.dumps({"completed_reference_arms":True}))
+    if (out/"intervention.json").is_file():
+        from ellie_compat import run as recover
+        recover(args)
 
 
 if __name__=="__main__":

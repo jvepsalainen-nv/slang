@@ -12,6 +12,8 @@ def package(root):
     render(root)
     audit(root)
     files=[]
+    evidence_meta = ("compatibility.md", "retained-outputs.md", "ci-matrix.json", "ci-matrix.jsonl", "pinned-jobs.tsv")
+    files.extend(root/name for name in evidence_meta if (root/name).is_file())
     for p in root.iterdir():
         if p.is_file() and p.name in {"decision.md","parallelism.md","scaling-costs.md","scaling-costs.json","runtime-activity.md","runtime-live.md","runtime-activity.json","runtime-activity.png","runtime-activity-relative.png","ellie-comparison.md","matched-limits.md","host.json","local-protocol.txt","repeat-protocol.txt","matched-protocol.txt","protocol.txt","reliability.json","generated-repetitions.json","adapters-windows.log","adapters-linux.log","native-limit-build.log"}:
             files.append(p)
