@@ -23,7 +23,7 @@ def package(root):
             p = example/("update-failure-propagates.slang"+suffix)
             if p.is_file():files.append(p)
     for p in root.iterdir():
-        if p.is_file() and p.name in {"decision.md","parallelism.md","scaling-costs.md","scaling-costs.json","runtime-activity.md","runtime-live.md","runtime-activity.json","runtime-activity.png","runtime-activity-relative.png","ellie-comparison.md","matched-limits.md","host.json","local-protocol.txt","repeat-protocol.txt","matched-protocol.txt","protocol.txt","reliability.json","generated-repetitions.json","adapters-windows.log","adapters-linux.log","native-limit-build.log"}:
+        if p.is_file() and p.name in {"decision.md","parallelism.md","scaling-costs.md","scaling-costs.json","runtime-activity.md","runtime-live.md","runtime-activity.json","runtime-activity.png","ellie-comparison.md","matched-limits.md","host.json","local-protocol.txt","repeat-protocol.txt","matched-protocol.txt","protocol.txt","reliability.json","generated-repetitions.json","adapters-windows.log","adapters-linux.log","native-limit-build.log"}:
             files.append(p)
         if p.name=="native-limit-build" and (p/"build-inputs.json").exists():
             files.extend(p/k for k in ("build-inputs.json","CMakeLists.txt","slang-test-main.cpp","native_gpu_limit.h","build.cmd"))

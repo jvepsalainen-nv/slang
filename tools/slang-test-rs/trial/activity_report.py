@@ -87,7 +87,7 @@ def render(root):
         lines+=["","S16-cold includes an observed nonterminating requeue tail prior to supervisor intervention. Filtered STI runs use the published binary and exclude only the confirmed non-test diagnostic line. S8-cold was withdrawn and is omitted."]
     if (root/"runtime-activity.png").exists():
         lines+=["","![Process-tree CPU and concurrent workers over elapsed time](runtime-activity.png)"]
-        if (root/"runtime-activity-relative.png").exists():lines+=["","[The same observations aligned by percent of each run's elapsed time](runtime-activity-relative.png)."]
+
     (root/"runtime-activity.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     return True
 
