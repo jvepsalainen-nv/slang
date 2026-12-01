@@ -1,5 +1,7 @@
 # Rust slang-test trial runner
 
+[Runner design and test flow](review/design.md) · [Full-suite comparison and CPU utilization chart](review/comparison.md)
+
 Build this experimental runner in a checkout with the Slang submodules populated. The C++ test runner remains the production entry point.
 
 ```sh
