@@ -31,6 +31,18 @@ The retained outputs provide another check on the generated comparison. At sixte
 
 At 16 workers the default suite reported 21,892 native IDs and 21,844 Rust IDs. Rust omitted 73 native IDs, added 25 and changed 152 shared final verdicts. All 6,880 generated-suite final verdicts agreed at 16 workers, with one first-attempt difference. In a separate eight-worker default-suite round, stock C++, persistent Rust and Rust recycling after 128 cases took 420.10, 370.94 and 410.97 seconds. Their peak memory was 42.66, 41.02 and 33.43 GiB.
 
+## First launch with empty private caches
+
+Each runner received fresh fixtures and its own empty temporary, CUDA, GL and XDG directories. The OS page cache and other driver caches retained host state. The Windows default suite ran once per arm with eight worker slots in the order C++, bounded Rust, persistent Rust. These runs used the frozen candidate with serial discovery.
+
+| Runner | Coordinator elapsed (s) | Elapsed through verified child cleanup (s) | Peak job memory (GiB) | Final IDs | Shared final verdict differences vs. C++ |
+|---|---:|---:|---:|---:|---:|
+| Stock C++ | 446.86 | 461.88 | 42.39 | 21,892 | — |
+| Rust, persistent | 379.43 | 379.43 | 41.41 | 21,844 | 151 |
+| Rust, recycling after 128 cases at file boundaries | 432.79 | 432.79 | 34.98 | 21,844 | 152 |
+
+Persistent Rust returned 67.42 seconds sooner than C++ in this pair. Recycling used 6.43 GiB less peak memory than persistent Rust and added 53.36 seconds. Both Rust modes omitted 73 native IDs and added 25. All three invocations exited with status 1.
+
 ## CPU utilization over elapsed time
 
 ![CPU cores used and active native workers over elapsed seconds for stock C++ and Rust at four, eight and sixteen worker slots](core-utilization.png)
