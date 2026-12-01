@@ -161,6 +161,9 @@ def render(root):
         out.extend(["", "[Native command coverage and production caller flags](compatibility.md)"])
     if (root/"retained-outputs.md").is_file():
         out.extend(["", "[Full and generated suite output-file differences](retained-outputs.md)"])
+    if (root/"selector-check/verified.json").is_file():
+        switch = read(root/"selector-check/verified.json")
+        out+=["",f"The local selector ran the C++ default, switched to Rust, then returned to the original C++ binary in the same fixture directory. All three invocations passed the same {len(switch['case_ids'])} cases. [Commands and selected case IDs](selector-check/verified.json)"]
     from repeat_report import render as repeat_report
     if repeat_report(root):
         out.extend(["", "[Paired default and generated repetitions, failures and peak memory](paired-full-suites.md)"])
