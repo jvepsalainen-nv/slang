@@ -1,5 +1,6 @@
 """Render the follow-up comparison from four completed, equal-worker Windows experiment blocks."""
 import argparse
+from bisect import bisect_left
 import json
 import math
 from pathlib import Path
@@ -16,6 +17,28 @@ SUITES = {"docs":"Generated documentation tests and units", "default":"Default t
 def verdicts(folder, mode):
     with (folder/f"parity-{mode}.jsonl").open(encoding="utf-8") as events:
         return {r["case"]:(r["rust_attempts"][:1], r["rust"]) for r in map(json.loads,events)}
+
+
+def pre_neural_completions(folder, mode):
+    offsets=read(folder/(mode+".offsets.json"))
+    sizes=[size for size,_ in offsets]
+    position=0
+    done=[]
+    cases=set()
+    with (folder/(mode+"-events.jsonl")).open("rb") as stream:
+        for line in stream:
+            position+=len(line)
+            row=json.loads(line)
+            if row["event"]=="manifest":
+                path=row["file"]
+                if path.startswith("tests/") and path<"tests/neural/":
+                    cases.add(row["case"])
+            elif row["event"]=="attempt" and row["attempt"]==1 and row["case"] in cases:
+                cases.remove(row["case"])
+                done.append(offsets[bisect_left(sizes,position)][1])
+    if cases or not done:
+        raise ValueError(f"{folder}/{mode} is missing {len(cases)} pre-neural first attempts")
+    return len(done),done[math.ceil(0.9*len(done))-1],done[-1]
 
 
 def draw(root, target):
@@ -100,6 +123,13 @@ def report(root, dest):
         for mode in ("serial","readers","mixed"):
             r=rows_by_block["default",workers][mode]
             lines.append(f"| {workers} | {NAMES[mode]} | {r['startup']['seconds']['read_parse_and_select_files']:.2f} | {r['pre_neural_s']:.2f} | {r['pre_neural_mean_cores']:.2f} | {r['pre_neural_outstanding']:.2f} |")
+    lines+=["","A worker can still be processing an earlier file when another worker reaches the neural directory. The completion measurements below follow every selected pre-neural case until its first disposition, including ignored cases. Times start at first dispatch and include native execution and result checking.","",
+        "| Workers | Rust configuration | Pre-neural case IDs | 90% complete (s) | All complete (s) |","|---:|---|---:|---:|---:|"]
+    for workers in (8,16):
+        for mode in ("serial","readers","mixed"):
+            total,p90,last=pre_neural_completions(root/f"default-{workers}",mode)
+            start=rows_by_block["default",workers][mode]["dispatch_s"]
+            lines.append(f"| {workers} | {NAMES[mode]} | {total:,} | {p90-start:.2f} | {last-start:.2f} |")
     lines+=["","## Correctness","","The serial and parallel Rust arms emitted identical ordered manifests within each worker and suite combination. Each verdict column counts case IDs. The native reference and candidate may also differ in which IDs they emit.","",
         "| Suite | Workers | Runner | Native IDs | Rust IDs | First verdict differences vs. C++ | Final verdict differences vs. C++ | Any first or final difference vs. serial Rust | Final differences vs. serial Rust |","|---|---:|---|---:|---:|---:|---:|---:|---:|",*diffs,"",
         "[Initial measurements and trial decision](comparison.md) · [Runner design](design.md)"]

@@ -24,6 +24,8 @@ flowchart TD
 
 **Recovery.** A lost worker can replay its current request on a fresh process. Transport replay and an outer test retry have separate events. The ledger records case IDs, dispatches, worker lifecycle, attempts and final dispositions. The harness checks descendants using Windows Job Objects or Linux cgroups. A standalone Linux coordinator killed during a fault test left a synthetic worker and child alive.
 
+Three failures from the 16-worker Windows runs were replayed by sending the recorded compiler requests directly to fresh native workers. A version query succeeded as the control. The generated diagnostics case `52002-pass-through-compiler-not-found` and the Torch case `torch-ordinary-entry-with-param-has-nothing-to-bind` both terminated the worker with Windows access violation `0xc0000005` before it sent a reply. In the full generated run both coordinators marked the former failed and the latter expected-failure. The Torch ledger therefore records a real worker crash even though the expectation matched. In the default suite, `gh-11858-malformed-utf8` produced a framed reply containing an unpaired surrogate and exited normally in the direct replay. Stock C++ passed that test. The Rust coordinator rejected the reply and failed it. These cases distinguish native crashes from a runner decoding discrepancy.
+
 **Compatibility.** Established compute prefix comparisons remain in use. Unsupported handlers emit an explicit gap and fail the run. The local selector defaults to C++ and can switch back to that binary using the same fixture and native tool directories.
 
 [Implementation and reproduction commands](../README.md) · [Measured results and utilization](comparison.md)

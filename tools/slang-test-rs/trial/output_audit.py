@@ -61,7 +61,10 @@ def normalized(path, fixture):
         text = content.decode("utf-8")
     except UnicodeDecodeError:
         return None
-    return text.replace(str(fixture), "<FIXTURE>").replace(fixture.as_posix(), "<FIXTURE>").replace("\r\n", "\n")
+    # IR DebugSource strings escape path separators. Match only this exact fixture root.
+    for path in (json.dumps(str(fixture),ensure_ascii=False)[1:-1], str(fixture), fixture.as_posix()):
+        text = text.replace(path, "<FIXTURE>")
+    return text.replace("\r\n", "\n")
 
 
 def audit(root, repo):
@@ -102,7 +105,7 @@ def audit(root, repo):
         (directory / "retained-output-summary.json").write_text(json.dumps(
             dict(revision=revision, subtree=subtree, tracked=len(tracked), native=len(native), rust=len(rust),
                  counts=counts, example_by_status=examples), indent=2))
-    lines += ["", "Equivalent text allows CRLF/LF differences and substitutes each runner’s own absolute fixture path. Binary data and files larger than 16 MiB use raw comparison. Differences may be failure transcripts, debug aids, nondeterministic binary data or required test outputs. The ledger records observations without assigning a semantic cause.",
+    lines += ["", "Equivalent text allows CRLF/LF differences and substitutes each runner’s own absolute fixture path, including the escaped spelling in debug IR strings. Binary data and files larger than 16 MiB use raw comparison. Differences may be failure transcripts, debug aids, nondeterministic binary data or required test outputs. The ledger records observations without assigning a semantic cause.",
               "", "[Default-tree path ledger](matched-full/retained-outputs.jsonl) · [Generated-tree path ledger](matched-docs/retained-outputs.jsonl)"]
     (root / "retained-outputs.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

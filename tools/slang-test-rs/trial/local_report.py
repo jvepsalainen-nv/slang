@@ -177,7 +177,7 @@ def render(root):
         out.extend(["", "[Full and generated suite output-file differences](retained-outputs.md)"])
     if (root/"selector-check/verified.json").is_file():
         switch = read(root/"selector-check/verified.json")
-        out+=["",f"The local selector ran the C++ default, switched to Rust, then returned to the original C++ binary in the same fixture directory. All three invocations passed the same {len(switch['case_ids'])} cases. [Commands and selected case IDs](selector-check/verified.json)"]
+        out+=["",f"The local selector ran the C++ default, switched to Rust, then returned to the original C++ binary in the same fixture directory. All three invocations exited successfully and reported identical outcomes for {len(switch['case_ids'])} cases. [Commands and selected case IDs](selector-check/verified.json)"]
     from repeat_report import first_run_report, render as repeat_report
     if first_run_report(root):
         out.extend(["","[First launches with isolated temporary and shader cache directories](first-run.md)"])

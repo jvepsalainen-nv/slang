@@ -27,6 +27,8 @@ Rust recorded its first test dispatch at approximately 18.9 and 25.5 seconds res
 
 A separate four-worker repetition of the same generated workload with the same frozen executables finished in 141.15 seconds with C++ and 130.07 seconds with persistent Rust. All 6,880 first and final verdicts agreed. The shorter eight- and sixteen-worker runs leave less elapsed time to recover a startup delay.
 
+The retained outputs provide another check on the generated comparison. At sixteen workers the two debug IR transcripts for `debug-info-skipped-for-synthesized-member-init` matched across all 10,347 lines after accounting for line endings and the escaped absolute fixture paths. One shared binary output, `embed-downstream-ir-spirv.slang-module`, differed at three bytes. That same four-byte region also varied between independent stock C++ runs. Across seven retained module files from the 4-, 8- and 16-worker comparisons, every byte outside that region agreed. The field’s meaning is unverified. Each runner also left two output paths absent from the other fixture.
+
 At 16 workers the default suite reported 21,892 native IDs and 21,844 Rust IDs. Rust omitted 73 native IDs, added 25 and changed 152 shared final verdicts. All 6,880 generated-suite final verdicts agreed at 16 workers, with one first-attempt difference. In a separate eight-worker default-suite round, stock C++, persistent Rust and Rust recycling after 128 cases took 420.10, 370.94 and 410.97 seconds. Their peak memory was 42.66, 41.02 and 33.43 GiB.
 
 ## CPU utilization over elapsed time
@@ -36,6 +38,15 @@ At 16 workers the default suite reported 21,892 native IDs and 21,844 Rust IDs. 
 The profiles above disable outer retries. Each column gives both coordinators the same worker ceiling and access to all 24 logical CPUs. The top row measures CPU time across the process tree. The middle row samples workers on CPU. The bottom row counts worker groups that received CPU during each sampling interval.
 
 At 8 and 16 workers the first recorded Rust dispatch came 34.1 and 30.5 seconds after launch. C++ already had a worker on CPU at 1.8 seconds. Four instrumented Rust runs spent 27.6–33.5 seconds reading, parsing and selecting files before dispatch. Later in the suite, the neural tests sustained more CPU work per outstanding request.
+
+An earlier experiment scheduled long files from anywhere in the default suite first. At 16 workers this cut total runtime in two repetitions. It also delayed completion of the 17,857 cases in files sorted before the neural directory. The table measures when every case in that fixed set had a first disposition, including ignored cases. This distinction matters when interpreting an early rise in CPU use.
+
+| 16-worker Rust run | Original order, whole run (s) | History order, whole run (s) | Original order, all pre-neural first dispositions since first dispatch (s) | History order, same dispositions since first dispatch (s) |
+|---|---:|---:|---:|---:|
+| Repetition 1 | 339.75 | 316.32 | 158.69 | 246.35 |
+| Repetition 2 | 337.45 | 292.92 | 169.98 | 227.95 |
+
+The follow-up scheduling trial keeps files on their original side of the neural directory. It measures elapsed time to complete the same early cases alongside utilization and whole-suite time.
 
 ## Review scope
 
