@@ -74,8 +74,11 @@ def trace(events, offsets=None):
                 rpc_slot_seconds=durations if offsets else None)
 
 
-def measure(cwd, stem, cmd, events=None, env=None, observe=None):
-    supervisor = [sys.executable, str(HERE/"measure_windows.py"), str(cwd), str(stem), *cmd]
+def measure(cwd, stem, cmd, events=None, env=None, observe=None, affinity=None):
+    supervisor = [sys.executable, str(HERE/"measure_windows.py")]
+    if affinity is not None:
+        supervisor += ["--job-affinity", hex(affinity)]
+    supervisor += [str(cwd), str(stem), *cmd]
     offsets = []
     start = time.perf_counter()
     next_observation=start

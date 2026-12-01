@@ -11,7 +11,8 @@ import pypdfium2 as pdfium
 
 def plot(root):
     data=json.loads((root/"runtime-activity.json").read_text())
-    width,height=1010,735
+    limits=sorted({r["workers"] for r in data.values() if r["arm"] in ("A","B")})
+    width,height=10+500*len(limits),735
     drawing=Drawing(width,height)
     drawing.add(Rect(0,0,width,height,fillColor=HexColor("#ffffff"),strokeColor=None))
     def label(x,y,s,size=10,bold=False,color="#223247"):
@@ -26,7 +27,7 @@ def plot(root):
           ("worker_running","Native worker groups on CPU",None),
           ("worker_cpu_active_interval","Native worker groups receiving CPU in each interval",None)]
     panels=[(limit,sorted(key for key,r in data.items() if r["workers"]==limit and r["arm"] in colors))
-            for limit in (8,16)]
+            for limit in limits]
     longest=max(data[key]["elapsed_s"] for _,keys in panels for key in keys)
     xtick=max(10,math.ceil(longest/50)*10)
     xmax=xtick*math.ceil(longest/xtick)

@@ -45,7 +45,7 @@ def sample(k,job,include_all=False):
         finally:k.CloseHandle(handle)
     return dict(processes=ids.assigned,sampled=rows)
 
-def measure(cwd, path, command):
+def measure(cwd, path, command, affinity=None):
     import _winapi
     k = C.WinDLL("kernel32", use_last_error=True)
     k.CreateJobObjectW.restype = W.HANDLE
@@ -58,6 +58,9 @@ def measure(cwd, path, command):
             raise C.WinError(C.get_last_error())
     extended = Extended()
     extended.basic.flags = 0x2000  # JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+    if affinity is not None:
+        extended.basic.flags |= 0x10  # JOB_OBJECT_LIMIT_AFFINITY, including descendants
+        extended.basic.affinity = affinity
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     hp = ht = None
@@ -84,6 +87,11 @@ def measure(cwd, path, command):
                 None, str(cwd), si)
             try:
                 check(k.AssignProcessToJobObject(job, W.HANDLE(hp)))
+                if affinity is not None:
+                    actual, system = C.c_size_t(), C.c_size_t()
+                    check(k.GetProcessAffinityMask(W.HANDLE(hp), C.byref(actual), C.byref(system)))
+                    if actual.value != affinity:
+                        raise ValueError(f'coordinator affinity {actual.value:#x} differs from job mask {affinity:#x}')
             except BaseException:
                 _winapi.TerminateProcess(hp, 2)
                 raise
@@ -133,6 +141,11 @@ def measure(cwd, path, command):
             record = dict(command=command, pid=pid, exit_code=rc, wall_s=time.perf_counter()-start,
                           parent_wall_s=parent_wall,peak_job_commit_bytes=extended.peak_job, processes=accounting.total,
                           surviving_descendants=accounting.active)
+            if affinity is not None:
+                if not extended.basic.flags & 0x10 or extended.basic.affinity != affinity:
+                    raise RuntimeError("Affinity limit missing from job at exit")
+                record["job_affinity_mask"] = hex(extended.basic.affinity)
+                record["coordinator_affinity_mask"] = hex(actual.value)
             if interrupted is not None:record["supervisor_intervention"]=interrupted
             record["observer_cpu_s"]=time.process_time()-observer_start
             record["logical_cpus"]=os.cpu_count()
@@ -153,4 +166,9 @@ def measure(cwd, path, command):
         if hp: _winapi.CloseHandle(hp)
         k.CloseHandle(job)
 if __name__ == '__main__':
-    sys.exit(measure(sys.argv[1], sys.argv[2], sys.argv[3:]))
+    args = sys.argv[1:]
+    affinity = None
+    if args[:1] == ["--job-affinity"]:
+        affinity = int(args[1], 0)
+        args = args[2:]
+    sys.exit(measure(args[0], args[1], args[2:], affinity))

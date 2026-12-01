@@ -1,4 +1,4 @@
-"""Describe the sampled runtime profile of stock C++, independent Rust, and Ellie's STI."""
+"""Describe the sampled runtime profile of the stock C++ and independent Rust runners."""
 from collections import defaultdict
 import json
 from pathlib import Path
@@ -46,13 +46,19 @@ def render(root):
     d=root/"ellie-full"
     if not (d/"results.json").exists():return False
     data={}
-    for row in load(d/"results.json"):
-        key=row["key"];raw=d/(key+".activity.json")
+    profiles = [(d, row) for row in load(d/"results.json")]
+    four = root/"four-workers"/"unrestricted"
+    if (four/"parity.json").is_file():
+        for arm in "AB":
+            key = arm+"4"
+            profiles.append((four, dict(key=key, arm=arm, workers=4, metric=load(four/(key+".json")))))
+    for directory, row in profiles:
+        key=row["key"];raw=directory/(key+".activity.json")
         if row["arm"] not in ("A","B"):continue
         if not raw.exists():continue
         profile=summarize(load(raw),row["metric"])
         if profile:
-            samples=load(d/(key+".workers.json"))
+            samples=load(directory/(key+".workers.json"))
             gpu=[g for s in samples for g in s.get("nvidia",[]) if g.get("index")==0 and "gpu_busy_percent" in g]
             if gpu:
                 profile["gpu"]=dict(mean_busy=sum(x["gpu_busy_percent"] for x in gpu)/len(gpu),
@@ -61,6 +67,7 @@ def render(root):
                     minimum_host_free_gib=min(s["host_available_bytes"] for s in samples if "host_available_bytes" in s)/2**30)
             data[key]=dict(workers=row["workers"],arm=row["arm"],**profile)
     if not data:return False
+    data = dict(sorted(data.items(), key=lambda item: (item[1]["workers"], item[1]["arm"])))
     (root/"runtime-activity.json").write_text(json.dumps(data,indent=2))
     lines=["# How many CPU cores and workers were active during the full suite?", "",
            "The stock C++ and independent Rust coordinators use the same pinned compiler, test-server and default Windows suite. Outer retries are disabled. Windows Job Objects account for the entire tree, including transient compiler children. The host has 24 logical CPUs. Core-equivalents are accumulated CPU seconds divided by command elapsed seconds. Six core-equivalents means 25% of this host’s CPU capacity over that interval. The [matched-limit trials](matched-limits.md) report memory peaks and per-case parity with production retries.", "",
@@ -78,6 +85,8 @@ def render(root):
         for k,r in data.items():
             if "gpu" in r:
                 g=r["gpu"];lines.append(f"| {k} | {g['mean_busy']:.1f}% | {100*g['frac_at_least_90']:.1f}% | {g['sampled_peak_vram_gib']:.1f} | {g['minimum_host_free_gib']:.1f} |")
+    if (root/"four-workers"/"pinned"/"parity.json").is_file():
+        lines+=["","[Four-worker measurements with and without a four-core processor affinity limit](four-workers/comparison.md)"]
     if (root/"cpp-rust-runtime.png").exists():
         lines+=["","![Process-tree CPU and concurrent workers over elapsed time](cpp-rust-runtime.png)"]
 

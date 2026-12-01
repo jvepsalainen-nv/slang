@@ -161,6 +161,8 @@ def render(root):
         out.extend(["", "[Native command coverage and production caller flags](compatibility.md)"])
     if (root/"retained-outputs.md").is_file():
         out.extend(["", "[Full and generated suite output-file differences](retained-outputs.md)"])
+    from four_core_report import render as four_core_report
+    four_core_report(root)
     from activity_report import render as activity_report
     if activity_report(root):out.extend(["","[CPU occupancy and concurrently executing workers over time](runtime-activity.md)"])
     from ideal_runtime import render as ideal_report
