@@ -6,6 +6,8 @@
 
 The fixture revision was `783706505` and the measured Rust executable was `99cc0732a`. Both coordinators used the same Release native tools, warm OS caches, fresh fixtures and equal worker limits on a Core Ultra 9 285K with an RTX 4090. Elapsed time ends at coordinator exit. Memory is the peak committed memory of the entire Windows Job Object. Each row is one matched pair with normal retries.
 
+The timed Rust command also recorded a per-case event ledger so reviewers can reconcile dispatches, retries and final verdicts. In each generated run the ledger was 11.21 MiB, alongside a 0.72 MiB console log. The native console log was 0.95 MiB. Elapsed time includes that reporting work. Its separate cost was not measured. Rust opens the ledger after reading and selecting the source files.
+
 | Suite | Worker limit | C++ elapsed (s) | Rust elapsed (s) | Rust vs. C++ elapsed | C++ peak (GiB) | Rust peak (GiB) |
 |---|---:|---:|---:|---:|---:|---:|
 | Default and units | 4 | 705.56 | 596.46 | −15.5% | 24.93 | 22.23 |
