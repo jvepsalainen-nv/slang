@@ -50,6 +50,18 @@ def report(root):
             history="warm" if r.get("cache_before") else "empty"
             if r.get("batch_override"):history+=f", {r['batch_override']} selectors per batch"
             lines.append(f"| {w} | {history} | {a:.1f} | {b:.1f} | {t:.1f} | {t/a:.2f}× | {t/b:.2f}× | {p['sti_reported_occurrences']:,} | {r['reported_ids']:,} |")
+        warm={r["workers"]:r for r in comparable if r.get("cache_before") and r.get("batch_override")}
+        if 8 in warm and 16 in warm:
+            low,high=warm[8],warm[16]
+            if low["cache_before"]==high["cache_before"] and low["batch_override"]==high["batch_override"]:
+                slow,fast=low["metric"]["parent_wall_s"],high["metric"]["parent_wall_s"]
+                peak8=low["metric"]["peak_job_commit_bytes"]/2**30
+                peak16=high["metric"]["peak_job_commit_bytes"]/2**30
+                lines+=["",f"With identical timing history and {low['batch_override']} selectors per batch, "
+                        f"moving from 8 to 16 STI workers changed elapsed time by {(fast/slow-1)*100:+.1f}% "
+                        f"({slow/fast:.2f}× speedup) and peak job commit from {peak8:.2f} to {peak16:.2f} GiB. "
+                        f"The runs produced {low['parity']['sti_reported_occurrences']:,} and "
+                        f"{high['parity']['sti_reported_occurrences']:,} verdict events, respectively."]
         lines+=["","The process-tree memory peaks and verdict discrepancies appear above. [CPU cores and workers actually running](runtime-activity.md)"]
     lines+=["","The per-case STI reconciliation preserves each test event from the published binary, including duplicates. An unmatched native verdict does not automatically mean the test was skipped: a wrapper can filter it, fail to parse it, or lose it after a worker crash. The raw event CSV, process logs, per-ID differences, cache hashes and native/Rust attempt records are archived. Use the same-case ledger before interpreting elapsed differences. A missing terminal report is itself a rollout issue.",
             "","STI’s longest-first timing history and its GPU launch staggering can be evaluated independently in the replacement runner. Reusing the C++ interpreter has a different migration boundary from replacing it. The original C++ binary remains necessary for every STI batch. [Scheduler implementation](https://github.com/expipiplus1/slang-test-interceptor/blob/0308da67cd6a904a839c28cd661c1b8f2098c9d8/src/scheduler.rs)"]

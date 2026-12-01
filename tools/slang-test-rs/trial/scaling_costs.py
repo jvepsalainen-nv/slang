@@ -1,6 +1,7 @@
 """Attribute elapsed time using flushed worker RPC records and 100 ms file-offset samples."""
 from bisect import bisect_left
 from collections import Counter, defaultdict
+import heapq
 import json
 from pathlib import Path
 from statistics import median
@@ -10,18 +11,22 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def profile(directory,key):
+def profile(directory,key,workload=None):
     metric=read(directory/f"{key}.json")
     offsets=read(directory/f"{key}.offsets.json")
     limits=[n for n,_ in offsets]
     manifest={};active={};elapsed=Counter();calls=Counter();buckets=Counter()
     phase_bounds={};cost=0;last=0;first=None;final=0
     file_slot=Counter();tool_slot=Counter();service=Counter();starts=Counter()
+    completed_attempts=Counter()
+    phase_groups=defaultdict(Counter)
     with (directory/f"{key}-events.jsonl").open("rb") as stream:
         for raw in stream:
             cost+=len(raw);e=json.loads(raw);kind=e["event"]
             if kind=="manifest":
                 manifest[e["case"]]=e;continue
+            if kind=="attempt":
+                completed_attempts[e["case"]]=e["attempt"]
             if kind not in ("rpc","dispatch"):continue
             t=offsets[min(len(offsets)-1,bisect_left(limits,cost))][1]
             dt=t-last;last=t
@@ -37,12 +42,15 @@ def profile(directory,key):
                 label=tool+"/"+route
                 parts=e["case"].split("/")
                 family=parts[1] if phase=="files" else phase
-                active[mid]=(t,phase,label,family)
+                round_name=phase+(" retries" if completed_attempts[e["case"]] else " initial")
+                phase_groups[round_name].setdefault(c["file"],0.0)
+                active[mid]=(t,phase,label,family,round_name,c["file"])
                 phase_bounds.setdefault(phase,[t,t])
                 starts["first" if e["ordinal"]==1 else "warm"]+=1
                 if first is None:first=t
             else:
-                start,phase,label,family=active.pop(mid);span=t-start
+                start,phase,label,family,round_name,group=active.pop(mid);span=t-start
+                phase_groups[round_name][group]+=span
                 phase_bounds[phase][1]=t
                 elapsed[phase]+=span;calls[label]+=1;tool_slot[label]+=span;file_slot[family]+=span
                 service["first" if e["ordinal"]==1 else "warm"]+=span
@@ -65,6 +73,24 @@ def profile(directory,key):
                       gpu_busy_above_90=sum(x["gpu_busy_percent"]>=90 for x in g)/len(g),
                       sampled_peak_vram_gib=max(x.get("vram_used_bytes",0) for x in g)/2**30)
     if host:result["minimum_host_free_gib"]=min(host)/2**30
+    if workload is not None:
+        workload.update(phase_groups)
+    result["phase_work"]={}
+    for phase,groups in phase_groups.items():
+        name,longest=max(groups.items(),key=lambda entry:entry[1])
+        result["phase_work"][phase]=dict(worker_seconds=sum(groups.values()),groups=len(groups),
+            longest_group=name,longest_group_s=longest)
+    result["ideal_schedules"]={}
+    for slots in (4,8,16,24):
+        lower=packed=0
+        for groups in phase_groups.values():
+            costs=sorted(groups.values(),reverse=True)
+            lower+=max(sum(costs)/slots,costs[0])
+            finishes=[0.0]*slots
+            for duration in costs:
+                heapq.heapreplace(finishes,finishes[0]+duration)
+            packed+=max(finishes)
+        result["ideal_schedules"][slots]=dict(lower_rpc_s=lower,packed_rpc_s=packed)
     return result
 
 

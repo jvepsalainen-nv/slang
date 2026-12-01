@@ -13,12 +13,13 @@ use std::{
     path::PathBuf,
     sync::mpsc,
     thread,
-    time::Duration,
+    time::{Duration, Instant},
 };
 struct Options {
     bin: PathBuf,
     root: PathBuf,
     events: Option<PathBuf>,
+    schedule_order: Option<PathBuf>,
     workers: usize,
     batch: usize,
     gpu_limit: usize,
@@ -57,6 +58,7 @@ impl Options {
                 .unwrap_or_default(),
             root: "tests".into(),
             events: None,
+            schedule_order: None,
             workers: 1,
             batch: 0,
             gpu_limit: usize::MAX,
@@ -92,6 +94,7 @@ impl Options {
                 "--bin-dir" | "-bin-dir" => o.bin = val()?.into(),
                 "-test-dir" => o.root = val()?.into(),
                 "--events" => o.events = Some(val()?.into()),
+                "--schedule-order" => o.schedule_order = Some(val()?.into()),
                 "-server-count" => o.workers = number(val()?)?,
                 "--batch-size" => o.batch = number(val()?)?,
                 "--gpu-workers" => o.gpu_limit = number(val()?)?,
@@ -211,15 +214,18 @@ fn selected(c: &Case, o: &Options) -> bool {
         && !o.excluded_categories.iter().any(|p| cat(p))
 }
 fn execute() -> Result<i32, String> {
+    let started = Instant::now();
     let o = Options::parse()?;
     let mut paths = vec![o.bin.clone()];
     if let Some(v) = env::var_os("PATH") {
         paths.extend(env::split_paths(&v))
     }
     env::set_var("PATH", env::join_paths(paths).map_err(|e| e.to_string())?);
+    let traversal = Instant::now();
     let mut files = vec![];
     plan::files(&o.root, &mut files)?;
     files.sort();
+    let directive_parsing = Instant::now();
     let mut groups = Vec::new();
     let mut parse_errors = vec![];
     for file in files {
@@ -244,6 +250,7 @@ fn execute() -> Result<i32, String> {
             Err(e) => parse_errors.push((file, e)),
         }
     }
+    let unit_enumeration = Instant::now();
     let file_count = groups.len();
     for module in ["slang-unit-test-tool", "gfx-unit-test-tool"] {
         for (name, required) in native::units(&o.bin, module)? {
@@ -253,6 +260,7 @@ fn execute() -> Result<i32, String> {
             }
         }
     }
+    let manifest = Instant::now();
     let mut seen = HashSet::new();
     for c in groups.iter().flatten() {
         if !seen.insert(c.id.clone()) {
@@ -316,10 +324,12 @@ fn execute() -> Result<i32, String> {
         record.join().unwrap().map_err(|e| e.to_string())?;
         return Ok(i32::from(!parse_errors.is_empty()));
     }
+    let backend_detection = Instant::now();
     let checker = native::FileCheck::load(&o.bin)?;
     let backends = native::backends(&o.bin)?;
     tx.send(json!({"event":"backend_probe","mask":backends}))
         .unwrap();
+    let api_detection = Instant::now();
     let mut probe = rpc::Server::spawn(&o.bin, true)?;
     let mut mask = 0;
     for (name, bit) in ROUTES {
@@ -345,7 +355,36 @@ fn execute() -> Result<i32, String> {
             .unwrap()
     }
     drop(probe);
-    let units = groups.split_off(file_count);
+    let ordering = Instant::now();
+    let mut units = groups.split_off(file_count);
+    if let Some(path) = &o.schedule_order {
+        let bytes = fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let order: Vec<String> =
+            serde_json::from_slice(&bytes).map_err(|e| format!("{}: {e}", path.display()))?;
+        let mut ranks = std::collections::HashMap::with_capacity(order.len());
+        for (rank, key) in order.into_iter().enumerate() {
+            if ranks.insert(key, rank).is_some() {
+                return Err("duplicate entry in scheduling order".into());
+            }
+        }
+        // Preserve the phase barrier, directive order, and native order among unlisted files.
+        for phase in [&mut groups, &mut units] {
+            phase.sort_by_key(|group| ranks.get(&group[0].file).copied().unwrap_or(usize::MAX));
+        }
+    }
+    if o.events.is_some() {
+        tx.send(json!({"event": "startup", "seconds": {
+            "options": (traversal - started).as_secs_f64(),
+            "walk_and_sort_paths": (directive_parsing - traversal).as_secs_f64(),
+            "read_parse_and_select_files": (unit_enumeration - directive_parsing).as_secs_f64(),
+            "enumerate_unit_modules": (manifest - unit_enumeration).as_secs_f64(),
+            "validate_and_queue_manifest": (backend_detection - manifest).as_secs_f64(),
+            "load_checker_and_probe_backends": (api_detection - backend_detection).as_secs_f64(),
+            "probe_render_apis": (ordering - api_detection).as_secs_f64(),
+            "order_groups": ordering.elapsed().as_secs_f64()
+        }}))
+        .unwrap();
+    }
     scheduling::run(&o, &checker, &tx, mask, backends, groups, units);
     drop(tx);
     let (failed, total) = record.join().unwrap().map_err(|e| e.to_string())?;

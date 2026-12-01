@@ -163,6 +163,9 @@ def render(root):
         out.extend(["", "[Full and generated suite output-file differences](retained-outputs.md)"])
     from activity_report import render as activity_report
     if activity_report(root):out.extend(["","[CPU occupancy and concurrently executing workers over time](runtime-activity.md)"])
+    from ideal_runtime import render as ideal_report
+    ideal_report(root)
+    if (root/"ideal-runtime.md").is_file():out.extend(["","[Runtime bounds and scheduling experiment](ideal-runtime.md)"])
     from scaling_costs import render as scaling_report
     from ellie_report import report as interceptor_report
     scaling_report(root)

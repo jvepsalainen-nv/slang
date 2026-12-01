@@ -1,8 +1,10 @@
 """Package the frozen local trial measurements without fixture trees, toolchains or executables."""
 import argparse
 import hashlib
+import io
 import json
 import os
+import subprocess
 from tempfile import NamedTemporaryFile
 from pathlib import Path
 import zipfile
@@ -13,7 +15,7 @@ def package(root):
     render(root)
     audit(root)
     files=[]
-    evidence_meta = ("compatibility.md", "retained-outputs.md", "ci-matrix.json", "ci-matrix.jsonl", "pinned-jobs.tsv")
+    evidence_meta = ("compatibility.md", "retained-outputs.md", "ideal-runtime.md", "ideal-runtime.json", "ci-matrix.json", "ci-matrix.jsonl", "pinned-jobs.tsv")
     files.extend(root/name for name in evidence_meta if (root/name).is_file())
     for arm, suffixes in (("A", ("", ".expected.txt", ".vk.actual.txt")), ("B", (".vk.actual",))):
         example = root/"matched-full"/f"fixtures-1-{arm}16"/"tests/render"
@@ -26,7 +28,7 @@ def package(root):
         if p.name=="native-limit-build" and (p/"build-inputs.json").exists():
             files.extend(p/k for k in ("build-inputs.json","CMakeLists.txt","slang-test-main.cpp","native_gpu_limit.h","build.cmd"))
         if p.is_dir() and (p.name.startswith(("local-windows-","local-linux-","repeat-windows-docs-","matched-")) or
-                             p.name in {"controls-corrected","controls-frozen","linux-controls-frozen","transport-v4","transport-frozen","linux-transport-frozen","linux-oom-frozen","abort-frozen","local-slice","local-mixed-batches","parallel-full","parallel-scale","ellie-full","worker-stdout"}):
+                             p.name in {"controls-corrected","controls-frozen","linux-controls-frozen","transport-v4","transport-frozen","linux-transport-frozen","linux-oom-frozen","abort-frozen","local-slice","local-mixed-batches","parallel-full","parallel-scale","ellie-full","worker-stdout","schedule-order"}):
             for base,dirs,names in os.walk(p):
                 dirs[:]=[d for d in dirs if not d.startswith("fixtures-")]
                 for name in names:
@@ -55,6 +57,16 @@ def package(root):
                         digest.update(chunk)
                         target.write(chunk)
                 stamps[name] = digest.hexdigest()
+            prefix="tools/slang-test-rs/"
+            inputs=[prefix+path for path in ("src","Cargo.toml","Cargo.lock","build.rs")]
+            frozen=subprocess.check_output(["git","-C",str(crate.parent.parent),"archive","--format=zip","99cc0732a","--",*inputs])
+            with zipfile.ZipFile(io.BytesIO(frozen)) as snapshot:
+                for file in snapshot.infolist():
+                    if file.is_dir():continue
+                    name="frozen-99cc0732a/"+file.filename
+                    content=snapshot.read(file)
+                    z.writestr(name,content)
+                    stamps[name]=hashlib.sha256(content).hexdigest()
             z.writestr("sha256.json", json.dumps(stamps, indent=2))
         with zipfile.ZipFile(staging) as z:
             for name, expected in json.loads(z.read("sha256.json")).items():
