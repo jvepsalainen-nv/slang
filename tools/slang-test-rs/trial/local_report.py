@@ -167,10 +167,8 @@ def render(root):
     ideal_report(root)
     if (root/"ideal-runtime.md").is_file():out.extend(["","[Runtime bounds and scheduling experiment](ideal-runtime.md)"])
     from scaling_costs import render as scaling_report
-    from ellie_report import report as interceptor_report
     scaling_report(root)
     if (root/"scaling-costs.md").exists():out.extend(["","[Eight-to-sixteen worker scaling and backend request durations](scaling-costs.md)"])
-    if interceptor_report(root):out.extend(["","[Comparison with Ellie Hermaszewska’s Slang Test Interceptor](ellie-comparison.md)"])
     from matched_report import matched_report
     if matched_report(root):
         out[4:4]=["","[Head-to-head measurements at identical worker limits](matched-limits.md) include 16 workers, the full Windows suite and a compiler-only throughput test. Arm C in the survey had its own GPU cap and serves as a policy experiment."]

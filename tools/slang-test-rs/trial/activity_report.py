@@ -48,7 +48,7 @@ def render(root):
     data={}
     for row in load(d/"results.json"):
         key=row["key"];raw=d/(key+".activity.json")
-        if key=="S8-cold" and (d/"S8-cold.stop-request.json").exists():continue
+        if row["arm"] not in ("A","B"):continue
         if not raw.exists():continue
         profile=summarize(load(raw),row["metric"])
         if profile:
@@ -63,18 +63,13 @@ def render(root):
     if not data:return False
     (root/"runtime-activity.json").write_text(json.dumps(data,indent=2))
     lines=["# How many CPU cores and workers were active during the full suite?", "",
-           "The stock C++ coordinator, independent Rust coordinator and Slang Test Interceptor use the same pinned compiler, test-server and default Windows suite. Outer retries are disabled. Windows Job Objects account for the entire tree, including transient compiler children. The host has 24 logical CPUs. Core-equivalents are accumulated CPU seconds divided by command elapsed seconds. Six core-equivalents means 25% of this host’s CPU capacity over that interval. Peak commit and per-case parity are in [the three-way result comparison](ellie-comparison.md).", "",
+           "The stock C++ and independent Rust coordinators use the same pinned compiler, test-server and default Windows suite. Outer retries are disabled. Windows Job Objects account for the entire tree, including transient compiler children. The host has 24 logical CPUs. Core-equivalents are accumulated CPU seconds divided by command elapsed seconds. Six core-equivalents means 25% of this host’s CPU capacity over that interval. The [matched-limit trials](matched-limits.md) report memory peaks and per-case parity with production retries.", "",
            "| Run | Worker ceiling | Command s | Mean cores | Host CPU capacity | Native workers alive, mean | Native workers on CPU, mean / p95 / max | Native workers running or ready, mean | Native workers receiving CPU per 250 ms, mean | Observer CPU s |",
            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for key,r in data.items():
         dist=r["distribution"];running=dist["worker_running"]
         lines.append(f"| {key} | {r['workers']} | {r['elapsed_s']:.1f} | {r['mean_cores']:.2f} | {r['capacity_percent']:.1f}% | {dist['worker_live']['mean']:.2f} | {running['mean']:.2f} / {running['p95']} / {running['peak']} | {dist['worker_ready_or_running']['mean']:.2f} | {dist['worker_cpu_active_interval']['mean']:.2f} | {r['observer_cpu_s']:.1f} |")
-    lines+=["","A is stock C++, B is independent Rust, and S is STI. Cold and warm refer to STI’s timing history. All timed runs start new processes. One native worker group consists of its top-level test-server process and descendants. Nested test tools count once. The Windows scheduler snapshot distinguishes groups with at least one thread running, groups with runnable threads, and groups that accumulated at least 1 ms CPU during a roughly 250 ms interval. Groups waiting on a device can remain alive and hold an outstanding request while receiving zero CPU. Ready and running snapshots are estimates at sampling instants. Averages weight each observation by elapsed time.",
-           "","STI launches a C++ coordinator for each active batch. Its batch-level groups include those coordinators as well as native workers. The following table compares that logical group boundary and the common native-worker boundary. The primary table above uses the common boundary for all arms.","",
-           "| Run | Live job groups, mean | Job groups actually on CPU, mean | Groups runnable or on CPU, mean | Groups with CPU during interval, mean |",
-           "|---|---:|---:|---:|---:|"]
-    for key,r in data.items():
-        v=r["distribution"];lines.append(f"| {key} | {v['job_live']['mean']:.2f} | {v['job_running']['mean']:.2f} | {v['job_ready_or_running']['mean']:.2f} | {v['job_cpu_active_interval']['mean']:.2f} |")
+    lines+=["","A is stock C++ and B is the independent Rust runner. Each native worker group includes one test-server process and its descendants. On-CPU counts sample the groups with a running thread. Interval counts include groups that received at least 1 ms of CPU within roughly 250 ms. Waiting workers can hold an outstanding request. Means are weighted by elapsed time."]
     lines+=["","The raw .activity.json files contain every snapshot. The companion runtime-activity.json contains five-second time bins, sampled group counts and CPU summaries. The measurement process is outside each Job Object. Its own CPU is reported separately. [Request-level timing by backend](scaling-costs.md)"]
     if any("gpu" in r for r in data.values()):
         lines+=["","The NVIDIA samples measure the whole RTX 4090, including other host activity. GPU busy means the fraction of the interval when work ran on the GPU. It does not measure host-side driver waits or the occupancy of individual kernels.","",
@@ -83,10 +78,8 @@ def render(root):
         for k,r in data.items():
             if "gpu" in r:
                 g=r["gpu"];lines.append(f"| {k} | {g['mean_busy']:.1f}% | {100*g['frac_at_least_90']:.1f}% | {g['sampled_peak_vram_gib']:.1f} | {g['minimum_host_free_gib']:.1f} |")
-    if (d/"intervention.json").exists():
-        lines+=["","S16-cold includes an observed nonterminating requeue tail prior to supervisor intervention. Filtered STI runs use the published binary and exclude only the confirmed non-test diagnostic line. S8-cold was withdrawn and is omitted."]
-    if (root/"runtime-activity.png").exists():
-        lines+=["","![Process-tree CPU and concurrent workers over elapsed time](runtime-activity.png)"]
+    if (root/"cpp-rust-runtime.png").exists():
+        lines+=["","![Process-tree CPU and concurrent workers over elapsed time](cpp-rust-runtime.png)"]
 
     (root/"runtime-activity.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     return True
