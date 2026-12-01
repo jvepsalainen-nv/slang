@@ -150,6 +150,12 @@ def render(root):
         "\x60\x60\x60text","python tools/slang-test-rs/trial/local_suite.py SOURCE NATIVE_BIN RUST_EXE OUTPUT --suite default --order CAB","\x60\x60\x60","",
         "Use \x60--suite docs\x60 for the generated corpus. On Linux, run the cgroup supervisor with permission to create a fresh memory-accounted cgroup and pass \x60--user USER\x60 so the tested tools run unprivileged. Each output directory contains inputs.json, the native log, B/C JSONL events, measurement JSON for all arms, and per-case parity JSONL. The initial diagnostic iterations are preserved separately in the parent directory.",
         "","C++ remains authoritative. Local standalone selectors provide rollback by invoking the original slang-test binary with the same fixture and native tool directories. Promotion requires closing executable coverage gaps, resolving changed verdicts, and rerunning full equivalent workloads. The measured times include scheduling, worker lifetime, result handling and the work each runner actually performed. Both arms capture console output. Rust also writes a detailed JSONL event stream with dispatch and final-record flushes. Its I/O cost is included. These experiments cannot isolate the effect of the implementation language."]
+    ci_path=root/"ci-matrix.json"
+    if ci_path.is_file():
+        matrix=read(ci_path)
+        out.extend(["","## Scope of the rollout decision","",
+            f"Archived production logs cover {len(matrix['lanes'])} lanes, {matrix['union_reported_ids']:,} distinct IDs and {matrix['sum_reported_verdicts']:,} reported executions. They establish the baseline invocation history. [Pinned CI commands and adapter probes](ci-matrix.json)",
+            "", "The local trial covers Windows and WSL on one RTX 4090 workstation at one Slang revision. Native macOS Metal, dedicated T4 and SM80+ CI jobs, Debug and cross-architecture lanes, first-run disk/driver-cache controls, and a 20-pair multi-revision production shadow series remain unverified. Local runs used warm host caches with fresh worker processes. This trial supports the retain decision. Production-weighted speedup, CI critical-path savings and production flake rates remain unmeasured."])
     from compatibility import report as compatibility_report
     if compatibility_report(root):
         out.extend(["", "[Native command coverage and production caller flags](compatibility.md)"])
