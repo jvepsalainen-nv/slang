@@ -35,6 +35,18 @@ The retained outputs provide another check on the generated comparison. At sixte
 
 At 16 workers the default suite reported 21,892 native IDs and 21,844 Rust IDs. Rust omitted 73 native IDs, added 25 and changed 152 shared final verdicts. All 6,880 generated-suite final verdicts agreed at 16 workers, with one first-attempt difference. In a separate eight-worker default-suite round, stock C++, persistent Rust and Rust recycling after 128 cases took 420.10, 370.94 and 410.97 seconds. Their peak memory was 42.66, 41.02 and 33.43 GiB.
 
+## Workload and worker-lifetime controls
+
+The compiler-only control selected 6,133 case IDs across the default tree and disabled outer retries in both runners. All six Rust runs selected the same IDs as C++, dispatched only the native `slangc` tool, and differed on five first and final verdicts. The table shows median coordinator elapsed time over two paired repetitions. Between eight and sixteen slots, C++ saved 15.05 seconds and Rust saved 9.71 seconds.
+
+| Worker slots | C++ (s) | Rust with serial discovery (s) |
+|---|---:|---:|
+| 4 | 62.06 | 48.48 |
+| 8 | 34.26 | 32.65 |
+| 16 | 19.21 | 22.94 |
+
+A separate four-worker control ran 168 mixed-target autodiff cases. All 168 passed in every one of the 20 invocations. Across five repetitions, persistent C++ and Rust took median times of **9.41 and 7.88 seconds**. Recycling Rust workers in four-case batches raised this to **16.58 seconds** and reduced peak job memory from **10.05 to 7.22 GiB**. Launching independent C++ runners on file-preserving batches took **26.95 seconds** and peaked at **9.03 GiB**. Frequent recycling traded throughput for lower memory on this workload.
+
 ## First launch with empty private caches
 
 Each runner received fresh fixtures and its own empty temporary, CUDA, GL and XDG directories. The OS page cache and other driver caches retained host state. The Windows default suite ran once per arm with eight worker slots in the order C++, bounded Rust, persistent Rust. These runs used the frozen candidate with serial discovery.
