@@ -1,0 +1,11 @@
+{
+  "unique": 6880,
+  "final_counts": {
+    "pass": 6603,
+    "fail": 192,
+    "expected-fail": 67,
+    "ignored": 18
+  },
+  "missing_final": 0,
+  "repeated_final": 0
+}

@@ -1,0 +1,38 @@
+{
+  "command": [
+    "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+    "-use-test-server",
+    "-server-count",
+    "8",
+    "-test-dir",
+    "docs/generated/tests",
+    "-expected-failure-list",
+    "docs/generated/tests/_meta/expected-failures.txt"
+  ],
+  "pid": 29872,
+  "exit_code": 1,
+  "wall_s": 93.42164379998576,
+  "parent_wall_s": 78.39669389999472,
+  "peak_job_commit_bytes": 14788030464,
+  "processes": 1098,
+  "surviving_descendants": 1,
+  "job_affinity_mask": "0xc03c03",
+  "coordinator_affinity_mask": "0xc03c03",
+  "observer_cpu_s": 0.640625,
+  "logical_cpus": 24,
+  "tree_user_cpu_s": 239.390625,
+  "tree_kernel_cpu_s": 107.953125,
+  "parent_cpu_s": 15.8125,
+  "survivors": {
+    "processes": 1,
+    "sampled": [
+      {
+        "pid": 36968,
+        "name": "mspdbsrv.exe",
+        "private_bytes": 16211968
+      }
+    ]
+  },
+  "remaining_after_cleanup": 0,
+  "verified_tree_empty_s": 93.42291679995833
+}

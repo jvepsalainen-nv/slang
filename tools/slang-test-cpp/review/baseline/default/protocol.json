@@ -1,0 +1,249 @@
+{
+  "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+  "fixture": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\cpp-trial-fj6vsp1x\\suite",
+  "suite": "default",
+  "command": [
+    "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+    "-use-test-server",
+    "-server-count",
+    "8"
+  ],
+  "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+  "runtime_binaries": {
+    "autodiff-texture.exe": "38ecd5b54e25adfff2b9653f3f9800417ad223d67189530334eccb22ff42c20b",
+    "class-com.exe": "f9f5ac0fb990456817461255eae40f89dd7982200020d1488c3f0e69c5c85766",
+    "class-new-single-arg.exe": "1cceb1d6325c59a02e7c1c63c17963e7eeda8f5943b1c9102b79d22c961e2ab7",
+    "class.exe": "8e99b6057f3100667a20689ddf86d58a897f54500acc784e63da957fa63bcefc",
+    "cpu-com-example.exe": "fadbd7e8e9183323a1c3b24eec3bcaf2ea3876b3d0f1ad5e34850abf1e8557ab",
+    "cpu-hello-world-test.exe": "9cb79f0ea578dc011a16a6b82b2bba742cf405b1ac921ca1168aca36f1acbb0d",
+    "cpu-hello-world.exe": "e118460b1d49d44b32786cec6976414bf4b649784813cf57922ceae7d1a55151",
+    "cpu-shader-llvm-jit.exe": "92d90635fae9cfb43d6a93d15b1d345307e801a10dc0bcf3708297540ed438d4",
+    "cpu-shader-llvm-link.exe": "1ffd172a07a5822b0aefcc30e38bb4328e1f5f6ab819186f20f905408d844516",
+    "dawn.dll": "a993806c0c0124236a8c03bfd84143c663ce46747ef4fa69aeb6a4d2568831ef",
+    "dxcompiler.dll": "b86a738ece4c05dbe2d9bbb29668a2ccb28a0740773c9b027cdc61e8d07b4d75",
+    "dxil.dll": "058f2f52a680c38b223a5615b7df969def21f77e577562e5099d971dede992de",
+    "gfx-smoke.exe": "7f44304f051cc0695118b1935281bc7760bf847f58bfa56675bfdb0f1ed8a76c",
+    "gfx-unit-test-tool.dll": "d94d18e450e447e7eac23ae66e7cc2820c1f8afbb7ae073fc9fc2140a041ff79",
+    "gfx.dll": "ba084acde4c977fce6f6c0aec9364c0e31333279298f213c20df320085639ae6",
+    "gh-7499.exe": "006eabc72a5fdbefb5011fc7d2e8d40e8f4c2014bd8f0e73ad02b7ea8bad73d6",
+    "gpu-printing.exe": "381b0b20501a980ad83ac3c32ec7614ad6c9bb25b54bf4342b2c28de3067f33d",
+    "hello-world.exe": "788d649f89acc241cadac6c90bbacc8d0f4393aaf0fb7a1ed26247289f2027cc",
+    "interface-lvalue.exe": "ec8a5787806732291ae3626bca9e978b79c4a34d772c90b466e4eff22930b755",
+    "mlp-training-coopvec.exe": "09dbb191e617d0d1f50e199466281bc832bd0be031b885691a6b270ef61c6049",
+    "mlp-training.exe": "8ddb4bf3b6fb58618b453e8bdc080b6039857c397a75b7d4869ce321b51efd8c",
+    "model-viewer.exe": "832476cf3aba9bdf6c05b82df3d21f6adce547bdc05022721a19fea64219a9ff",
+    "platform-test.exe": "5467fab79834d9ec85110b925d1ca7a4635b2486a26944e57e254d9491beb36c",
+    "platform.dll": "4d6975d3b1af77d7a98add2eabef9d733e3c71f0d662d6199a97422ed802805e",
+    "pointer-basics.exe": "6678a3e69a467db54f68750c6331698fa98ac92c98d3405fbcf4cd6eb89fcfbb",
+    "pointer-deref.exe": "4a080edf0a763d259b9ce6d612d3c7faf3de7f581eb89bc3063a043ebc9dcc6e",
+    "ptr-extension.exe": "9e93704216e6571c0514b633823bf12a7db2fb7567a4b2b9bbd506a62d3df866",
+    "raw-string-literal.exe": "4d6accd4ecf0a38e72a1e61d3ee6be041fc2744f5a38aac95bade4f7d7e7be77",
+    "ray-tracing-pipeline.exe": "3a97c9e0b51ca03e160c09019b773fbeb0184690d002b7ab1d8933c03ef099b7",
+    "ray-tracing.exe": "8ad548c63316db0260824c1d73ed5135cb072b641a59484eafbb1950bd24f7e3",
+    "reflection-api.exe": "380e1878918688b3be6e4dc155bf1155cfb8adfdb502086d0dcd8ac49e47f7ae",
+    "reflection-parameter-blocks.exe": "1eb6fdfae6d851ce73f85571c250a6e7fe117732c027b29bf93513032a62d283",
+    "render-test-tool.dll": "fa7e73cfc9c26c26da8d6c566cfbbe22824fb6907d8c07b73639aa815a34b262",
+    "shader-coverage-bvh-traversal.exe": "a7e3781607ec4a075f6c4ac8fe4cb4800952d4a9c850390e21bac95be3eb9bf7",
+    "shader-coverage-image-pipeline.exe": "12f750a612e802ecd445332684abdd952b460a731c546fb9379e81f6a8227bbc",
+    "shader-object.exe": "c399d38bad7f2a9f1ee556e7ba9c529d0655ac16cacf87d39a13d503ce55bb30",
+    "shader-toy.exe": "e704d893802e28ac3693eafc235748e0a61ce77ed3b2075b7fb18ba0a559e2e1",
+    "slang-compiler.dll": "ce2454299b4e8c34fb13d4764c000035217e05b8de5ccd8e4d6ad825366b9f57",
+    "slang-glsl-module.dll": "93dab88e583e81a507d3cede78e44cef97bbd4a619a758e69ded5c2cd862aa17",
+    "slang-glslang.dll": "45e3c71f74455af51101222add0b28767a556c81fcd07ececced1b99e61fac88",
+    "slang-llvm.dll": "1644362e2823d9b7ea7821378b2ca791c8ab08a8f788d400f986962487b6d42b",
+    "slang-reflection-test-tool.dll": "573ec01ed2d472059e9824f959e7b2726d1b59f123a12907ad747d4743d55f67",
+    "slang-replay.exe": "27d3e13ea91dcde16a7fbb7ca45174f9f495bc40b45c078cffc92ce37deac417",
+    "slang-rhi-tests.exe": "834e19987f7364a825fab753fd86ee3585c33ac14c499e7bcba875aa75a52d48",
+    "slang-rt.dll": "8f4372fda25a62d19880e4c8fd0c7705e686d5540ba3d1fe455bfef1f476b855",
+    "slang-test.exe": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+    "slang-tint.dll": "910c4a8e6051eb1b88dc6c17f732f25653925b7fa1c70904c48b402d838746a1",
+    "slang-unit-test-tool.dll": "bec6fdd80f948a700505a747cc356c73bde7f0a00cda8886ab874eda34ae10af",
+    "slang.dll": "b188a8a6477b340fe1733f04dc2b7e89db6aa254cf9c64893fe7ebb14ba609ea",
+    "slang.exe": "8132ea4fad719440372fa5cf9cfc67a3a753c1efbb2cf5e8e05e23746d1ecc2d",
+    "slangc.exe": "2648e9045c6f0ac430db80504366cb90291d29b20b40bf542809af26545b9530",
+    "slangd.exe": "46703c77a09f7e348381e09e0eba33acd43e43ee6d3d6087972ca29d3dc86278",
+    "slangi.exe": "6606796c89ed21ce847ae00a376f5a1e88c5fc9ac4166d1c10b40ab3b2164afb",
+    "string-passing.exe": "4354d82c78563b0c1939b2d5b84cd835fc6b1c5bbbaecb0f1ff7052d92b3254e",
+    "test-process.exe": "119baaa5cf44317a3388428d3be3ff1647adcb9dd1de10208155d7e365522f4f",
+    "test-server.exe": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25",
+    "triangle.exe": "11d0ae151461e8c560ea0cefa89023889fba053def3392263ff3082b15fc9e17",
+    "type-prelude.exe": "cd4a7ecb3fb90e45c4d7acad4da4234f67f3857b44f4db9026bc25240211362a",
+    "webgpu_dawn.dll": "2830955cc4c146ccfe839ce2c4b7ab13d7b39d3a7a98cc14f0e2b6e864ba1989",
+    "WinPixEventRuntime.dll": "81adcfd8253c3489be720da7e30f16004dc9a1f02a8b418c6c3aef4993032e6d"
+  },
+  "harness_sha256": {
+    "host_lock": "b78e6e1039a010acf8550beb5134662c831b7e3e8d82e8ab21df3becdcd36dac",
+    "stage": "66630805f255fc7e7ecfc57c9c53f55855b8c25bcc1e6fef7ac641bcaa7a95c5",
+    "four_core_trial": "e1688e44210988c3ced2e7cc81d72588cb7e7cb21b381ceea0801799486b0561",
+    "measure_windows": "d3f6093d46b18572157cf46546a615ecf535bbc9d303886351e0f0c2dd4279d3",
+    "windows_activity": "4876550647a008af8ae74c307f07754297849579c536ea2eb27a64ad1e6e64c8",
+    "windows_telemetry": "84ff27a91fb826deb4ebf72a5fbd7b4f4c36b7a768bee2be71906002b0d038a7"
+  },
+  "host": "JVEPSALAINENDT3",
+  "topology": [
+    {
+      "group": 0,
+      "logical": 0,
+      "core": 0,
+      "efficiency": 1
+    },
+    {
+      "group": 0,
+      "logical": 1,
+      "core": 1,
+      "efficiency": 1
+    },
+    {
+      "group": 0,
+      "logical": 2,
+      "core": 2,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 3,
+      "core": 3,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 4,
+      "core": 4,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 5,
+      "core": 5,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 6,
+      "core": 6,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 7,
+      "core": 7,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 8,
+      "core": 8,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 9,
+      "core": 9,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 10,
+      "core": 10,
+      "efficiency": 1
+    },
+    {
+      "group": 0,
+      "logical": 11,
+      "core": 11,
+      "efficiency": 1
+    },
+    {
+      "group": 0,
+      "logical": 12,
+      "core": 12,
+      "efficiency": 1
+    },
+    {
+      "group": 0,
+      "logical": 13,
+      "core": 13,
+      "efficiency": 1
+    },
+    {
+      "group": 0,
+      "logical": 14,
+      "core": 14,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 15,
+      "core": 15,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 16,
+      "core": 16,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 17,
+      "core": 17,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 18,
+      "core": 18,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 19,
+      "core": 19,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 20,
+      "core": 20,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 21,
+      "core": 21,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 22,
+      "core": 22,
+      "efficiency": 1
+    },
+    {
+      "group": 0,
+      "logical": 23,
+      "core": 23,
+      "efficiency": 1
+    }
+  ],
+  "selected_logical": [
+    0,
+    1,
+    10,
+    11,
+    12,
+    13,
+    22,
+    23
+  ],
+  "mask": "0xc03c03",
+  "worker_ceiling": 8,
+  "gpu_ceiling": 8,
+  "retries": "native Release defaults",
+  "cache": "fresh fixture and processes, shared warm OS and driver caches",
+  "rpc_timeout_ms": 120000,
+  "default_median_target": 0.9,
+  "generated_median_ceiling": 1.05,
+  "peak_tree_ceiling": 1.1,
+  "supervisor_start_utc": "2026-12-01T17:30:33.805757+00:00"
+}
