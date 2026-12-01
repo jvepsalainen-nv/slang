@@ -182,6 +182,9 @@ def render(root):
         out.extend(["", "[Paired default and generated repetitions, failures and peak memory](paired-full-suites.md)"])
     from four_core_report import render as four_core_report
     four_core_report(root)
+    from worker_memory import report as worker_memory_report
+    if worker_memory_report(root):
+        out+=["","[Native worker memory growth during full-suite runs](worker-memory.md)"]
     if (root/"candidate-repairs/verified.json").is_file():
         fixed=read(root/"candidate-repairs/verified.json")
         out+=["", "## Subsequent candidate repairs", "",

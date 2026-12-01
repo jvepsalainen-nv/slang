@@ -20,7 +20,7 @@ def package(root):
     files=[]
     evidence_meta = ("compatibility.md", "retained-outputs.md", "ideal-runtime.md", "ideal-runtime.json", "ci-matrix.json", "ci-matrix.jsonl", "pinned-jobs.tsv")
     files.extend(root/name for name in evidence_meta if (root/name).is_file())
-    files.extend(root/name for name in ("first-run.md","first-run-protocol.json") if (root/name).is_file())
+    files.extend(root/name for name in ("first-run.md","first-run-protocol.json","worker-memory.md","worker-memory.json") if (root/name).is_file())
     for arm, suffixes in (("A", ("", ".expected.txt", ".vk.actual.txt")), ("B", (".vk.actual",))):
         example = root/"matched-full"/f"fixtures-1-{arm}16"/"tests/render"
         for suffix in suffixes:
