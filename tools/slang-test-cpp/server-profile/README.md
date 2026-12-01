@@ -6,6 +6,8 @@ The diagnostic overlay starts from the source at `783706505`. Its per-process TS
 
 The timed stages cover incoming JSON parsing, protocol setup, DLL and unit lookup, global session acquisition, native tool execution, Slang command-line argument processing and compilation, native unit execution, native-to-JSON conversion, JSON text serialization and pipe writes. The `render-test` entry includes shader compilation and GPU operations inside the existing tool DLL. Driver utilization is device-wide. The evidence supports a device-wait attribution only where the wait itself was observed.
 
+Native meta-tests also launch servers. Windows reused six PIDs in the full default prototype run with polling. Each server log includes the kernel process creation timestamp in its filename. The analyzer joins each coordinator dispatch to the worker lifetime active at that time and checks the request ID before attributing a completion. Stock has no coordinator dispatch ledger, so its native stage totals include servers launched inside meta-tests. The whole-tree wall and CPU measurements include those processes for both runners.
+
 ## Pipe wakeup experiment
 
 The native input stream peeks for bytes and the framing loop backs off while it waits. The optional Windows variant arms one synchronous read when the parser has examined its buffered bytes and an indefinite server-side stdin wait would sleep. The original parser owns content length, message boundaries, EOF and protocol errors. Output framing, isolation, request concurrency and the coordinator’s request deadlines are the same in both variants. Finite waits and other connections keep their existing behavior.

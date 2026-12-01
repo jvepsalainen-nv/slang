@@ -1,5 +1,6 @@
 """Attribute completed server calls and join the native timing to the coordinator's dispatch."""
 from collections import Counter, defaultdict
+from bisect import bisect_right
 import csv
 import json
 from pathlib import Path
@@ -13,36 +14,50 @@ def quantiles(values):
 def summarize(root,key):
     directory=root/key
     data={}
+    generations=defaultdict(list)
     for path in (root/"server-events"/key).glob("*.tsv"):
-        pid=int(path.stem.split("-")[0])
+        pid, filetime = map(int, path.stem.split("-"))
+        created_ns = (filetime - 116444736000000000) * 100
+        generations[pid].append(created_ns)
         with path.open(encoding="utf-8",newline="") as stream:
             for r in csv.DictReader(stream,delimiter="\t"):
                 for k,v in list(r.items()):
                     if k not in ("kind","unit"):r[k]=int(v)
                 r["pid"]=pid
-                data[(pid,r["id"],r["begin_unix_ns"])]=r
+                data[(pid,created_ns,r["id"],r["begin_unix_ns"])]=r
     if not data:raise ValueError(f"No native server measurements in {directory}")
     events=directory/"events.jsonl"
     dispatch={}
     acks={}
+    peers={}
+    for starts in generations.values():
+        starts.sort()
     if events.exists():
         with events.open(encoding="utf-8") as stream:
             for line in stream:
                 e=json.loads(line)
-                if e["event"] in ("dispatch","ack"):
-                    (dispatch if e["event"]=="dispatch" else acks)[(e["pid"],e["request"])]=e
+                rid=e.get("request")
+                if e["event"]=="dispatch":
+                    starts=generations.get(e["pid"],[])
+                    index=bisect_right(starts,e["run"]+1000*e["us"])-1
+                    identity=(e["pid"],starts[index] if index>=0 else None,rid)
+                    peers[rid]=identity
+                    dispatch[identity]=e
+                elif e["event"]=="ack":
+                    acks[peers[rid]]=e
     stages=defaultdict(Counter)
     cold_gap,warm_gap,negative=[],[],[]
     notable=[]
     direct=0
-    known_servers={pid for pid,_ in dispatch}
+    known_servers={identity[:2] for identity in dispatch}
     peer_rows=set()
     unit_costs=defaultdict(Counter)
-    for (pid,rid,_),r in data.items():
-        identity=(pid,rid)
+    for (pid,created_ns,rid,_),r in data.items():
+        identity=(pid,created_ns,rid)
         # Native meta-tests spawn their own servers. Where coordinator events exist,
-        # isolate direct RPCs by both request ID and worker PID.
-        if dispatch and (identity not in dispatch and not (r["kind"]=="shutdown" and pid in known_servers)):
+        # A PID can be reused during a single suite. The filename records the
+        # kernel creation time, allowing the dispatch to select its worker lifetime.
+        if dispatch and (identity not in dispatch and not (r["kind"]=="shutdown" and identity[:2] in known_servers)):
             continue
         if identity in dispatch:
             peer_rows.add(identity)
@@ -64,7 +79,9 @@ def summarize(root,key):
     metric=json.loads((directory/"run.json").read_text())
     return dict(key=key,parent_s=metric["parent_wall_s"],peak_bytes=metric["peak_job_commit_bytes"],
                 process_scope="direct known coordinator peers" if dispatch else "all servers including native meta-tests",
-                server_processes=len({r["pid"] for r in data.values()}),direct_joined_acks=direct,
+                server_processes=sum(len(starts) for starts in generations.values()),
+                servers_with_completions=len({identity[:2] for identity in data}),
+                unique_pids=len(generations),direct_joined_acks=direct,
                 acks_without_server_completion=len(acks.keys()-peer_rows),stages_by_tool=stages,
                 launch_or_idle_to_server_us=dict(first_request=quantiles(cold_gap),reused_worker=quantiles(warm_gap),
                                                   negative_clock_or_overlap=quantiles(negative)),
