@@ -10,6 +10,25 @@ def classify(msg):
     if any(v in s for v in ("malformed","invalid response","oversized","duplicate","json","content-length")):return "protocol"
     if any(v in s for v in ("eof","truncated","worker write","broken pipe","connection")):return "lost"
     return "other"
+
+
+def native_events(log):
+    # Match the diagnostics from _executeRPCOnce. Concurrent writes may precede the
+    # diagnostic on the same line, so a line-start anchor would lose incidents.
+    return dict(
+        native_loss_reports=len(re.findall(r"test server lost in \w+ on request #\d+",log)),
+        native_timeout_reports=len(re.findall(r"test server did not answer in \w+ on request #\d+",log)),
+        native_send_failure_reports=len(re.findall(r"test server could not be sent to in \w+ on request #\d+",log)),
+        native_protocol_reports=log.count("JSON RPC protocol error:"),
+        native_start_failure_reports=log.count("no test server could be spawned, so this test never ran"),
+        native_loss_replays=log.count("retrying once on a freshly spawned test server"),
+        native_exit_status_reports=dict(Counter(re.findall(r"server exited with status (-?\d+)",log))),
+        native_signal_reports=dict(Counter(re.findall(r"server killed by signal (\d+)",log))),
+        native_pending_reports=log.count("failed(pending retry) '"),
+        aborted="Stopped scheduling new tests" in log,
+    )
+
+
 def audit(root):
     data={}
     runs = [*root.glob("local-*-*"), *root.glob("repeat-windows-*"), *root.glob("repeat-linux-*")]
@@ -18,10 +37,7 @@ def audit(root):
         row={}
         if (d/"A.json").exists():
             s=(d/"A.log").read_text(encoding="utf-8",errors="replace")
-            row["A"]=dict(native_timeout_reports=len(re.findall(r"test server did not answer in waitForResult",s)),
-              native_loss_replays=len(re.findall(r"retrying once on a freshly spawned test server",s)),
-              native_signal_reports=dict(Counter(re.findall(r"server killed by signal (\d+)",s))),
-              native_pending_reports=s.count("failed(pending retry) '"),aborted="Stopped scheduling new tests" in s,
+            row["A"]=dict(**native_events(s),
               denominator="native console omits successful RPCs",measurement=json.loads((d/"A.json").read_text()))
         for arm in "BC":
             if not (d/(arm+".json")).exists():continue

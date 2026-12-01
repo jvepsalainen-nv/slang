@@ -152,6 +152,10 @@ def render(root):
         groups=", ".join(f"{n} {status} exits in {suite}" for (status,suite),n in observed.most_common(3) if status)
         native_signals=rel.get("local-linux-default",{}).get("A",{}).get("native_signal_reports",{})
         out.append(f"\nOn the unfiltered WSL run the persistent Rust coordinator recorded {groups}. Native C++ also reported {native_signals.get('11',0)} signal-11 and {native_signals.get('6',0)} signal-6 worker terminations. The same fixtures could take down fresh workers. The signals locate the failure in the native execution process. They do not establish which compiler or driver component caused it.")
+    generated_native=rel.get("repeat-windows-docs-1",{}).get("A")
+    if generated_native:
+        crashes=generated_native["native_exit_status_reports"].get("-1073741819",0)
+        out+=["",f"In the first four-worker Windows generated repetition the C++ log recorded {generated_native['native_loss_reports']} lost requests and {generated_native['native_loss_replays']} fresh-server retry messages. It reported Windows access violation status 0xc0000005 on {crashes} requests. A failure on the replay can produce a second exit report for one logical case. [Native console transcript](repeat-windows-docs-1/A.log)"]
     out+=["","C++ console output reports worker problems and pending retries but does not identify every successful RPC. Per-RPC rate comparisons against C++ would need equivalent native instrumentation. The JSON ledger keeps each Rust fault's case, previous case, PID, request ordinal and recorded exit status.",
         "","## Reproduction and decision","",
         "The local branch is \x60trial/rust-slang-test\x60. Build the runner with \x60cargo build --release --locked --manifest-path tools/slang-test-rs/Cargo.toml\x60 in the trial worktree. When its submodules are supplied by another checkout, set \x60SLANG_EXTERNAL_DIR\x60 to that checkout's external directory.",
