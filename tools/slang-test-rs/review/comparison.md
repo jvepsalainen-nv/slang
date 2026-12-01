@@ -69,6 +69,10 @@ The profiles above disable outer retries. Each column gives both coordinators th
 
 At 8 and 16 workers the first recorded Rust dispatch came 34.1 and 30.5 seconds after launch. C++ already had a worker on CPU at 1.8 seconds. Four instrumented Rust runs spent 27.6–33.5 seconds reading, parsing and selecting files before dispatch. Later in the suite, the neural tests sustained more CPU work per outstanding request.
 
+At 16 slots, Rust averaged **15.91 outstanding requests and 9.01 CPU cores** between 50 and 150 seconds. The pool had almost no empty slots during that interval. From 200 to 250 seconds it averaged **15.98 outstanding requests and 15.00 CPU cores**, with neural tests accounting for 73% of request time. From 250 to 300 seconds outstanding requests fell to 5.07. These intervals expose different opportunities: overlapping native waits earlier and starting long files early enough to keep workers busy near the end.
+
+In the separate 339.83-second normal-retry run, a scheduling model retained the measured request durations, sequential work within a file and file/unit/retry phase boundaries. It estimated **260.2 seconds** for the native request phases with idealized scheduling, or **292.4 seconds** including the observed 32.2-second startup. That estimate assumes native request costs stay fixed when the schedule changes. The measured costs rose with concurrency, which limits extrapolation from four- or eight-worker traces.
+
 An earlier experiment scheduled long files from anywhere in the default suite first. At 16 workers this cut total runtime in two repetitions. It also delayed completion of the 17,857 cases in files sorted before the neural directory. The table measures when every case in that fixed set had a first disposition, including ignored cases. This distinction matters when interpreting an early rise in CPU use.
 
 | 16-worker Rust run | Original order, whole run (s) | History order, whole run (s) | Original order, all pre-neural first dispositions since first dispatch (s) | History order, same dispositions since first dispatch (s) |
