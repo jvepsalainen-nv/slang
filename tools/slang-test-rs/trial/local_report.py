@@ -162,6 +162,11 @@ def render(root):
         out.extend(["","## Scope of the rollout decision","",
             f"Archived production logs cover {len(matrix['lanes'])} lanes, {matrix['union_reported_ids']:,} distinct IDs and {matrix['sum_reported_verdicts']:,} reported executions. They establish the baseline invocation history. [Pinned CI commands and adapter probes](ci-matrix.json)",
             "", "The local trial covers Windows and WSL on one RTX 4090 workstation at one Slang revision. Native macOS Metal, dedicated T4 and SM80+ CI jobs, Debug and cross-architecture lanes, first-run disk/driver-cache controls, and a 20-pair multi-revision production shadow series remain unverified. Local runs used warm host caches with fresh worker processes. This trial supports the retain decision. Production-weighted speedup, CI critical-path savings and production flake rates remain unmeasured."])
+        out+=["","| Adoption criterion | Local finding |","|---|---|",
+              "| All required case IDs, outcomes and outputs agree | Failed on the unfiltered Windows default tree. The per-case and retained-output ledgers identify omitted cases, changed verdicts and artifact differences. |",
+              "| Recovery leaves no surviving descendants or masked failures | Failed for standalone Linux coordinator cancellation. The control recorded the surviving worker and child, then sent both SIGTERM. Full Linux suite measurements use a separate cgroup supervisor. |",
+              "| At least 10% lower weighted median time, each primary lane within 5% of baseline time and 10% of baseline peak memory growth | A local host omits production lanes in the predeclared geometric mean. The per-suite runtime and memory ratios describe the measured host. The generated Windows suite also showed a slowdown at 16 workers. |",
+              "", "[Frozen weighting and thresholds](protocol.txt) · [Paired fault controls](linux-transport-frozen/summary.json)"]
     from compatibility import report as compatibility_report
     if compatibility_report(root):
         out.extend(["", "[Native command coverage and production caller flags](compatibility.md)"])

@@ -49,6 +49,17 @@ def measure(args):
                         memory_peak_bytes=int((cg/"memory.peak").read_text()),
                         cgroup_memory_stat=(cg/"memory.stat").read_text(),
                         surviving_descendants=remaining, metric="cgroup v2 memory.peak includes charged page cache")
+            verified_empty=record["wall_s"]
+            remaining_after=remaining
+            if remaining:
+                (cg/"cgroup.kill").write_text("1")
+                deadline=time.monotonic()+5
+                while members() and time.monotonic()<deadline:
+                    time.sleep(.01)
+                remaining_after=members()
+                verified_empty=None if remaining_after else time.monotonic()-start
+            record["remaining_after_cleanup"]=len(remaining_after)
+            record["verified_tree_empty_s"]=verified_empty
             args.result.with_suffix(".json").write_text(json.dumps(record,indent=2))
             return record["exit_code"] or int(bool(remaining))
     finally:

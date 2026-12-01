@@ -64,6 +64,14 @@ def matched_report(root):
         lines+=["","| Workers | Rep | Native IDs | Rust IDs | Missing Rust | Missing native final | Changed final | Changed first | Rust RPC faults | Native exit | Rust exit |",
                 "|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
         lines.extend("| "+" | ".join(map(str,row))+" |" for row in observations)
+        if name=="full":
+            native=[r["metric"] for r in rows if r["arm"]=="A"]
+            rust=[r["metric"] for r in rows if r["arm"]=="B"]
+            if (native and all(m["surviving_descendants"]==1 and
+                               [p["name"].lower() for p in m.get("survivors",{}).get("sampled",[])]==["mspdbsrv.exe"]
+                               for m in native) and rust and all(m["surviving_descendants"]==0 for m in rust)):
+                waits=[m["wall_s"]-m["parent_wall_s"] for m in native]
+                lines+=["",f"Every measured C++ run had one Microsoft PDB server (mspdbsrv.exe) still alive when the cleanup grace period expired. That added {min(waits):.2f}–{max(waits):.2f} seconds after the C++ command exited. Rust had zero descendants at the cutoff. The parent-time changes in the first table exclude this wait."]
         if name=="compiler-tree":
             br=[r for r in rows if r["arm"]=="B"]
             lines+=["",f"{sum(r['fixture_ids_exact'] for r in br)}/{len(br)} Rust invocations matched the preselected IDs. {sum(r['observed_tools']==[['tool','slangc']] for r in br)}/{len(br)} dispatched only the native slangc tool."]

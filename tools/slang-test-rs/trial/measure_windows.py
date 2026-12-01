@@ -155,10 +155,22 @@ def measure(cwd, path, command, affinity=None):
             check(k.GetProcessTimes(W.HANDLE(hp), *(C.byref(t) for t in times)))
             record["parent_cpu_s"] = (times[2].value + times[3].value) / 10_000_000
             record["survivors"]=sample(k,job,include_all=True)
+            verified_empty=record["wall_s"]
+            if record["surviving_descendants"]:
+                check(k.TerminateJobObject(job,125))
+                deadline=time.monotonic()+5
+                while True:
+                    check(k.QueryInformationJobObject(job,1,C.byref(accounting),C.sizeof(accounting),None))
+                    if not accounting.active or time.monotonic()>=deadline:
+                        break
+                    time.sleep(.01)
+                verified_empty=None if accounting.active else time.perf_counter()-start
+            record["remaining_after_cleanup"]=accounting.active
+            record["verified_tree_empty_s"]=verified_empty
             path.with_suffix('.activity.json').write_text(json.dumps(scheduler_samples))
             path.with_suffix('.workers.json').write_text(json.dumps(samples))
             path.with_suffix('.json').write_text(json.dumps(record, indent=2))
-            return rc or int(bool(accounting.active))
+            return rc or int(bool(record["surviving_descendants"]))
     finally:
         if live:live.close()
         telemetry.close()
