@@ -120,8 +120,25 @@ def report(root, dest):
                 (folder/(mode+"-vs-serial.json")).write_text(json.dumps(differences,indent=2),encoding="utf-8")
                 changed_finals=sum(a is None or b is None or a[1]!=b[1] for a,b in differences.values())
                 diffs.append(f"| {SUITES[suite]} | {workers} | {name} | {r['native_ids']:,} | {r['rust_ids']:,} | {r['issues'].get('first-verdict',0)} | {r['issues'].get('final-verdict',0)} | {len(differences)} | {changed_finals} |")
-    lines+=["","The worker milestone is the first roughly 250 ms sample with at least half the native worker groups receiving CPU. Rust dispatch times use event log offsets sampled every 100 ms.","",
+    lines+=["","The worker milestone is the first roughly 250 ms sample with at least half the native worker groups receiving CPU. Rust dispatch times are approximate. They mark when the external supervisor's caller first saw the buffered dispatch record in the file, polled every 100 ms.","",
         "![Whole-process-tree CPU utilization in absolute seconds at matched worker limits](startup-utilization.png)","",
+        "## Where startup time went","",
+        "The serial and parallel discovery arms use the same file order. Each Rust coordinator measured its own setup phases before starting test execution. Other setup includes the path walk, unit registration and manifest preparation. A positive saving means the parallel-reader arm finished that milestone sooner.","",
+        "| Suite | Workers | Reader threads | Read, parse and select, serial → parallel (s) | Backend and API probes, serial → parallel (s) | Other setup, serial → parallel (s) | First dispatch saving (s) | Whole-run saving (s) |",
+        "|---|---:|---:|---|---|---|---:|---:|"]
+    for (suite, workers), rows in sorted(rows_by_block.items()):
+        stages = []
+        for mode in ("serial", "readers"):
+            phases = rows[mode]["startup"]["seconds"]
+            discovery = phases["read_parse_and_select_files"]
+            probes = phases["load_checker_and_probe_backends"] + phases["probe_render_apis"]
+            stages.append((discovery, probes, sum(phases.values()) - discovery - probes))
+        stage_cells = " | ".join(f"{serial:.2f} → {parallel:.2f}" for serial, parallel in zip(*stages))
+        readers = rows["readers"]["startup"]["discovery_readers"]
+        dispatch_saved = rows["serial"]["dispatch_s"] - rows["readers"]["dispatch_s"]
+        elapsed_saved = rows["serial"]["seconds"] - rows["readers"]["seconds"]
+        lines.append(f"| {SUITES[suite]} | {workers} | {readers} | {stage_cells} | {dispatch_saved:+.2f} | {elapsed_saved:+.2f} |")
+    lines+=["",
         "## Time before neural tests","",
         "The history order preserves the two sets of files before and from the neural directory. The window runs from the first file dispatch to the first dispatch from the second set. An outstanding request includes time waiting on native tools or hardware.","",
         "| Workers | Rust configuration | Discovery read and parse (s) | Window (s) | Mean CPU cores | Mean outstanding requests |","|---:|---|---:|---:|---:|---:|"]

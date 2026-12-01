@@ -97,4 +97,8 @@ The eight-worker full Windows replay verified the fixes on two UTF-16 sources an
 
 The repaired runner still omitted 71 native IDs, added 25 and differed on 143 shared final verdicts. Both commands exited with status 1. This comparison uses serial discovery and isolates the checker build from the parallel-startup experiment.
 
+Of the 71 missing IDs, C++ passed 31 and ignored 40. Among the 143 shared verdict differences, C++ passed all 143. Rust reported an explicit migration gap for 137, failed five and ignored one. Language-server tests account for 81 of those gaps, SPIR-V debugger tests for 28 and executable tests for 13. These counts come from the per-ID final verdict ledger for this pair.
+
+The five failures involved an unpaired surrogate in a worker reply, a preprocessing diagnostic transcript, selection of an architecture-specific reflection baseline, non-UTF-8 diagnostic text and reflection JSON. Rust also ignored directive 1 in `fallthrough-target-legalization.slang`, which C++ passed. The runner must reproduce these signals before replacing the C++ gate. The full-suite elapsed-time advantage includes work Rust omitted or marked as a gap.
+
 [Runner design](design.md) · [Build and reproduce the comparisons](../README.md)
