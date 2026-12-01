@@ -16,6 +16,7 @@ def report(root):
     if not handlers:
         raise ValueError("pinned native command table not found")
     counts = {name: Counter() for name in handlers}
+    default_only_native, default_only_rust = {}, {}
     for path in ledgers:
         with path.open(encoding="utf-8") as file:
             for line in file:
@@ -27,6 +28,11 @@ def report(root):
                 if record["rust"]:
                     c[record["rust"][-1]] += 1
                 c.update(record["flags"])
+                if path == ledgers[0]:
+                    if "missing-rust-manifest" in record["flags"]:
+                        default_only_native[record["case"]] = record["native"][-1]
+                    if "missing-native-final" in record["flags"] and record["rust"]:
+                        default_only_rust[record["case"]] = record["rust"][-1]
     lines = ["# Command and caller compatibility", "",
              "The command list comes from the pinned C++ dispatch table. Counts cover one 16-worker Windows default run and one 16-worker generated run with Release retries. They count invocations, including both unit registries in each run. Each row uses the command in the Rust manifest and compares the two final verdicts for the same ID. A skip may prevent the handler from running. A passing count demonstrates only the cases exercised.", "",
              "| Command | C++ callback | Native IDs | Rust IDs | Rust passes | Rust ignored | Explicit gaps | Changed shared verdicts |",
@@ -36,6 +42,21 @@ def report(root):
         callback = handlers.get(name, "unit registry" if name == "UNIT" else "unattributed")
         lines.append(f"| {name} | {callback} | {c['native']} | {c['rust']} | {c['passed']} | "
                      f"{c['ignored']} | {c['gap']} | {c['final-verdict']} |")
+    native_outcomes = Counter(default_only_native.values())
+    rust_outcomes = Counter(default_only_rust.values())
+    aliases = [k for k in default_only_native if k.endswith(" (mtl)") and
+               k.removesuffix(" (mtl)")+" (metal)" in default_only_rust]
+    alias_matches = sum(default_only_native[k] == default_only_rust[k.removesuffix(" (mtl)")+" (metal)"] for k in aliases)
+    def outcomes(counts):
+        return ", ".join(f"{n} {status}" for status,n in counts.most_common())
+    lines.extend(["", "## Which default-suite IDs differed?", "",
+                  f"C++ reported {len(default_only_native)} IDs absent from Rust discovery ({outcomes(native_outcomes)}). "
+                  f"Rust reported {len(default_only_rust)} IDs absent from the C++ final ledger ({outcomes(rust_outcomes)}).",
+                  "", f"{len(aliases)} native-only IDs ending in (mtl) have a Rust-only counterpart ending in (metal) for the same path and directive. "
+                  f"{alias_matches} pairs had the same final disposition on Windows. The native API name table accepts either spelling. "
+                  "The main comparison preserves exact identifiers because external skip lists and result consumers can use them.",
+                  "", "The missing native passes include the big- and little-endian UTF-16 BOM fixtures under tests/preprocessor. "
+                  "The Rust discovery path decodes source bytes as UTF-8 before looking for directives. These cases expose an encoding-compatibility gap."])
     ci = json.loads((root / "ci-matrix.json").read_text())
     flags = Counter()
     for lane in ci["lanes"].values():
