@@ -124,6 +124,11 @@ def render(root):
         out.append(f"- Direct RPC to a fresh native test-server produced {v['unframed_bytes']} unframed stdout bytes for the validation unit and {c['unframed_bytes']} for the UTF-8 control. No Rust or C++ coordinator was involved. [Captured validation stream](worker-stdout/ValidateWithDownstreamCompiler.stdout.log)")
         if not c["unframed_bytes"] and v["spirv_header"] and v["invalid_instruction"]:
             out.append("- The rejected unit input contains OpConvertSToF. On this failure path slang-emit.cpp calls the downstream disassembler, and glslang_disassembleSPIRV writes the returned text to stdout. The capture contains that instruction outside the JSON-RPC reply. Redirecting this diagnostic into a diagnostic sink would preserve the protocol framing.")
+    if (root/"natural-worker-faults/results.json").is_file():
+        out+=["", "Direct native worker replays used the original compiler RPC arguments and a freshly staged fixture. The wire ledger retains the worker exit and raw stdout/stderr for each request. [RPCs and outcomes](natural-worker-faults/results.json)", "",
+              "| Request | Worker exit (hex) | Reply for request 1 | Unpaired surrogate |", "|---|---|---|---|"]
+        for name,value in read(root/"natural-worker-faults/results.json").items():
+            out.append(f"| {name} | {value['exit_hex']} | {'yes' if 1 in value.get('reply_ids',[]) else 'no'} | {value.get('contains_unpaired_surrogate','unknown')} |")
     out.append("- On WSL, forced coordinator termination left both the synthetic worker and its synthetic child alive when run standalone. The control explicitly cleaned them up. The outer cgroup supervisor supplies an additional containment boundary for measured runs.")
     p=root/"linux-oom-frozen"/"summary.json"
     if p.exists():
