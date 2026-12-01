@@ -1,0 +1,194 @@
+[
+  {
+    "bundle": "generated-r1-stock-poll.zip",
+    "files": 169,
+    "bytes": 453990,
+    "sha256": "a8cfa76fd67c5b5bec15293ba716c2b63d2779335933152576aca81ebca95d31"
+  },
+  {
+    "bundle": "generated-r1-prototype-wake.zip",
+    "files": 169,
+    "bytes": 478654,
+    "sha256": "4930a4b2ca0b797a2499bae7808c8e16ae7a68185aa0604e2656c7e795990ec6"
+  },
+  {
+    "bundle": "generated-r1-stock-wake.zip",
+    "files": 169,
+    "bytes": 449337,
+    "sha256": "5738905c366c30fddcfa50a8a826312b85c4a93628c7b6a85a740df50366039c"
+  },
+  {
+    "bundle": "generated-r1-prototype-poll.zip",
+    "files": 169,
+    "bytes": 484090,
+    "sha256": "64a1ea938f9cd656989dec03fbb357ab22b4ebbce598a71bab046b71b4b8f361"
+  },
+  {
+    "bundle": "compiler-r1-prototype-poll.zip",
+    "files": 15,
+    "bytes": 264080,
+    "sha256": "262d0b27b12f59d5d9eb5070aae083ebad8b66198235bb1db92d9c5a42b81ef8"
+  },
+  {
+    "bundle": "compiler-r1-stock-wake.zip",
+    "files": 15,
+    "bytes": 246290,
+    "sha256": "c95ca2112461f353c8d1c3c5af4807c51feefa6a631b968e3e41e0fe1ad50093"
+  },
+  {
+    "bundle": "compiler-r1-prototype-wake.zip",
+    "files": 15,
+    "bytes": 258481,
+    "sha256": "c0e84c8c1dd2dfc54e6fce43a12e87c3744aa74e23cec7422719ff8e1639ce3d"
+  },
+  {
+    "bundle": "compiler-r1-stock-poll.zip",
+    "files": 15,
+    "bytes": 251679,
+    "sha256": "bc50ad75464a278ece2ad91109593519f36c331481e8efd1747bf77686b10cf1"
+  },
+  {
+    "bundle": "compiler-r2-stock-poll.zip",
+    "files": 15,
+    "bytes": 251692,
+    "sha256": "1c49eab4d0c4ab7c1c59e2e3182dc0b4576b210b4e67df4ebe30172bd2bba1af"
+  },
+  {
+    "bundle": "compiler-r2-prototype-wake.zip",
+    "files": 15,
+    "bytes": 259050,
+    "sha256": "bff13a15ed5feb247c29643b2efac3a7c29f01ea840f931721e2c7a4d1d55bca"
+  },
+  {
+    "bundle": "compiler-r2-stock-wake.zip",
+    "files": 15,
+    "bytes": 246826,
+    "sha256": "bcfa31877cfaedb946e0d7ca7e2c6d5dd1a9259b50a879401cd6def8e10e29ac"
+  },
+  {
+    "bundle": "compiler-r2-prototype-poll.zip",
+    "files": 15,
+    "bytes": 263068,
+    "sha256": "b454d04b033471dfb47a34980d08255a185b9c68dd79b1620732371f3f2485b4"
+  },
+  {
+    "bundle": "compiler-r3-prototype-poll.zip",
+    "files": 15,
+    "bytes": 264418,
+    "sha256": "ee5136a7dd205ebaa2919261dc990dfd50ff60485726e8a312fd8aeacfc71e49"
+  },
+  {
+    "bundle": "compiler-r3-stock-wake.zip",
+    "files": 15,
+    "bytes": 246529,
+    "sha256": "d4b5b8b2a7c756252e8b7a5736eb33676107ceaa0c9182ab5af032139f3bbd5d"
+  },
+  {
+    "bundle": "compiler-r3-prototype-wake.zip",
+    "files": 15,
+    "bytes": 258297,
+    "sha256": "fc81d06927701c70a6ea5f10881fab35475c0069980f507d735bd48f37e5a6cd"
+  },
+  {
+    "bundle": "compiler-r3-stock-poll.zip",
+    "files": 15,
+    "bytes": 251562,
+    "sha256": "d07238990805f067fe92db6299d59249f46063b9b62748bc12aca6203aef7140"
+  },
+  {
+    "bundle": "mixed-r1-stock-poll.zip",
+    "files": 15,
+    "bytes": 17603,
+    "sha256": "6a8e0ea794d5ceb2b20a5c343dbd09474c33c2bc3d4634a83f093902a51af161"
+  },
+  {
+    "bundle": "mixed-r1-prototype-wake.zip",
+    "files": 15,
+    "bytes": 18055,
+    "sha256": "de6b58d7f99eaed6a80c55027a559b014aad371c69a3ad5ac91e6051955a03cd"
+  },
+  {
+    "bundle": "mixed-r1-stock-wake.zip",
+    "files": 15,
+    "bytes": 17376,
+    "sha256": "3e63e7e386531bbddc121258ca795a205b40ee5b0165b8862d428fc60f671e11"
+  },
+  {
+    "bundle": "mixed-r1-prototype-poll.zip",
+    "files": 15,
+    "bytes": 17941,
+    "sha256": "57c283d2ebc07332df4a65fb60c0d36c6b03c0c17d9827c88fc894011e27d3d8"
+  },
+  {
+    "bundle": "mixed-r2-prototype-poll.zip",
+    "files": 15,
+    "bytes": 17989,
+    "sha256": "5c901c2fd5355071a9ee01f1d4fcbf47e5d0d21e0ec5648f6614b3f807768451"
+  },
+  {
+    "bundle": "mixed-r2-stock-wake.zip",
+    "files": 15,
+    "bytes": 17410,
+    "sha256": "8999b3d2960f7ce64f695dc3a70d7eceffccb1a478260d349b1105d5a7dd3882"
+  },
+  {
+    "bundle": "mixed-r2-prototype-wake.zip",
+    "files": 15,
+    "bytes": 17977,
+    "sha256": "07e4210451f63ed6d6aada777a64d066efac4fbc15bc4914aace81a84bb5b9bb"
+  },
+  {
+    "bundle": "mixed-r2-stock-poll.zip",
+    "files": 15,
+    "bytes": 17597,
+    "sha256": "90e7006f7b440316a199447aaac7d83c2cebb5e2b908b9be8758002400128e48"
+  },
+  {
+    "bundle": "mixed-r3-stock-poll.zip",
+    "files": 15,
+    "bytes": 17588,
+    "sha256": "376d8181a77b4d9aecd6f33faddeb48d022ff9e3d1e4122e7b799a68fdc08ed1"
+  },
+  {
+    "bundle": "mixed-r3-prototype-wake.zip",
+    "files": 15,
+    "bytes": 17976,
+    "sha256": "e9928a71001307686af6f0b9e7a915d81962a4df5d242ca6a653da0904f76c85"
+  },
+  {
+    "bundle": "mixed-r3-stock-wake.zip",
+    "files": 15,
+    "bytes": 17412,
+    "sha256": "15159c48a6ef16d5b5d87c7184948f7db5390b70b34c80c8fcf795d98e76197c"
+  },
+  {
+    "bundle": "mixed-r3-prototype-poll.zip",
+    "files": 15,
+    "bytes": 17978,
+    "sha256": "a448148a1258b3128d34b24e9cec24f2c57e320d3661c72131122f50b3df0e4c"
+  },
+  {
+    "bundle": "default-r1-prototype-poll.zip",
+    "files": 165,
+    "bytes": 972807,
+    "sha256": "4c8ce225f717f9c5065b6229a82357aae0aed741a87be1bd311d6b5054d61b65"
+  },
+  {
+    "bundle": "default-r1-stock-wake.zip",
+    "files": 165,
+    "bytes": 894609,
+    "sha256": "40f5ebe1526e58e4573009fdc9c2eb2cde09cc40d43284bfe9f3b685d5c14304"
+  },
+  {
+    "bundle": "default-r1-prototype-wake.zip",
+    "files": 165,
+    "bytes": 963670,
+    "sha256": "a7d22ed29033644e4baac8e5d40ff617b6eabeabe6924ecc81ed8fb027ad0acb"
+  },
+  {
+    "bundle": "default-r1-stock-poll.zip",
+    "files": 165,
+    "bytes": 899150,
+    "sha256": "4dc1674f2cfe8f1440e0657ffe17c85305d867d87a87e161084f21657ebe3872"
+  }
+]

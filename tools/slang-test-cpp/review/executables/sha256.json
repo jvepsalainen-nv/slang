@@ -8,5 +8,10 @@
     "name": "slang-test-cpp",
     "sha256": "f6ee1d06087cf113605688da72d13b2a972a4118f40469faf7cb9de6775005e2",
     "zip_sha256": "900aa1427cf2955624e044089cc2ed9682187659ce4489e7896a7fd86e1fed59"
+  },
+  "linux-detached": {
+    "name": "slang-test-cpp",
+    "sha256": "a9a26ab91749ace222d3dce623669f2cb7d70860e805f5c886bab1a7a1686933",
+    "zip_sha256": "7ae79d0d185fec9673cf67b1f7ccebd7f9458ecce914bbb632a282772f2ec494"
   }
 }

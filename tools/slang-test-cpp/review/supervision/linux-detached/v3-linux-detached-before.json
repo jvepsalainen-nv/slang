@@ -1,0 +1,25 @@
+[
+  {
+    "seed": 17,
+    "mode": "death",
+    "exit": -9,
+    "observed_pids": [
+      454,
+      455
+    ],
+    "survivors": [
+      455
+    ],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [],
+    "errors": [
+      "surviving process"
+    ],
+    "external_cleanup_pids": [
+      455
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "bundle": "module-chain.zip",
+    "files": 13,
+    "bytes": 10191,
+    "sha256": "b83e0612b60a247156081b05e172c2b1d5c58bab8eb51e76b4d8657624602180"
+  },
+  {
+    "bundle": "native-controls.zip",
+    "files": 132,
+    "bytes": 84250,
+    "sha256": "f7ba87f9ffe7424f873e9011a6f151c38c4ef583d97254bf7733f417941fc728"
+  }
+]

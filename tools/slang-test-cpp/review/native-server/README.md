@@ -22,6 +22,8 @@ With this corrected server, one full generated-suite pair used 80.11 s on the st
 
 The 32 local runs used eight workers on the same eight physical performance cores. The prototype in this diagnostic is the first coordinator build. The primary Windows trial uses the original Release server and the later hardened coordinator. Full suites have one pair per coordinator. The smaller controls have three pairs, with medians shown below. [Results, per-case differences and native stage measurements](paired/summary.json)
 
+The per-run archives contain the native event files, commands, console logs and whole-tree samples. Each archive has a SHA-256 index of its files. [Raw measurement archives](paired/index.json)
+
 | Workload | Coordinator | Polling s | Blocking read s | Median paired time ratio |
 |---|---|---:|---:|---:|
 | Default | Stock | 424.21 | 407.89 | 0.962 |
