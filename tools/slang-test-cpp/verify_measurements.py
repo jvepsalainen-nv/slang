@@ -33,22 +33,64 @@ def planned(matrix, physical, server):
     for arm in m["arms"]:
         runner = arm["name"]
         binary = m["candidate" if runner == "prototype" else runner]
-        yield "matrix", matrix/arm["key"], arm["suite"], arm["slots"], 8, binary, native
+        yield "matrix", matrix/arm["key"], arm["suite"], arm["slots"], 8, binary, native, arm
     for suite, cores in p["schedule"]:
         for runner, digest in (("stock", p["stock"]), ("prototype", p["candidate"])):
-            yield "physical", physical/f"{suite}-{cores}-{runner}", suite, cores, cores, digest, native
+            yield "physical", physical/f"{suite}-{cores}-{runner}", suite, cores, cores, digest, native, {"name": runner}
     for arm in s["arms"]:
         field = "stock_sha256" if arm["runner"] == "stock" else "candidate_sha256"
         yield ("native-server", server/arm["key"], arm["suite"], s["workers"], 8,
-               s["build"][field], s["build"]["profile_sha256"])
+               s["build"][field], s["build"]["profile_sha256"], {"name": arm["runner"]})
+
+
+def command_checks(protocol, suite, slots, options):
+    command = protocol["command"]
+    expected = ["-use-test-server", "-server-count", str(slots)]
+    # Input paths can differ across reproductions. Rehash their contents on the measurement host.
+    inputs = {"-include-list": "<selection>", "--cpp-history": "<history>", "--bin-dir": "<SDK>"}
+    outputs = {"--events": "rust-events.jsonl", "--cpp-events": "events.jsonl"}
+    actual = command[1:].copy()
+    for i, flag in enumerate(command[1:-1]):
+        if flag in outputs:
+            actual[i+1] = Path(command[i+2].replace("\\", "/")).name
+        if flag in inputs and command[i+2]:
+            actual[i+1] = inputs[flag]
+    if suite == "generated":
+        expected += ["-test-dir", "docs/generated/tests", "-expected-failure-list",
+                     "docs/generated/tests/_meta/expected-failures.txt"]
+    elif suite == "compiler":
+        expected += ["-include-list", inputs["-include-list"], "-disable-retries"]
+    elif suite == "mixed":
+        expected += ["tests/autodiff-dstdlib/"]
+    policy = "native"
+    if options["name"] == "prototype":
+        policy = options.get("policy", "history" if suite in ("default","generated") else "resources")
+        expected += ["--cpp-schedule", policy]
+        if policy == "history":
+            expected += ["--cpp-history", inputs["--cpp-history"]]
+        if options.get("events", True):
+            expected += ["--cpp-events", outputs["--cpp-events"]]
+    elif options["name"] == "rust":
+        expected += ["--bin-dir", inputs["--bin-dir"], "--events", outputs["--events"]]
+    return {
+        "complete suite command and flags": actual == expected,
+        "scheduled policy": protocol["schedule"] == policy,
+        "instrumentation setting": protocol["samples_enabled"] == options.get("samples", True),
+        "cache protocol": protocol["cache"] == (
+            "fresh empty private temp, CUDA, GL and XDG caches; OS cache uncontrolled" if options.get("cold")
+            else "fresh fixture and processes, shared warm OS and driver caches"),
+        "native RPC timeout": protocol["rpc_timeout_ms"] == 120000,
+    }
 
 
 def verify(matrix, physical, server, allow_partial, rehash=False):
     rows, missing, errors = [], [], []
     fixtures, hosts, masks = set(), set(), {}
     native_tools, inspected, contents = {}, {}, {}
+    checked_data = {}
     products = executable_products(Path(__file__).resolve().parents[2])
-    for study, directory, suite, slots, cores, binary, native in planned(matrix,physical,server):
+    manifest = read(matrix/"matrix.json")
+    for study, directory, suite, slots, cores, binary, native, options in planned(matrix,physical,server):
         arm = study+"/"+directory.name
         if not (directory/"run.json").is_file():
             missing.append(arm)
@@ -65,6 +107,7 @@ def verify(matrix, physical, server, allow_partial, rehash=False):
         runtime = Path(command[command.index("--bin-dir")+1]) if "--bin-dir" in command else Path(command[0]).parent
         binaries = protocol["runtime_binaries"]
         checks = {
+            **command_checks(protocol, suite, slots, options),
             "fixture revision": protocol["revision"] == "783706505ad5635cde24d2f59e6f393bc52d4e95",
             "fresh fixture": protocol["fixture"] not in fixtures,
             "suite": protocol["suite"] == suite,
@@ -82,6 +125,10 @@ def verify(matrix, physical, server, allow_partial, rehash=False):
             "cleanup": run["remaining_after_cleanup"] == 0 and run["verified_tree_empty_s"] is not None,
             "completed": not run.get("supervisor_intervention"),
         }
+        history = protocol.get("history_sha256")
+        if study in ("matrix", "physical"):
+            checks["frozen cost history"] = history == (
+                manifest["histories"][suite] if protocol["schedule"] == "history" and suite in manifest["histories"] else None)
         fixtures.add(protocol["fixture"])
         errors.extend(arm+" / "+name for name,ok in checks.items() if not ok)
         for name, expected in binaries.items():
@@ -90,6 +137,17 @@ def verify(matrix, physical, server, allow_partial, rehash=False):
                     errors.append(arm+" / different native tool "+name)
         if rehash:
             inputs = [(runtime/name,d) for name,d in binaries.items() if name not in products]
+            data = []
+            if suite == "compiler" and "-include-list" in command:
+                data.append((Path(command[command.index("-include-list")+1]), manifest["compiler_files"]))
+            if history and "--cpp-history" in command:
+                data.append((Path(command[command.index("--cpp-history")+1]), history))
+            for path, expected in data:
+                if path not in checked_data:
+                    with path.open("rb") as stream:
+                        checked_data[path] = hashlib.file_digest(stream, "sha256").hexdigest()
+                if checked_data[path] != expected:
+                    errors.append(arm+" / workload input SHA-256 "+str(path))
             for path, expected in [(Path(command[0]),binary), *inputs]:
                 if path not in inspected:
                     info = path.stat()
@@ -124,6 +182,7 @@ def verify(matrix, physical, server, allow_partial, rehash=False):
     return dict(counts=dict(Counter(r["study"] for r in rows)), missing=missing, errors=errors,
                 shared_tool_sha256=native_tools,
                 test_program_producers=products,
+                workload_input_sha256={str(path): digest for path, digest in checked_data.items()},
                 local_binary_paths_checked=len(inspected), distinct_binary_files_hashed=len(contents),
                 min_gap_s=min(gaps,default=None), intervals=rows)
 
