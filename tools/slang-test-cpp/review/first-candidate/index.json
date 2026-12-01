@@ -1,0 +1,26 @@
+[
+  {
+    "bundle": "default-8-r1-stock.zip",
+    "files": 8,
+    "bytes": 330225,
+    "sha256": "c66b7125e0a568087b2f830372f20cb9b3e4b28878f695a6ee902d2e8bef2a5c"
+  },
+  {
+    "bundle": "default-8-r1-prototype.zip",
+    "files": 18,
+    "bytes": 2612705,
+    "sha256": "6bac3233ae065b7fd9b123fa87f946bc3a46a26578a2dae439ca91c81745a581"
+  },
+  {
+    "bundle": "generated-8-r1-stock.zip",
+    "files": 8,
+    "bytes": 178963,
+    "sha256": "914aaf39b7d863decdcb6646d78259a9a03b44984e8fba5bdc72d2bdc31a685b"
+  },
+  {
+    "bundle": "generated-8-r1-prototype.zip",
+    "files": 16,
+    "bytes": 1136161,
+    "sha256": "b9207c15019e742104070abc8ce2e5eea075b765010655bb9d187d7151bdb78d"
+  }
+]

@@ -1,0 +1,15 @@
+Content-Length: 202
+
+{
+    "jsonrpc" : "2.0", 
+    "result" : 
+    {
+        "stdOut" : "", 
+        "stdError" : "", 
+        "debugLayer" : "", 
+        "result" : 0, 
+        "returnCode" : 0
+    }
+    , 
+    "id" : 1
+}

@@ -5,6 +5,7 @@
 #include "trace.h"
 #include "worker-process.h"
 
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <charconv>
@@ -76,6 +77,7 @@ struct Slot
     std::unique_ptr<WorkerProcess> worker;
     uint64_t generation = 0, ordinal = 0;
     std::string previous;
+    std::chrono::milliseconds shutdownGrace{30000};
 };
 
 std::mutex quarantineMutex;
@@ -101,7 +103,8 @@ void retire(Slot& slot)
     if (!slot.worker)
         return;
     auto& worker = *slot.worker;
-    auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+    auto start = std::chrono::steady_clock::now();
+    auto deadline = start + slot.shutdownGrace;
     auto body =
         Json{
             {"jsonrpc", "2.0"},
@@ -112,9 +115,19 @@ void retire(Slot& slot)
     auto packet = "Content-Length: " + std::to_string(body.size()) + "\r\n\r\n" + body;
     auto written = worker.write(packet.data(), packet.size(), deadline);
     worker.closeInput();
-    std::array<char, 256> excerpt;
-    size_t count = 0;
-    auto status = worker.read(excerpt.data(), excerpt.size(), count, deadline);
+    std::array<char, 4096> buffer;
+    std::string excerpt;
+    uint64_t stdoutBytes = 0;
+    IoStatus status = IoStatus::TimedOut;
+    while (std::chrono::steady_clock::now() < deadline)
+    {
+        size_t count = 0;
+        status = worker.read(buffer.data(), buffer.size(), count, deadline);
+        stdoutBytes += count;
+        excerpt.append(buffer.data(), std::min(count, size_t(256) - excerpt.size()));
+        if (status != IoStatus::Ok || count == 0)
+            break;
+    }
     bool exited = worker.finish(deadline);
     auto exit = worker.exitStatus();
     Json event = {
@@ -123,9 +136,15 @@ void retire(Slot& slot)
         {"ordinal", slot.ordinal},
         {"last_acknowledged_case", slot.previous},
         {"exited_before_deadline", exited},
+        {"shutdown_grace_ms", slot.shutdownGrace.count()},
+        {"shutdown_elapsed_us",
+         std::chrono::duration_cast<std::chrono::microseconds>(
+             std::chrono::steady_clock::now() - start)
+             .count()},
+        {"stdout_bytes", stdoutBytes},
         {"exit", exit}};
     const char* fault = nullptr;
-    if (count)
+    if (stdoutBytes)
         fault = "unsolicited stdout during shutdown";
     else if (!exited)
         fault = "shutdown deadline expired";
@@ -137,7 +156,7 @@ void retire(Slot& slot)
     {
         infrastructureFailure();
         event["fault"] = fault;
-        event["stdout_excerpt"] = std::string(excerpt.data(), count);
+        event["stdout_excerpt"] = excerpt;
         event["stderr"] = worker.stderrTail();
         trace("shutdown_fault", event);
         std::fprintf(
@@ -347,6 +366,9 @@ SlangResult execute(
     ExecuteResult& output)
 {
     Slot& slot = currentSlot();
+    slot.shutdownGrace = std::min(
+        std::chrono::milliseconds(context.connectionTimeOutInMs),
+        std::chrono::milliseconds(30000));
     auto* reporter = context.getTestReporter();
     std::string name = reporter->currentTestName().getBuffer();
     {

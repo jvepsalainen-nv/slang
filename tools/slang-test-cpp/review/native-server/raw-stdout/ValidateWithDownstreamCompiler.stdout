@@ -1,0 +1,71 @@
+; SPIR-V
+; Version: 1.5
+; Generator: Khronos Slang Compiler; 0
+; Bound: 24
+; Schema: 0
+               OpCapability Shader
+               OpExtension "SPV_KHR_storage_buffer_storage_class"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %computeMain "main" %outputBuffer %gl_GlobalInvocationID
+               OpExecutionMode %computeMain LocalSize 1 1 1
+
+               ; Debug Information
+               OpSource Slang 1
+               OpName %r "r"                        ; id %6
+               OpName %RWStructuredBuffer "RWStructuredBuffer"  ; id %18
+               OpMemberName %RWStructuredBuffer 0 "__member0"
+               OpName %outputBuffer "outputBuffer"  ; id %21
+               OpName %computeMain "computeMain"    ; id %2
+
+               ; Annotations
+               OpDecorate %gl_GlobalInvocationID BuiltIn GlobalInvocationId
+               OpDecorate %_ptr_StorageBuffer_float ArrayStride 4
+               OpDecorate %_runtimearr_float ArrayStride 4
+               OpDecorate %RWStructuredBuffer Block
+               OpMemberDecorate %RWStructuredBuffer 0 Offset 0
+               OpDecorate %outputBuffer Binding 0
+               OpDecorate %outputBuffer DescriptorSet 0
+
+               ; Types, variables and constants
+       %void = OpTypeVoid
+          %3 = OpTypeFunction %void
+      %float = OpTypeFloat 32
+    %float_1 = OpConstant %float 1
+       %uint = OpTypeInt 32 0
+     %v3uint = OpTypeVector %uint 3
+%_ptr_Input_v3uint = OpTypePointer Input %v3uint
+        %int = OpTypeInt 32 1
+      %int_0 = OpConstant %int 0
+%_ptr_StorageBuffer_float = OpTypePointer StorageBuffer %float  ; ArrayStride 4
+%_runtimearr_float = OpTypeRuntimeArray %float                  ; ArrayStride 4
+%RWStructuredBuffer = OpTypeStruct %_runtimearr_float           ; Block
+%_ptr_StorageBuffer_RWStructuredBuffer = OpTypePointer StorageBuffer %RWStructuredBuffer
+%gl_GlobalInvocationID = OpVariable %_ptr_Input_v3uint Input    ; BuiltIn GlobalInvocationId
+%outputBuffer = OpVariable %_ptr_StorageBuffer_RWStructuredBuffer StorageBuffer     ; Binding 0, DescriptorSet 0
+
+               ; Function computeMain
+%computeMain = OpFunction %void None %3
+          %4 = OpLabel
+          %r = OpConvertSToF %float %float_1
+         %10 = OpLoad %v3uint %gl_GlobalInvocationID
+         %13 = OpCompositeExtract %uint %10 0
+         %17 = OpAccessChain %_ptr_StorageBuffer_float %outputBuffer %int_0 %13
+               OpStore %17 %r
+               OpReturn
+               OpFunctionEnd
+
+Content-Length: 202
+
+{
+    "jsonrpc" : "2.0", 
+    "result" : 
+    {
+        "stdOut" : "", 
+        "stdError" : "", 
+        "debugLayer" : "", 
+        "result" : 0, 
+        "returnCode" : 0
+    }
+    , 
+    "id" : 1
+}

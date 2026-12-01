@@ -26,6 +26,11 @@ while True:
         sys.exit(12)
     call = json.loads(stream.read(length))
     if call["method"] == "quit":
+        if mode == "bulk-late-noise":
+            sys.stdout.buffer.write(b"!" * 262144)
+            sys.stdout.buffer.flush()
+        if mode == "slow-shutdown":
+            time.sleep(3)
         if mode == "late-noise":
             sys.stdout.buffer.write(b"unexpected unframed bytes after the last result\n")
             sys.stdout.buffer.flush()

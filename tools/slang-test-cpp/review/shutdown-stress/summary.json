@@ -1,0 +1,386 @@
+[
+  {
+    "arm": "default-16-r1-prototype",
+    "cores": 8,
+    "server_cap": 16,
+    "parent_s": 402.06731790001504,
+    "peak_GiB": 55.39045333862305,
+    "mean_cores": 6.5316332193234,
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "remaining_after_cleanup": 0,
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "running",
+        "exited_before_deadline": false,
+        "fault": "shutdown deadline expired",
+        "generation": 14,
+        "last_acknowledged_case": "slang-unit-test-tool/spirvValidationAcceptingValidatorReportsNothing.internal",
+        "ordinal": 1374,
+        "pid": 38348,
+        "run": 1796153684204279300,
+        "stderr": "\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/uint8.slang:35:6\r\n   |\r\n35 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/uint8.slang:35:6\r\n   |\r\n35 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/mod.slang:42:6\r\n   |\r\n42 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/mod.slang:42:6\r\n   |\r\n42 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/mod.slang:42:6\r\n   |\r\n42 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/mod.slang:42:6\r\n   |\r\n42 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nskipped metal: the downstream tool is not available\r\nerror: line 36: Expected input to be int scalar or vector: ConvertSToF\r\n  %r = OpConvertSToF %float %float_1\r\n\r\n",
+        "stdout_excerpt": "",
+        "us": 400251978
+      },
+      {
+        "event": "shutdown_fault",
+        "exit": "running",
+        "exited_before_deadline": false,
+        "fault": "shutdown deadline expired",
+        "generation": 5,
+        "last_acknowledged_case": "gfx-unit-test-tool/linkTimeLogicalOperatorsD3D12.internal",
+        "ordinal": 1452,
+        "pid": 43432,
+        "run": 1796153684204279300,
+        "stderr": "ry point\r\n  --> tests/cooperative-matrix/int8.slang:37:6\r\n   |\r\n37 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/load-store-arbitrary-array-vec.slang:33:6\r\n   |\r\n33 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'coopMatLoad'\r\nnote: see definition of 'coopMatLoad'\r\n--> hlsl.meta.slang:31981:24\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31980:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/load-store-arbitrary-array-vec.slang:33:6\r\n   |\r\n33 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:31093:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31092:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/load-store-arbitrary-array-vec.slang:33:6\r\n   |\r\n33 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:31093:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31092:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=00000288C7ACE220, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=00000288C7ACE220, handle=0]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=00000288C7B868C0, handle=0]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=00000288CED40280, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=00000288DB594A60, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=00000288DB594A60, handle=256]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=00000288DBE6E840, handle=258]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=00000288DBD0F680, handle=259]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::createSession [this=00000288CEDDE1C0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000001BB9EDABCF0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000001BB9EDABCF0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getFileUniqueIdentity [this=000001BB9EDAB630, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getFileUniqueIdentity [this=000001BB9EDAB630, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000001BB9EDAB630, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000001BB9EDAB630, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=000001BC9A2B61D0, handle=256]\r\n[REPLAY] MutableFileSystemProxy::remove [this=000001BB9EDAB930, handle=0]\r\n[REPLAY] MutableFileSystemProxy::remove [this=000001BB9EDAB930, handle=0]\r\n[REPLAY] `anonymous-namespace'::recordStaticCallLocksMutex [static]\r\n",
+        "stdout_excerpt": "",
+        "us": 400252058
+      },
+      {
+        "event": "shutdown_fault",
+        "exit": "running",
+        "exited_before_deadline": false,
+        "fault": "shutdown deadline expired",
+        "generation": 1,
+        "last_acknowledged_case": "gfx-unit-test-tool/createBufferFromHandleD3D12.internal",
+        "ordinal": 1398,
+        "pid": 14640,
+        "run": 1796153684204279300,
+        "stderr": "ta.slang:31141:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31140:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/subscript-in-func.slang:46:6\r\n   |\r\n46 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31141:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31140:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/load-store.slang:48:6\r\n   |\r\n48 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'coopMatLoad'\r\nnote: see definition of 'coopMatLoad'\r\n--> hlsl.meta.slang:31981:24\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31980:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/load-store.slang:48:6\r\n   |\r\n48 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'coopMatLoad'\r\nnote: see definition of 'coopMatLoad'\r\n--> hlsl.meta.slang:31981:24\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31980:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/load-store.slang:48:6\r\n   |\r\n48 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/load-store.slang:48:6\r\n   |\r\n48 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/comparison.slang:24:6\r\n   |\r\n24 | void computeMain(uint3 threadIndex : SV_DispatchThreadID)\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\n",
+        "stdout_excerpt": "",
+        "us": 400252107
+      },
+      {
+        "event": "shutdown_fault",
+        "exit": "running",
+        "exited_before_deadline": false,
+        "fault": "shutdown deadline expired",
+        "generation": 2,
+        "last_acknowledged_case": "slang-unit-test-tool/separateDebugAtO0WithValidationDoesNotCallOptimizer.internal",
+        "ordinal": 1392,
+        "pid": 14976,
+        "run": 1796153684204279300,
+        "stderr": "error: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/int8-arith.slang:29:6\r\n   |\r\n29 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'CoopMat.init'\r\n  --> tests/cooperative-matrix/int8-arith.slang:31:27\r\n   |\r\n31 | let m1   = IMat(int8_t(1));\r\n   |                       ^\r\n---'\r\nnote: see definition of 'CoopMat.init'\r\n--> hlsl.meta.slang:30335:5\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30334:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\n",
+        "stdout_excerpt": "",
+        "us": 400252161
+      },
+      {
+        "event": "shutdown_fault",
+        "exit": "running",
+        "exited_before_deadline": false,
+        "fault": "shutdown deadline expired",
+        "generation": 8,
+        "last_acknowledged_case": "slang-unit-test-tool/spirvValidationRejectionStillDiagnosesValidationFailure.internal",
+        "ordinal": 1321,
+        "pid": 28120,
+        "run": 1796153684204279300,
+        "stderr": "error: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/conversion-1.slang:31:6\r\n   |\r\n31 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'CoopMat'\r\n  --> tests/cooperative-matrix/conversion-1.slang:36:18\r\n   |\r\n36 | let intMat = CoopMat<int, MemoryScope.Subgroup, 16, 16, CoopMatMatrixUse::MatrixAccumulator>.Load<CoopMatMatrixLayout::RowMajor>(input, 0, stride);\r\n   |              ^^^^^^^\r\n---'\r\nnote: see definition of 'CoopMat'\r\n--> hlsl.meta.slang:30317:8\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30309:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/conversion-1.slang:31:6\r\n   |\r\n31 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'CoopMat'\r\n  --> tests/cooperative-matrix/conversion-1.slang:36:18\r\n   |\r\n36 | let intMat = CoopMat<int, MemoryScope.Subgroup, 16, 16, CoopMatMatrixUse::MatrixAccumulator>.Load<CoopMatMatrixLayout::RowMajor>(input, 0, stride);\r\n   |              ^^^^^^^\r\n---'\r\nnote: see definition of 'CoopMat'\r\n--> hlsl.meta.slang:30317:8\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30309:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/conversion-1.slang:31:6\r\n   |\r\n31 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/conversion-1.slang:31:6\r\n   |\r\n31 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\n",
+        "stdout_excerpt": "",
+        "us": 400252191
+      },
+      {
+        "event": "shutdown_fault",
+        "exit": "running",
+        "exited_before_deadline": false,
+        "fault": "shutdown deadline expired",
+        "generation": 13,
+        "last_acknowledged_case": "gfx-unit-test-tool/linkTimeConstantNestedStructOffsetsD3D12.internal",
+        "ordinal": 1426,
+        "pid": 20988,
+        "run": 1796153684204279300,
+        "stderr": "error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/load-store-pointer.slang:27:6\r\n   |\r\n27 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'coopMatLoad'\r\nnote: see definition of 'coopMatLoad'\r\n--> hlsl.meta.slang:32072:24\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:32071:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/load-store-pointer.slang:27:6\r\n   |\r\n27 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'coopMatLoad'\r\nnote: see definition of 'coopMatLoad'\r\n--> hlsl.meta.slang:32072:24\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:32071:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/load-store-pointer.slang:27:6\r\n   |\r\n27 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'coopMatLoad'\r\nnote: see definition of 'coopMatLoad'\r\n--> hlsl.meta.slang:32072:24\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:32071:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000002DB6D95A340, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000002DB6D95A340, handle=0]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=000002DB6DE81080, handle=0]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=000002DB6A1A9F80, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000002DB697C9400, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000002DB697C9400, handle=256]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=000002DB69FCEEC0, handle=258]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=000002DB6ADE0F80, handle=259]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000002DB5EB9E0E0, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000002DB5EB9E0E0, handle=0]\r\n[REPLAY] SessionProxy::addRef [this=000002DB6A9F1240, handle=0]\r\n[REPLAY] SessionProxy::release [this=000002DB6A9F1240, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000002DB6C2A7CA0, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000002DB6C2A7CA0, handle=256]\r\n[REPLAY] SessionProxy::addRef [this=000002DB69A9CAC0, handle=258]\r\n[REPLAY] SessionProxy::release [this=000002DB69A9CAC0, handle=258]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000002DB6A5C6E00, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=0000023674F95E10, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=0000023674F95E10, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=000002361AD92E80, handle=0]\r\n[REPLAY] TestCalculatorProxy::setOffset [this=000002361AD92E80, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=000002361AD92E80, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=000002361AD934E0, handle=256]\r\n[REPLAY] TestCalculatorProxy::setOffset [this=000002361AD934E0, handle=256]\r\n[REPLAY] TestCalculatorProxy::add [this=000002361AD934E0, handle=256]\r\n[REPLAY] MutableFileSystemProxy::getOSPathKind [this=0000023674F95CD0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getOSPathKind [this=0000023674F95CD0, handle=0]\r\n",
+        "stdout_excerpt": "",
+        "us": 400252235
+      },
+      {
+        "event": "shutdown_fault",
+        "exit": "running",
+        "exited_before_deadline": false,
+        "fault": "shutdown deadline expired",
+        "generation": 15,
+        "last_acknowledged_case": "gfx-unit-test-tool/computeSmokeD3D11.internal",
+        "ordinal": 1309,
+        "pid": 39880,
+        "run": 1796153684204279300,
+        "stderr": "^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/copyFrom.slang:20:6\r\n   |\r\n20 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/conversion.slang:30:6\r\n   |\r\n30 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'CoopMat'\r\n  --> tests/cooperative-matrix/conversion.slang:35:18\r\n   |\r\n35 | let intMat = CoopMat<int, MemoryScope.Subgroup, 16, 16, CoopMatMatrixUse::MatrixAccumulator>.Load<CoopMatMatrixLayout::RowMajor>(input, 0, stride);\r\n   |              ^^^^^^^\r\n---'\r\nnote: see definition of 'CoopMat'\r\n--> hlsl.meta.slang:30317:8\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30309:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/conversion.slang:30:6\r\n   |\r\n30 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'CoopMat'\r\n  --> tests/cooperative-matrix/conversion.slang:35:18\r\n   |\r\n35 | let intMat = CoopMat<int, MemoryScope.Subgroup, 16, 16, CoopMatMatrixUse::MatrixAccumulator>.Load<CoopMatMatrixLayout::RowMajor>(input, 0, stride);\r\n   |              ^^^^^^^\r\n---'\r\nnote: see definition of 'CoopMat'\r\n--> hlsl.meta.slang:30317:8\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30309:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/conversion.slang:30:6\r\n   |\r\n30 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/conversion.slang:30:6\r\n   |\r\n30 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\n",
+        "stdout_excerpt": "",
+        "us": 400252274
+      },
+      {
+        "event": "shutdown_fault",
+        "exit": "running",
+        "exited_before_deadline": false,
+        "fault": "shutdown deadline expired",
+        "generation": 11,
+        "last_acknowledged_case": "gfx-unit-test-tool/getBufferResourceHandleD3D12.internal",
+        "ordinal": 1208,
+        "pid": 9788,
+        "run": 1796153684204279300,
+        "stderr": "error: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/inout.slang:38:6\r\n   |\r\n38 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/inout.slang:38:6\r\n   |\r\n38 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/inout.slang:38:6\r\n   |\r\n38 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/inout.slang:38:6\r\n   |\r\n38 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\n",
+        "stdout_excerpt": "",
+        "us": 400252311
+      },
+      {
+        "event": "shutdown_fault",
+        "exit": "running",
+        "exited_before_deadline": false,
+        "fault": "shutdown deadline expired",
+        "generation": 9,
+        "last_acknowledged_case": "gfx-unit-test-tool/computeTrivialD3D11.internal",
+        "ordinal": 1450,
+        "pid": 32728,
+        "run": 1796153684204279300,
+        "stderr": "error: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/parameter.slang:47:6\r\n   |\r\n47 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31141:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31140:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/parameter.slang:47:6\r\n   |\r\n47 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/parameter.slang:47:6\r\n   |\r\n47 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31141:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31140:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/parameter.slang:47:6\r\n   |\r\n47 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31141:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31140:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\n",
+        "stdout_excerpt": "",
+        "us": 400252339
+      },
+      {
+        "event": "shutdown_fault",
+        "exit": "running",
+        "exited_before_deadline": false,
+        "fault": "shutdown deadline expired",
+        "generation": 3,
+        "last_acknowledged_case": "gfx-unit-test-tool/linkTimeTypeGenericD3D12.internal",
+        "ordinal": 1205,
+        "pid": 37160,
+        "run": 1796153684204279300,
+        "stderr": "error: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/scalar-mul.slang:33:6\r\n   |\r\n33 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/scalar-mul.slang:33:6\r\n   |\r\n33 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/scalar-mul.slang:33:6\r\n   |\r\n33 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/scalar-mul.slang:33:6\r\n   |\r\n33 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\n",
+        "stdout_excerpt": "",
+        "us": 400252365
+      },
+      {
+        "event": "shutdown_fault",
+        "exit": "running",
+        "exited_before_deadline": false,
+        "fault": "shutdown deadline expired",
+        "generation": 10,
+        "last_acknowledged_case": "gfx-unit-test-tool/linkTimeOptionD3D12.internal",
+        "ordinal": 1258,
+        "pid": 39372,
+        "run": 1796153684204279300,
+        "stderr": "error: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/load-store-arbitrary-array.slang:33:6\r\n   |\r\n33 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'coopMatLoad'\r\nnote: see definition of 'coopMatLoad'\r\n--> hlsl.meta.slang:31981:24\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31980:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/load-store-arbitrary-array.slang:33:6\r\n   |\r\n33 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/load-store-arbitrary-array.slang:33:6\r\n   |\r\n33 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\n",
+        "stdout_excerpt": "",
+        "us": 400252391
+      },
+      {
+        "event": "shutdown_fault",
+        "exit": "running",
+        "exited_before_deadline": false,
+        "fault": "shutdown deadline expired",
+        "generation": 6,
+        "last_acknowledged_case": "slang-unit-test-tool/spirvValidationUnavailableDiagnosesMissingValidator.internal",
+        "ordinal": 1201,
+        "pid": 40716,
+        "run": 1796153684204279300,
+        "stderr": "e-matrix/uint8-saturating.slang:41:6\r\n   |\r\n41 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/uint8-saturating.slang:41:6\r\n   |\r\n41 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/coherent-load-store-pointer.slang:26:6\r\n   |\r\n26 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'coopMatLoadCoherent'\r\n  --> tests/cooperative-matrix/coherent-load-store-pointer.slang:32:15\r\n   |\r\n32 | let mat = coopMatLoadCoherent<int32_t, MemoryScope.Subgroup, 16, 16, CoopMatMatrixUse.MatrixAccumulator, CoopMatMatrixLayout.RowMajor>(ptrIn, 0, stride, MemoryScope::Device);\r\n   |           ^^^^^^^^^^^^^^^^^^^\r\n---'\r\nnote: see definition of 'coopMatLoadCoherent'\r\n--> hlsl.meta.slang:32103:24\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:32102:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/coherent-load-store-pointer.slang:26:6\r\n   |\r\n26 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'coopMatLoadCoherent'\r\n  --> tests/cooperative-matrix/coherent-load-store-pointer.slang:32:15\r\n   |\r\n32 | let mat = coopMatLoadCoherent<int32_t, MemoryScope.Subgroup, 16, 16, CoopMatMatrixUse.MatrixAccumulator, CoopMatMatrixLayout.RowMajor>(ptrIn, 0, stride, MemoryScope::Device);\r\n   |           ^^^^^^^^^^^^^^^^^^^\r\n---'\r\nnote: see definition of 'coopMatLoadCoherent'\r\n--> hlsl.meta.slang:32103:24\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:32102:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/coherent-load-store-pointer.slang:26:6\r\n   |\r\n26 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'coopMatLoadCoherent'\r\n  --> tests/cooperative-matrix/coherent-load-store-pointer.slang:32:15\r\n   |\r\n32 | let mat = coopMatLoadCoherent<int32_t, MemoryScope.Subgroup, 16, 16, CoopMatMatrixUse.MatrixAccumulator, CoopMatMatrixLayout.RowMajor>(ptrIn, 0, stride, MemoryScope::Device);\r\n   |           ^^^^^^^^^^^^^^^^^^^\r\n---'\r\nnote: see definition of 'coopMatLoadCoherent'\r\n--> hlsl.meta.slang:32103:24\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:32102:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\n",
+        "stdout_excerpt": "",
+        "us": 400252414
+      },
+      {
+        "event": "shutdown_fault",
+        "exit": "running",
+        "exited_before_deadline": false,
+        "fault": "shutdown deadline expired",
+        "generation": 12,
+        "last_acknowledged_case": "gfx-unit-test-tool/precompiledModuleCacheD3D12.internal",
+        "ordinal": 1359,
+        "pid": 22048,
+        "run": 1796153684204279300,
+        "stderr": "n of 'require'\r\n--> hlsl.meta.slang:30326:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/subscript.slang:25:6\r\n   |\r\n25 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'CoopMat.init'\r\n  --> tests/cooperative-matrix/subscript.slang:27:17\r\n   |\r\n27 | CoopMatType mat;\r\n   |             ^^^\r\n---'\r\nnote: see definition of 'CoopMat.init'\r\n--> hlsl.meta.slang:30327:5\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30326:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/subscript.slang:25:6\r\n   |\r\n25 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/subscript.slang:25:6\r\n   |\r\n25 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/fp8-cuda.slang:39:6\r\n   |\r\n39 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'glsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/fp8-cuda-e5m2.slang:39:6\r\n   |\r\n39 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'glsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/fp8.slang:32:6\r\n   |\r\n32 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'glsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\n",
+        "stdout_excerpt": "",
+        "us": 400252452
+      }
+    ],
+    "executable_sha256": "a2511abe7266b0b9ab63c2d5004158e65aa0af105aa09251d89eda167e37abdd"
+  },
+  {
+    "arm": "default-16-r1-stock",
+    "cores": 8,
+    "server_cap": 16,
+    "parent_s": 439.4754332000157,
+    "peak_GiB": 64.18807601928711,
+    "mean_cores": 5.935556467869264,
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 1,
+      "sampled": [
+        {
+          "pid": 42920,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 29294592
+        }
+      ]
+    },
+    "remaining_after_cleanup": 0,
+    "shutdown_faults": [],
+    "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf"
+  },
+  {
+    "arm": "generated-16-r1-prototype",
+    "cores": 8,
+    "server_cap": 16,
+    "parent_s": 69.2643875000067,
+    "peak_GiB": 25.50817108154297,
+    "mean_cores": 5.140854309871224,
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "remaining_after_cleanup": 0,
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "fault": "unsolicited stdout during shutdown",
+        "generation": 7,
+        "last_acknowledged_case": "gfx-unit-test-tool/linkTimeConstantArraySizeD3D12.internal",
+        "ordinal": 418,
+        "pid": 35012,
+        "run": 1796152827820696400,
+        "stderr": "skipped metal: the downstream tool is not available\r\nerror: line 36: Expected input to be int scalar or vector: ConvertSToF\r\n  %r = OpConvertSToF %float %float_1\r\n\r\n",
+        "stdout_excerpt": "; SPIR-V\r\n; Version: 1.5\r\n; Generator: Khronos Slang Compiler; 0\r\n; Bound: 24\r\n; Schema: 0\r\n               OpCapability Shader\r\n               OpExtension \"SPV_KHR_storage_buffer_storage_class\"\r\n               OpMemoryModel Logical GLSL450\r\n               ",
+        "us": 69049583
+      },
+      {
+        "event": "shutdown_fault",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "fault": "unsolicited stdout during shutdown",
+        "generation": 2,
+        "last_acknowledged_case": "gfx-unit-test-tool/rootShaderParameterVulkan.internal",
+        "ordinal": 500,
+        "pid": 32192,
+        "run": 1796152827820696400,
+        "stderr": "",
+        "stdout_excerpt": "  Stripped SPIR-V size: 3877 bytes\r\n  Debug SPIR-V size: 15471 bytes\r\n  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c\r\n",
+        "us": 69067166
+      }
+    ],
+    "executable_sha256": "a2511abe7266b0b9ab63c2d5004158e65aa0af105aa09251d89eda167e37abdd"
+  },
+  {
+    "arm": "generated-16-r1-stock",
+    "cores": 8,
+    "server_cap": 16,
+    "parent_s": 63.930892000033055,
+    "peak_GiB": 25.77231216430664,
+    "mean_cores": 5.985711492963404,
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 1,
+      "sampled": [
+        {
+          "pid": 30036,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 15880192
+        }
+      ]
+    },
+    "remaining_after_cleanup": 0,
+    "shutdown_faults": [],
+    "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf"
+  },
+  {
+    "arm": "compiler-16-prototype",
+    "cores": 16,
+    "server_cap": 16,
+    "parent_s": 19.04855409997981,
+    "peak_GiB": 7.547267913818359,
+    "mean_cores": 5.914983069508642,
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "remaining_after_cleanup": 0,
+    "shutdown_faults": [],
+    "executable_sha256": "a2511abe7266b0b9ab63c2d5004158e65aa0af105aa09251d89eda167e37abdd"
+  },
+  {
+    "arm": "compiler-16-stock",
+    "cores": 16,
+    "server_cap": 16,
+    "parent_s": 19.32749039999908,
+    "peak_GiB": 7.747150421142578,
+    "mean_cores": 5.397913688784188,
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "remaining_after_cleanup": 0,
+    "shutdown_faults": [],
+    "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf"
+  },
+  {
+    "arm": "mixed-1-prototype",
+    "cores": 1,
+    "server_cap": 1,
+    "parent_s": 23.119109700026456,
+    "peak_GiB": 3.592060089111328,
+    "mean_cores": 0.8873881938445287,
+    "exit": 0,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "remaining_after_cleanup": 0,
+    "shutdown_faults": [],
+    "executable_sha256": "a2511abe7266b0b9ab63c2d5004158e65aa0af105aa09251d89eda167e37abdd"
+  },
+  {
+    "arm": "mixed-1-stock",
+    "cores": 1,
+    "server_cap": 1,
+    "parent_s": 25.64488610002445,
+    "peak_GiB": 3.5668869018554688,
+    "mean_cores": 0.7859754151912877,
+    "exit": 0,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "remaining_after_cleanup": 0,
+    "shutdown_faults": [],
+    "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf"
+  },
+  {
+    "arm": "mixed-16-prototype",
+    "cores": 16,
+    "server_cap": 16,
+    "parent_s": 8.268662200018298,
+    "peak_GiB": 30.450435638427734,
+    "mean_cores": 5.55183521705584,
+    "exit": 0,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "remaining_after_cleanup": 0,
+    "shutdown_faults": [],
+    "executable_sha256": "a2511abe7266b0b9ab63c2d5004158e65aa0af105aa09251d89eda167e37abdd"
+  },
+  {
+    "arm": "mixed-16-stock",
+    "cores": 16,
+    "server_cap": 16,
+    "parent_s": 12.27826550003374,
+    "peak_GiB": 29.718570709228516,
+    "mean_cores": 3.64465160000629,
+    "exit": 0,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "remaining_after_cleanup": 0,
+    "shutdown_faults": [],
+    "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf"
+  }
+]

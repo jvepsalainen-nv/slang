@@ -1,0 +1,288 @@
+{
+  "cases": {
+    "tests/cooperative-matrix/int8-arith.slang (cuda)": {
+      "copy device": 0.027646000000000007,
+      "driver cuMemcpyHtoD_v2": 3.3276,
+      "driver cuModuleLoadData": 18.7927,
+      "driver cuMemcpy": 0.1204,
+      "kernel device": 0.07446200000000001,
+      "driver cuStreamSynchronize": 11.749699999999999,
+      "driver cuCtxSynchronize": 0.0123,
+      "driver cuMemcpyDtoH_v2": 0.0396,
+      "driver cuMemcpyHtoDAsync_v2": 0.0454,
+      "driver cuMemcpyAsync": 0.0562,
+      "driver cuLaunchKernel": 0.0199,
+      "driver cuEventSynchronize": 0.5873999999999826
+    },
+    "tests/autodiff/non-autodiff-finalize-skip.slang (cuda)": {
+      "copy device": 0.027999000000000003,
+      "driver cuMemcpyHtoD_v2": 2.9006000000000003,
+      "driver cuModuleLoadData": 24.764000000000003,
+      "driver cuMemcpy": 0.10980000000000001,
+      "kernel device": 0.074846,
+      "driver cuStreamSynchronize": 22.6134,
+      "driver cuCtxSynchronize": 0.0125,
+      "driver cuMemcpyDtoH_v2": 0.0366,
+      "driver cuMemcpyHtoDAsync_v2": 0.0443,
+      "driver cuMemcpyAsync": 0.0442,
+      "driver cuLaunchKernel": 0.017,
+      "driver cuEventSynchronize": 0.4632999999999856
+    },
+    "tests/language-feature/bit-cast/float-bit-cast.slang (cuda)": {
+      "copy device": 0.025918000000000004,
+      "driver cuMemcpyHtoD_v2": 0.5456,
+      "driver cuModuleLoadData": 38.9423,
+      "driver cuMemcpy": 0.186,
+      "kernel device": 0.07551799999999999,
+      "driver cuStreamSynchronize": 11.805899999999998,
+      "driver cuCtxSynchronize": 0.012100000000000001,
+      "driver cuMemcpyDtoH_v2": 0.038,
+      "driver cuMemcpyHtoDAsync_v2": 0.0461,
+      "driver cuMemcpyAsync": 0.0443,
+      "driver cuLaunchKernel": 0.0171,
+      "driver cuEventSynchronize": 0.3701999999999874
+    },
+    "tests/language-feature/constants/integer-corners-u64.slang (cuda)": {
+      "copy device": 0.027295999999999997,
+      "driver cuMemcpyHtoD_v2": 14.5068,
+      "driver cuModuleLoadData": 20.7228,
+      "driver cuMemcpy": 0.10239999999999999,
+      "kernel device": 0.074782,
+      "driver cuStreamSynchronize": 22.2532,
+      "driver cuCtxSynchronize": 0.0124,
+      "driver cuMemcpyDtoH_v2": 0.039,
+      "driver cuMemcpyHtoDAsync_v2": 0.0446,
+      "driver cuMemcpyAsync": 0.0432,
+      "driver cuLaunchKernel": 0.0165,
+      "driver cuEventSynchronize": 0.39929999999998644
+    },
+    "tests/language-feature/interfaces/override-default-method.slang (cuda)": {
+      "copy device": 0.02623800000000001,
+      "driver cuMemcpyHtoD_v2": 1.0121000000000002,
+      "driver cuModuleLoadData": 21.1175,
+      "driver cuMemcpy": 0.09699999999999999,
+      "kernel device": 0.074783,
+      "driver cuStreamSynchronize": 22.583,
+      "driver cuCtxSynchronize": 0.0112,
+      "driver cuMemcpyDtoH_v2": 0.0336,
+      "driver cuMemcpyHtoDAsync_v2": 0.0386,
+      "driver cuMemcpyAsync": 0.043,
+      "driver cuLaunchKernel": 0.0164,
+      "driver cuEventSynchronize": 0.4151999999999893
+    },
+    "tests/language-feature/operator-overload/builtin-operator-fastpath-float.slang (cuda)": {
+      "copy device": 0.027358000000000004,
+      "driver cuMemcpyHtoD_v2": 7.6747000000000005,
+      "driver cuModuleLoadData": 29.246299999999998,
+      "driver cuMemcpy": 0.12159999999999999,
+      "kernel device": 0.075167,
+      "driver cuStreamSynchronize": 17.5708,
+      "driver cuCtxSynchronize": 0.013100000000000002,
+      "driver cuMemcpyDtoH_v2": 0.0658,
+      "driver cuMemcpyHtoDAsync_v2": 0.0426,
+      "driver cuMemcpyAsync": 0.0448,
+      "driver cuLaunchKernel": 0.0176,
+      "driver cuEventSynchronize": 0.6500999999999778
+    },
+    "tests/compute/generics-constrained.slang (cuda)": {
+      "copy device": 0.028127999999999997,
+      "driver cuMemcpyHtoD_v2": 0.8452000000000001,
+      "driver cuModuleLoadData": 15.7112,
+      "driver cuMemcpy": 1.3614000000000002,
+      "kernel device": 0.074365,
+      "driver cuStreamSynchronize": 22.468400000000003,
+      "driver cuCtxSynchronize": 0.025400000000000002,
+      "driver cuMemcpyDtoH_v2": 0.0347,
+      "driver cuMemcpyHtoDAsync_v2": 0.0511,
+      "driver cuMemcpyAsync": 0.0478,
+      "driver cuLaunchKernel": 0.0197,
+      "driver cuEventSynchronize": 0.3874999999999875
+    },
+    "tests/language-feature/interfaces/conjunction-assoc-type.slang (cuda)": {
+      "copy device": 0.025823000000000002,
+      "driver cuMemcpyHtoD_v2": 0.5351999999999999,
+      "driver cuModuleLoadData": 25.614200000000004,
+      "driver cuMemcpy": 0.1207,
+      "kernel device": 0.074206,
+      "driver cuStreamSynchronize": 11.687199999999999,
+      "driver cuCtxSynchronize": 0.011899999999999997,
+      "driver cuMemcpyDtoH_v2": 0.0636,
+      "driver cuMemcpyHtoDAsync_v2": 0.0559,
+      "driver cuMemcpyAsync": 0.086,
+      "driver cuLaunchKernel": 0.0185,
+      "driver cuEventSynchronize": 0.36849999999998756
+    },
+    "tests/spirv/direct-spirv-control-flow-2.slang (cuda)": {
+      "copy device": 0.025664999999999997,
+      "driver cuMemcpyHtoD_v2": 2.596,
+      "driver cuModuleLoadData": 19.9099,
+      "driver cuMemcpy": 0.1332,
+      "kernel device": 0.07484600000000001,
+      "driver cuStreamSynchronize": 11.8013,
+      "driver cuCtxSynchronize": 0.0123,
+      "driver cuMemcpyDtoH_v2": 0.0431,
+      "driver cuMemcpyHtoDAsync_v2": 0.047,
+      "driver cuMemcpyAsync": 0.0639,
+      "driver cuLaunchKernel": 0.0107,
+      "driver cuEventSynchronize": 0.3675999999999866
+    }
+  },
+  "kernels_ms": {
+    "tests/cooperative-matrix/int8-arith.slang (cuda)": {
+      "NVIDIA internal": 0.07337400000000001,
+      "computeMain": 0.001088
+    },
+    "tests/autodiff/non-autodiff-finalize-skip.slang (cuda)": {
+      "NVIDIA internal": 0.073791,
+      "computeMain": 0.001055
+    },
+    "tests/language-feature/bit-cast/float-bit-cast.slang (cuda)": {
+      "NVIDIA internal": 0.07430199999999999,
+      "computeMain": 0.001216
+    },
+    "tests/language-feature/constants/integer-corners-u64.slang (cuda)": {
+      "NVIDIA internal": 0.073694,
+      "computeMain": 0.001088
+    },
+    "tests/language-feature/interfaces/override-default-method.slang (cuda)": {
+      "NVIDIA internal": 0.073759,
+      "computeMain": 0.001024
+    },
+    "tests/language-feature/operator-overload/builtin-operator-fastpath-float.slang (cuda)": {
+      "NVIDIA internal": 0.07375899999999999,
+      "computeMain": 0.001408
+    },
+    "tests/compute/generics-constrained.slang (cuda)": {
+      "NVIDIA internal": 0.073309,
+      "computeMain": 0.001056
+    },
+    "tests/language-feature/interfaces/conjunction-assoc-type.slang (cuda)": {
+      "NVIDIA internal": 0.07314999999999999,
+      "computeMain": 0.001056
+    },
+    "tests/spirv/direct-spirv-control-flow-2.slang (cuda)": {
+      "NVIDIA internal": 0.073758,
+      "computeMain": 0.001088
+    }
+  },
+  "acknowledged_calls": [
+    {
+      "pid": 32064,
+      "case": "tests/autodiff/non-autodiff-finalize-skip.slang.1",
+      "elapsed_ms": 185.931
+    },
+    {
+      "pid": 32064,
+      "case": "tests/autodiff/non-autodiff-finalize-skip.slang (cuda)",
+      "elapsed_ms": 826.734
+    },
+    {
+      "pid": 9844,
+      "case": "tests/language-feature/interfaces/conjunction-assoc-type.slang (cuda)",
+      "elapsed_ms": 872.972
+    },
+    {
+      "pid": 9844,
+      "case": "tests/spirv/direct-spirv-control-flow-2.slang (cuda)",
+      "elapsed_ms": 362.209
+    },
+    {
+      "pid": 32120,
+      "case": "tests/language-feature/bit-cast/float-bit-cast.slang (cuda)",
+      "elapsed_ms": 1012.968
+    },
+    {
+      "pid": 5884,
+      "case": "tests/compute/generics-constrained.slang (cuda)",
+      "elapsed_ms": 1014.485
+    },
+    {
+      "pid": 33248,
+      "case": "tests/language-feature/constants/integer-corners-u64.slang (cuda)",
+      "elapsed_ms": 1032.933
+    },
+    {
+      "pid": 35200,
+      "case": "tests/language-feature/interfaces/override-default-method.slang (cuda)",
+      "elapsed_ms": 1054.46
+    },
+    {
+      "pid": 39920,
+      "case": "tests/language-feature/operator-overload/builtin-operator-fastpath-float.slang (cuda)",
+      "elapsed_ms": 1086.908
+    },
+    {
+      "pid": 22412,
+      "case": "tests/cooperative-matrix/int8-arith.slang (cuda)",
+      "elapsed_ms": 1115.56
+    }
+  ],
+  "outside_single_ack": {},
+  "notes": {
+    "22412": [
+      "# anchor 372283397451500 1796154313691692000",
+      "# buffers 0",
+      "# enable 4 0",
+      "# enable 10 0",
+      "# enable 1 0",
+      "# flush 0"
+    ],
+    "32064": [
+      "# anchor 372283397287000 1796154313691528700",
+      "# buffers 0",
+      "# enable 4 0",
+      "# enable 10 0",
+      "# enable 1 0",
+      "# flush 0"
+    ],
+    "32120": [
+      "# anchor 372283408666200 1796154313702907400",
+      "# buffers 0",
+      "# enable 4 0",
+      "# enable 10 0",
+      "# enable 1 0",
+      "# flush 0"
+    ],
+    "33248": [
+      "# anchor 372283398120500 1796154313692361400",
+      "# buffers 0",
+      "# enable 4 0",
+      "# enable 10 0",
+      "# enable 1 0",
+      "# flush 0"
+    ],
+    "35200": [
+      "# anchor 372283399328700 1796154313693569300",
+      "# buffers 0",
+      "# enable 4 0",
+      "# enable 10 0",
+      "# enable 1 0",
+      "# flush 0"
+    ],
+    "39920": [
+      "# anchor 372283399344300 1796154313693585100",
+      "# buffers 0",
+      "# enable 4 0",
+      "# enable 10 0",
+      "# enable 1 0",
+      "# flush 0"
+    ],
+    "5884": [
+      "# anchor 372283397223800 1796154313691466000",
+      "# buffers 0",
+      "# enable 4 0",
+      "# enable 10 0",
+      "# enable 1 0",
+      "# flush 0"
+    ],
+    "9844": [
+      "# anchor 372283397239600 1796154313691481000",
+      "# buffers 0",
+      "# enable 4 0",
+      "# enable 10 0",
+      "# enable 1 0",
+      "# flush 0"
+    ]
+  },
+  "units": "sum of elapsed milliseconds per API or device activity, overlapping categories are not additive"
+}

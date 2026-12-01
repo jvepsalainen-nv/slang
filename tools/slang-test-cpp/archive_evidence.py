@@ -59,6 +59,19 @@ def shutdown_controls(root, dest):
     (dest / "index.json").write_text(json.dumps(index, indent=2))
 
 
+def final_controls(root, dest):
+    index = []
+    for system in ("windows", "linux"):
+        directory = root / ("v3-faults-" + system)
+        rows = json.loads((directory / "summary.json").read_text())
+        if len(rows) != 69 or any(r["errors"] or r["survivors"] for r in rows):
+            raise ValueError(f"Incomplete final supervision controls for {system}")
+        files = [p for p in directory.rglob("*") if p.is_file() and p.suffix in (".json",".jsonl",".log",".txt")]
+        index.append(bundle(dest / (system + ".zip"), files, directory))
+        shutil.copyfile(directory / "summary.json", dest / (system+".json"))
+    (dest / "index.json").write_text(json.dumps(index, indent=2))
+
+
 def arms(root, dest):
     matrix = root / "paired"
     manifest = json.loads((matrix / "matrix.json").read_text())
@@ -96,11 +109,11 @@ def arms(root, dest):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=("controls", "shutdown", "arms"))
+    p.add_argument("mode", choices=("controls", "shutdown", "final-controls", "arms"))
     for name in ("root", "dest", "harness"):
         p.add_argument(name, type=lambda s: Path(s).resolve())
     args = p.parse_args()
     sys.path.append(str(args.harness))
     from host_lock import local_experiment
     with local_experiment():
-        {"controls": controls, "shutdown": shutdown_controls, "arms": arms}[args.mode](args.root, args.dest)
+        {"controls": controls, "shutdown": shutdown_controls, "final-controls": final_controls, "arms": arms}[args.mode](args.root, args.dest)

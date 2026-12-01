@@ -1,0 +1,2387 @@
+[
+  {
+    "mode": "stock",
+    "samples": [
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.4814
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.1733
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.0849
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.1226
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.2739
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.1496
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.9144
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.4697
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.9136
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 5.4028
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 19.2505
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.0735
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.0706
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.9233
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.8431
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.6325
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.0482
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.9797
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.0538
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 10.3022
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.1407
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 12.9928
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 8.1573
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.2905
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.6807
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.3843
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.4752
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.0808
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.6416
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.9072
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.1347
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 22.4753
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.8703
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.6584
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.3006
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.268
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.8719
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.5732
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.4506
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 8.5655
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.1002
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.2099
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.8771
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.9906
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.8878
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.6775
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.0305
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.9653
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.2737
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.8189
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.2682
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.9042
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.1264
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.0752
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.6522
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.2132
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.816
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.6374
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.7732
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.047
+      }
+    ],
+    "pipelined": 2,
+    "fragmented": 1,
+    "final_after_eof": {
+      "jsonrpc": "2.0",
+      "result": {
+        "stdOut": "",
+        "stdError": "",
+        "debugLayer": "",
+        "result": 0,
+        "returnCode": 0
+      },
+      "id": 104
+    },
+    "invalid_method": -32601,
+    "exit": 0,
+    "truncated": {
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "test-server: leaving the serve loop after answering 0 request(s) without being asked to quit; read state is Error. The client sees this as the server vanishing mid-request.\r\n"
+    }
+  },
+  {
+    "mode": "poll",
+    "samples": [
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 8.6586
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.6636
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.0558
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.1974
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.3981
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.5164
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.0361
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.744
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.5003
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.4459
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 6.2971
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.6431
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.3176
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.8701
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.8338
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.9651
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.2323
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.4563
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.3438
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.6901
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 14.7403
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.3881
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.0713
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.1669
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.9688
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.146
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.189
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.54
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.6661
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.4173
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.6394
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 15.0365
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.4619
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 12.7849
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.9385
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.176
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.9212
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.2767
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.6195
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.7575
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.0662
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.549
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.3846
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.8746
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.9713
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.8009
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.7071
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 11.432
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 9.0557
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.3754
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.3606
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.8463
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.7262
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.1506
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.085
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.0835
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 10.4163
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.2408
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.2537
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.9237
+      }
+    ],
+    "pipelined": 2,
+    "fragmented": 1,
+    "final_after_eof": {
+      "jsonrpc": "2.0",
+      "result": {
+        "stdOut": "",
+        "stdError": "",
+        "debugLayer": "",
+        "result": 0,
+        "returnCode": 0
+      },
+      "id": 104
+    },
+    "invalid_method": -32601,
+    "exit": 0,
+    "truncated": {
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "test-server: leaving the serve loop after answering 0 request(s) without being asked to quit; read state is Error. The client sees this as the server vanishing mid-request.\r\n"
+    }
+  },
+  {
+    "mode": "wake",
+    "samples": [
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.3979
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1626
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0725
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1606
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.881
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.6132
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.2333
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1565
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.062
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.0752
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1075
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0402
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.0683
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1236
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0478
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1261
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.147
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0648
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.2453
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.7196
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.5632
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.5451
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.659
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.6311
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.298
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.8707
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.6248
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.2326
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.9547
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.4894
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.3622
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.8796
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.4197
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.4352
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.251
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.3902
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1987
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1117
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.035
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.0738
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1176
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0362
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1037
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1536
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0947
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.0706
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1025
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0629
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.092
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1255
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0564
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.0898
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.0907
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0317
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1024
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.297
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.1328
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.2897
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.5989
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.5607
+      }
+    ],
+    "pipelined": 2,
+    "fragmented": 1,
+    "final_after_eof": {
+      "jsonrpc": "2.0",
+      "result": {
+        "stdOut": "",
+        "stdError": "",
+        "debugLayer": "",
+        "result": 0,
+        "returnCode": 0
+      },
+      "id": 104
+    },
+    "invalid_method": -32601,
+    "exit": 0,
+    "truncated": {
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "test-server: leaving the serve loop after answering 0 request(s) without being asked to quit; read state is Error. The client sees this as the server vanishing mid-request.\r\n"
+    }
+  },
+  {
+    "mode": "poll",
+    "samples": [
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 11.0998
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.293
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.8793
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.0479
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.8052
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.9353
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.4172
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 4.1794
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.1734
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.268
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.3039
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.9674
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.7589
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.6938
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.158
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.0287
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.7299
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.1206
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.7823
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 5.3964
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0686
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.2412
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.553
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.1506
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.91
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.688
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.5394
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 12.9667
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.0533
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 2.1029
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.531
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.3488
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 26.3931
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.4616
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.5087
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.4567
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.9786
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.953
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.4457
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.7999
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 14.4336
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 2.5983
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.1206
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.6649
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 20.3979
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.0487
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.6262
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.205
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.6282
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 9.5606
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.7466
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.8485
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.4605
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.0108
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.109
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.5956
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.4342
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.5222
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 2.384
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 17.3047
+      }
+    ],
+    "pipelined": 2,
+    "fragmented": 1,
+    "final_after_eof": {
+      "jsonrpc": "2.0",
+      "result": {
+        "stdOut": "",
+        "stdError": "",
+        "debugLayer": "",
+        "result": 0,
+        "returnCode": 0
+      },
+      "id": 104
+    },
+    "invalid_method": -32601,
+    "exit": 0,
+    "truncated": {
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "test-server: leaving the serve loop after answering 0 request(s) without being asked to quit; read state is Error. The client sees this as the server vanishing mid-request.\r\n"
+    }
+  },
+  {
+    "mode": "wake",
+    "samples": [
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1424
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.2392
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.1641
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1342
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1241
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0543
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1432
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1163
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0321
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.2576
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1426
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0593
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1274
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.5474
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.3225
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.4064
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.3576
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.1831
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.2121
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1249
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0742
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.0436
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1046
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0388
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1223
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.3445
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.2938
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1604
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.4859
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.2417
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.3121
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.6
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.3977
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1727
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.7051
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.6426
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.5604
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.4463
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.3054
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.4033
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.3156
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0796
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1131
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.2075
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0767
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1198
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1417
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0648
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1508
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.2122
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.1633
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1514
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1851
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.2494
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.0962
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1594
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.1328
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1039
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1391
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0412
+      }
+    ],
+    "pipelined": 2,
+    "fragmented": 1,
+    "final_after_eof": {
+      "jsonrpc": "2.0",
+      "result": {
+        "stdOut": "",
+        "stdError": "",
+        "debugLayer": "",
+        "result": 0,
+        "returnCode": 0
+      },
+      "id": 104
+    },
+    "invalid_method": -32601,
+    "exit": 0,
+    "truncated": {
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "test-server: leaving the serve loop after answering 0 request(s) without being asked to quit; read state is Error. The client sees this as the server vanishing mid-request.\r\n"
+    }
+  },
+  {
+    "mode": "stock",
+    "samples": [
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.1918
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 10.7392
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 17.3117
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.9265
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 6.9427
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 1.783
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.0258
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.3895
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.7861
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.3312
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 2.4128
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.9302
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.449
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 20.1107
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.375
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.885
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.1667
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.754
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.6605
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.013
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.9093
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.5973
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.0111
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.1506
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.3829
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 10.7143
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.845
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.2752
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 1.1821
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.8953
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.0806
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 10.4148
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 14.8771
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.7889
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 21.9735
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.1637
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.6266
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.2634
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.502
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 2.1128
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 6.7001
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.9643
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.5373
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 10.6039
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.7901
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.2925
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.9988
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.05
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.199
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 15.6522
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.0971
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 12.6525
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 7.6356
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.6998
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.7826
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.6576
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.8571
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.1965
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.0839
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.0249
+      }
+    ],
+    "pipelined": 2,
+    "fragmented": 1,
+    "final_after_eof": {
+      "jsonrpc": "2.0",
+      "result": {
+        "stdOut": "",
+        "stdError": "",
+        "debugLayer": "",
+        "result": 0,
+        "returnCode": 0
+      },
+      "id": 104
+    },
+    "invalid_method": -32601,
+    "exit": 0,
+    "truncated": {
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "test-server: leaving the serve loop after answering 0 request(s) without being asked to quit; read state is Error. The client sees this as the server vanishing mid-request.\r\n"
+    }
+  },
+  {
+    "mode": "wake",
+    "samples": [
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1346
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.2483
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.1675
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1268
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1577
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0426
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.0742
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1327
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.287
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1136
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.5923
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.6519
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.3165
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1062
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0582
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.0759
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.2756
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.1609
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.0939
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.5151
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.4124
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.3811
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.4662
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.3953
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.2806
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1448
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0375
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1368
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.2315
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0906
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.07
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.2575
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0683
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1407
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1428
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0391
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1094
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1394
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0346
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1257
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1571
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0799
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.0688
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.2126
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.1064
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.0437
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1411
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0379
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.0824
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1333
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0861
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.0655
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.201
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.057
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.1451
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.0802
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0333
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 0.125
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1199
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0396
+      }
+    ],
+    "pipelined": 2,
+    "fragmented": 1,
+    "final_after_eof": {
+      "jsonrpc": "2.0",
+      "result": {
+        "stdOut": "",
+        "stdError": "",
+        "debugLayer": "",
+        "result": 0,
+        "returnCode": 0
+      },
+      "id": 104
+    },
+    "invalid_method": -32601,
+    "exit": 0,
+    "truncated": {
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "test-server: leaving the serve loop after answering 0 request(s) without being asked to quit; read state is Error. The client sees this as the server vanishing mid-request.\r\n"
+    }
+  },
+  {
+    "mode": "stock",
+    "samples": [
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 2.4322
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 4.8922
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.962
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.3741
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 7.7913
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.3322
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.9107
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.8864
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.1233
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.1184
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.1275
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.1188
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 12.9893
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.3311
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 7.4656
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.3133
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.6691
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.2861
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.7024
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 10.8497
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.4993
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.0801
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.0931
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.3319
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.7248
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.4108
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.883
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.1777
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.5799
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.7335
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.9644
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.2116
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.5751
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.2754
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.6334
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.2607
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.5672
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 17.1281
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 1.4601
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.3056
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.2974
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.0438
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 27.7411
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.1864
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 2.823
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 12.9932
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 7.9602
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.1689
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.2184
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 4.7296
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.4957
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.2623
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.8684
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.5366
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 7.7437
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.5329
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.9475
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 12.9806
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.4901
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.9758
+      }
+    ],
+    "pipelined": 2,
+    "fragmented": 1,
+    "final_after_eof": {
+      "jsonrpc": "2.0",
+      "result": {
+        "stdOut": "",
+        "stdError": "",
+        "debugLayer": "",
+        "result": 0,
+        "returnCode": 0
+      },
+      "id": 104
+    },
+    "invalid_method": -32601,
+    "exit": 0,
+    "truncated": {
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "test-server: leaving the serve loop after answering 0 request(s) without being asked to quit; read state is Error. The client sees this as the server vanishing mid-request.\r\n"
+    }
+  },
+  {
+    "mode": "poll",
+    "samples": [
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 11.4689
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.9266
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.2682
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.2537
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.7428
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 5.3778
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.024
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.2385
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.547
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.1839
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 0.2574
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.862
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 12.9286
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 9.2861
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.8837
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.2392
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.8793
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 14.5428
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.2143
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 14.819
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.7348
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.3244
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.8138
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.6162
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.4534
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 10.5532
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.2129
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.2236
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 13.5327
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.5016
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.6174
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.0243
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 1.6431
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 15.8777
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 10.7903
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.2228
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.18
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 3.1733
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.0317
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.2792
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 12.6293
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.5028
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.3085
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 5.6231
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.5512
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 1.7952
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.1085
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 16.258
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.0573
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 11.4608
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 9.0955
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 14.3651
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 15.0806
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 15.907
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.9675
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 9.7744
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 0.1316
+      },
+      {
+        "gap_ms": 2.0,
+        "elapsed_ms": 13.5904
+      },
+      {
+        "gap_ms": 35.0,
+        "elapsed_ms": 10.3721
+      },
+      {
+        "gap_ms": 0,
+        "elapsed_ms": 4.0058
+      }
+    ],
+    "pipelined": 2,
+    "fragmented": 1,
+    "final_after_eof": {
+      "jsonrpc": "2.0",
+      "result": {
+        "stdOut": "",
+        "stdError": "",
+        "debugLayer": "",
+        "result": 0,
+        "returnCode": 0
+      },
+      "id": 104
+    },
+    "invalid_method": -32601,
+    "exit": 0,
+    "truncated": {
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "test-server: leaving the serve loop after answering 0 request(s) without being asked to quit; read state is Error. The client sees this as the server vanishing mid-request.\r\n"
+    }
+  }
+]

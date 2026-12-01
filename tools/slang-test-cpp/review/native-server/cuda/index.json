@@ -1,0 +1,13 @@
+{
+  "bundle": {
+    "bundle": "capture.zip",
+    "files": 28,
+    "bytes": 692342,
+    "sha256": "b1bea11572c93461086a282f47aee0d81b2a0c2b1bde87c7ae5ff55fbb6215e3"
+  },
+  "packages": {
+    "nvidia_cuda_crt-13.0.48-py3-none-win_amd64.whl": "966abe3451a067e6543077d7d2a2236f4c07cabe165d163f52609092d6eaaec0",
+    "nvidia_cuda_cupti-13.0.85-py3-none-win_amd64.whl": "683f58d301548deeefcb8f6fac1b8d907691b9d8b18eccab417f51e362102f00"
+  },
+  "diagnostic_sha256": "abd27f38e4d530be273f3f73101251556d7e734685548e179473f188009d9679"
+}

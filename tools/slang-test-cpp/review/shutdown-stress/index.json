@@ -1,0 +1,62 @@
+[
+  {
+    "bundle": "default-16-r1-prototype.zip",
+    "files": 10,
+    "bytes": 361863,
+    "sha256": "1706ef0c73c291849b0708ea923b71df0b8497eef23fe18fdf04cec26cfba1a5"
+  },
+  {
+    "bundle": "default-16-r1-stock.zip",
+    "files": 8,
+    "bytes": 348080,
+    "sha256": "c99d1de3eb0d7bf6eb1a886db9fddee576e53fce4ab02c6561d505ea3e8b1399"
+  },
+  {
+    "bundle": "generated-16-r1-prototype.zip",
+    "files": 10,
+    "bytes": 193429,
+    "sha256": "bb3f72de8177f8bd05bae45d47a93df56b1f990fc7cd9ef825954b0daf96c903"
+  },
+  {
+    "bundle": "generated-16-r1-stock.zip",
+    "files": 8,
+    "bytes": 179554,
+    "sha256": "5b1ddef0313ac731600e90c6134d107afe0260c8e459d2bc58b71ea504baed27"
+  },
+  {
+    "bundle": "compiler-16-prototype.zip",
+    "files": 9,
+    "bytes": 100447,
+    "sha256": "9142bce3e1969cd658c5d8ef5854ed98ad96d2806ee0f5dd79067352c277a187"
+  },
+  {
+    "bundle": "compiler-16-stock.zip",
+    "files": 7,
+    "bytes": 100253,
+    "sha256": "4a4aa950ca5afc3d7d246226c5df9163b2e0e82550188d2bacb1edddb4981f42"
+  },
+  {
+    "bundle": "mixed-1-prototype.zip",
+    "files": 9,
+    "bytes": 10277,
+    "sha256": "c8e05b22f97b29da48c04d4c937b208954cc02a3aea75ca5a62b6547bbaecd51"
+  },
+  {
+    "bundle": "mixed-1-stock.zip",
+    "files": 7,
+    "bytes": 10043,
+    "sha256": "bb487c0afbcd40daf3622034ea00dc00177e86a43f5e85f955f368e1b966c593"
+  },
+  {
+    "bundle": "mixed-16-prototype.zip",
+    "files": 9,
+    "bytes": 9927,
+    "sha256": "5cea44d0bf092036808753e62ea5663b0b080090ee84dd8773b68f2bcf411dbd"
+  },
+  {
+    "bundle": "mixed-16-stock.zip",
+    "files": 7,
+    "bytes": 9990,
+    "sha256": "1425328412f55a57e635ac883f47326a15b92b6de088479de53e51786d824f4f"
+  }
+]

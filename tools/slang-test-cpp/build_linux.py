@@ -61,13 +61,16 @@ def main():
         if not link.exists():
             link.symlink_to(a.release / folder, target_is_directory=True)
     for file in (a.release / "bin").iterdir():
+        if file.name == "slang-test-cpp":
+            continue
         link = runtime / file.name
         if not link.exists():
             link.symlink_to(file)
     subprocess.run(["g++", "-pthread", *objects, "-B" + str(lib), "-B" + str(gcc),
                     "-L" + str(a.release / "lib"), "-Wl,-rpath,$ORIGIN/../lib",
-                    "-lcompiler-core", "-lcore", "-lslang", "-ldl", "-o", str(runtime / "slang-test-cpp")],
+                    "-lcompiler-core", "-lcore", "-lslang", "-ldl", "-o", str(runtime / "slang-test-cpp.part")],
                    env=env, check=True)
+    (runtime / "slang-test-cpp.part").replace(runtime / "slang-test-cpp")
 
 if __name__ == "__main__":
     main()

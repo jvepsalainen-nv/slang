@@ -28,6 +28,19 @@ def build(args):
     subprocess.run(["git","apply","--no-index","--whitespace=nowarn",str(here/"profile.patch")],cwd=overlay,check=True)
     if args.wake_variant:
         subprocess.run(["git","apply","--no-index","--whitespace=nowarn",str(here/"wake.patch")],cwd=overlay,check=True)
+    if args.cuda_activity:
+        # Flush while the server is alive. Windows loader-lock teardown is too late.
+        server = overlay / "tools/test-server/test-server-main.cpp"
+        text = server.read_text()
+        anchor = "    SLANG_RETURN_ON_FAIL(server.execute());"
+        assert text.count(anchor) == 1
+        hook = """
+    if (std::getenv("SLANG_TRIAL_CUPTI_DIR"))
+        if (auto dll = GetModuleHandleW(L"cuda-activity.dll"))
+            if (auto flush = GetProcAddress(dll, "FlushTrialCudaActivity"))
+                reinterpret_cast<void (*)()>(flush)();
+"""
+        server.write_text(text.replace(anchor,anchor+hook))
     vswhere = Path(os.environ["ProgramFiles(x86)"]) / "Microsoft Visual Studio/Installer/vswhere.exe"
     vs = subprocess.check_output([vswhere,"-latest","-products","*","-property","installationPath"],text=True).strip()
     commands = [
@@ -50,9 +63,16 @@ def build(args):
     if not candidate.exists():
         os.link(args.candidate,candidate)
     assert digest(candidate)==digest(args.candidate) and digest(args.bin/"test-server.exe")==original
-    evidence = dict(original_sha256=original,profile_sha256=digest(runtime/"test-server.exe"),
+    fixture = args.out/"manifest-control"
+    (fixture/"tests").mkdir(parents=True,exist_ok=True)
+    for name in ("slang-test.exe","slang-test-cpp.exe"):
+        with (fixture/(name+".log")).open("wb") as stream:
+            subprocess.run([runtime/name,"-use-test-server","-server-count","1","-skip-api-detection",
+                            "-disable-retries","slang-unit-test-tool/embeddedAppManifestDeclaresLongPathAware.internal"],
+                           cwd=fixture,stdout=stream,stderr=subprocess.STDOUT,check=True,timeout=45)
+    evidence = dict(manifest_controls=["stock","prototype"],original_sha256=original,profile_sha256=digest(runtime/"test-server.exe"),
                     stock_sha256=digest(runtime/"slang-test.exe"),candidate_sha256=digest(candidate),
-                    wake_variant=args.wake_variant, wake_patch_sha256=digest(here/"wake.patch"),
+                    cuda_activity_flush=args.cuda_activity, wake_variant=args.wake_variant, wake_patch_sha256=digest(here/"wake.patch"),
                     patch_sha256=digest(here/"profile.patch"),probe_sha256=digest(here/"probe.h"))
     (args.out/"build.json").write_text(json.dumps(evidence,indent=2))
 
@@ -62,6 +82,7 @@ if __name__=="__main__":
     for name in ("bin","external","candidate","out","harness"):
         p.add_argument("--"+name,type=lambda s:Path(s).resolve(),required=True)
     p.add_argument("--wake-variant",action="store_true")
+    p.add_argument("--cuda-activity",action="store_true")
     args=p.parse_args()
     sys.path.append(str(args.harness))
     from host_lock import local_experiment

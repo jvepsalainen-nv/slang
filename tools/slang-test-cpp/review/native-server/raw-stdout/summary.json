@@ -1,0 +1,62 @@
+[
+  {
+    "unit": "utf8Decode",
+    "server_exit": 0,
+    "reply": {
+      "jsonrpc": "2.0",
+      "result": {
+        "stdOut": "",
+        "stdError": "",
+        "debugLayer": "",
+        "result": 0,
+        "returnCode": 0
+      },
+      "id": 1
+    },
+    "prefix_bytes": 0,
+    "tail_bytes": 0,
+    "extra_bytes": 0,
+    "extra_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "excerpt": ""
+  },
+  {
+    "unit": "ValidateWithDownstreamCompiler",
+    "server_exit": 0,
+    "reply": {
+      "jsonrpc": "2.0",
+      "result": {
+        "stdOut": "",
+        "stdError": "",
+        "debugLayer": "",
+        "result": 0,
+        "returnCode": 0
+      },
+      "id": 1
+    },
+    "prefix_bytes": 2571,
+    "tail_bytes": 0,
+    "extra_bytes": 2571,
+    "extra_sha256": "03bc0d9423fef06ea371ee65cd3f83ab11f0fb7da2fe201a807107d6eea4a47e",
+    "excerpt": "; SPIR-V\r\n; Version: 1.5\r\n; Generator: Khronos Slang Compiler; 0\r\n; Bound: 24\r\n; Schema: 0\r\n               OpCapability Shader\r\n               OpExtension \"SPV_KHR_storage_buffer_storage_class\"\r\n               OpMemoryModel Logical GLSL450\r\n               "
+  },
+  {
+    "unit": "obfuscationWithSeparateDebug",
+    "server_exit": 0,
+    "reply": {
+      "jsonrpc": "2.0",
+      "result": {
+        "stdOut": "",
+        "stdError": "",
+        "debugLayer": "",
+        "result": 0,
+        "returnCode": 0
+      },
+      "id": 1
+    },
+    "prefix_bytes": 0,
+    "tail_bytes": 138,
+    "extra_bytes": 138,
+    "extra_sha256": "0aa341a57b99120a594286f007edddf8c0977e81874c83de9fcee3be8d69a596",
+    "excerpt": "  Stripped SPIR-V size: 3877 bytes\r\n  Debug SPIR-V size: 15471 bytes\r\n  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c\r\n"
+  }
+]

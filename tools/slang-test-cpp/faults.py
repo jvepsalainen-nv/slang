@@ -15,7 +15,7 @@ CASES = ["slang-unit-test-tool/" + name + ".internal" for name in (
     "CapabilityGeneratorFailsOnError", "CommandLineProcessReadAfterImmediateCrash")]
 MODES = ("loss", "repeat-loss", "death", "orphan", "write", "hang", "noise", "truncated",
          "oversize", "wrong-id", "malformed", "expected", "skip", "cancel", "after-ack",
-         "spawn", "stderr", "isolated", "late-noise", "bad-shutdown", "shutdown-hang")
+         "spawn", "stderr", "isolated", "late-noise", "bad-shutdown", "shutdown-hang", "bulk-late-noise", "slow-shutdown")
 
 def alive(pid):
     if os.name == "nt":
@@ -65,7 +65,7 @@ def run(exe, out, mode, seed):
     cli += chosen
     cancel = dest / "cancel"
     cli += ["--cpp-cancel-file", str(cancel)]
-    timeout_ms = 1500 if mode in ("hang", "write") else 10000
+    timeout_ms = 1500 if mode in ("hang", "write", "shutdown-hang") else 10000
     env = dict(os.environ, SLANG_FAULT_DIR=str(dest), SLANG_FAULT_MODE=mode,
                SLANG_TEST_RPC_TIMEOUT_MS=str(timeout_ms), PYTHONDONTWRITEBYTECODE="1")
     if mode == "after-ack":
@@ -101,7 +101,7 @@ def run(exe, out, mode, seed):
     faults = [r for r in records if r["event"] == "worker_fault"]
     finals = [r for r in records if r["event"] in ("disposition", "cancelled")]
     ids = Counter(r["case"] for r in finals)
-    recovered = mode in ("loss", "orphan", "after-ack", "expected", "skip", "stderr", "isolated")
+    recovered = mode in ("loss", "orphan", "after-ack", "expected", "skip", "stderr", "isolated", "slow-shutdown")
     errors = []
     if (rc == 0) != recovered:
         errors.append("unexpected process exit")
@@ -117,6 +117,15 @@ def run(exe, out, mode, seed):
     shutdown_faults = [r for r in records if r["event"] == "shutdown_fault"]
     expected_shutdown = {"late-noise":"unsolicited stdout during shutdown",
                          "bad-shutdown":"abnormal exit during shutdown","shutdown-hang":"shutdown deadline expired"}
+    expected_shutdown["bulk-late-noise"] = "unsolicited stdout during shutdown"
+    if mode == "slow-shutdown":
+        stops = [r for r in records if r["event"] == "worker_stop"]
+        if len(stops) != 1 or stops[0].get("shutdown_elapsed_us",0) < 2800000 or shutdown_faults:
+            errors.append("healthy delayed worker did not retire normally")
+    if mode == "bulk-late-noise" and (len(shutdown_faults) != 1 or
+            shutdown_faults[0].get("stdout_bytes") != 262144 or
+            len(shutdown_faults[0].get("stdout_excerpt","")) != 256):
+        errors.append("incomplete shutdown drain or unbounded excerpt")
     if mode in expected_shutdown:
         if len(shutdown_faults) != 1 or shutdown_faults[0]["fault"] != expected_shutdown[mode]:
             errors.append("missing or incorrect shutdown fault")

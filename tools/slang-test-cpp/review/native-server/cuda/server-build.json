@@ -1,0 +1,15 @@
+{
+  "manifest_controls": [
+    "stock",
+    "prototype"
+  ],
+  "original_sha256": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25",
+  "profile_sha256": "ebc4fbf35358e47018ff2c19ae0e89d8394cf25c6c0877c72486f5fcea3c3f8e",
+  "stock_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+  "candidate_sha256": "a2511abe7266b0b9ab63c2d5004158e65aa0af105aa09251d89eda167e37abdd",
+  "cuda_activity_flush": true,
+  "wake_variant": false,
+  "wake_patch_sha256": "51127c41864b08465a3e6bc835820071c1b5f1044bd8bb3cbd2216767f91302c",
+  "patch_sha256": "53421b245416d2ae3babcd6f3320cad69ef4178e4824fde3ca55be1c50a085a0",
+  "probe_sha256": "4781811672abb7a57f5bc8c5674e7aef82a921e1707b3fc6ad88df8453e7485a"
+}

@@ -1,0 +1,4 @@
+skipped metal: the downstream tool is not available
+error: line 36: Expected input to be int scalar or vector: ConvertSToF
+  %r = OpConvertSToF %float %float_1
+

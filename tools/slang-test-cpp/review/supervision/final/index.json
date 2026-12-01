@@ -1,0 +1,14 @@
+[
+  {
+    "bundle": "windows.zip",
+    "files": 217,
+    "bytes": 118258,
+    "sha256": "d93b8e7c9aba53ebac90a21843be43ab05b03ad24ff77bd3f58f2e0c4f6c7ed4"
+  },
+  {
+    "bundle": "linux.zip",
+    "files": 217,
+    "bytes": 120227,
+    "sha256": "a0abf01b6a2a74c50228a76a7aea595dec5e87b4bc025cec43748d03301602a1"
+  }
+]

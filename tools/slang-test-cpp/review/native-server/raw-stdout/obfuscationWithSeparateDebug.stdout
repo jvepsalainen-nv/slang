@@ -1,0 +1,18 @@
+Content-Length: 202
+
+{
+    "jsonrpc" : "2.0", 
+    "result" : 
+    {
+        "stdOut" : "", 
+        "stdError" : "", 
+        "debugLayer" : "", 
+        "result" : 0, 
+        "returnCode" : 0
+    }
+    , 
+    "id" : 1
+}
+  Stripped SPIR-V size: 3877 bytes
+  Debug SPIR-V size: 15471 bytes
+  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c

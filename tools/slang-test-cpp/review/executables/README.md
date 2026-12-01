@@ -1,0 +1,5 @@
+# Frozen trial coordinators
+
+The Windows archive contains the coordinator used for the final workstation matrix. Extract it alongside the pinned Slang Release test-server, compiler, tool DLLs and unit plugins. Run from a fresh fixture root with `slang-test-cpp.exe -use-test-server -server-count 8`. The unfiltered run uses the fixture's normal native expectations. The Linux archive contains the executable tested against the provisioned Linux Release SDK and GCC 15 runtime. Its shared library search path includes `$ORIGIN/../lib`. [Windows executable](windows.zip) · [Linux executable](linux.zip) · [SHA-256 identities](sha256.json) · [Build and measurement procedure](../../README.md)
+
+The worker shutdown grace is the smaller of the configured RPC timeout and 30 seconds. Shutdown runs concurrently across slots, continues consuming stdout to avoid filling a pipe, and retains at most 256 bytes of unsolicited output for diagnosis. An abnormal exit, stray output or expired deadline fails the run while preserving acknowledged test verdicts.

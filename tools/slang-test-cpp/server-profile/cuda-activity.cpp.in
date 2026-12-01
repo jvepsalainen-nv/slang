@@ -1,0 +1,133 @@
+// Optional CUPTI 13.0 diagnostic for the unmodified native workload. Build separately.
+#ifdef _WIN32
+#include <cupti.h>
+#include <windows.h>
+#include <chrono>
+#include <cstdio>
+#include <cstdlib>
+#include <filesystem>
+#include <mutex>
+
+namespace
+{
+FILE* output;
+std::mutex outputMutex;
+decltype(&cuptiActivityGetNextRecord) getRecord;
+decltype(&cuptiActivityGetNumDroppedRecords) droppedRecords;
+decltype(&cuptiGetCallbackName) callbackName;
+decltype(&cuptiActivityFlushAll) flushRecords;
+
+void CUPTIAPI allocateBuffer(uint8_t** buffer, size_t* bytes, size_t* limit)
+{
+    *bytes = 512 * 1024;
+    *limit = 0;
+    *buffer = static_cast<uint8_t*>(std::malloc(*bytes));
+    if (!*buffer)
+        std::abort();
+}
+
+void CUPTIAPI readBuffer(CUcontext context, uint32_t stream, uint8_t* buffer, size_t, size_t used)
+{
+    std::lock_guard lock(outputMutex);
+    CUpti_Activity* record = nullptr;
+    CUptiResult status;
+    while ((status = getRecord(buffer, used, &record)) == CUPTI_SUCCESS)
+    {
+        const char* type = nullptr;
+        const char* name = "";
+        uint32_t id = 0;
+        uint64_t start = 0, end = 0;
+        if (record->kind == CUPTI_ACTIVITY_KIND_DRIVER)
+        {
+            auto* call = reinterpret_cast<CUpti_ActivityAPI*>(record);
+            type = "driver";
+            if (callbackName(CUPTI_CB_DOMAIN_DRIVER_API, call->cbid, &name) != CUPTI_SUCCESS)
+                name = "unknown";
+            id = call->correlationId;
+            start = call->start;
+            end = call->end;
+        }
+        else if (record->kind == CUPTI_ACTIVITY_KIND_CONCURRENT_KERNEL)
+        {
+            auto* kernel = reinterpret_cast<CUpti_ActivityKernel10*>(record);
+            type = "kernel";
+            name = kernel->name;
+            id = kernel->correlationId;
+            start = kernel->start;
+            end = kernel->end;
+        }
+        else if (record->kind == CUPTI_ACTIVITY_KIND_MEMCPY)
+        {
+            auto* copy = reinterpret_cast<CUpti_ActivityMemcpy6*>(record);
+            type = "copy";
+            id = copy->correlationId;
+            start = copy->start;
+            end = copy->end;
+        }
+        if (type)
+            std::fprintf(output, "%s\t%s\t%u\t%llu\t%llu\n", type, name, id,
+                         static_cast<unsigned long long>(start), static_cast<unsigned long long>(end));
+    }
+    if (used && status != CUPTI_ERROR_MAX_LIMIT_REACHED)
+        std::fprintf(output, "# parse_error %d\n", int(status));
+    size_t lost = 0;
+    if (droppedRecords(context, stream, &lost) != CUPTI_SUCCESS || lost)
+        std::fprintf(output, "# dropped_or_unknown %zu\n", lost);
+    std::fflush(output);
+    std::free(buffer);
+}
+
+} // namespace
+
+// Called by the optional diagnostic server while the CUDA driver is still live.
+extern "C" __declspec(dllexport) void FlushTrialCudaActivity()
+{
+    if (!flushRecords || !output)
+        return;
+    auto status = flushRecords(CUPTI_ACTIVITY_FLAG_FLUSH_FORCED);
+    std::fprintf(output, "# flush %d\n", int(status));
+    std::fflush(output);
+}
+
+extern "C" __declspec(dllexport) int InitializeInjection()
+{
+    const char* dir = std::getenv("SLANG_TRIAL_CUPTI_DIR");
+    const wchar_t* dllPath = _wgetenv(L"SLANG_TRIAL_CUPTI_DLL");
+    if (!dir || !dllPath)
+        return 0;
+    auto path = std::filesystem::path(dir) / (std::to_string(GetCurrentProcessId()) + ".tsv");
+    output = _wfopen(path.c_str(), L"wbx");
+    if (!output)
+        return 0;
+    HMODULE dll = LoadLibraryW(dllPath);
+    if (!dll)
+        return 0;
+    auto enable = reinterpret_cast<decltype(&cuptiActivityEnable)>(GetProcAddress(dll, "cuptiActivityEnable"));
+    auto buffers = reinterpret_cast<decltype(&cuptiActivityRegisterCallbacks)>(GetProcAddress(dll, "cuptiActivityRegisterCallbacks"));
+    getRecord = reinterpret_cast<decltype(getRecord)>(GetProcAddress(dll, "cuptiActivityGetNextRecord"));
+    droppedRecords = reinterpret_cast<decltype(droppedRecords)>(GetProcAddress(dll, "cuptiActivityGetNumDroppedRecords"));
+    callbackName = reinterpret_cast<decltype(callbackName)>(GetProcAddress(dll, "cuptiGetCallbackName"));
+    flushRecords = reinterpret_cast<decltype(flushRecords)>(GetProcAddress(dll, "cuptiActivityFlushAll"));
+    if (!enable || !buffers || !getRecord || !droppedRecords || !callbackName || !flushRecords)
+        return 0;
+    auto timestamp = reinterpret_cast<decltype(&cuptiGetTimestamp)>(GetProcAddress(dll, "cuptiGetTimestamp"));
+    uint64_t ticks = 0;
+    if (!timestamp || timestamp(&ticks) != CUPTI_SUCCESS)
+        return 0;
+    auto now = std::chrono::system_clock::now().time_since_epoch();
+    auto utc = std::chrono::duration_cast<std::chrono::nanoseconds>(now).count();
+    std::fprintf(output, "# anchor %llu %lld\n", static_cast<unsigned long long>(ticks),
+                 static_cast<long long>(utc));
+    auto status = buffers(allocateBuffer, readBuffer);
+    std::fprintf(output, "# buffers %d\n", int(status));
+    if (status != CUPTI_SUCCESS)
+        return 0;
+    for (auto kind : {CUPTI_ACTIVITY_KIND_DRIVER, CUPTI_ACTIVITY_KIND_CONCURRENT_KERNEL, CUPTI_ACTIVITY_KIND_MEMCPY})
+    {
+        status = enable(kind);
+        std::fprintf(output, "# enable %d %d\n", int(kind), int(status));
+    }
+    std::fflush(output);
+    return 1;
+}
+#endif

@@ -21,3 +21,10 @@ python -B "$server/experiment.py" --source ../slang --harness $harness --runtime
 ```
 
 The latency control sends the same native UTF-8 unit request with immediate, 2 ms and 35 ms gaps, rotates stock/poll/wake order, and exercises pipelined requests, split frames, an invalid method, a final request followed by EOF, and a truncated frame. The suite experiment compares both coordinators on the same instrumented executable with wakeup off and on. It uses independent fresh fixtures, eight physical cores, eight workers and the shared workstation mutex. Per-request timestamps are written to files outside the fixture and the JSON-RPC stream. The experiment has one repetition of each full suite per setting, and three each of the compiler-only and mixed controls.
+
+The optional CUDA replay uses the NVIDIA CUPTI 13.0.85 Windows package and CUDA Toolkit 13.0 headers. Extract the wheel into a private SDK directory. Set $cupti to its nvidia/cu13 directory and $cuda to the Toolkit root. A minimal Toolkit installation can supply the missing crt headers using the nvidia-cuda-crt 13.0.48 wheel's nvidia/cu13/include directory with --crt-include. Both diagnostic arms use the same binary and native tool DLLs. Only the traced arm loads the per-process activity collector. [NVIDIA CUPTI activity documentation](https://docs.nvidia.com/cupti/main/main.html)
+
+~~~powershell
+python -B "$server/build.py" --cuda-activity --bin $dist --external ../slang/external --candidate $exe --out "$out/cuda-sdk" --harness $harness
+python -B "$server/cuda_activity.py" --source ../slang --harness $harness --candidate "$out/cuda-sdk/Release/bin/slang-test-cpp.exe" --cupti $cupti --cuda $cuda --out "$out/cuda-replay"
+~~~

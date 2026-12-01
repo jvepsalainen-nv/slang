@@ -5,6 +5,7 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreaded)
 get_filename_component(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../.." ABSOLUTE)
 add_subdirectory(.. coordinator-config EXCLUDE_FROM_ALL)
 add_executable(test-server-profile
+    "${ROOT}/cmake/slang-app.manifest"
     "${OVERLAY}/tools/test-server/test-server-main.cpp"
     "${OVERLAY}/source/compiler-core/slang-json-rpc-connection.cpp"
     "${ROOT}/tools/test-server/test-server-diagnostics.cpp"

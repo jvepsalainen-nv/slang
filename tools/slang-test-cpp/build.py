@@ -36,7 +36,11 @@ def main():
                               subprocess.list2cmdline(cmd) for cmd in commands))
         subprocess.run([os.environ["COMSPEC"], "/d", "/c", str(script)], check=True)
         runtime = clone_layout(args.bin, args.out)
-        shutil.copyfile(args.out / "obj/slang-test-cpp.exe", runtime / "slang-test-cpp.exe")
+        # A cloned SDK can already contain a hard-linked candidate. Replace only
+        # this layout's directory entry when installing the newly built program.
+        part = runtime / "slang-test-cpp.exe.part"
+        shutil.copyfile(args.out / "obj/slang-test-cpp.exe", part)
+        part.replace(runtime / "slang-test-cpp.exe")
 
 
 if __name__ == "__main__":
