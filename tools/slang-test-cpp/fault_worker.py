@@ -25,6 +25,15 @@ while True:
     if stream.readline() != b"\r\n":
         sys.exit(12)
     call = json.loads(stream.read(length))
+    if call["method"] == "quit":
+        if mode == "late-noise":
+            sys.stdout.buffer.write(b"unexpected unframed bytes after the last result\n")
+            sys.stdout.buffer.flush()
+        if mode == "bad-shutdown":
+            os._exit(37)
+        if mode == "shutdown-hang":
+            time.sleep(120)
+        break
     rid = call["id"]
     signal_file = root / "at-request"
     signal_file.write_text(str(rid))

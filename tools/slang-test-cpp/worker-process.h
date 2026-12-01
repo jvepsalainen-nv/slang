@@ -28,6 +28,7 @@ public:
     std::string stderrTail();
     std::string exitStatus();
     unsigned long pid() const;
+    void closeInput();
     bool finish(Deadline deadline);
     void stop();
 

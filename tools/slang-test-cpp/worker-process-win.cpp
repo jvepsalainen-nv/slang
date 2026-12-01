@@ -321,10 +321,14 @@ std::string WorkerProcess::exitStatus()
     return code == STILL_ACTIVE ? "running" : std::to_string(code);
 }
 
+void WorkerProcess::closeInput()
+{
+    m_state->input.reset();
+}
+
 bool WorkerProcess::finish(Deadline deadline)
 {
     auto& s = *m_state;
-    s.input.reset();
     auto left =
         std::chrono::ceil<std::chrono::milliseconds>(deadline - std::chrono::steady_clock::now());
     return WaitForSingleObject(s.process.value, DWORD(std::max<int64_t>(0, left.count()))) ==

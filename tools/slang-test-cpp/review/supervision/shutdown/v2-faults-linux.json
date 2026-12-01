@@ -1,0 +1,2180 @@
+[
+  {
+    "seed": 17,
+    "mode": "truncated",
+    "exit": 1,
+    "observed_pids": [
+      533,
+      535
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "truncated frame",
+        "stage": "read",
+        "pid": 533,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "truncated frame",
+        "stage": "read",
+        "pid": 535,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "noise",
+    "exit": 1,
+    "observed_pids": [
+      545,
+      547
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "unsolicited stdout",
+        "stage": "read",
+        "pid": 545,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "unsolicited stdout",
+        "stage": "read",
+        "pid": 547,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "shutdown-hang",
+    "exit": 1,
+    "observed_pids": [
+      557
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 1,
+        "pid": 557,
+        "run": 1796152172404706049,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 354290
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "missing or incorrect shutdown fault"
+    ]
+  },
+  {
+    "seed": 17,
+    "mode": "death",
+    "exit": -9,
+    "observed_pids": [
+      568,
+      569
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "spawn",
+    "exit": 1,
+    "observed_pids": [],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "spawn failure",
+        "stage": "spawn",
+        "pid": 0,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "spawn failure",
+        "stage": "spawn",
+        "pid": 0,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "orphan",
+    "exit": 1,
+    "observed_pids": [
+      590,
+      593,
+      591,
+      594
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStride.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1,
+      "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal": 1,
+      "slang-unit-test-tool/CommandLineProcessReadAfterImmediateCrash.internal": 1,
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 2,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 2,
+        "pid": 593,
+        "run": 1796152173620562592,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 483062
+      }
+    ],
+    "faults": [
+      {
+        "fault": "worker or connection exited",
+        "stage": "read",
+        "pid": 590,
+        "request": 4,
+        "ordinal": 4,
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal",
+        "exit": "running or exiting",
+        "replay": 0
+      }
+    ],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 17,
+    "mode": "after-ack",
+    "exit": 0,
+    "observed_pids": [
+      605
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStride.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1,
+      "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal": 1,
+      "slang-unit-test-tool/CommandLineProcessReadAfterImmediateCrash.internal": 1,
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "loss",
+    "exit": 1,
+    "observed_pids": [
+      615,
+      617
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStride.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1,
+      "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal": 1,
+      "slang-unit-test-tool/CommandLineProcessReadAfterImmediateCrash.internal": 1,
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 2,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 2,
+        "pid": 617,
+        "run": 1796152174642904552,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 437364
+      }
+    ],
+    "faults": [
+      {
+        "fault": "worker or connection exited",
+        "stage": "read",
+        "pid": 615,
+        "request": 4,
+        "ordinal": 4,
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal",
+        "exit": "running or exiting",
+        "replay": 0
+      }
+    ],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 17,
+    "mode": "repeat-loss",
+    "exit": 1,
+    "observed_pids": [
+      628,
+      630
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "worker or connection exited",
+        "stage": "read",
+        "pid": 628,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "worker or connection exited",
+        "stage": "read",
+        "pid": 630,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "write",
+    "exit": 1,
+    "observed_pids": [
+      639
+    ],
+    "survivors": [],
+    "final_ids": {
+      "tests/write.slang": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "deadline expired",
+        "stage": "write",
+        "pid": 639,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "malformed",
+    "exit": 1,
+    "observed_pids": [
+      653,
+      655
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "invalid or mismatched JSON-RPC result",
+        "stage": "decode",
+        "pid": 653,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "invalid or mismatched JSON-RPC result",
+        "stage": "decode",
+        "pid": 655,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "oversize",
+    "exit": 1,
+    "observed_pids": [
+      665,
+      667
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "frame exceeds size limit",
+        "stage": "read",
+        "pid": 665,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "frame exceeds size limit",
+        "stage": "read",
+        "pid": 667,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "bad-shutdown",
+    "exit": 1,
+    "observed_pids": [
+      677
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 1,
+        "pid": 677,
+        "run": 1796152178495674046,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 366191
+      }
+    ],
+    "faults": [],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "isolated",
+    "exit": 1,
+    "observed_pids": [
+      688,
+      690,
+      692,
+      694,
+      696
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStride.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1,
+      "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal": 1,
+      "slang-unit-test-tool/CommandLineProcessReadAfterImmediateCrash.internal": 1,
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 5,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 1,
+        "pid": 696,
+        "run": 1796152178931561052,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 524073
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 17,
+    "mode": "skip",
+    "exit": 1,
+    "observed_pids": [
+      707
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 1,
+        "pid": 707,
+        "run": 1796152179516169993,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 361615
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 17,
+    "mode": "hang",
+    "exit": 1,
+    "observed_pids": [
+      718
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "deadline expired",
+        "stage": "read",
+        "pid": 718,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "late-noise",
+    "exit": 1,
+    "observed_pids": [
+      728
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 1,
+        "pid": 728,
+        "run": 1796152181847012720,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 349415
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "missing or incorrect shutdown fault"
+    ]
+  },
+  {
+    "seed": 17,
+    "mode": "expected",
+    "exit": 1,
+    "observed_pids": [
+      739
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 1,
+        "pid": 739,
+        "run": 1796152182293291469,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 345209
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 17,
+    "mode": "wrong-id",
+    "exit": 1,
+    "observed_pids": [
+      750,
+      752
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "invalid or mismatched JSON-RPC result",
+        "stage": "decode",
+        "pid": 750,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "invalid or mismatched JSON-RPC result",
+        "stage": "decode",
+        "pid": 752,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "cancel",
+    "exit": 1,
+    "observed_pids": [
+      762
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal": 1,
+      "slang-unit-test-tool/CommandLineProcessReadAfterImmediateCrash.internal": 1,
+      "slang-unit-test-tool/utf8Decode.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStride.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "cancelled",
+        "stage": "read",
+        "pid": 762,
+        "request": 2,
+        "ordinal": 2,
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/CDataLayoutReflectionStride.internal",
+        "exit": "running or exiting",
+        "replay": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "stderr",
+    "exit": 1,
+    "observed_pids": [
+      772
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 1,
+        "pid": 772,
+        "run": 1796152183832124931,
+        "stderr": "c bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-d",
+        "stdout_excerpt": "",
+        "us": 416256
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 17,
+    "mode": "truncated",
+    "exit": 1,
+    "observed_pids": [
+      783,
+      785
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "truncated frame",
+        "stage": "read",
+        "pid": 783,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "truncated frame",
+        "stage": "read",
+        "pid": 785,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "noise",
+    "exit": 1,
+    "observed_pids": [
+      795,
+      797
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "unsolicited stdout",
+        "stage": "read",
+        "pid": 795,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "unsolicited stdout",
+        "stage": "read",
+        "pid": 797,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "shutdown-hang",
+    "exit": 1,
+    "observed_pids": [
+      807
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 1,
+        "pid": 807,
+        "run": 1796152185300604411,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 366478
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "missing or incorrect shutdown fault"
+    ]
+  },
+  {
+    "seed": 17,
+    "mode": "death",
+    "exit": -9,
+    "observed_pids": [
+      818,
+      819
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "spawn",
+    "exit": 1,
+    "observed_pids": [],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "spawn failure",
+        "stage": "spawn",
+        "pid": 0,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "spawn failure",
+        "stage": "spawn",
+        "pid": 0,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "orphan",
+    "exit": 1,
+    "observed_pids": [
+      840,
+      843,
+      841,
+      844
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStride.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1,
+      "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal": 1,
+      "slang-unit-test-tool/CommandLineProcessReadAfterImmediateCrash.internal": 1,
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 2,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 2,
+        "pid": 843,
+        "run": 1796152186539800578,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 428089
+      }
+    ],
+    "faults": [
+      {
+        "fault": "worker or connection exited",
+        "stage": "read",
+        "pid": 840,
+        "request": 4,
+        "ordinal": 4,
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal",
+        "exit": "running or exiting",
+        "replay": 0
+      }
+    ],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 17,
+    "mode": "after-ack",
+    "exit": 0,
+    "observed_pids": [
+      855
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStride.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1,
+      "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal": 1,
+      "slang-unit-test-tool/CommandLineProcessReadAfterImmediateCrash.internal": 1,
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "loss",
+    "exit": 1,
+    "observed_pids": [
+      865,
+      867
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStride.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1,
+      "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal": 1,
+      "slang-unit-test-tool/CommandLineProcessReadAfterImmediateCrash.internal": 1,
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 2,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 2,
+        "pid": 867,
+        "run": 1796152187467915463,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 423409
+      }
+    ],
+    "faults": [
+      {
+        "fault": "worker or connection exited",
+        "stage": "read",
+        "pid": 865,
+        "request": 4,
+        "ordinal": 4,
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal",
+        "exit": "running or exiting",
+        "replay": 0
+      }
+    ],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 17,
+    "mode": "repeat-loss",
+    "exit": 1,
+    "observed_pids": [
+      878,
+      880
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "worker or connection exited",
+        "stage": "read",
+        "pid": 878,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "worker or connection exited",
+        "stage": "read",
+        "pid": 880,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "write",
+    "exit": 1,
+    "observed_pids": [
+      889
+    ],
+    "survivors": [],
+    "final_ids": {
+      "tests/write.slang": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "deadline expired",
+        "stage": "write",
+        "pid": 889,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "malformed",
+    "exit": 1,
+    "observed_pids": [
+      900,
+      902
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "invalid or mismatched JSON-RPC result",
+        "stage": "decode",
+        "pid": 900,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "invalid or mismatched JSON-RPC result",
+        "stage": "decode",
+        "pid": 902,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "oversize",
+    "exit": 1,
+    "observed_pids": [
+      912,
+      914
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "frame exceeds size limit",
+        "stage": "read",
+        "pid": 912,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "frame exceeds size limit",
+        "stage": "read",
+        "pid": 914,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "bad-shutdown",
+    "exit": 1,
+    "observed_pids": [
+      924
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 1,
+        "pid": 924,
+        "run": 1796152191443081980,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 371381
+      }
+    ],
+    "faults": [],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "isolated",
+    "exit": 1,
+    "observed_pids": [
+      935,
+      937,
+      939,
+      941,
+      943
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStride.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1,
+      "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal": 1,
+      "slang-unit-test-tool/CommandLineProcessReadAfterImmediateCrash.internal": 1,
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 5,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 1,
+        "pid": 943,
+        "run": 1796152191882159040,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 547777
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 17,
+    "mode": "skip",
+    "exit": 1,
+    "observed_pids": [
+      954
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 1,
+        "pid": 954,
+        "run": 1796152192525223016,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 401584
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 17,
+    "mode": "hang",
+    "exit": 1,
+    "observed_pids": [
+      965
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "deadline expired",
+        "stage": "read",
+        "pid": 965,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "late-noise",
+    "exit": 1,
+    "observed_pids": [
+      975
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 1,
+        "pid": 975,
+        "run": 1796152194908931336,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 338023
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "missing or incorrect shutdown fault"
+    ]
+  },
+  {
+    "seed": 17,
+    "mode": "expected",
+    "exit": 1,
+    "observed_pids": [
+      986
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 1,
+        "pid": 986,
+        "run": 1796152195293314113,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 410238
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 17,
+    "mode": "wrong-id",
+    "exit": 1,
+    "observed_pids": [
+      997,
+      999
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "invalid or mismatched JSON-RPC result",
+        "stage": "decode",
+        "pid": 997,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "invalid or mismatched JSON-RPC result",
+        "stage": "decode",
+        "pid": 999,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "cancel",
+    "exit": 1,
+    "observed_pids": [
+      1009
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal": 1,
+      "slang-unit-test-tool/CommandLineProcessReadAfterImmediateCrash.internal": 1,
+      "slang-unit-test-tool/utf8Decode.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStride.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "cancelled",
+        "stage": "read",
+        "pid": 1009,
+        "request": 2,
+        "ordinal": 2,
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/CDataLayoutReflectionStride.internal",
+        "exit": "running or exiting",
+        "replay": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 17,
+    "mode": "stderr",
+    "exit": 1,
+    "observed_pids": [
+      1019
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 1,
+        "pid": 1019,
+        "run": 1796152196835346023,
+        "stderr": "c bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-d",
+        "stdout_excerpt": "",
+        "us": 357167
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 31,
+    "mode": "truncated",
+    "exit": 1,
+    "observed_pids": [
+      1030,
+      1032
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "truncated frame",
+        "stage": "read",
+        "pid": 1030,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "truncated frame",
+        "stage": "read",
+        "pid": 1032,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 31,
+    "mode": "hang",
+    "exit": 1,
+    "observed_pids": [
+      1042
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "deadline expired",
+        "stage": "read",
+        "pid": 1042,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 31,
+    "mode": "wrong-id",
+    "exit": 1,
+    "observed_pids": [
+      1052,
+      1054
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "invalid or mismatched JSON-RPC result",
+        "stage": "decode",
+        "pid": 1052,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "invalid or mismatched JSON-RPC result",
+        "stage": "decode",
+        "pid": 1054,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 31,
+    "mode": "expected",
+    "exit": 1,
+    "observed_pids": [
+      1064
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal",
+        "ordinal": 1,
+        "pid": 1064,
+        "run": 1796152200151033411,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 351493
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 31,
+    "mode": "stderr",
+    "exit": 1,
+    "observed_pids": [
+      1075
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal",
+        "ordinal": 1,
+        "pid": 1075,
+        "run": 1796152200593623739,
+        "stderr": "c bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-diagnostic bounded-d",
+        "stdout_excerpt": "",
+        "us": 371251
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 31,
+    "mode": "noise",
+    "exit": 1,
+    "observed_pids": [
+      1086,
+      1088
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "unsolicited stdout",
+        "stage": "read",
+        "pid": 1086,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "unsolicited stdout",
+        "stage": "read",
+        "pid": 1088,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 31,
+    "mode": "cancel",
+    "exit": 1,
+    "observed_pids": [
+      1098
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal": 1,
+      "slang-unit-test-tool/CommandLineProcessReadAfterImmediateCrash.internal": 1,
+      "slang-unit-test-tool/utf8Decode.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStride.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "cancelled",
+        "stage": "read",
+        "pid": 1098,
+        "request": 2,
+        "ordinal": 2,
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/CDataLayoutReflectionStride.internal",
+        "exit": "running or exiting",
+        "replay": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 31,
+    "mode": "isolated",
+    "exit": 1,
+    "observed_pids": [
+      1108,
+      1110,
+      1112,
+      1114,
+      1116
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStride.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1,
+      "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal": 1,
+      "slang-unit-test-tool/CommandLineProcessReadAfterImmediateCrash.internal": 1,
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 5,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 1,
+        "pid": 1116,
+        "run": 1796152202117210819,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 527195
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 31,
+    "mode": "shutdown-hang",
+    "exit": 1,
+    "observed_pids": [
+      1127
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal",
+        "ordinal": 1,
+        "pid": 1127,
+        "run": 1796152202706200975,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 370867
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "missing or incorrect shutdown fault"
+    ]
+  },
+  {
+    "seed": 31,
+    "mode": "malformed",
+    "exit": 1,
+    "observed_pids": [
+      1138,
+      1140
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "invalid or mismatched JSON-RPC result",
+        "stage": "decode",
+        "pid": 1138,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "invalid or mismatched JSON-RPC result",
+        "stage": "decode",
+        "pid": 1140,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 31,
+    "mode": "after-ack",
+    "exit": 1,
+    "observed_pids": [
+      1150,
+      1152
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStride.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1,
+      "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal": 1,
+      "slang-unit-test-tool/CommandLineProcessReadAfterImmediateCrash.internal": 1,
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 2,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 3,
+        "pid": 1152,
+        "run": 1796152203637842244,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 434153
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 31,
+    "mode": "late-noise",
+    "exit": 1,
+    "observed_pids": [
+      1163
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal",
+        "ordinal": 1,
+        "pid": 1163,
+        "run": 1796152204121650460,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 352915
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "missing or incorrect shutdown fault"
+    ]
+  },
+  {
+    "seed": 31,
+    "mode": "oversize",
+    "exit": 1,
+    "observed_pids": [
+      1174,
+      1176
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "frame exceeds size limit",
+        "stage": "read",
+        "pid": 1174,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "frame exceeds size limit",
+        "stage": "read",
+        "pid": 1176,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 31,
+    "mode": "bad-shutdown",
+    "exit": 1,
+    "observed_pids": [
+      1186
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal",
+        "ordinal": 1,
+        "pid": 1186,
+        "run": 1796152205047993762,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 344904
+      }
+    ],
+    "faults": [],
+    "errors": []
+  },
+  {
+    "seed": 31,
+    "mode": "death",
+    "exit": -9,
+    "observed_pids": [
+      1197,
+      1198
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [],
+    "errors": []
+  },
+  {
+    "seed": 31,
+    "mode": "repeat-loss",
+    "exit": 1,
+    "observed_pids": [
+      1207,
+      1209
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "worker or connection exited",
+        "stage": "read",
+        "pid": 1207,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "worker or connection exited",
+        "stage": "read",
+        "pid": 1209,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 31,
+    "mode": "write",
+    "exit": 1,
+    "observed_pids": [
+      1218
+    ],
+    "survivors": [],
+    "final_ids": {
+      "tests/write.slang": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "deadline expired",
+        "stage": "write",
+        "pid": 1218,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 31,
+    "mode": "skip",
+    "exit": 1,
+    "observed_pids": [
+      1229
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal",
+        "ordinal": 1,
+        "pid": 1229,
+        "run": 1796152208168463105,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 342260
+      }
+    ],
+    "faults": [],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 31,
+    "mode": "orphan",
+    "exit": 1,
+    "observed_pids": [
+      1240,
+      1243,
+      1241,
+      1244
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStride.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1,
+      "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal": 1,
+      "slang-unit-test-tool/CommandLineProcessReadAfterImmediateCrash.internal": 1,
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 2,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 2,
+        "pid": 1243,
+        "run": 1796152208549877756,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 416863
+      }
+    ],
+    "faults": [
+      {
+        "fault": "worker or connection exited",
+        "stage": "read",
+        "pid": 1240,
+        "request": 4,
+        "ordinal": 4,
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal",
+        "exit": "running or exiting",
+        "replay": 0
+      }
+    ],
+    "errors": [
+      "unexpected process exit"
+    ]
+  },
+  {
+    "seed": 31,
+    "mode": "spawn",
+    "exit": 1,
+    "observed_pids": [],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [
+      {
+        "fault": "spawn failure",
+        "stage": "spawn",
+        "pid": 0,
+        "request": 1,
+        "ordinal": 1,
+        "generation": 1,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 0
+      },
+      {
+        "fault": "spawn failure",
+        "stage": "spawn",
+        "pid": 0,
+        "request": 2,
+        "ordinal": 1,
+        "generation": 2,
+        "last_acknowledged_case": "",
+        "exit": "running or exiting",
+        "replay": 1
+      }
+    ],
+    "errors": []
+  },
+  {
+    "seed": 31,
+    "mode": "loss",
+    "exit": 1,
+    "observed_pids": [
+      1267,
+      1269
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStride.internal": 1,
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1,
+      "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal": 1,
+      "slang-unit-test-tool/CommandLineProcessReadAfterImmediateCrash.internal": 1,
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [
+      {
+        "event": "shutdown_fault",
+        "exit": "125",
+        "exited_before_deadline": true,
+        "fault": "abnormal exit during shutdown",
+        "generation": 2,
+        "last_acknowledged_case": "slang-unit-test-tool/utf8Decode.internal",
+        "ordinal": 2,
+        "pid": 1269,
+        "run": 1796152209423327219,
+        "stderr": "",
+        "stdout_excerpt": "",
+        "us": 453332
+      }
+    ],
+    "faults": [
+      {
+        "fault": "worker or connection exited",
+        "stage": "read",
+        "pid": 1267,
+        "request": 4,
+        "ordinal": 4,
+        "generation": 1,
+        "last_acknowledged_case": "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal",
+        "exit": "running or exiting",
+        "replay": 0
+      }
+    ],
+    "errors": [
+      "unexpected process exit"
+    ]
+  }
+]

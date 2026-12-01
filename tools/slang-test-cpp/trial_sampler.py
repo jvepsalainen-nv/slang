@@ -45,7 +45,7 @@ def sample(k,job,include_all=False):
         finally:k.CloseHandle(handle)
     return dict(processes=ids.assigned,sampled=rows)
 
-def measure(cwd, path, command, affinity=None, samples_enabled=True):
+def measure(cwd, path, command, affinity=None, samples_enabled=True, deadline_s=2400):
     import _winapi
     k = C.WinDLL("kernel32", use_last_error=True)
     k.CreateJobObjectW.restype = W.HANDLE
@@ -106,8 +106,8 @@ def measure(cwd, path, command, affinity=None, samples_enabled=True):
             interrupted=None
             sti=Path(command[0]).name.lower()=="sti.exe"
             while _winapi.WaitForSingleObject(hp, 250 if samples_enabled else 1000) == 258:
-                if time.perf_counter() - start > 2400:
-                    interrupted = {"reason": "external 40-minute suite deadline"}
+                if time.perf_counter() - start > deadline_s:
+                    interrupted = {"reason": f"external {deadline_s}-second suite deadline"}
                     check(k.TerminateJobObject(job, 125))
                     continue
                 if not samples_enabled:

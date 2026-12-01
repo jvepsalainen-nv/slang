@@ -1,0 +1,47 @@
+[
+  {
+    "mode": "normal",
+    "exit": 0,
+    "stop": [
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 1,
+        "pid": 8944,
+        "run": 1796151292616021800,
+        "us": 286111
+      }
+    ]
+  },
+  {
+    "mode": "late-noise",
+    "exit": 0,
+    "stop": [
+      {
+        "event": "worker_stop",
+        "exit": "0",
+        "exited_before_deadline": true,
+        "generation": 1,
+        "pid": 28808,
+        "run": 1796151292950236000,
+        "us": 274931
+      }
+    ]
+  },
+  {
+    "mode": "bad-shutdown",
+    "exit": 0,
+    "stop": [
+      {
+        "event": "worker_stop",
+        "exit": "37",
+        "exited_before_deadline": true,
+        "generation": 1,
+        "pid": 28848,
+        "run": 1796151293267006600,
+        "us": 265364
+      }
+    ]
+  }
+]

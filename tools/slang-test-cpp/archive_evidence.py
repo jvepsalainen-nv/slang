@@ -44,6 +44,21 @@ def controls(root, dest):
         bundle(dest / (name + ".zip"), files, directory)
 
 
+def shutdown_controls(root, dest):
+    index = []
+    for name in ("shutdown-probes-frozen", "v2-faults-windows", "v2-faults-linux", "v2-faults-linux-fixed"):
+        directory = root / name
+        rows = json.loads((directory / "summary.json").read_text())
+        if name != "shutdown-probes-frozen":
+            assert len(rows) == 63 and not any(r["survivors"] for r in rows)
+            failures = sum(bool(r["errors"]) for r in rows)
+            assert failures == (25 if name == "v2-faults-linux" else 0)
+        files = [p for p in directory.rglob("*") if p.is_file() and p.suffix in (".json",".jsonl",".log",".txt")]
+        index.append(bundle(dest / (name + ".zip"), files, directory))
+        shutil.copyfile(directory / "summary.json", dest / (name+".json"))
+    (dest / "index.json").write_text(json.dumps(index, indent=2))
+
+
 def arms(root, dest):
     matrix = root / "paired"
     manifest = json.loads((matrix / "matrix.json").read_text())
@@ -81,11 +96,11 @@ def arms(root, dest):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=("controls", "arms"))
+    p.add_argument("mode", choices=("controls", "shutdown", "arms"))
     for name in ("root", "dest", "harness"):
         p.add_argument(name, type=lambda s: Path(s).resolve())
     args = p.parse_args()
     sys.path.append(str(args.harness))
     from host_lock import local_experiment
     with local_experiment():
-        (controls if args.mode == "controls" else arms)(args.root, args.dest)
+        {"controls": controls, "shutdown": shutdown_controls, "arms": arms}[args.mode](args.root, args.dest)

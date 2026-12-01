@@ -1,9 +1,9 @@
 """Run the counterbalanced workstation trial. Completed arms are immutable on resume."""
 import argparse
+from itertools import groupby
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import sys
 from ledger import compare, ledger
 from profile_run import summarize
@@ -28,6 +28,7 @@ def main():
     sys.dont_write_bytecode = True
     sys.path.append(str(args.harness))
     from host_lock import local_experiment
+    from measure import run_arm
     import importlib.util
     spec = importlib.util.spec_from_file_location("rust_trial_comparison", args.harness / "compare.py")
     rust_compare = importlib.util.module_from_spec(spec)
@@ -38,7 +39,7 @@ def main():
             key = f"{suite}-{slots}-{tag or ('r'+str(rep))}-{name}"
             arms.append(dict(key=key, suite=suite, slots=slots, rep=rep, name=name, **options))
     # Repetition one at all three caps supplies representative traces for the figure.
-    for slots in (8, 4, 16):
+    for slots in (16, 8, 4):
         for suite in ("generated", "default"):
             names = ["stock", "prototype"]
             if (slots == 4) ^ (suite == "generated"):
@@ -74,47 +75,50 @@ def main():
     else:
         write(protocol, manifest)
     done=[]
-    for arm in arms:
-        key, name, suite = arm["key"], arm["name"], arm["suite"]
-        dest = args.out / key
-        if not (dest / "run.json").exists():
-            cli = [sys.executable, "-B", str(HERE / "measure.py"), "--source", str(args.source),
-                   "--harness", str(args.harness), "--bin", str(args.bin), "--out", str(dest),
-                   "--workers", str(arm["slots"]), "--suite", suite]
-            if suite == "compiler":
-                cli += ["--compiler-files", str(args.selection)]
-            if name == "prototype":
-                order = arm.get("policy", "history" if suite in histories else "resources")
-                cli += ["--runner", str(args.candidate), "--order", order]
-                if order == "history":
-                    cli += ["--history", str(histories[suite])]
-            elif name == "rust":
-                cli += ["--runner", str(args.rust), "--rust"]
-            if arm.get("cold"): cli += ["--cold"]
-            if not arm.get("samples", True): cli += ["--no-samples"]
-            if not arm.get("events", True): cli += ["--no-events"]
-            print("Starting", key, flush=True)
-            subprocess.run(cli, check=True)
+    for _, cohort in groupby(arms, key=lambda a: a["key"].rsplit("-", 1)[0]):
         with local_experiment():
-            metric = json.loads((dest / "run.json").read_text())
-            if metric.get("remaining_after_cleanup") != 0 or metric.get("supervisor_intervention"):
-                raise RuntimeError(f"Unverified run completion in {key}")
-            if name != "rust":
-                ledger(dest)
-            if arm.get("samples", True) and name != "rust":
-                profile=summarize(dest)
-                write(dest / "profile.json",profile)
-            stock_dir = args.out / (key.rsplit("-",1)[0] + "-stock")
-            proto_dir = args.out / (key.rsplit("-",1)[0] + "-prototype")
-            if (stock_dir / "run.json").exists() and (proto_dir / "run.json").exists():
-                compare(stock_dir, proto_dir)
-            if name == "rust":
-                if not (stock_dir / "run.json").exists():
-                    stock_dir = args.out / f"{suite}-8-r1-stock"
-                rust_compare.compare(stock_dir / "run.log", dest / "rust-events.jsonl", dest / "parity")
-            done.append(dict(key=key, elapsed_s=metric["parent_wall_s"], exit=metric["exit_code"]))
-            write(args.out / "progress.json",done)
-            print("Finished",key,round(metric["parent_wall_s"],2),flush=True)
+            for arm in cohort:
+                key, name, suite = arm["key"], arm["name"], arm["suite"]
+                dest = args.out / key
+                if not (dest / "run.json").exists():
+                    cli = ["--source", str(args.source),
+                           "--harness", str(args.harness), "--bin", str(args.bin), "--out", str(dest),
+                           "--workers", str(arm["slots"]), "--suite", suite]
+                    if suite == "compiler":
+                        cli += ["--compiler-files", str(args.selection)]
+                    if name == "prototype":
+                        order = arm.get("policy", "history" if suite in histories else "resources")
+                        cli += ["--runner", str(args.candidate), "--order", order]
+                        if order == "history":
+                            cli += ["--history", str(histories[suite])]
+                    elif name == "rust":
+                        cli += ["--runner", str(args.rust), "--rust"]
+                    if arm.get("cold"): cli += ["--cold"]
+                    if not arm.get("samples", True): cli += ["--no-samples"]
+                    if not arm.get("events", True): cli += ["--no-events"]
+                    print("Starting", key, flush=True)
+                    run_arm(cli)
+                with local_experiment():
+                    metric = json.loads((dest / "run.json").read_text())
+                    if metric.get("remaining_after_cleanup") != 0 or metric.get("supervisor_intervention"):
+                        raise RuntimeError(f"Unverified run completion in {key}")
+                    if name != "rust":
+                        ledger(dest)
+                    if arm.get("samples", True) and name != "rust":
+                        profile=summarize(dest)
+                        write(dest / "profile.json",profile)
+                    stock_dir = args.out / (key.rsplit("-",1)[0] + "-stock")
+                    proto_dir = args.out / (key.rsplit("-",1)[0] + "-prototype")
+                    if (stock_dir / "run.json").exists() and (proto_dir / "run.json").exists():
+                        compare(stock_dir, proto_dir)
+                    if name == "rust":
+                        if not (stock_dir / "run.json").exists():
+                            stock_dir = args.out / f"{suite}-8-r1-stock"
+                        rust_compare.compare(stock_dir / "run.log", dest / "rust-events.jsonl", dest / "parity")
+                    done.append(dict(key=key, elapsed_s=metric["parent_wall_s"], exit=metric["exit_code"]))
+                    write(args.out / "progress.json",done)
+                    print("Finished",key,round(metric["parent_wall_s"],2),flush=True)
+
 
 if __name__ == "__main__":
     main()

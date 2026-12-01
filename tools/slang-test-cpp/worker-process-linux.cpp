@@ -13,6 +13,7 @@
 #include <spawn.h>
 #include <sys/prctl.h>
 #include <sys/signalfd.h>
+#include <sys/syscall.h>
 #include <sys/wait.h>
 #include <thread>
 #include <unistd.h>
@@ -65,11 +66,19 @@ int runWorkerGuardian(const char* executable, const char* ownerText)
     sigemptyset(&empty);
     sigaddset(&mask, SIGTERM);
     sigaddset(&mask, SIGCHLD);
-    if (sigprocmask(SIG_BLOCK, &mask, nullptr) || prctl(PR_SET_PDEATHSIG, SIGTERM) ||
+    if (sigprocmask(SIG_BLOCK, &mask, nullptr) ||
         prctl(PR_SET_CHILD_SUBREAPER, 1) || getppid() != owner)
         return 125;
     int wake = signalfd(-1, &mask, SFD_CLOEXEC);
     if (wake < 0 || fcntl(3, F_SETFD, FD_CLOEXEC) < 0)
+        return 125;
+    // A worker-pool thread can exit before the coordinator retires its servers.
+    // PR_SET_PDEATHSIG observes that creating thread. Watch the process itself.
+    int ownerFd = -1;
+#ifdef SYS_pidfd_open
+    ownerFd = int(syscall(SYS_pidfd_open, owner, 0));
+#endif
+    if (getppid() != owner)
         return 125;
     posix_spawnattr_t attr;
     posix_spawnattr_init(&attr);
@@ -102,6 +111,15 @@ int runWorkerGuardian(const char* executable, const char* ownerText)
             exited = true;
             break;
         }
+        pollfd events[] = {{wake, POLLIN, 0}, {ownerFd, POLLIN, 0}};
+        int count;
+        do
+            count = poll(events, 2, ownerFd >= 0 ? -1 : 100);
+        while (count < 0 && errno == EINTR);
+        if (count < 0 || events[1].revents)
+            break;
+        if (!events[0].revents)
+            continue;
         signalfd_siginfo signal{};
         if (::read(wake, &signal, sizeof(signal)) != sizeof(signal) || signal.ssi_signo == SIGTERM)
             break;
@@ -302,7 +320,7 @@ std::string WorkerProcess::exitStatus()
                                  : std::to_string(WEXITSTATUS(s.status));
 }
 
-bool WorkerProcess::finish(Deadline deadline)
+void WorkerProcess::closeInput()
 {
     auto& s = *m_state;
     if (s.input >= 0)
@@ -310,6 +328,11 @@ bool WorkerProcess::finish(Deadline deadline)
         close(s.input);
         s.input = -1;
     }
+}
+
+bool WorkerProcess::finish(Deadline deadline)
+{
+    auto& s = *m_state;
     do
     {
         s.reap();

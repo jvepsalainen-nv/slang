@@ -25,6 +25,7 @@ set(spv "${SOURCE}/tools/spvdb/lib")
 add_executable(slang-test-cpp coordinator.cpp control.cpp artifacts.cpp trace.cpp worker.cpp worker-process-win.cpp ${test_sources}
     "${spv}/parser/parser.cpp" "${spv}/module/module.cpp" "${spv}/interpreter/interpreter.cpp"
     "${spv}/interpreter/glsl_std_450.cpp" "${spv}/interpreter/image_sampler.cpp" "${spv}/api/spvdb.cpp")
+target_sources(slang-test-cpp PRIVATE "${SOURCE}/cmake/slang-app.manifest")
 target_include_directories(slang-test-cpp PRIVATE "${CMAKE_BINARY_DIR}" "${SOURCE}" "${SOURCE}/include" "${SOURCE}/source"
     "${SOURCE}/tools" "${SOURCE}/tools/slang-test" "${SOURCE}/prelude" "${spv}" "${DIST}/../include"
     "${EXTERNAL}/unordered_dense/include" "${EXTERNAL}/spirv-headers/include"

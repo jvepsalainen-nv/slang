@@ -15,7 +15,7 @@ CASES = ["slang-unit-test-tool/" + name + ".internal" for name in (
     "CapabilityGeneratorFailsOnError", "CommandLineProcessReadAfterImmediateCrash")]
 MODES = ("loss", "repeat-loss", "death", "orphan", "write", "hang", "noise", "truncated",
          "oversize", "wrong-id", "malformed", "expected", "skip", "cancel", "after-ack",
-         "spawn", "stderr", "isolated")
+         "spawn", "stderr", "isolated", "late-noise", "bad-shutdown", "shutdown-hang")
 
 def alive(pid):
     if os.name == "nt":
@@ -114,6 +114,14 @@ def run(exe, out, mode, seed):
         missing = [c for c in chosen if c not in ids]
         (dest / "external-cancellation.json").write_text(json.dumps(missing))
         ids.update(missing)
+    shutdown_faults = [r for r in records if r["event"] == "shutdown_fault"]
+    expected_shutdown = {"late-noise":"unsolicited stdout during shutdown",
+                         "bad-shutdown":"abnormal exit during shutdown","shutdown-hang":"shutdown deadline expired"}
+    if mode in expected_shutdown:
+        if len(shutdown_faults) != 1 or shutdown_faults[0]["fault"] != expected_shutdown[mode]:
+            errors.append("missing or incorrect shutdown fault")
+        if any(r.get("result") != 1 for r in finals):
+            errors.append("acknowledged passing result changed")
     if ids != Counter(chosen):
         errors.append("lost or duplicate final")
     fault_counts = Counter(r["case"] for r in faults)
@@ -136,7 +144,7 @@ def run(exe, out, mode, seed):
         errors.append("cancellation missed pending retry")
     return dict(seed=seed, mode=mode, exit=rc, observed_pids=pids,
                 survivors=[pid for pid in pids if alive(pid)], final_ids=dict(ids),
-                faults=[{k: r.get(k) for k in ("fault", "stage", "pid", "request", "ordinal", "generation",
+                shutdown_faults=shutdown_faults, faults=[{k: r.get(k) for k in ("fault", "stage", "pid", "request", "ordinal", "generation",
                          "last_acknowledged_case", "exit", "replay")} for r in faults], errors=errors)
 
 def main():

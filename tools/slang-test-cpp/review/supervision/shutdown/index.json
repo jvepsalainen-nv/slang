@@ -1,0 +1,26 @@
+[
+  {
+    "bundle": "shutdown-probes-frozen.zip",
+    "files": 10,
+    "bytes": 4257,
+    "sha256": "30f779ced4ed321f037f85e5da7746d0fe4dd24bc28eaebca3d0a40ff1f7066a"
+  },
+  {
+    "bundle": "v2-faults-windows.zip",
+    "files": 199,
+    "bytes": 108557,
+    "sha256": "f2bc4c6ffae6d9d89c859cbe99d2d9eb524d7b77b3f7fa76ae35bc12d007624a"
+  },
+  {
+    "bundle": "v2-faults-linux.zip",
+    "files": 199,
+    "bytes": 113335,
+    "sha256": "d3c5ff98efe2cc210993d4439badaa6e5657d8b4f0c8fb5d94a58f76ff8f4380"
+  },
+  {
+    "bundle": "v2-faults-linux-fixed.zip",
+    "files": 199,
+    "bytes": 110417,
+    "sha256": "c905c4d20ac881b83e9076c8f8e7e8ea2116065ac6b3c3bafd0848a6f095d316"
+  }
+]

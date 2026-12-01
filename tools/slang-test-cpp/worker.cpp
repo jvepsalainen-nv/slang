@@ -9,8 +9,10 @@
 #include <atomic>
 #include <charconv>
 #include <chrono>
+#include <cstdio>
 #include <memory>
 #include <mutex>
+#include <thread>
 #include <unordered_set>
 #include <vector>
 
@@ -90,6 +92,64 @@ Slot& currentSlot()
     if (!slots[i])
         slots[i] = std::make_unique<Slot>();
     return *slots[i];
+}
+
+// A valid final reply commits its case, but the worker still owes the run an orderly
+// shutdown. Observe post-reply stdout and the native exit status before releasing its job.
+void retire(Slot& slot)
+{
+    if (!slot.worker)
+        return;
+    auto& worker = *slot.worker;
+    auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+    auto body =
+        Json{
+            {"jsonrpc", "2.0"},
+            {"id", ++nextRequest},
+            {"method", "quit"},
+            {"params", Json::object()}}
+            .dump();
+    auto packet = "Content-Length: " + std::to_string(body.size()) + "\r\n\r\n" + body;
+    auto written = worker.write(packet.data(), packet.size(), deadline);
+    worker.closeInput();
+    std::array<char, 256> excerpt;
+    size_t count = 0;
+    auto status = worker.read(excerpt.data(), excerpt.size(), count, deadline);
+    bool exited = worker.finish(deadline);
+    auto exit = worker.exitStatus();
+    Json event = {
+        {"pid", worker.pid()},
+        {"generation", slot.generation},
+        {"ordinal", slot.ordinal},
+        {"last_acknowledged_case", slot.previous},
+        {"exited_before_deadline", exited},
+        {"exit", exit}};
+    const char* fault = nullptr;
+    if (count)
+        fault = "unsolicited stdout during shutdown";
+    else if (!exited)
+        fault = "shutdown deadline expired";
+    else if (exit != "0")
+        fault = "abnormal exit during shutdown";
+    else if (written != IoStatus::Ok || status != IoStatus::Closed)
+        fault = "shutdown transport failure";
+    if (fault)
+    {
+        infrastructureFailure();
+        event["fault"] = fault;
+        event["stdout_excerpt"] = std::string(excerpt.data(), count);
+        event["stderr"] = worker.stderrTail();
+        trace("shutdown_fault", event);
+        std::fprintf(
+            stderr,
+            "test-server %lu: %s (exit %s, last case %s)\n",
+            worker.pid(),
+            fault,
+            exit.c_str(),
+            slot.previous.c_str());
+    }
+    trace("worker_stop", event);
+    slot.worker.reset();
 }
 
 struct WireTiming
@@ -301,7 +361,7 @@ SlangResult execute(
         }
     }
     if (mode == SpawnType::UseFullyIsolatedTestServer)
-        slot.worker.reset();
+        retire(slot);
 
     for (int replay = 0; replay < 2; ++replay)
     {
@@ -462,33 +522,12 @@ SlangResult request(
 void stopWorkers()
 {
     std::lock_guard lock(slotsMutex);
-    auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+    std::vector<std::thread> retiring;
     for (auto& slot : slots)
-    {
-        if (!slot || !slot->worker)
-            continue;
-        auto body =
-            Json{
-                {"jsonrpc", "2.0"},
-                {"id", ++nextRequest},
-                {"method", "quit"},
-                {"params", Json::object()}}
-                .dump();
-        auto packet = "Content-Length: " + std::to_string(body.size()) + "\r\n\r\n" + body;
-        slot->worker->write(packet.data(), packet.size(), deadline);
-    }
-    for (auto& slot : slots)
-    {
-        if (!slot || !slot->worker)
-            continue;
-        bool exited = slot->worker->finish(deadline);
-        trace(
-            "worker_stop",
-            {{"pid", slot->worker->pid()},
-             {"generation", slot->generation},
-             {"exited_before_deadline", exited},
-             {"exit", slot->worker->exitStatus()}});
-    }
+        if (slot && slot->worker)
+            retiring.emplace_back([p = slot.get()] { retire(*p); });
+    for (auto& thread : retiring)
+        thread.join();
     slots.clear();
 }
 } // namespace SlangTrial

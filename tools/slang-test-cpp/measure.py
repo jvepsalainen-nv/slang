@@ -18,11 +18,12 @@ def digest(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("source", "harness", "bin", "out"):
         parser.add_argument("--" + name, type=lambda s: Path(s).resolve(), required=True)
-    parser.add_argument("--workers", type=int, choices=(4, 8, 16), default=8)
+    parser.add_argument("--workers", type=int, choices=(1, 4, 8, 16), default=8)
+    parser.add_argument("--physical-cores", type=int, choices=(1, 8, 16), default=8)
     parser.add_argument("--suite", choices=("default", "generated", "mixed", "compiler"), default="default")
     parser.add_argument("--runner", type=Path)
     parser.add_argument("--scratch", type=Path, default=Path(tempfile.gettempdir()))
@@ -33,7 +34,7 @@ def main():
     parser.add_argument("--no-events", action="store_true")
     parser.add_argument("--rust", action="store_true")
     parser.add_argument("--compiler-files", type=lambda p: Path(p).resolve())
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(args.harness))
     from host_lock import local_experiment
@@ -45,7 +46,15 @@ def main():
     if rev != BASE:
         raise ValueError(f"Fixture revision {rev} differs from {BASE}")
     runner = (args.runner or args.bin / "slang-test.exe").resolve()
-    topology, cpus = performance_cores(8)
+    topology, cpus = performance_cores(1 if args.physical_cores == 1 else 8)
+    if args.physical_cores == 16:
+        chosen = {}
+        for cpu in sorted((c for c in topology if c["group"]==0),key=lambda c:(-c["efficiency"],c["logical"])):
+            chosen.setdefault(cpu["core"],cpu["logical"])
+        cpus = list(chosen.values())[:args.physical_cores]
+    if len(cpus) != args.physical_cores:
+        raise ValueError(f"Unable to allocate {args.physical_cores} distinct physical cores")
+    deadline_s = 7200 if args.physical_cores==1 else 2400
     mask = sum(1 << cpu for cpu in cpus)
     cli = [str(runner), "-use-test-server", "-server-count", str(args.workers)]
     if args.suite == "generated":
@@ -93,6 +102,7 @@ def main():
                         executable_sha256=digest(runner), runtime_binaries=tools,
                         harness_sha256={k: digest(args.harness / (k + ".py")) for k in HARNESSES},
                         host=platform.node(), topology=topology, selected_logical=cpus, mask=hex(mask),
+                        physical_cores=args.physical_cores, supervisor_deadline_s=deadline_s,
                         worker_ceiling=args.workers, gpu_ceiling=args.workers, retries="disabled" if args.suite=="compiler" else "native Release defaults",
                         cache=cache_policy, schedule=args.order if args.runner and not args.rust else "native",
                         history_sha256=digest(args.history) if args.history else None,
@@ -102,7 +112,26 @@ def main():
                         generated_median_ceiling=1.05, peak_tree_ceiling=1.10,
                         supervisor_start_utc=datetime.now(timezone.utc).isoformat())
         (args.out / "protocol.json").write_text(json.dumps(protocol, indent=2))
-        measure(scratch, args.out / "run", cli, affinity=mask, samples_enabled=not args.no_samples)
+        measure(scratch, args.out / "run", cli, affinity=mask, samples_enabled=not args.no_samples, deadline_s=deadline_s)
+
+def run_arm(arguments, environment=None):
+    """Run on the mutex-owning thread and restore the caller's environment for the next arm."""
+    previous_env = os.environ.copy()
+    previous_path = sys.path[:]
+    previous_bytecode = sys.dont_write_bytecode
+    try:
+        if environment:
+            os.environ.update(environment)
+        main(arguments)
+    finally:
+        for name in os.environ.keys() - previous_env.keys():
+            del os.environ[name]
+        for name, value in previous_env.items():
+            if os.environ.get(name) != value:
+                os.environ[name] = value
+        sys.path[:] = previous_path
+        sys.dont_write_bytecode = previous_bytecode
+
 
 if __name__ == "__main__":
     main()
