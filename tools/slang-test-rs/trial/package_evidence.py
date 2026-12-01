@@ -43,7 +43,7 @@ def package(root,require_complete=False):
             files.append(p)
         if p.name in {"native-limit-build","native-limit-build-original-calibration"} and (p/"build-inputs.json").exists():
             files.extend(p/k for k in ("build-inputs.json","CMakeLists.txt","slang-test-main.cpp","native_gpu_limit.h","build.cmd"))
-        if p.is_dir() and (p.name in {"replay-directory-race","startup-scheduling"} or p.name.startswith(("local-windows-","local-linux-","repeat-windows-","repeat-linux-","first-run-","repaired-windows-","matched-")) or
+        if p.is_dir() and (p.name in {"replay-directory-race","replay-directory-race-first-attempt","startup-scheduling"} or p.name.startswith(("local-windows-","local-linux-","repeat-windows-","repeat-linux-","first-run-","repaired-windows-","matched-")) or
                              p.name in {"controls-corrected","controls-frozen","bounded-worker-faults","linux-controls-frozen","transport-v4","transport-frozen","linux-transport-frozen","linux-oom-frozen","abort-frozen","local-slice","selector-check","candidate-repairs","four-workers","local-mixed-batches","parallel-full","parallel-scale","ellie-full","worker-stdout","natural-worker-faults","schedule-order"}):
             for base,dirs,names in os.walk(p):
                 dirs[:]=[d for d in dirs if not d.startswith(("fixtures-","cache-"))]

@@ -53,6 +53,11 @@ def report(root):
                 "| Native unit execution | MirrorFileCreation failures | LoadLatestReplay failures |","|---|---:|---:|"]
         for name,results in experiment["failures"].items():
             lines.append(f"| {name} | {results['replayContextMirrorFileCreation']} | {results['replayContextLoadLatestReplay']} |")
+        for mode, cases in experiment["outcomes"].items():
+            for case, outcomes in cases.items():
+                detail=", ".join(f"{n} {key}" for key,n in sorted(outcomes.items()) if key!="passed")
+                if detail:
+                    lines.append(f"\nIn {mode}, {case} produced {detail}.")
     lines+=["","[Per-case first-attempt reasons and worker errors](candidate-first-failures.jsonl) · [Full timing and verdict counts](paired-full-suites.md)"]
     (root/"candidate-first-failures.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     return True

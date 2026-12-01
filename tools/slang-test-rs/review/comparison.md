@@ -29,6 +29,8 @@ Rust recorded its first test dispatch at approximately 18.9 and 25.5 seconds res
 
 The instrumented eight-worker default-suite run with the repaired serial reader spent 29.58 of 31.56 seconds of measured setup reading, parsing and selecting files. The directory walk took 0.013 seconds, backend detection took 0.25 seconds and render API probes took 1.63 seconds. These timings come from the default suite. The generated-suite rows above measure first dispatch and whole-run elapsed time. The parallel-reader build divides the sorted paths across readers, then waits for all readers before launching test work. Reordering the resulting files takes place after discovery.
 
+The process-tree samples show why the startup trace looks flat. At 28.93 seconds into that default-suite run the tree had accumulated only 0.77 CPU seconds, and no native worker had appeared in any sample. The pinned default tree contains 5,971 candidate source files totaling 9.34 MiB. The generated tree contains 4,258 totaling 5.58 MiB. The serial reader opens each candidate separately. Most of the observed discovery interval elapsed off CPU. The samples do not distinguish filesystem latency, host scheduling or other sources of waiting.
+
 A separate four-worker repetition of the same generated workload with the same frozen executables finished in 141.15 seconds with C++ and 130.07 seconds with persistent Rust. All 6,880 first and final verdicts agreed. The shorter eight- and sixteen-worker runs leave less elapsed time to recover a startup delay.
 
 ![Generated documentation tests and native units on Windows. The CPU and worker traces show the serial Rust discovery interval at four, eight and sixteen workers.](generated-core-utilization.png)

@@ -147,7 +147,13 @@ def audit(root):
             group=[r for r in rows if r["mode"]==mode]
             assert {r["repetition"] for r in group}==set(range(reps))
             for case,n in failures.items():
-                assert n==sum(r["responses"][case]["reply"]["returnCode"]!=0 for r in group)
+                responses=[r["responses"][case] for r in group]
+                assert n==sum(r["outcome"]!="passed" for r in responses)
+                for r in responses:
+                    if r["outcome"]=="passed":
+                        assert r["exit"]==0 and r["unframed_bytes"]==0 and r["reply"]["returnCode"]==0
+                    else:
+                        assert r["stdout_hex"] is not None
         return summary
     evidence("Shared replay-directory native unit controls",
              ["replay-directory-race/summary.json","replay-directory-race/observations.json",
