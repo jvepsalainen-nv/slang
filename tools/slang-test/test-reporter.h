@@ -75,6 +75,8 @@ public:
         TestReporter* m_reporter;
     };
 
+    const Slang::String& currentTestName() const { return m_currentInfo.name; }
+
     void startSuite(const Slang::String& name);
     void endSuite();
 

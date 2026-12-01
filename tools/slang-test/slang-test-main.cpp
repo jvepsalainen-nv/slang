@@ -53,6 +53,14 @@
 #include <atomic>
 #include <thread>
 
+#ifdef SLANG_CPP_TRIAL
+#include "slang-test-cpp/artifacts.h"
+#include "slang-test-cpp/control.h"
+#include "slang-test-cpp/native-api.h"
+#include "slang-test-cpp/worker.h"
+#include "slang-test-cpp/trace.h"
+#endif
+
 #if SLANG_UNIX_FAMILY
 #include <signal.h>
 #endif
@@ -135,6 +143,10 @@ struct TestOptions
 
 struct FileTestInfoImpl : public FileTestInfo
 {
+#ifdef SLANG_CPP_TRIAL
+    SlangTrial::Products prerequisites;
+    std::vector<std::string> outputs;
+#endif
     String testName;
     String filePath;
     String outputStem;
@@ -1823,7 +1835,11 @@ static Result _executeRPC(
     const T* msg,
     ExecuteResult& outRes)
 {
+#ifdef SLANG_CPP_TRIAL
+    return SlangTrial::request(*context, spawnType, *msg, outRes);
+#else
     return _executeRPC(context, spawnType, method, GetRttiInfo<T>::get(), (const void*)msg, outRes);
+#endif
 }
 
 Result spawnAndWaitTestServer(
@@ -7142,7 +7158,84 @@ static String _getTestOutputStem(
     return stem.produceString();
 }
 
-static SlangResult _runTestsOnFile(TestContext* context, String filePath)
+static void executeFileCase(
+    TestContext* context,
+    const String& filePath,
+    const String& outputStem,
+    const String& testName,
+    TestDetails& testDetails,
+    bool fileHasRunnableApiTest,
+    const String& unusedExpectedFile)
+{
+    TestReporter::TestScope scope(context->getTestReporter(), testName);
+
+    TestResult testResult = TestResult::Fail;
+
+    // If this test can be ignored
+    if (_canIgnore(context, testDetails, fileHasRunnableApiTest))
+    {
+        testResult = TestResult::Ignored;
+        context->getTestReporter()->addResult(testResult);
+    }
+    else if (_hasBothFileCheckAndDiag(testDetails.options))
+    {
+        context->getTestReporter()->message(
+            TestMessageType::TestFailure,
+            "'filecheck=' and 'diag=' cannot be used on the same test line, because only "
+            "the 'diag=' check runs. Use one test line for each of them.\n");
+        context->getTestReporter()->addResult(TestResult::Fail);
+        context->reportTestFailure();
+    }
+    else if (unusedExpectedFile.getLength())
+    {
+        context->getTestReporter()->messageFormat(
+            TestMessageType::TestFailure,
+            "'%s' is never read, because this test line uses 'filecheck=' or 'diag='. "
+            "Remove the file, or remove 'filecheck=' or 'diag=' from the test line.\n",
+            unusedExpectedFile.getBuffer());
+        context->getTestReporter()->addResult(TestResult::Fail);
+        context->reportTestFailure();
+    }
+    else
+    {
+        testResult = runTest(context, filePath, outputStem, testName, testDetails.options);
+        if (testResult == TestResult::Fail && !context->options.disableRetries &&
+            !context->getTestReporter()->isExpectedFailure(testName))
+        {
+            RefPtr<FileTestInfoImpl> fileTestInfo = new FileTestInfoImpl();
+#ifdef SLANG_CPP_TRIAL
+            fileTestInfo->prerequisites = SlangTrial::artifacts().products;
+            fileTestInfo->outputs = SlangTrial::artifacts().outputs;
+#endif
+            fileTestInfo->filePath = filePath;
+            fileTestInfo->testName = testName;
+            fileTestInfo->outputStem = outputStem;
+            fileTestInfo->options = testDetails.options;
+
+            std::lock_guard lock(context->mutexFailedTests);
+            context->failedFileTests.add(fileTestInfo);
+
+            // Mark test as pending retry - it won't be counted in statistics yet
+            context->getTestReporter()->addResult(TestResult::PendingRetry);
+        }
+        else
+        {
+            context->getTestReporter()->addResult(testResult);
+        }
+
+        // Track consecutive failures for early abort on systemic issues
+        if (testResult == TestResult::Fail || testResult == TestResult::PendingRetry)
+            context->reportTestFailure();
+        else if (testResult == TestResult::Pass)
+            context->reportTestPass();
+    }
+}
+
+static SlangResult _runTestsOnFile(TestContext* context, String filePath
+#ifdef SLANG_CPP_TRIAL
+                                   , SlangTrial::FileGroup* group = nullptr
+#endif
+)
 {
     // Gather a list of tests to run
     FileTestList testList;
@@ -7276,7 +7369,11 @@ static SlangResult _runTestsOnFile(TestContext* context, String filePath)
     for (Index orderIdx = 0; orderIdx < testOrder.getCount(); orderIdx++)
     {
         // Stop scheduling new tests if too many consecutive failures suggest a systemic issue.
-        if (context->stopSchedulingTests.load())
+        if (context->stopSchedulingTests.load()
+#ifdef SLANG_CPP_TRIAL
+            && !group
+#endif
+        )
             return SLANG_OK;
 
         Index subTestIndex = testOrder[orderIdx];
@@ -7426,74 +7523,40 @@ static SlangResult _runTestsOnFile(TestContext* context, String filePath)
             continue;
         }
 
-        // Report the test and run/ignore
+        // A `.expected` file that the test line never reads is an error, so that
+        // such files do not stay in the repository.
+        const String unusedExpectedFile =
+            (testDetails.options.isSynthesized || testDetails.options.target)
+                ? String()
+                : _findUnusedExpectedFile(filePath, subTestIndex, testList);
+
+#ifdef SLANG_CPP_TRIAL
+        if (group)
         {
-            TestReporter::TestScope scope(context->getTestReporter(), testName);
-
-            TestResult testResult = TestResult::Fail;
-
-            // A `.expected` file that the test line never reads is an error, so that
-            // such files do not stay in the repository.
-            const String unusedExpectedFile =
-                (testDetails.options.isSynthesized || testDetails.options.target)
-                    ? String()
-                    : _findUnusedExpectedFile(filePath, subTestIndex, testList);
-
-            // If this test can be ignored
-            if (_canIgnore(context, testDetails, fileHasRunnableApiTest))
-            {
-                testResult = TestResult::Ignored;
-                context->getTestReporter()->addResult(testResult);
-            }
-            else if (_hasBothFileCheckAndDiag(testDetails.options))
-            {
-                context->getTestReporter()->message(
-                    TestMessageType::TestFailure,
-                    "'filecheck=' and 'diag=' cannot be used on the same test line, because only "
-                    "the 'diag=' check runs. Use one test line for each of them.\n");
-                context->getTestReporter()->addResult(TestResult::Fail);
-                context->reportTestFailure();
-            }
-            else if (unusedExpectedFile.getLength())
-            {
-                context->getTestReporter()->messageFormat(
-                    TestMessageType::TestFailure,
-                    "'%s' is never read, because this test line uses 'filecheck=' or 'diag='. "
-                    "Remove the file, or remove 'filecheck=' or 'diag=' from the test line.\n",
-                    unusedExpectedFile.getBuffer());
-                context->getTestReporter()->addResult(TestResult::Fail);
-                context->reportTestFailure();
-            }
-            else
-            {
-                testResult = runTest(context, filePath, outputStem, testName, testDetails.options);
-                if (testResult == TestResult::Fail && !context->options.disableRetries &&
-                    !context->getTestReporter()->isExpectedFailure(testName))
+            group->usesDevice |= bool(requirements.usedRenderApiFlags &
+                ~(RenderApiFlag::CPU | RenderApiFlag::LLVM));
+            const auto& args = testDetails.options.args;
+            for (Index n = 0; n + 1 < args.getCount(); ++n)
+                if ((args[n] == "-o" || args[n] == "-separate-debug-info-output") &&
+                    args[n + 1] != "-" && group->outputs.indexOf(args[n + 1]) < 0)
+                    group->outputs.add(args[n + 1]);
+            std::vector<std::string> outputs;
+            for (Index n = 0; n + 1 < args.getCount(); ++n)
+                if (args[n] == "-o" && args[n + 1] != "-")
+                    outputs.emplace_back(args[n + 1].getBuffer());
+            String name = testName.produceString();
+            group->cases.add(SlangTrial::Case{name,
+                [context, filePath, outputStem, name, testDetails,
+                 fileHasRunnableApiTest, unusedExpectedFile]() mutable
                 {
-                    RefPtr<FileTestInfoImpl> fileTestInfo = new FileTestInfoImpl();
-                    fileTestInfo->filePath = filePath;
-                    fileTestInfo->testName = testName;
-                    fileTestInfo->outputStem = outputStem;
-                    fileTestInfo->options = testDetails.options;
-
-                    std::lock_guard lock(context->mutexFailedTests);
-                    context->failedFileTests.add(fileTestInfo);
-
-                    // Mark test as pending retry - it won't be counted in statistics yet
-                    context->getTestReporter()->addResult(TestResult::PendingRetry);
-                }
-                else
-                {
-                    context->getTestReporter()->addResult(testResult);
-                }
-
-                // Track consecutive failures for early abort on systemic issues
-                if (testResult == TestResult::Fail || testResult == TestResult::PendingRetry)
-                    context->reportTestFailure();
-                else if (testResult == TestResult::Pass)
-                    context->reportTestPass();
-            }
+                    executeFileCase(context, filePath, outputStem, name, testDetails,
+                                    fileHasRunnableApiTest, unusedExpectedFile);
+                }, std::move(outputs)});
+            continue;
         }
+#endif
+        executeFileCase(context, filePath, outputStem, testName, testDetails,
+                        fileHasRunnableApiTest, unusedExpectedFile);
     }
 
     return SLANG_OK;
@@ -8007,6 +8070,18 @@ static SlangResult runUnitTestModule(
         }
     }
 
+#ifdef SLANG_CPP_TRIAL
+    {
+        List<String> names;
+        List<RenderApiFlags> apis;
+        for (const auto& test : tests)
+        {
+            names.add(test.command);
+            apis.add(test.usedApis);
+        }
+        SlangTrial::dispatchUnits(*context, names, apis, [&](int index) { runUnitTest(tests[index]); });
+    }
+#else
     if (useMultiThread)
     {
         runTestsInParallel(
@@ -8024,6 +8099,8 @@ static SlangResult runUnitTestModule(
             runUnitTest(t);
     }
 
+#endif
+
     // Note `testModule->destroy()` is deliberately not called here. The registry it would empty has
     // process lifetime and is filled in once, by the module's load-time static constructors, so
     // this function must leave it intact for the retry pass to enumerate. (The test server, which
@@ -8038,6 +8115,45 @@ static SlangResult runUnitTestModule(
     // destroy() on the assumption the unit tests cover it.
     return SLANG_OK;
 }
+
+#ifdef SLANG_CPP_TRIAL
+bool SlangTrial::accepts(TestContext& context, const String& path)
+{
+    return shouldRunTest(&context, path);
+}
+
+SlangResult SlangTrial::prepareFile(TestContext& context, FileGroup& group)
+{
+    return _runTestsOnFile(&context, group.path, &group);
+}
+
+SlangResult SlangTrial::runModule(
+    TestContext& context, const char* name, TestCategory* unit, TestCategory* smoke)
+{
+    TestOptions options;
+    options.categories.add(unit);
+    if (smoke)
+        options.categories.add(smoke);
+    return runUnitTestModule(&context, options, context.getFinalSpawnType(), name);
+}
+
+void SlangTrial::retryFile(TestContext& context, FileTestInfo* failure)
+{
+    auto file = static_cast<FileTestInfoImpl*>(failure);
+    auto reporter = context.getTestReporter();
+    TestReporter::TestScope scope(reporter, file->testName);
+    if (!restoreProducts(file->prerequisites) || !verifyProducts(file->prerequisites, file->testName.getBuffer()))
+    {
+        infrastructureFailure();
+        reporter->message(TestMessageType::RunError, "unable to restore module for deferred retry");
+        reporter->addResult(TestResult::Fail);
+        return;
+    }
+    artifacts().products = file->prerequisites;
+    artifacts().outputs = file->outputs;
+    reporter->addResult(runTest(&context, file->filePath, file->outputStem, file->testName, file->options));
+}
+#endif
 
 static void cleanupRenderTestDeviceCache(TestContext& context)
 {
@@ -8194,7 +8310,12 @@ SlangResult innerMain(int argc, char** argv)
         StdWriters::getOut().print("Supported backends:%s\n", supportedBackends.getBuffer());
     }
 
+#ifdef SLANG_CPP_TRIAL
+    // Directive discovery overlaps dispatch and needs its own native requirements/reporter slot.
+    context.setMaxTestRunnerThreadCount(options.serverCount + 1);
+#else
     context.setMaxTestRunnerThreadCount(options.serverCount);
+#endif
 
     // Set up the prelude/s
     TestToolUtil::setSessionDefaultPreludeFromExePath(argv[0], context.getSession());
@@ -8312,6 +8433,16 @@ SlangResult innerMain(int argc, char** argv)
 
         context.setTestReporter(&reporter);
 
+#ifdef SLANG_CPP_TRIAL
+        const SlangResult suiteResult = SlangTrial::runSuite(context, unitTestCategory, smokeTestCategory);
+        reporter.reconcilePendingRetries();
+        reporter.outputSummary();
+        cleanupRenderTestDeviceCache(context);
+        SlangTrial::stopWorkers();
+        SlangTrial::finishAccounting();
+        return (SLANG_SUCCEEDED(suiteResult) && !SlangTrial::infrastructureFailed() && reporter.didAllSucceed() &&
+                !context.stopSchedulingTests.load()) ? SLANG_OK : SLANG_FAIL;
+#else
         {
             TestReporter::SuiteScope suiteScope(&reporter, "tests");
             // Enumerate test files according to policy
@@ -8449,11 +8580,16 @@ SlangResult innerMain(int argc, char** argv)
         // exit-0 hole this PR exists to close, and this term is what would still catch it.
         const bool aborted = context.stopSchedulingTests.load();
         return (reporter.didAllSucceed() && !aborted) ? SLANG_OK : SLANG_FAIL;
+#endif
     }
 }
 
 int main(int argc, char** argv)
 {
+#if defined(SLANG_CPP_TRIAL) && defined(__linux__)
+    if (argc == 4 && strcmp(argv[1], "--worker-guardian") == 0)
+        return SlangTrial::runWorkerGuardian(argv[2], argv[3]);
+#endif
 #if SLANG_UNIX_FAMILY
     // Ignore SIGPIPE so that writing to a broken pipe (e.g. a crashed test-server)
     // returns EPIPE instead of killing this process (exit code 141).
@@ -8464,6 +8600,11 @@ int main(int argc, char** argv)
     Slang::TestToolUtil::suppressDebugDialogs();
 
     // Fallback: run without cleanup if context initialization fails
+#ifdef SLANG_CPP_TRIAL
+    if (!SlangTrial::configureCommandLine(argc, argv))
+        return 2;
+    SlangTrial::trace("start");
+#endif
     SlangResult res = innerMain(argc, argv);
     slang::shutdown();
     Slang::RttiInfo::deallocateAll();

@@ -1,6 +1,10 @@
 // test-reporter.cpp
 #include "test-reporter.h"
 
+#ifdef SLANG_CPP_TRIAL
+#include "slang-test-cpp/trace.h"
+#endif
+
 #include "core/slang-process-util.h"
 #include "core/slang-string-util.h"
 #include "options.h"
@@ -415,6 +419,9 @@ void TestReporter::_addResult(TestInfo info)
     // reconcilePendingRetries() can fail the test if that never happens.
     if (info.testResult == TestResult::PendingRetry)
     {
+#ifdef SLANG_CPP_TRIAL
+        SlangTrial::trace("pending_retry", {{"case", info.name.getBuffer()}});
+#endif
         m_pendingRetryTests.add(info.name);
         if (!m_suppressConsoleOutput)
         {
@@ -444,10 +451,16 @@ void TestReporter::_addResult(TestInfo info)
 
     if (info.testResult == TestResult::Ignored && m_hideIgnored)
     {
+#ifdef SLANG_CPP_TRIAL
+        SlangTrial::commitCase(info.name.getBuffer(), "disposition", int(info.testResult));
+#endif
         return;
     }
 
     info.testResult = adjustResult(info.name.getUnownedSlice(), info.testResult);
+#ifdef SLANG_CPP_TRIAL
+    SlangTrial::commitCase(info.name.getBuffer(), "disposition", int(info.testResult));
+#endif
 
     m_totalTestCount++;
 

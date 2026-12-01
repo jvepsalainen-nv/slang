@@ -363,6 +363,22 @@ if(SLANG_ENABLE_TESTS AND SLANG_ENABLE_SLANG_RHI)
         FOLDER test
         DEBUG_DIR ${slang_SOURCE_DIR}
     )
+    if(WIN32 OR CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        slang_add_target(
+            slang-test-cpp
+            EXECUTABLE
+            EXCLUDE_FROM_ALL
+            EXTRA_SOURCE_DIRS slang-test
+            USE_FEWER_WARNINGS
+            INCLUDE_DIRECTORIES_PUBLIC .
+            INCLUDE_FROM_PRIVATE prelude slang-rhi
+            LINK_WITH_PRIVATE core compiler-core slang stb spvdb ${CMAKE_DL_LIBS} Threads::Threads
+            EXTRA_COMPILE_DEFINITIONS_PRIVATE SLANG_CPP_TRIAL=1 SLANG_ENABLE_SPVDB=1
+            REQUIRES slang-test
+            FOLDER test
+        )
+        target_include_directories(slang-test-cpp PRIVATE "${slang_SOURCE_DIR}/external/nlohmann-json/include")
+    endif()
     add_dependencies(
         slang-test
         slang-neural-module

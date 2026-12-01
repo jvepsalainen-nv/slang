@@ -26,21 +26,25 @@ def main():
     parser.add_argument("--suite", choices=("default", "generated", "mixed", "compiler"), default="default")
     parser.add_argument("--runner", type=Path)
     parser.add_argument("--scratch", type=Path, default=Path(tempfile.gettempdir()))
+    parser.add_argument("--order", choices=("compatible", "resources", "history"), default="compatible")
+    parser.add_argument("--history", type=lambda p: Path(p).resolve())
+    parser.add_argument("--cold", action="store_true")
+    parser.add_argument("--no-samples", action="store_true")
+    parser.add_argument("--no-events", action="store_true")
+    parser.add_argument("--rust", action="store_true")
+    parser.add_argument("--compiler-files", type=lambda p: Path(p).resolve())
     args = parser.parse_args()
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(args.harness))
     from host_lock import local_experiment
     from four_core_trial import performance_cores
-    from measure_windows import measure
+    from trial_sampler import measure
     from stage import stage
 
     rev = subprocess.check_output(["git", "-C", str(args.source), "rev-parse", "HEAD"], text=True).strip()
     if rev != BASE:
         raise ValueError(f"Fixture revision {rev} differs from {BASE}")
     runner = (args.runner or args.bin / "slang-test.exe").resolve()
-    tools = {p.name: digest(p) for p in args.bin.iterdir() if p.suffix.lower() in (".exe", ".dll")}
-    if tools["slang-test.exe"] != "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf":
-        raise ValueError("Unexpected stock Release coordinator")
     topology, cpus = performance_cores(8)
     mask = sum(1 << cpu for cpu in cpus)
     cli = [str(runner), "-use-test-server", "-server-count", str(args.workers)]
@@ -48,27 +52,57 @@ def main():
         cli += ["-test-dir", "docs/generated/tests", "-expected-failure-list",
                 "docs/generated/tests/_meta/expected-failures.txt"]
     elif args.suite == "compiler":
-        cli += ["tests/initializer-list", "-api", "cpu+llvm"]
+        if not args.compiler_files:
+            raise ValueError("The compiler control requires the frozen --compiler-files selection")
+        cli += ["-include-list", str(args.compiler_files), "-disable-retries"]
     elif args.suite == "mixed":
         cli += ["tests/autodiff-dstdlib/"]
+    if args.rust:
+        if digest(runner) != "c58a9d1582faf320cdce8d8a7b969c38e63fcf2a5929b73c287ae455f22f0f88":
+            raise ValueError("Unexpected frozen Rust executable")
+        cli += ["--bin-dir", str(args.bin), "--events", str(args.out / "rust-events.jsonl")]
+    elif args.runner:
+        cli += ["--cpp-schedule", args.order]
+        if args.order == "history":
+            if not args.history:
+                raise ValueError("History scheduling needs --history with measured costs")
+            cli += ["--cpp-history", str(args.history)]
+        if not args.no_events:
+            cli += ["--cpp-events", str(args.out / "events.jsonl")]
     args.out.mkdir(parents=True, exist_ok=False)
     with local_experiment():
+        tools = {p.name: digest(p) for p in args.bin.iterdir() if p.suffix.lower() in (".exe", ".dll")}
+        if tools["slang-test.exe"] != "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf":
+            raise ValueError("Unexpected stock Release coordinator")
         scratch = Path(tempfile.mkdtemp(prefix="cpp-trial-", dir=args.scratch)).resolve() / "suite"
         stage(args.source, scratch)
+        for name in tuple(os.environ):
+            if name.startswith("SLANG_CPP_") or name.startswith("SLANG_FAULT_"):
+                del os.environ[name]
+        cache_policy = "fresh fixture and processes, shared warm OS and driver caches"
+        if args.cold:
+            cache_policy = "fresh empty private temp, CUDA, GL and XDG caches; OS cache uncontrolled"
+            for rel, names in (("temp", ["TEMP", "TMP", "TMPDIR"]), ("cuda", ["CUDA_CACHE_PATH"]),
+                               ("gl", ["__GL_SHADER_DISK_CACHE_PATH"]), ("xdg", ["XDG_CACHE_HOME"])):
+                private = scratch.parent / "cache" / rel
+                private.mkdir(parents=True, exist_ok=False)
+                for name in names:
+                    os.environ[name] = str(private)
         os.environ["SLANG_TEST_RPC_TIMEOUT_MS"] = "120000"
         protocol = dict(revision=rev, fixture=str(scratch), suite=args.suite, command=cli,
                         executable_sha256=digest(runner), runtime_binaries=tools,
                         harness_sha256={k: digest(args.harness / (k + ".py")) for k in HARNESSES},
                         host=platform.node(), topology=topology, selected_logical=cpus, mask=hex(mask),
-                        worker_ceiling=args.workers, gpu_ceiling=args.workers, retries="native Release defaults",
-                        cache="fresh fixture and processes, shared warm OS and driver caches",
+                        worker_ceiling=args.workers, gpu_ceiling=args.workers, retries="disabled" if args.suite=="compiler" else "native Release defaults",
+                        cache=cache_policy, schedule=args.order if args.runner and not args.rust else "native",
+                        history_sha256=digest(args.history) if args.history else None,
+                        sampler_sha256=digest(Path(__file__).with_name("trial_sampler.py")),
+                        samples_enabled=not args.no_samples,
                         rpc_timeout_ms=120000, default_median_target=0.90,
                         generated_median_ceiling=1.05, peak_tree_ceiling=1.10,
                         supervisor_start_utc=datetime.now(timezone.utc).isoformat())
         (args.out / "protocol.json").write_text(json.dumps(protocol, indent=2))
-        if args.runner:
-            os.environ["SLANG_CPP_EVENTS"] = str(args.out / "events.jsonl")
-        measure(scratch, args.out / "run", cli, affinity=mask)
+        measure(scratch, args.out / "run", cli, affinity=mask, samples_enabled=not args.no_samples)
 
 if __name__ == "__main__":
     main()
