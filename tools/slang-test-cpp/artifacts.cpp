@@ -1,7 +1,7 @@
 #include "artifacts.h"
-#include "trace.h"
 
 #include "core/slang-crypto.h"
+#include "trace.h"
 
 #include <fstream>
 
@@ -16,7 +16,10 @@ ArtifactContext::ArtifactContext()
     SLANG_RELEASE_ASSERT(!current);
     current = this;
 }
-ArtifactContext::~ArtifactContext() { current = nullptr; }
+ArtifactContext::~ArtifactContext()
+{
+    current = nullptr;
+}
 ArtifactContext& artifacts()
 {
     SLANG_RELEASE_ASSERT(current);
@@ -63,7 +66,9 @@ bool verifyOutputs(const std::vector<OutputStamp>& before, const std::string& na
             return false;
         auto digest = Slang::SHA1::compute(bytes->data(), SlangInt(size)).toString();
         artifacts().products[stamp.path] = {std::move(bytes), digest.getBuffer()};
-        trace("module_produced", {{"case", name}, {"path", stamp.path}, {"sha1", digest.getBuffer()}});
+        trace(
+            "module_produced",
+            {{"case", name}, {"path", stamp.path}, {"sha1", digest.getBuffer()}});
     }
     return true;
 }
@@ -82,8 +87,12 @@ bool verifyProducts(const Products& products, const std::string& consumer)
         if (!in.eof())
             return false;
         auto actual = hash.finalize().toString();
-        trace("module_input_verified", {{"case", consumer}, {"path", path},
-              {"expected_sha1", product.digest}, {"observed_sha1", actual.getBuffer()}});
+        trace(
+            "module_input_verified",
+            {{"case", consumer},
+             {"path", path},
+             {"expected_sha1", product.digest},
+             {"observed_sha1", actual.getBuffer()}});
         if (product.digest != actual.getBuffer())
             return false;
     }

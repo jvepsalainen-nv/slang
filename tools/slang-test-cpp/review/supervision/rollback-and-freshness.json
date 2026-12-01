@@ -1,0 +1,118 @@
+[
+  {
+    "case": "slang-unit-test-tool/utf8Decode.internal",
+    "command": [
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate\\Release\\bin\\slang-test-cpp.exe",
+      "-use-test-server",
+      "-server-count",
+      "1",
+      "-skip-api-detection",
+      "-disable-retries",
+      "--cpp-events",
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\isolation-controls-1\\rollback\\slang-test-cpp-0\\events.jsonl",
+      "slang-unit-test-tool/utf8Decode.internal"
+    ],
+    "exit": 0,
+    "marker": "passed test: 'slang-unit-test-tool/utf8Decode.internal'",
+    "input_sha256": "21aef26f4be956ddb79be52d0e37cf3be0e43baf88503ac3d207ad2475834259"
+  },
+  {
+    "case": "tests/wrong.slang",
+    "command": [
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate\\Release\\bin\\slang-test-cpp.exe",
+      "-use-test-server",
+      "-server-count",
+      "1",
+      "-skip-api-detection",
+      "-disable-retries",
+      "--cpp-events",
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\isolation-controls-1\\rollback\\slang-test-cpp-1\\events.jsonl",
+      "tests/wrong.slang"
+    ],
+    "exit": 1,
+    "marker": "FAILED test: 'tests/wrong.slang'",
+    "input_sha256": "21aef26f4be956ddb79be52d0e37cf3be0e43baf88503ac3d207ad2475834259"
+  },
+  {
+    "case": "slang-unit-test-tool/utf8Decode.internal",
+    "command": [
+      "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+      "-use-test-server",
+      "-server-count",
+      "1",
+      "-skip-api-detection",
+      "-disable-retries",
+      "slang-unit-test-tool/utf8Decode.internal"
+    ],
+    "exit": 0,
+    "marker": "passed test: 'slang-unit-test-tool/utf8Decode.internal'",
+    "input_sha256": "21aef26f4be956ddb79be52d0e37cf3be0e43baf88503ac3d207ad2475834259"
+  },
+  {
+    "case": "tests/wrong.slang",
+    "command": [
+      "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+      "-use-test-server",
+      "-server-count",
+      "1",
+      "-skip-api-detection",
+      "-disable-retries",
+      "tests/wrong.slang"
+    ],
+    "exit": 1,
+    "marker": "FAILED test: 'tests/wrong.slang'",
+    "input_sha256": "21aef26f4be956ddb79be52d0e37cf3be0e43baf88503ac3d207ad2475834259"
+  },
+  {
+    "injection": "missing",
+    "exit": 1,
+    "errors": [
+      {
+        "attempt": 1,
+        "case": "tests/stamp.slang",
+        "decode_us": 61,
+        "event": "output_error",
+        "first_byte_after_write_us": 53512,
+        "generation": 1,
+        "method": "tool",
+        "ordinal": 1,
+        "pid": 36328,
+        "read_after_first_byte_us": 5,
+        "read_bytes": 140,
+        "replay": 0,
+        "request": 1,
+        "run": 1796149348597587500,
+        "slot": 0,
+        "us": 266442,
+        "write_bytes": 132,
+        "write_us": 2
+      }
+    ]
+  },
+  {
+    "injection": "stale",
+    "exit": 1,
+    "errors": [
+      {
+        "attempt": 1,
+        "case": "tests/stamp.slang",
+        "decode_us": 61,
+        "event": "output_error",
+        "first_byte_after_write_us": 47658,
+        "generation": 1,
+        "method": "tool",
+        "ordinal": 1,
+        "pid": 40832,
+        "read_after_first_byte_us": 6,
+        "read_bytes": 140,
+        "replay": 0,
+        "request": 1,
+        "run": 1796149348925751700,
+        "slot": 0,
+        "us": 252812,
+        "write_bytes": 132,
+        "write_us": 3
+      }
+    ]
+  }
+]

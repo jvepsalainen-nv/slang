@@ -1,0 +1,45 @@
+# Independent C++ test coordinator
+
+The trial executable drives the same native test servers, compiler DLLs, unit registries, FileCheck expectations and render tools as the pinned stock Release. The production gate is `slang-test`. The review target is opt-in. The [trial plan](PLAN.md) defines the eight-core experiment and the promotion criteria.
+
+## Build and reproduce locally
+
+With an initialized Slang source build on Windows or Linux, explicitly build the `slang-test-cpp` target. The measured Windows executable was linked against the archived Release SDK. The following PowerShell builds that configuration and runs the fixed matrix in a new directory. It assumes the workstation checkout names and saved Release distribution recorded in the [stock protocol](review/baseline/default/protocol.json). Run from the C++ review checkout.
+
+```powershell
+$trial = 'tools/slang-test-cpp'
+$harness = '../slang-rust-trial/tools/slang-test-rs/trial'
+$archive = '../output/rust-runner/production-trial'
+$dist = Join-Path $env:TEMP 'slang-suite-study-febf6319fcac45ccb72a8a02ee24d532/ci/Release/bin'
+$out = '../output/cpp-runner/reproduction'
+python -B "$trial/build.py" --bin $dist --external ../slang/external --harness $harness --out "$out/candidate"
+$exe = "$out/candidate/Release/bin/slang-test-cpp.exe"
+foreach ($suite in 'default', 'generated') {
+    $dir = "$out/resources-$suite-8"
+    python -B "$trial/measure.py" --source ../slang --harness $harness --bin $dist --runner $exe --out $dir --suite $suite --workers 8 --order resources
+    python -B "$trial/profile_run.py" $dir
+}
+python -B "$trial/matrix.py" --source ../slang --harness $harness --bin $dist --candidate $exe --rust "$archive/slang-test-rs-99cc0732a.exe" --selection "$archive/matched-compiler-tree/include-files.txt" --calibration $out --out "$out/paired"
+```
+
+Measured cost histories reflect the calibration machine. Supply the archived histories to reproduce the original priority order exactly. Each matrix arm records the executable and history hashes, command line, fixture revision, host topology, affinity and cache policy. The shared workstation mutex covers fixture staging, execution and cleanup. Full-suite timing uses fresh fixture roots scratch-allocated underneath the system temp directory. The Linux SDK build command is documented by `build_linux.py --help`. Linux was used for process-supervision tests.
+
+## Coordinator and native boundary
+
+| Responsibility | Implementation |
+|---|---|
+| Discovery and admission | The coordinator enumerates and sorts file names, then prepares native directives while workers consume a bounded queue of at most `max(64, 8 × slots)` groups. Preparation can discover API capabilities. Directives stay ordered on one slot for the full file. File tests, Slang units, gfx units and deferred retries have separate phases. |
+| Fixture semantics | The adapter in `tools/slang-test/slang-test-main.cpp` uses native directive expansion, category/API filtering, command execution, reporting, expected-failure and FileCheck logic. Both unit registries supply native names and functions. The compiler, tool DLLs and native server are shared inputs for all coordinators. |
+| Scheduling | `--cpp-schedule compatible` admits the first eligible group in native input order. `resources` interleaves device and CPU work. `history --cpp-history FILE` also orders files and units by measured service time. Waiting groups regain priority after twice the slot count in admissions if eligible. A device permit covers the entire group. `--cpp-device-permits N` controls the cap. The primary trial sets the cap equal to the worker count. |
+| Output dependencies | The whole group reserves its normalized declared output paths. The three replay units also reserve their common directory. Successful compiler requests that forward a declared `-o` must produce a fresh timestamp or create the output. Module producers retain bytes and a SHA-1 for verification before subsequent directives and restoration on deferred retry. |
+| Native process isolation | A worker slot runs one native request at a time. The persistent mode amortizes compiler-session setup and DLL loading. The fully isolated mode retires the server per request. Stock JSON-RPC 2.0 messages and Content-Length framing are retained. The transport validates IDs, result fields, frame bounds and deadlines and drains stderr independently. |
+| Process ownership | Windows atomically places each worker in a kill-on-close Job Object and the coordinator owns a separate outer job for helpers. Linux launches a guardian for each worker, uses a dedicated process group, watches for parent death and reaps orphaned descendants. The full-suite sampler has an independent Windows Job Object to verify cleanup externally. |
+| Recovery and accounting | Each dispatch carries a run, case, outer attempt, worker generation, request ID and ordinal. Eligible transport loss gets one fresh-generation replay. A deadline, cancellation or failed write ends that attempt. Repeated transport faults quarantine the case, fail the run, and allow unrelated work to drain. Native unit retries and the native threshold of 16 pending file failures apply separately. The coordinator checks selected IDs against terminal dispositions. |
+
+The pool cap bounds simultaneous work, and the sampler measures whole-tree peak commit. The admission policy uses fixed caps. It has no adaptive memory limit. File paths and the three known replay units have explicit ownership. Dynamic tool side effects and imports outside a producing file require a separate inventory before generalizing this contract to other suites.
+
+## Process and protocol diagnostics
+
+Run `python -B tools/slang-test-cpp/faults.py EXECUTABLE NEW_DIRECTORY` on an idle host. The default order uses seeds 17, 17 and 31. Cases use the public runner CLI and a protocol double. The forced-death case waits for a live worker and descendant before killing the coordinator. The outer monitor records any selected case that could no longer be finalized and checks the recorded PIDs. A separate `isolation_controls.py` exercises real replay units, missing and stale declared outputs, and the same-fixture switch to stock.
+
+For a real run, pass `--cpp-events PATH` once with a fresh file. The per-request trace gives write time, time until the first response byte, subsequent reads and decode time. The time to the first byte includes native work, scheduling, server-side serialization and transport. Attribution to compilation, GPU synchronization, I/O or another process requires a separate native-server profile with identical instrumentation on both arms.

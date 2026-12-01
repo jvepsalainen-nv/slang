@@ -7,7 +7,14 @@
 namespace SlangTrial
 {
 using Deadline = std::chrono::steady_clock::time_point;
-enum class IoStatus { Ok, Closed, TimedOut, Cancelled, Error };
+enum class IoStatus
+{
+    Ok,
+    Closed,
+    TimedOut,
+    Cancelled,
+    Error
+};
 
 // One instance owns one native server generation and every process it creates.
 class WorkerProcess

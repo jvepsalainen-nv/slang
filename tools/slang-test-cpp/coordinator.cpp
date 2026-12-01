@@ -1,9 +1,8 @@
-#include "native-api.h"
 #include "artifacts.h"
 #include "control.h"
-#include "trace.h"
-
+#include "native-api.h"
 #include "slang-test/directory-util.h"
+#include "trace.h"
 
 #include <algorithm>
 #include <condition_variable>
@@ -21,7 +20,12 @@ namespace SlangTrial
 {
 namespace
 {
-enum class Policy { Compatible, Resources, History };
+enum class Policy
+{
+    Compatible,
+    Resources,
+    History
+};
 Policy policy = Policy::Compatible;
 std::unordered_map<std::string, double> costs;
 int deviceLimit = 0;
@@ -57,8 +61,11 @@ std::vector<std::string> reservations(const FileGroup& group)
     {
         auto path = std::filesystem::u8path(output.getBuffer()).lexically_normal().generic_string();
 #ifdef _WIN32
-        std::transform(path.begin(), path.end(), path.begin(),
-                       [](unsigned char ch) { return char(std::tolower(ch)); });
+        std::transform(
+            path.begin(),
+            path.end(),
+            path.begin(),
+            [](unsigned char ch) { return char(std::tolower(ch)); });
 #endif
         result.push_back(path);
     }
@@ -101,8 +108,10 @@ void dispatch(TestContext& context, const Produce& produce)
     {
         if (w.group.usesDevice && devices >= deviceLimit)
             return false;
-        return std::none_of(w.reservations.begin(), w.reservations.end(),
-                            [&](const auto& key) { return owned.count(key); });
+        return std::none_of(
+            w.reservations.begin(),
+            w.reservations.end(),
+            [&](const auto& key) { return owned.count(key); });
     };
     auto worker = [&](int slot)
     {
@@ -119,32 +128,41 @@ void dispatch(TestContext& context, const Produce& produce)
                 auto chosen = queue.end();
                 // Recompute iterators under the lock after each wakeup. A producer may append
                 // while this worker sleeps, and another worker may consume any eligible group.
-                changed.wait(lock, [&]
-                {
-                    if ((complete && queue.empty()) || stopped(context))
-                        return true;
-                    chosen = std::find_if(queue.begin(), queue.end(), eligible);
-                    if (chosen == queue.end())
-                        return false;
-                    if (policy != Policy::Compatible &&
-                        admissions - chosen->admittedAtEnqueue < uint64_t(2 * slots))
+                changed.wait(
+                    lock,
+                    [&]
                     {
-                        bool preferDevice = devices * 2 < slots;
-                        auto mixed = std::find_if(chosen, queue.end(), [&](const Work& w)
-                        { return w.group.usesDevice == preferDevice && eligible(w); });
-                        if (mixed != queue.end())
-                            chosen = mixed;
-                    }
-                    work = std::move(*chosen);
-                    queue.erase(chosen);
-                    owned.insert(work.reservations.begin(), work.reservations.end());
-                    devices += work.group.usesDevice;
-                    ++admissions;
-                    trace("admitted", {{"group", work.group.path.getBuffer()}, {"slot", slot},
-                          {"queued", queue.size()}, {"device_groups", devices},
-                          {"reservations", work.reservations}});
-                    return true;
-                });
+                        if ((complete && queue.empty()) || stopped(context))
+                            return true;
+                        chosen = std::find_if(queue.begin(), queue.end(), eligible);
+                        if (chosen == queue.end())
+                            return false;
+                        if (policy != Policy::Compatible &&
+                            admissions - chosen->admittedAtEnqueue < uint64_t(2 * slots))
+                        {
+                            bool preferDevice = devices * 2 < slots;
+                            auto mixed = std::find_if(
+                                chosen,
+                                queue.end(),
+                                [&](const Work& w)
+                                { return w.group.usesDevice == preferDevice && eligible(w); });
+                            if (mixed != queue.end())
+                                chosen = mixed;
+                        }
+                        work = std::move(*chosen);
+                        queue.erase(chosen);
+                        owned.insert(work.reservations.begin(), work.reservations.end());
+                        devices += work.group.usesDevice;
+                        ++admissions;
+                        trace(
+                            "admitted",
+                            {{"group", work.group.path.getBuffer()},
+                             {"slot", slot},
+                             {"queued", queue.size()},
+                             {"device_groups", devices},
+                             {"reservations", work.reservations}});
+                        return true;
+                    });
             }
             if (!work.group.cases.getCount())
                 break;
@@ -159,7 +177,9 @@ void dispatch(TestContext& context, const Produce& produce)
                 {
                     infrastructureFailure();
                     TestReporter::TestScope test(reporter, item.name);
-                    reporter->message(TestMessageType::RunError, "module changed since its producer completed");
+                    reporter->message(
+                        TestMessageType::RunError,
+                        "module changed since its producer completed");
                     reporter->addResult(TestResult::Fail);
                     continue;
                 }
@@ -189,30 +209,35 @@ void dispatch(TestContext& context, const Produce& produce)
     List<std::thread> threads;
     for (int i = 0; i < slots; ++i)
         threads.add(std::thread(worker, i));
-    produce([&](FileGroup group)
-    {
-        if (!group.cases.getCount())
-            return;
-        auto keys = reservations(group);
-        for (const auto& item : group.cases)
+    produce(
+        [&](FileGroup group)
         {
-            registerCase(item.name.getBuffer(), context.isRetry);
-            trace("manifest", {{"case", item.name.getBuffer()}, {"group", group.path.getBuffer()},
-                               {"retry", context.isRetry}, {"device_group", group.usesDevice}});
-        }
-        std::unique_lock lock(mutex);
-        changed.wait(lock, [&] { return queue.size() < capacity || stopped(context); });
-        if (stopped(context))
-        {
-            if (!context.isRetry)
-                cancel(group);
-            return;
-        }
-        trace("queued", {{"group", group.path.getBuffer()}, {"queued", queue.size() + 1}});
-        queue.push_back({std::move(group), std::move(keys), admissions});
-        lock.unlock();
-        changed.notify_all();
-    });
+            if (!group.cases.getCount())
+                return;
+            auto keys = reservations(group);
+            for (const auto& item : group.cases)
+            {
+                registerCase(item.name.getBuffer(), context.isRetry);
+                trace(
+                    "manifest",
+                    {{"case", item.name.getBuffer()},
+                     {"group", group.path.getBuffer()},
+                     {"retry", context.isRetry},
+                     {"device_group", group.usesDevice}});
+            }
+            std::unique_lock lock(mutex);
+            changed.wait(lock, [&] { return queue.size() < capacity || stopped(context); });
+            if (stopped(context))
+            {
+                if (!context.isRetry)
+                    cancel(group);
+                return;
+            }
+            trace("queued", {{"group", group.path.getBuffer()}, {"queued", queue.size() + 1}});
+            queue.push_back({std::move(group), std::move(keys), admissions});
+            lock.unlock();
+            changed.notify_all();
+        });
     {
         std::lock_guard lock(mutex);
         complete = true;
@@ -230,7 +255,8 @@ void dispatch(TestContext& context, const Produce& produce)
 
 SlangResult configure(int slots)
 {
-    std::string mode = std::getenv("SLANG_CPP_SCHEDULE") ? std::getenv("SLANG_CPP_SCHEDULE") : "compatible";
+    std::string mode =
+        std::getenv("SLANG_CPP_SCHEDULE") ? std::getenv("SLANG_CPP_SCHEDULE") : "compatible";
     if (mode == "resources")
         policy = Policy::Resources;
     else if (mode == "history")
@@ -265,32 +291,40 @@ SlangResult configure(int slots)
 }
 } // namespace
 
-void dispatchUnits(TestContext& context, const List<String>& names, const List<RenderApiFlags>& apis,
-                   const RunItem& run)
+void dispatchUnits(
+    TestContext& context,
+    const List<String>& names,
+    const List<RenderApiFlags>& apis,
+    const RunItem& run)
 {
-    dispatch(context, [&](const Submit& submit)
-    {
-        List<Index> order;
-        for (Index i = 0; i < names.getCount(); ++i)
-            order.add(i);
-        if (policy == Policy::History)
+    dispatch(
+        context,
+        [&](const Submit& submit)
         {
-            auto cost = [&](Index i)
+            List<Index> order;
+            for (Index i = 0; i < names.getCount(); ++i)
+                order.add(i);
+            if (policy == Policy::History)
             {
-                auto it = costs.find(names[i].getBuffer());
-                return it == costs.end() ? 0.0 : it->second;
-            };
-            std::stable_sort(order.begin(), order.end(), [&](Index a, Index b) { return cost(a) > cost(b); });
-        }
-        for (Index i : order)
-        {
-            FileGroup group;
-            group.path = names[i];
-            group.usesDevice = (apis[i] & ~(RenderApiFlag::CPU | RenderApiFlag::LLVM)) != 0;
-            group.cases.add({names[i], [&, i] { run(int(i)); }});
-            submit(std::move(group));
-        }
-    });
+                auto cost = [&](Index i)
+                {
+                    auto it = costs.find(names[i].getBuffer());
+                    return it == costs.end() ? 0.0 : it->second;
+                };
+                std::stable_sort(
+                    order.begin(),
+                    order.end(),
+                    [&](Index a, Index b) { return cost(a) > cost(b); });
+            }
+            for (Index i : order)
+            {
+                FileGroup group;
+                group.path = names[i];
+                group.usesDevice = (apis[i] & ~(RenderApiFlag::CPU | RenderApiFlag::LLVM)) != 0;
+                group.cases.add({names[i], [&, i] { run(int(i)); }});
+                submit(std::move(group));
+            }
+        });
 }
 
 SlangResult runSuite(TestContext& context, TestCategory* unit, TestCategory* smoke)
@@ -326,8 +360,10 @@ SlangResult runSuite(TestContext& context, TestCategory* unit, TestCategory* smo
             auto it = costs.find(name.getBuffer());
             return it == costs.end() ? 0.0 : it->second;
         };
-        std::stable_sort(files.begin(), files.end(),
-                         [&](const String& a, const String& b) { return cost(a) > cost(b); });
+        std::stable_sort(
+            files.begin(),
+            files.end(),
+            [&](const String& a, const String& b) { return cost(a) > cost(b); });
     }
     if (options.explicitTestOrder)
     {
@@ -342,38 +378,46 @@ SlangResult runSuite(TestContext& context, TestCategory* unit, TestCategory* smo
             }
             return i;
         };
-        std::stable_sort(files.begin(), files.end(),
+        std::stable_sort(
+            files.begin(),
+            files.end(),
             [&](const String& a, const String& b) { return rank(a) < rank(b); });
     }
     {
         TestReporter::SuiteScope suite(reporter, "tests");
-        dispatch(context, [&](const Submit& submit)
-        {
-            for (const auto& path : files)
+        dispatch(
+            context,
+            [&](const Submit& submit)
             {
-                FileGroup group;
-                group.path = path;
-                if (SLANG_FAILED(prepareFile(context, group)))
+                for (const auto& path : files)
                 {
-                    group.cases.clear();
-                    group.cases.add({path, [&, path]
+                    FileGroup group;
+                    group.path = path;
+                    if (SLANG_FAILED(prepareFile(context, group)))
                     {
-                        auto* r = context.getTestReporter();
-                        TestReporter::TestScope test(r, path);
-                        r->message(TestMessageType::RunError, "unable to prepare native file directives");
-                        r->addResult(TestResult::Fail);
-                    }});
+                        group.cases.clear();
+                        group.cases.add(
+                            {path,
+                             [&, path]
+                             {
+                                 auto* r = context.getTestReporter();
+                                 TestReporter::TestScope test(r, path);
+                                 r->message(
+                                     TestMessageType::RunError,
+                                     "unable to prepare native file directives");
+                                 r->addResult(TestResult::Fail);
+                             }});
+                    }
+                    submit(std::move(group));
                 }
-                submit(std::move(group));
-            }
-        });
+            });
     }
     {
         TestReporter::SuiteScope suite(reporter, "unit tests");
         for (bool retry : {false, true})
         {
-            if (retry && (stopped(context) || options.disableRetries ||
-                          !context.failedUnitTests.getCount()))
+            if (retry &&
+                (stopped(context) || options.disableRetries || !context.failedUnitTests.getCount()))
                 break;
             context.isRetry = retry;
             if (retry)
@@ -385,8 +429,7 @@ SlangResult runSuite(TestContext& context, TestCategory* unit, TestCategory* smo
             SLANG_RETURN_ON_FAIL(runModule(context, "gfx-unit-test-tool", unit, nullptr));
         }
     }
-    if (!stopped(context) && !options.disableRetries &&
-        context.failedFileTests.getCount() <= 16)
+    if (!stopped(context) && !options.disableRetries && context.failedFileTests.getCount() <= 16)
     {
         TestReporter::SuiteScope suite(reporter, "tests");
         context.isRetry = true;

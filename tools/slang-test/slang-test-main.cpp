@@ -57,8 +57,8 @@
 #include "slang-test-cpp/artifacts.h"
 #include "slang-test-cpp/control.h"
 #include "slang-test-cpp/native-api.h"
-#include "slang-test-cpp/worker.h"
 #include "slang-test-cpp/trace.h"
+#include "slang-test-cpp/worker.h"
 #endif
 
 #if SLANG_UNIX_FAMILY
@@ -7231,9 +7231,12 @@ static void executeFileCase(
     }
 }
 
-static SlangResult _runTestsOnFile(TestContext* context, String filePath
+static SlangResult _runTestsOnFile(
+    TestContext* context,
+    String filePath
 #ifdef SLANG_CPP_TRIAL
-                                   , SlangTrial::FileGroup* group = nullptr
+    ,
+    SlangTrial::FileGroup* group = nullptr
 #endif
 )
 {
@@ -7533,8 +7536,8 @@ static SlangResult _runTestsOnFile(TestContext* context, String filePath
 #ifdef SLANG_CPP_TRIAL
         if (group)
         {
-            group->usesDevice |= bool(requirements.usedRenderApiFlags &
-                ~(RenderApiFlag::CPU | RenderApiFlag::LLVM));
+            group->usesDevice |=
+                bool(requirements.usedRenderApiFlags & ~(RenderApiFlag::CPU | RenderApiFlag::LLVM));
             const auto& args = testDetails.options.args;
             for (Index n = 0; n + 1 < args.getCount(); ++n)
                 if ((args[n] == "-o" || args[n] == "-separate-debug-info-output") &&
@@ -7545,18 +7548,37 @@ static SlangResult _runTestsOnFile(TestContext* context, String filePath
                 if (args[n] == "-o" && args[n + 1] != "-")
                     outputs.emplace_back(args[n + 1].getBuffer());
             String name = testName.produceString();
-            group->cases.add(SlangTrial::Case{name,
-                [context, filePath, outputStem, name, testDetails,
-                 fileHasRunnableApiTest, unusedExpectedFile]() mutable
+            group->cases.add(SlangTrial::Case{
+                name,
+                [context,
+                 filePath,
+                 outputStem,
+                 name,
+                 testDetails,
+                 fileHasRunnableApiTest,
+                 unusedExpectedFile]() mutable
                 {
-                    executeFileCase(context, filePath, outputStem, name, testDetails,
-                                    fileHasRunnableApiTest, unusedExpectedFile);
-                }, std::move(outputs)});
+                    executeFileCase(
+                        context,
+                        filePath,
+                        outputStem,
+                        name,
+                        testDetails,
+                        fileHasRunnableApiTest,
+                        unusedExpectedFile);
+                },
+                std::move(outputs)});
             continue;
         }
 #endif
-        executeFileCase(context, filePath, outputStem, testName, testDetails,
-                        fileHasRunnableApiTest, unusedExpectedFile);
+        executeFileCase(
+            context,
+            filePath,
+            outputStem,
+            testName,
+            testDetails,
+            fileHasRunnableApiTest,
+            unusedExpectedFile);
     }
 
     return SLANG_OK;
@@ -8079,7 +8101,11 @@ static SlangResult runUnitTestModule(
             names.add(test.command);
             apis.add(test.usedApis);
         }
-        SlangTrial::dispatchUnits(*context, names, apis, [&](int index) { runUnitTest(tests[index]); });
+        SlangTrial::dispatchUnits(
+            *context,
+            names,
+            apis,
+            [&](int index) { runUnitTest(tests[index]); });
     }
 #else
     if (useMultiThread)
@@ -8128,7 +8154,10 @@ SlangResult SlangTrial::prepareFile(TestContext& context, FileGroup& group)
 }
 
 SlangResult SlangTrial::runModule(
-    TestContext& context, const char* name, TestCategory* unit, TestCategory* smoke)
+    TestContext& context,
+    const char* name,
+    TestCategory* unit,
+    TestCategory* smoke)
 {
     TestOptions options;
     options.categories.add(unit);
@@ -8142,7 +8171,8 @@ void SlangTrial::retryFile(TestContext& context, FileTestInfo* failure)
     auto file = static_cast<FileTestInfoImpl*>(failure);
     auto reporter = context.getTestReporter();
     TestReporter::TestScope scope(reporter, file->testName);
-    if (!restoreProducts(file->prerequisites) || !verifyProducts(file->prerequisites, file->testName.getBuffer()))
+    if (!restoreProducts(file->prerequisites) ||
+        !verifyProducts(file->prerequisites, file->testName.getBuffer()))
     {
         infrastructureFailure();
         reporter->message(TestMessageType::RunError, "unable to restore module for deferred retry");
@@ -8151,7 +8181,8 @@ void SlangTrial::retryFile(TestContext& context, FileTestInfo* failure)
     }
     artifacts().products = file->prerequisites;
     artifacts().outputs = file->outputs;
-    reporter->addResult(runTest(&context, file->filePath, file->outputStem, file->testName, file->options));
+    reporter->addResult(
+        runTest(&context, file->filePath, file->outputStem, file->testName, file->options));
 }
 #endif
 
@@ -8434,14 +8465,17 @@ SlangResult innerMain(int argc, char** argv)
         context.setTestReporter(&reporter);
 
 #ifdef SLANG_CPP_TRIAL
-        const SlangResult suiteResult = SlangTrial::runSuite(context, unitTestCategory, smokeTestCategory);
+        const SlangResult suiteResult =
+            SlangTrial::runSuite(context, unitTestCategory, smokeTestCategory);
         reporter.reconcilePendingRetries();
         reporter.outputSummary();
         cleanupRenderTestDeviceCache(context);
         SlangTrial::stopWorkers();
         SlangTrial::finishAccounting();
-        return (SLANG_SUCCEEDED(suiteResult) && !SlangTrial::infrastructureFailed() && reporter.didAllSucceed() &&
-                !context.stopSchedulingTests.load()) ? SLANG_OK : SLANG_FAIL;
+        return (SLANG_SUCCEEDED(suiteResult) && !SlangTrial::infrastructureFailed() &&
+                reporter.didAllSucceed() && !context.stopSchedulingTests.load())
+                   ? SLANG_OK
+                   : SLANG_FAIL;
 #else
         {
             TestReporter::SuiteScope suiteScope(&reporter, "tests");

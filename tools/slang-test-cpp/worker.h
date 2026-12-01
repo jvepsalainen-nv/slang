@@ -6,10 +6,16 @@
 
 namespace SlangTrial
 {
-SlangResult request(TestContext&, SpawnType, const TestServerProtocol::ExecuteToolTestArgs&,
-                    Slang::ExecuteResult&);
-SlangResult request(TestContext&, SpawnType, const TestServerProtocol::ExecuteUnitTestArgs&,
-                    Slang::ExecuteResult&);
+SlangResult request(
+    TestContext&,
+    SpawnType,
+    const TestServerProtocol::ExecuteToolTestArgs&,
+    Slang::ExecuteResult&);
+SlangResult request(
+    TestContext&,
+    SpawnType,
+    const TestServerProtocol::ExecuteUnitTestArgs&,
+    Slang::ExecuteResult&);
 void stopWorkers();
 #ifdef __linux__
 int runWorkerGuardian(const char* executable, const char* owner);

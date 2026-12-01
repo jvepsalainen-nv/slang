@@ -1,8 +1,7 @@
-#include "worker-process.h"
 #include "control.h"
+#include "worker-process.h"
 
 #ifdef _WIN32
-#include <windows.h>
 #include <algorithm>
 #include <array>
 #include <atomic>
@@ -10,6 +9,7 @@
 #include <mutex>
 #include <thread>
 #include <vector>
+#include <windows.h>
 
 namespace SlangTrial
 {
@@ -37,19 +37,39 @@ bool makePipe(Handle& parent, Handle& child, bool parentWrites)
     static std::atomic_uint64_t serial{0};
     std::wstring name = L"\\\\.\\pipe\\slang-test-cpp-" + std::to_wstring(GetCurrentProcessId()) +
                         L"-" + std::to_wstring(++serial);
-    parent.reset(CreateNamedPipeW(name.c_str(), FILE_FLAG_FIRST_PIPE_INSTANCE | FILE_FLAG_OVERLAPPED |
-        (parentWrites ? PIPE_ACCESS_OUTBOUND : PIPE_ACCESS_INBOUND),
-        PIPE_TYPE_BYTE | PIPE_WAIT | PIPE_REJECT_REMOTE_CLIENTS, 1, 65536, 65536, 0, nullptr));
+    parent.reset(CreateNamedPipeW(
+        name.c_str(),
+        FILE_FLAG_FIRST_PIPE_INSTANCE | FILE_FLAG_OVERLAPPED |
+            (parentWrites ? PIPE_ACCESS_OUTBOUND : PIPE_ACCESS_INBOUND),
+        PIPE_TYPE_BYTE | PIPE_WAIT | PIPE_REJECT_REMOTE_CLIENTS,
+        1,
+        65536,
+        65536,
+        0,
+        nullptr));
     if (parent.value == INVALID_HANDLE_VALUE)
         return false;
     SECURITY_ATTRIBUTES security{sizeof(security), nullptr, TRUE};
-    child.reset(CreateFileW(name.c_str(), parentWrites ? GENERIC_READ : GENERIC_WRITE, 0,
-                            &security, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr));
+    child.reset(CreateFileW(
+        name.c_str(),
+        parentWrites ? GENERIC_READ : GENERIC_WRITE,
+        0,
+        &security,
+        OPEN_EXISTING,
+        FILE_ATTRIBUTE_NORMAL,
+        nullptr));
     return child.value != INVALID_HANDLE_VALUE;
 }
 
-IoStatus transfer(HANDLE pipe, HANDLE event, void* data, DWORD size, DWORD& done,
-                  Deadline deadline, bool writing, HANDLE peer = nullptr)
+IoStatus transfer(
+    HANDLE pipe,
+    HANDLE event,
+    void* data,
+    DWORD size,
+    DWORD& done,
+    Deadline deadline,
+    bool writing,
+    HANDLE peer = nullptr)
 {
     OVERLAPPED operation{};
     operation.hEvent = event;
@@ -62,10 +82,14 @@ IoStatus transfer(HANDLE pipe, HANDLE event, void* data, DWORD size, DWORD& done
         do
         {
             auto left = std::chrono::ceil<std::chrono::milliseconds>(
-                deadline - std::chrono::steady_clock::now()).count();
+                            deadline - std::chrono::steady_clock::now())
+                            .count();
             HANDLE handles[]{event, peer};
-            wait = WaitForMultipleObjects(peer ? 2 : 1, handles, FALSE,
-                                          DWORD(std::clamp<int64_t>(left, 0, 100)));
+            wait = WaitForMultipleObjects(
+                peer ? 2 : 1,
+                handles,
+                FALSE,
+                DWORD(std::clamp<int64_t>(left, 0, 100)));
         } while (wait == WAIT_TIMEOUT && std::chrono::steady_clock::now() < deadline &&
                  !cancellationRequested());
         if (wait != WAIT_OBJECT_0)
@@ -92,7 +116,8 @@ IoStatus transfer(HANDLE pipe, HANDLE event, void* data, DWORD size, DWORD& done
         return done ? IoStatus::Ok : IoStatus::Closed;
     DWORD error = GetLastError();
     return error == ERROR_BROKEN_PIPE || error == ERROR_NO_DATA || error == ERROR_PIPE_NOT_CONNECTED
-               ? IoStatus::Closed : IoStatus::Error;
+               ? IoStatus::Closed
+               : IoStatus::Error;
 }
 } // namespace
 
@@ -106,8 +131,14 @@ struct WorkerProcess::State
     std::thread drain;
 };
 
-WorkerProcess::WorkerProcess() : m_state(new State) {}
-WorkerProcess::~WorkerProcess() { stop(); }
+WorkerProcess::WorkerProcess()
+    : m_state(new State)
+{
+}
+WorkerProcess::~WorkerProcess()
+{
+    stop();
+}
 
 bool WorkerProcess::start(const std::string& executable, std::string& diagnostic)
 {
@@ -124,8 +155,11 @@ bool WorkerProcess::start(const std::string& executable, std::string& diagnostic
     s.job.reset(CreateJobObjectW(nullptr, nullptr));
     JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits{};
     limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
-    if (!s.job.value || !SetInformationJobObject(s.job.value, JobObjectExtendedLimitInformation,
-                                                  &limits, sizeof(limits)))
+    if (!s.job.value || !SetInformationJobObject(
+                            s.job.value,
+                            JobObjectExtendedLimitInformation,
+                            &limits,
+                            sizeof(limits)))
         return failed("create worker job");
     s.event.reset(CreateEventW(nullptr, TRUE, FALSE, nullptr));
     s.errorEvent.reset(CreateEventW(nullptr, TRUE, FALSE, nullptr));
@@ -163,13 +197,33 @@ bool WorkerProcess::start(const std::string& executable, std::string& diagnostic
     }
     command += L" -parent-pid " + std::to_wstring(GetCurrentProcessId());
     PROCESS_INFORMATION process{};
-    bool ok = UpdateProcThreadAttribute(attrs, 0, PROC_THREAD_ATTRIBUTE_HANDLE_LIST, inherited,
-                                        sizeof(inherited), nullptr, nullptr) &&
-              UpdateProcThreadAttribute(attrs, 0, PROC_THREAD_ATTRIBUTE_JOB_LIST, &s.job.value,
-                                        sizeof(HANDLE), nullptr, nullptr) &&
-              CreateProcessW(path.c_str(), command.data(), nullptr, nullptr, TRUE,
-                             EXTENDED_STARTUPINFO_PRESENT | CREATE_NO_WINDOW, nullptr, nullptr,
-                             &si.StartupInfo, &process);
+    bool ok = UpdateProcThreadAttribute(
+                  attrs,
+                  0,
+                  PROC_THREAD_ATTRIBUTE_HANDLE_LIST,
+                  inherited,
+                  sizeof(inherited),
+                  nullptr,
+                  nullptr) &&
+              UpdateProcThreadAttribute(
+                  attrs,
+                  0,
+                  PROC_THREAD_ATTRIBUTE_JOB_LIST,
+                  &s.job.value,
+                  sizeof(HANDLE),
+                  nullptr,
+                  nullptr) &&
+              CreateProcessW(
+                  path.c_str(),
+                  command.data(),
+                  nullptr,
+                  nullptr,
+                  TRUE,
+                  EXTENDED_STARTUPINFO_PRESENT | CREATE_NO_WINDOW,
+                  nullptr,
+                  nullptr,
+                  &si.StartupInfo,
+                  &process);
     if (!ok)
         failed("launch worker");
     DeleteProcThreadAttributeList(attrs);
@@ -178,24 +232,31 @@ bool WorkerProcess::start(const std::string& executable, std::string& diagnostic
     s.process.reset(process.hProcess);
     CloseHandle(process.hThread);
     s.id = process.dwProcessId;
-    s.drain = std::thread([&s]
-    {
-        std::array<char, 4096> buf;
-        while (!s.stopping.load())
+    s.drain = std::thread(
+        [&s]
         {
-            DWORD read = 0;
-            auto status = transfer(s.error.value, s.errorEvent.value, buf.data(), DWORD(buf.size()),
-                                   read, std::chrono::steady_clock::now() + std::chrono::seconds(1), false);
-            if (status == IoStatus::TimedOut)
-                continue;
-            if (status != IoStatus::Ok)
-                break;
-            std::lock_guard lock(s.mutex);
-            s.tail.append(buf.data(), read);
-            if (s.tail.size() > 4096)
-                s.tail.erase(0, s.tail.size() - 4096);
-        }
-    });
+            std::array<char, 4096> buf;
+            while (!s.stopping.load())
+            {
+                DWORD read = 0;
+                auto status = transfer(
+                    s.error.value,
+                    s.errorEvent.value,
+                    buf.data(),
+                    DWORD(buf.size()),
+                    read,
+                    std::chrono::steady_clock::now() + std::chrono::seconds(1),
+                    false);
+                if (status == IoStatus::TimedOut)
+                    continue;
+                if (status != IoStatus::Ok)
+                    break;
+                std::lock_guard lock(s.mutex);
+                s.tail.append(buf.data(), read);
+                if (s.tail.size() > 4096)
+                    s.tail.erase(0, s.tail.size() - 4096);
+            }
+        });
     return true;
 }
 
@@ -206,9 +267,15 @@ IoStatus WorkerProcess::write(const char* data, size_t size, Deadline deadline)
         if (std::chrono::steady_clock::now() >= deadline)
             return IoStatus::TimedOut;
         DWORD done = 0;
-        auto status = transfer(m_state->input.value, m_state->event.value,
-                               const_cast<char*>(data), DWORD(std::min<size_t>(size, 65536)), done,
-                               deadline, true, m_state->process.value);
+        auto status = transfer(
+            m_state->input.value,
+            m_state->event.value,
+            const_cast<char*>(data),
+            DWORD(std::min<size_t>(size, 65536)),
+            done,
+            deadline,
+            true,
+            m_state->process.value);
         if (status != IoStatus::Ok)
             return status;
         data += done;
@@ -220,8 +287,15 @@ IoStatus WorkerProcess::write(const char* data, size_t size, Deadline deadline)
 IoStatus WorkerProcess::read(char* data, size_t capacity, size_t& count, Deadline deadline)
 {
     DWORD used = 0;
-    auto status = transfer(m_state->output.value, m_state->event.value, data, DWORD(capacity),
-                           used, deadline, false, m_state->process.value);
+    auto status = transfer(
+        m_state->output.value,
+        m_state->event.value,
+        data,
+        DWORD(capacity),
+        used,
+        deadline,
+        false,
+        m_state->process.value);
     count = used;
     return status;
 }
@@ -232,7 +306,10 @@ std::string WorkerProcess::stderrTail()
     return m_state->tail;
 }
 
-unsigned long WorkerProcess::pid() const { return m_state->id; }
+unsigned long WorkerProcess::pid() const
+{
+    return m_state->id;
+}
 
 std::string WorkerProcess::exitStatus()
 {
@@ -248,8 +325,10 @@ bool WorkerProcess::finish(Deadline deadline)
 {
     auto& s = *m_state;
     s.input.reset();
-    auto left = std::chrono::ceil<std::chrono::milliseconds>(deadline - std::chrono::steady_clock::now());
-    return WaitForSingleObject(s.process.value, DWORD(std::max<int64_t>(0, left.count()))) == WAIT_OBJECT_0;
+    auto left =
+        std::chrono::ceil<std::chrono::milliseconds>(deadline - std::chrono::steady_clock::now());
+    return WaitForSingleObject(s.process.value, DWORD(std::max<int64_t>(0, left.count()))) ==
+           WAIT_OBJECT_0;
 }
 
 void WorkerProcess::stop()

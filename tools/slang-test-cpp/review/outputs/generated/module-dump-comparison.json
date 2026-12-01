@@ -1,0 +1,68 @@
+{
+  "path": "docs/generated/tests/design/cross-cutting/serialization/embed-downstream-ir-spirv.slang-module",
+  "arms": [
+    {
+      "arm": "generated-8-r1-stock",
+      "module_sha256": "aebb8a43bcf1cd1c9e9d619e4122fa113df8ad048a7ab98287e11750c336d425",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "78646b6389512fedf6a16362ad5d3d22112156150fd8a0f8fb58a6f9cb6ca5ab",
+      "exit": 0,
+      "size": 9683,
+      "stdout_bytes": 0,
+      "stderr_bytes": 1096
+    },
+    {
+      "arm": "generated-8-r1-prototype",
+      "module_sha256": "9154e7a52fd635cf4ca296a3b112d1e6d7078079700df3c515652560fd370006",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "78646b6389512fedf6a16362ad5d3d22112156150fd8a0f8fb58a6f9cb6ca5ab",
+      "exit": 0,
+      "size": 9683,
+      "stdout_bytes": 0,
+      "stderr_bytes": 1096
+    },
+    {
+      "arm": "baseline-generated-8",
+      "module_sha256": "a3653e1d3f78999046d17639928cabee7e418358b9def2794eb6b7a174d377f8",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "78646b6389512fedf6a16362ad5d3d22112156150fd8a0f8fb58a6f9cb6ca5ab",
+      "exit": 0,
+      "size": 9683,
+      "stdout_bytes": 0,
+      "stderr_bytes": 1096
+    }
+  ],
+  "pairs": [
+    {
+      "left": "generated-8-r1-stock",
+      "right": "generated-8-r1-prototype",
+      "byte_differences": 4,
+      "sample_offsets": [
+        9234,
+        9235,
+        9236,
+        9237
+      ]
+    },
+    {
+      "left": "generated-8-r1-stock",
+      "right": "baseline-generated-8",
+      "byte_differences": 3,
+      "sample_offsets": [
+        9235,
+        9236,
+        9237
+      ]
+    },
+    {
+      "left": "generated-8-r1-prototype",
+      "right": "baseline-generated-8",
+      "byte_differences": 3,
+      "sample_offsets": [
+        9234,
+        9235,
+        9236
+      ]
+    }
+  ]
+}

@@ -21,7 +21,8 @@ struct Trace
     std::mutex mutex;
     const std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
     const int64_t epoch = std::chrono::duration_cast<std::chrono::nanoseconds>(
-        std::chrono::system_clock::now().time_since_epoch()).count();
+                              std::chrono::system_clock::now().time_since_epoch())
+                              .count();
     FILE* out = nullptr;
     Trace()
     {
@@ -35,9 +36,13 @@ struct Trace
             }
         }
     }
-    ~Trace() { if (out) std::fclose(out); }
+    ~Trace()
+    {
+        if (out)
+            std::fclose(out);
+    }
 };
-}
+} // namespace
 void trace(const char* type, Json data)
 {
     static Trace log;
@@ -47,12 +52,16 @@ void trace(const char* type, Json data)
     data["event"] = type;
     data["run"] = log.epoch;
     data["us"] = std::chrono::duration_cast<std::chrono::microseconds>(
-        std::chrono::steady_clock::now() - log.start).count();
+                     std::chrono::steady_clock::now() - log.start)
+                     .count();
     std::string line = data.dump(-1, ' ', false, Json::error_handler_t::replace);
     if (std::fprintf(log.out, "%s\n", line.c_str()) < 0 || std::fflush(log.out) != 0)
         failed = true;
 }
-void beginAccounting() { accounting = true; }
+void beginAccounting()
+{
+    accounting = true;
+}
 
 void registerCase(const char* name, bool retry)
 {
@@ -97,9 +106,17 @@ void finishAccounting()
             failed = true;
             trace("unselected_final", {{"case", name}});
         }
-    trace("accounted", {{"selected", selected.size()}, {"final", terminal.size()}, {"failed", failed.load()}});
+    trace(
+        "accounted",
+        {{"selected", selected.size()}, {"final", terminal.size()}, {"failed", failed.load()}});
     accounting = false;
 }
-void infrastructureFailure() { failed = true; }
-bool infrastructureFailed() { return failed.load(); }
+void infrastructureFailure()
+{
+    failed = true;
 }
+bool infrastructureFailed()
+{
+    return failed.load();
+}
+} // namespace SlangTrial

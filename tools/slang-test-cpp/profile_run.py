@@ -153,7 +153,8 @@ def summarize(directory):
             held.difference_update(admissions[g]["keys"])
             devices -= admissions[g]["device"]
         prev = t
-    pre = [j for j in groups if phase(j["group"]) == "files" and j["group"] < "tests/neural/"]
+    pre = [j for j in groups if protocol["suite"] == "default" and j["group"].startswith("tests/")
+           and j["group"] < "tests/neural/"]
     metrics.update(first_dispatch_s=min(dispatches, default=None), first_disposition_s=first_completion,
                    half_slots_in_rpc_s=half, native_request_slot_s=request_seconds, faults=dict(faults),
                    eligible_idle_slot_s=eligible_idle, phases=stats,

@@ -1,13 +1,12 @@
-#include "worker-process.h"
 #include "control.h"
+#include "worker-process.h"
 
 #ifdef __linux__
 #include <algorithm>
 #include <array>
-#include <vector>
-#include <cstdlib>
 #include <cerrno>
 #include <csignal>
+#include <cstdlib>
 #include <cstring>
 #include <fcntl.h>
 #include <poll.h>
@@ -17,6 +16,7 @@
 #include <sys/wait.h>
 #include <thread>
 #include <unistd.h>
+#include <vector>
 
 extern char** environ;
 namespace SlangTrial
@@ -26,12 +26,23 @@ namespace
 struct Pipe
 {
     int fd[2] = {-1, -1};
-    ~Pipe() { for (int end : fd) if (end >= 0) close(end); }
-    int take(int i) { int value = fd[i]; fd[i] = -1; return value; }
+    ~Pipe()
+    {
+        for (int end : fd)
+            if (end >= 0)
+                close(end);
+    }
+    int take(int i)
+    {
+        int value = fd[i];
+        fd[i] = -1;
+        return value;
+    }
 };
 int remaining(Deadline deadline)
 {
-    auto ms = std::chrono::ceil<std::chrono::milliseconds>(deadline - std::chrono::steady_clock::now());
+    auto ms =
+        std::chrono::ceil<std::chrono::milliseconds>(deadline - std::chrono::steady_clock::now());
     return int(std::clamp<int64_t>(ms.count(), 0, INT32_MAX));
 }
 int checkedPoll(pollfd* fds, nfds_t count, Deadline deadline)
@@ -68,7 +79,9 @@ int runWorkerGuardian(const char* executable, const char* ownerText)
     std::vector<char*> args{const_cast<char*>(executable)};
     if (char* script = std::getenv("SLANG_CPP_WORKER_SCRIPT"))
         args.push_back(script);
-    args.insert(args.end(), {const_cast<char*>("-parent-pid"), const_cast<char*>(ownerText), nullptr});
+    args.insert(
+        args.end(),
+        {const_cast<char*>("-parent-pid"), const_cast<char*>(ownerText), nullptr});
     pid_t child = -1;
     int error = posix_spawn(&child, executable, nullptr, &attr, args.data(), environ);
     posix_spawnattr_destroy(&attr);
@@ -149,8 +162,12 @@ struct WorkerProcess::State
             pollfd fds[] = {{fd, events, 0}, {error, POLLIN, 0}};
             if (cancellationRequested())
                 return IoStatus::Cancelled;
-            int rc = checkedPoll(fds, 2, std::min(deadline, std::chrono::steady_clock::now() +
-                                                   std::chrono::milliseconds(100)));
+            int rc = checkedPoll(
+                fds,
+                2,
+                std::min(
+                    deadline,
+                    std::chrono::steady_clock::now() + std::chrono::milliseconds(100)));
             if (rc < 0)
                 return IoStatus::Error;
             if (!rc)
@@ -168,15 +185,21 @@ struct WorkerProcess::State
             reaped = waitpid(guardian, &status, WNOHANG) == guardian;
     }
 };
-WorkerProcess::WorkerProcess() : m_state(new State) {}
-WorkerProcess::~WorkerProcess() { stop(); }
+WorkerProcess::WorkerProcess()
+    : m_state(new State)
+{
+}
+WorkerProcess::~WorkerProcess()
+{
+    stop();
+}
 
 bool WorkerProcess::start(const std::string& executable, std::string& diagnostic)
 {
     auto& s = *m_state;
     Pipe in, out, err, hello;
-    if (pipe2(in.fd, O_CLOEXEC) || pipe2(out.fd, O_CLOEXEC) ||
-        pipe2(err.fd, O_CLOEXEC) || pipe2(hello.fd, O_CLOEXEC))
+    if (pipe2(in.fd, O_CLOEXEC) || pipe2(out.fd, O_CLOEXEC) || pipe2(err.fd, O_CLOEXEC) ||
+        pipe2(hello.fd, O_CLOEXEC))
     {
         diagnostic = strerror(errno);
         return false;
@@ -188,8 +211,12 @@ bool WorkerProcess::start(const std::string& executable, std::string& diagnostic
     posix_spawn_file_actions_adddup2(&actions, err.fd[1], 2);
     posix_spawn_file_actions_adddup2(&actions, hello.fd[1], 3);
     std::string owner = std::to_string(getpid());
-    char* args[] = {const_cast<char*>("/proc/self/exe"), const_cast<char*>("--worker-guardian"),
-                    const_cast<char*>(executable.c_str()), owner.data(), nullptr};
+    char* args[] = {
+        const_cast<char*>("/proc/self/exe"),
+        const_cast<char*>("--worker-guardian"),
+        const_cast<char*>(executable.c_str()),
+        owner.data(),
+        nullptr};
     int error = posix_spawn(&s.guardian, "/proc/self/exe", &actions, nullptr, args, environ);
     posix_spawn_file_actions_destroy(&actions);
     if (error)
@@ -256,8 +283,14 @@ IoStatus WorkerProcess::read(char* data, size_t size, size_t& count, Deadline de
     }
 }
 
-std::string WorkerProcess::stderrTail() { return m_state->tail; }
-unsigned long WorkerProcess::pid() const { return m_state->worker > 0 ? m_state->worker : 0; }
+std::string WorkerProcess::stderrTail()
+{
+    return m_state->tail;
+}
+unsigned long WorkerProcess::pid() const
+{
+    return m_state->worker > 0 ? m_state->worker : 0;
+}
 
 std::string WorkerProcess::exitStatus()
 {

@@ -18,7 +18,10 @@ namespace
 static_assert(std::atomic<bool>::is_always_lock_free);
 std::atomic_bool interrupted{false};
 const char* cancelFile = nullptr;
-void signalHandler(int) { interrupted = 1; }
+void signalHandler(int)
+{
+    interrupted = 1;
+}
 #ifdef _WIN32
 BOOL WINAPI consoleHandler(DWORD event)
 {
@@ -28,14 +31,21 @@ BOOL WINAPI consoleHandler(DWORD event)
     return TRUE;
 }
 #endif
-}
+} // namespace
 bool configureCommandLine(int& argc, char** argv)
 {
-    struct Option { const char* name; const char* variable; };
+    struct Option
+    {
+        const char* name;
+        const char* variable;
+    };
     const Option options[] = {
-        {"--cpp-schedule", "SLANG_CPP_SCHEDULE"}, {"--cpp-history", "SLANG_CPP_HISTORY"},
-        {"--cpp-device-permits", "SLANG_CPP_DEVICE_PERMITS"}, {"--cpp-events", "SLANG_CPP_EVENTS"},
-        {"--cpp-worker", "SLANG_CPP_WORKER"}, {"--cpp-worker-script", "SLANG_CPP_WORKER_SCRIPT"},
+        {"--cpp-schedule", "SLANG_CPP_SCHEDULE"},
+        {"--cpp-history", "SLANG_CPP_HISTORY"},
+        {"--cpp-device-permits", "SLANG_CPP_DEVICE_PERMITS"},
+        {"--cpp-events", "SLANG_CPP_EVENTS"},
+        {"--cpp-worker", "SLANG_CPP_WORKER"},
+        {"--cpp-worker-script", "SLANG_CPP_WORKER_SCRIPT"},
         {"--cpp-cancel-file", "SLANG_CPP_CANCEL_FILE"}};
     int used = 1;
     for (int i = 1; i < argc; ++i)
@@ -71,7 +81,8 @@ bool configureCommandLine(int& argc, char** argv)
     HANDLE job = CreateJobObjectW(nullptr, nullptr);
     JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits{};
     limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
-    if (!job || !SetInformationJobObject(job, JobObjectExtendedLimitInformation, &limits, sizeof(limits)) ||
+    if (!job ||
+        !SetInformationJobObject(job, JobObjectExtendedLimitInformation, &limits, sizeof(limits)) ||
         !AssignProcessToJobObject(job, GetCurrentProcess()))
     {
         std::fprintf(stderr, "cannot own coordinator descendants (Win32 %lu)\n", GetLastError());

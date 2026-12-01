@@ -1,0 +1,1162 @@
+[
+  {
+    "rep": 0,
+    "mode": "parallel-shared",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149828247220100,
+            "native_pid": 37144
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149828249446500,
+            "native_exit": null,
+            "return_code": null
+          },
+          {
+            "request": 2,
+            "dispatch_ns": 1796149828484205100,
+            "native_pid": 32292
+          },
+          {
+            "request": 2,
+            "finished_ns": 1796149828501038000,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": [
+          {
+            "attempt": 1,
+            "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "5",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 1,
+            "last_acknowledged_case": "",
+            "method": "unitTest",
+            "ordinal": 1,
+            "pid": 28720,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 0,
+            "request": 1,
+            "run": 1796149827725440400,
+            "slot": 0,
+            "stage": "read",
+            "stderr": "",
+            "us": 538416,
+            "write_bytes": 203,
+            "write_us": 2
+          }
+        ]
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149828247751000,
+            "native_pid": 35152
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149828255272100,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 0,
+    "mode": "parallel-isolated",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149829071270900,
+            "native_pid": 29956
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149829077280700,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149829070629600,
+            "native_pid": 20708
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149829078459200,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 1,
+    "mode": "parallel-isolated",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149829668596300,
+            "native_pid": 2032
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149829672545300,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149829669492300,
+            "native_pid": 20948
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149829673697900,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 1,
+    "mode": "parallel-shared",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149830265809500,
+            "native_pid": 36328
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149830280494700,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 1,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149830265194500,
+            "native_pid": 39900
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149830279546700,
+            "native_exit": null,
+            "return_code": 1
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 2,
+    "mode": "parallel-shared",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149830872696400,
+            "native_pid": 36992
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149830874411900,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149830874244100,
+            "native_pid": 42828
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149830890692300,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 2,
+    "mode": "parallel-isolated",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149831451500300,
+            "native_pid": 38676
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149831466975200,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149831452267100,
+            "native_pid": 42988
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149831468414400,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 3,
+    "mode": "parallel-isolated",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149832057781200,
+            "native_pid": 35204
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149832061117100,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149832047813400,
+            "native_pid": 42412
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149832061989300,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 3,
+    "mode": "parallel-shared",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149832649948800,
+            "native_pid": 32796
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149832655913100,
+            "native_exit": null,
+            "return_code": null
+          },
+          {
+            "request": 2,
+            "dispatch_ns": 1796149832901159600,
+            "native_pid": 12208
+          },
+          {
+            "request": 2,
+            "finished_ns": 1796149832904138200,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": [
+          {
+            "attempt": 1,
+            "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "5",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 1,
+            "last_acknowledged_case": "",
+            "method": "unitTest",
+            "ordinal": 1,
+            "pid": 30932,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 0,
+            "request": 1,
+            "run": 1796149832183742000,
+            "slot": 0,
+            "stage": "read",
+            "stderr": "",
+            "us": 486844,
+            "write_bytes": 203,
+            "write_us": 4
+          }
+        ]
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149832650512800,
+            "native_pid": 39292
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149832657054900,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 4,
+    "mode": "parallel-shared",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149833486952300,
+            "native_pid": 25420
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149833499956900,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 1,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149833487580800,
+            "native_pid": 33180
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149833499168700,
+            "native_exit": null,
+            "return_code": 1
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 4,
+    "mode": "parallel-isolated",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149834074231400,
+            "native_pid": 27848
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149834077173400,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149834072772600,
+            "native_pid": 32124
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149834078622900,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 5,
+    "mode": "parallel-isolated",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149834671084500,
+            "native_pid": 31968
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149834687188100,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149834680535400,
+            "native_pid": 32680
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149834688350700,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 5,
+    "mode": "parallel-shared",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149835269144200,
+            "native_pid": 42776
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149835280681700,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 1,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149835268353700,
+            "native_pid": 30892
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149835280353000,
+            "native_exit": null,
+            "return_code": 1
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 6,
+    "mode": "parallel-shared",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149835858041800,
+            "native_pid": 38044
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149835874792800,
+            "native_exit": null,
+            "return_code": null
+          },
+          {
+            "request": 2,
+            "dispatch_ns": 1796149836111142500,
+            "native_pid": 5276
+          },
+          {
+            "request": 2,
+            "finished_ns": 1796149836123801100,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": [
+          {
+            "attempt": 1,
+            "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "5",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 1,
+            "last_acknowledged_case": "",
+            "method": "unitTest",
+            "ordinal": 1,
+            "pid": 34380,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 0,
+            "request": 1,
+            "run": 1796149835403697600,
+            "slot": 0,
+            "stage": "read",
+            "stderr": "",
+            "us": 484982,
+            "write_bytes": 203,
+            "write_us": 3
+          }
+        ]
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149835858722800,
+            "native_pid": 4488
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149835875492200,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 6,
+    "mode": "parallel-isolated",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149836706987800,
+            "native_pid": 35328
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149836719100700,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149836716822900,
+            "native_pid": 32272
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149836720889100,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 7,
+    "mode": "parallel-isolated",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149837291660800,
+            "native_pid": 39216
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149837296212100,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149837292170600,
+            "native_pid": 41576
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149837297455100,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 7,
+    "mode": "parallel-shared",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149837885251700,
+            "native_pid": 3468
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149837889812800,
+            "native_exit": null,
+            "return_code": null
+          },
+          {
+            "request": 2,
+            "dispatch_ns": 1796149838131113600,
+            "native_pid": 35944
+          },
+          {
+            "request": 2,
+            "finished_ns": 1796149838143586100,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": [
+          {
+            "attempt": 1,
+            "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "5",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 1,
+            "last_acknowledged_case": "",
+            "method": "unitTest",
+            "ordinal": 1,
+            "pid": 41320,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 0,
+            "request": 1,
+            "run": 1796149837424332800,
+            "slot": 0,
+            "stage": "read",
+            "stderr": "",
+            "us": 480441,
+            "write_bytes": 203,
+            "write_us": 3
+          }
+        ]
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149837885687400,
+            "native_pid": 22484
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149837891073500,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 8,
+    "mode": "parallel-shared",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149838735686300,
+            "native_pid": 2336
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149838749266700,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 1,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149838737083500,
+            "native_pid": 34312
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149838748468700,
+            "native_exit": null,
+            "return_code": 1
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 8,
+    "mode": "parallel-isolated",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149839331549500,
+            "native_pid": 21304
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149839342600600,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149839332343800,
+            "native_pid": 21704
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149839344225800,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 9,
+    "mode": "parallel-isolated",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149839929910300,
+            "native_pid": 30084
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149839937901200,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149839929699700,
+            "native_pid": 33084
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149839938957900,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 9,
+    "mode": "parallel-shared",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149840535883100,
+            "native_pid": 36172
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149840545906500,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149840525610800,
+            "native_pid": 30468
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149840530167000,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 10,
+    "mode": "parallel-shared",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149841102836400,
+            "native_pid": 8092
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149841109657800,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 1,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149841102991000,
+            "native_pid": 38940
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149841117726300,
+            "native_exit": null,
+            "return_code": 1
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 10,
+    "mode": "parallel-isolated",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149841702199500,
+            "native_pid": 42632
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149841717168100,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149841702834600,
+            "native_pid": 41796
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149841718776100,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 11,
+    "mode": "parallel-isolated",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149842296020400,
+            "native_pid": 40260
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149842312606900,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149842294742200,
+            "native_pid": 37132
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149842313869600,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  },
+  {
+    "rep": 11,
+    "mode": "parallel-shared",
+    "sides": [
+      {
+        "case": "slang-unit-test-tool/replayContextMirrorFileCreation.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149842895457900,
+            "native_pid": 35836
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149842905675100,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      },
+      {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "exit": 0,
+        "native": [
+          {
+            "request": 1,
+            "dispatch_ns": 1796149842896572700,
+            "native_pid": 38824
+          },
+          {
+            "request": 1,
+            "finished_ns": 1796149842907420700,
+            "native_exit": null,
+            "return_code": 0
+          }
+        ],
+        "faults": []
+      }
+    ]
+  }
+]

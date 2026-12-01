@@ -3,8 +3,8 @@
 #include "slang-test/test-context.h"
 
 #include <functional>
-#include <vector>
 #include <string>
+#include <vector>
 
 namespace SlangTrial
 {
@@ -27,8 +27,16 @@ struct FileGroup
     bool usesDevice = false;
 };
 SlangResult prepareFile(TestContext& context, FileGroup& group);
-SlangResult runModule(TestContext& context, const char* name, TestCategory* unit, TestCategory* smoke);
+SlangResult runModule(
+    TestContext& context,
+    const char* name,
+    TestCategory* unit,
+    TestCategory* smoke);
 void retryFile(TestContext& context, FileTestInfo* failure);
-void dispatchUnits(TestContext& context, const Slang::List<Slang::String>& names, const Slang::List<Slang::RenderApiFlags>& apis, const RunItem& run);
+void dispatchUnits(
+    TestContext& context,
+    const Slang::List<Slang::String>& names,
+    const Slang::List<Slang::RenderApiFlags>& apis,
+    const RunItem& run);
 SlangResult runSuite(TestContext& context, TestCategory* unit, TestCategory* smoke);
 } // namespace SlangTrial

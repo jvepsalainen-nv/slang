@@ -1,5 +1,4 @@
 """Plot stock and prototype C++ utilization with ReportLab's LinePlot and PDFium rasterization."""
-import json
 import math
 from pathlib import Path
 from reportlab.graphics import renderPDF

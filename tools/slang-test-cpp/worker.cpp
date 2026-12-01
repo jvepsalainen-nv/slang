@@ -1,8 +1,9 @@
 #include "worker.h"
-#include "control.h"
+
 #include "artifacts.h"
-#include "worker-process.h"
+#include "control.h"
 #include "trace.h"
+#include "worker-process.h"
 
 #include <array>
 #include <atomic>
@@ -10,8 +11,8 @@
 #include <chrono>
 #include <memory>
 #include <mutex>
-#include <vector>
 #include <unordered_set>
+#include <vector>
 
 using namespace Slang;
 extern thread_local int slangTestThreadIndex;
@@ -24,22 +25,46 @@ constexpr size_t kMaxFrame = 64 * 1024 * 1024;
 constexpr size_t kMaxHeader = 8192;
 std::atomic_uint64_t nextRequest{0}, nextGeneration{0};
 
-enum class Fault { None, Spawn, Lost, Write, Timeout, Header, Truncated, Oversize, Reply, Stdout, Cancelled };
+enum class Fault
+{
+    None,
+    Spawn,
+    Lost,
+    Write,
+    Timeout,
+    Header,
+    Truncated,
+    Oversize,
+    Reply,
+    Stdout,
+    Cancelled
+};
 const char* description(Fault fault)
 {
     switch (fault)
     {
-    case Fault::Cancelled: return "cancelled";
-    case Fault::None: return "acknowledged";
-    case Fault::Spawn: return "spawn failure";
-    case Fault::Lost: return "worker or connection exited";
-    case Fault::Write: return "request write failed";
-    case Fault::Timeout: return "deadline expired";
-    case Fault::Header: return "malformed frame header";
-    case Fault::Truncated: return "truncated frame";
-    case Fault::Oversize: return "frame exceeds size limit";
-    case Fault::Reply: return "invalid or mismatched JSON-RPC result";
-    case Fault::Stdout: return "unsolicited stdout";
+    case Fault::Cancelled:
+        return "cancelled";
+    case Fault::None:
+        return "acknowledged";
+    case Fault::Spawn:
+        return "spawn failure";
+    case Fault::Lost:
+        return "worker or connection exited";
+    case Fault::Write:
+        return "request write failed";
+    case Fault::Timeout:
+        return "deadline expired";
+    case Fault::Header:
+        return "malformed frame header";
+    case Fault::Truncated:
+        return "truncated frame";
+    case Fault::Oversize:
+        return "frame exceeds size limit";
+    case Fault::Reply:
+        return "invalid or mismatched JSON-RPC result";
+    case Fault::Stdout:
+        return "unsolicited stdout";
     }
     return "unknown";
 }
@@ -75,16 +100,26 @@ struct WireTiming
     {
         auto us = [](Deadline a, Deadline b) -> Json
         {
-            if (a == Deadline{} || b == Deadline{}) return nullptr;
-            return std::chrono::duration_cast<std::chrono::microseconds>(b-a).count();
+            if (a == Deadline{} || b == Deadline{})
+                return nullptr;
+            return std::chrono::duration_cast<std::chrono::microseconds>(b - a).count();
         };
-        return {{"write_bytes", writeBytes}, {"read_bytes", readBytes}, {"write_us", us(start, writeEnd)},
-                {"first_byte_after_write_us", us(writeEnd, firstByte)}, {"read_after_first_byte_us", us(firstByte, readEnd)},
-                {"decode_us", us(readEnd, decodeEnd)}};
+        return {
+            {"write_bytes", writeBytes},
+            {"read_bytes", readBytes},
+            {"write_us", us(start, writeEnd)},
+            {"first_byte_after_write_us", us(writeEnd, firstByte)},
+            {"read_after_first_byte_us", us(firstByte, readEnd)},
+            {"decode_us", us(readEnd, decodeEnd)}};
     }
 };
 
-Fault readFrame(WorkerProcess& worker, Deadline deadline, std::string& body, std::string& detail, WireTiming& timing)
+Fault readFrame(
+    WorkerProcess& worker,
+    Deadline deadline,
+    std::string& body,
+    std::string& detail,
+    WireTiming& timing)
 {
     std::array<char, 16384> buf;
     size_t expected = 0;
@@ -151,13 +186,19 @@ bool decode(const std::string& body, uint64_t id, ExecuteResult& output)
     {
         if (quoted)
         {
-            if (escaped) escaped = false;
-            else if (c == '\\') escaped = true;
-            else if (c == '"') quoted = false;
+            if (escaped)
+                escaped = false;
+            else if (c == '\\')
+                escaped = true;
+            else if (c == '"')
+                quoted = false;
         }
-        else if (c == '"') quoted = true;
-        else if ((c == '{' || c == '[') && ++depth > 32) return false;
-        else if ((c == '}' || c == ']') && --depth < 0) return false;
+        else if (c == '"')
+            quoted = true;
+        else if ((c == '{' || c == '[') && ++depth > 32)
+            return false;
+        else if ((c == '}' || c == ']') && --depth < 0)
+            return false;
     }
     if (depth || quoted)
         return false;
@@ -167,19 +208,21 @@ bool decode(const std::string& body, uint64_t id, ExecuteResult& output)
     sink.init(&source, nullptr);
     JSONContainer container(&source);
     JSONValue reply;
-    if (SLANG_FAILED(JSONRPCUtil::parseJSON(UnownedStringSlice(body.data(), body.size()),
-                                            &container, &sink, reply)) ||
+    if (SLANG_FAILED(JSONRPCUtil::parseJSON(
+            UnownedStringSlice(body.data(), body.size()),
+            &container,
+            &sink,
+            reply)) ||
         reply.getKind() != JSONValue::Kind::Object)
         return false;
     auto field = [&](const JSONValue& object, const char* key)
-    {
-        return container.findObjectValue(object, container.getKey(UnownedStringSlice(key)));
-    };
+    { return container.findObjectValue(object, container.getKey(UnownedStringSlice(key))); };
     auto responseId = field(reply, "id");
     auto result = field(reply, "result");
     const auto version = field(reply, "jsonrpc");
     if (responseId.getKind() != JSONValue::Kind::Integer ||
-        container.asInteger(responseId) != int64_t(id) || result.getKind() != JSONValue::Kind::Object ||
+        container.asInteger(responseId) != int64_t(id) ||
+        result.getKind() != JSONValue::Kind::Object ||
         version.getKind() != JSONValue::Kind::String || container.getString(version) != "2.0" ||
         field(reply, "error").getKind() != JSONValue::Kind::Invalid)
         return false;
@@ -202,8 +245,15 @@ bool decode(const std::string& body, uint64_t id, ExecuteResult& output)
     return true;
 }
 
-Fault exchange(WorkerProcess& worker, Deadline deadline, const std::string& packet,
-               uint64_t id, ExecuteResult& output, std::string& stage, std::string& detail, WireTiming& timing)
+Fault exchange(
+    WorkerProcess& worker,
+    Deadline deadline,
+    const std::string& packet,
+    uint64_t id,
+    ExecuteResult& output,
+    std::string& stage,
+    std::string& detail,
+    WireTiming& timing)
 {
     stage = "write";
     timing.writeBytes = packet.size();
@@ -229,8 +279,12 @@ Fault exchange(WorkerProcess& worker, Deadline deadline, const std::string& pack
     return decoded ? Fault::None : Fault::Reply;
 }
 
-SlangResult execute(TestContext& context, SpawnType mode, const char* method, Json params,
-                    ExecuteResult& output)
+SlangResult execute(
+    TestContext& context,
+    SpawnType mode,
+    const char* method,
+    Json params,
+    ExecuteResult& output)
 {
     Slot& slot = currentSlot();
     auto* reporter = context.getTestReporter();
@@ -240,7 +294,9 @@ SlangResult execute(TestContext& context, SpawnType mode, const char* method, Js
         if (quarantined.count(name))
         {
             trace("quarantined_retry", {{"case", name}});
-            reporter->message(TestMessageType::RunError, "case quarantined after persistent worker failure");
+            reporter->message(
+                TestMessageType::RunError,
+                "case quarantined after persistent worker failure");
             return SLANG_FAIL;
         }
     }
@@ -261,20 +317,28 @@ SlangResult execute(TestContext& context, SpawnType mode, const char* method, Js
             slot.ordinal = 0;
             slot.previous.clear();
             slot.worker = std::make_unique<WorkerProcess>();
-            String binary = Path::combine(context.exeDirectoryPath,
+            String binary = Path::combine(
+                context.exeDirectoryPath,
 #if defined(_WIN32)
-                                          "test-server.exe"
+                "test-server.exe"
 #else
-                                          "test-server"
+                "test-server"
 #endif
             );
             const char* overridePath = std::getenv("SLANG_CPP_WORKER");
             if (!slot.worker->start(overridePath ? overridePath : binary.getBuffer(), detail))
                 fault = Fault::Spawn;
         }
-        Json event = {{"case", name}, {"attempt", context.isRetry ? 2 : 1}, {"replay", replay},
-                      {"request", id}, {"generation", slot.generation}, {"ordinal", ++slot.ordinal},
-                      {"pid", slot.worker->pid()}, {"slot", slangTestThreadIndex}, {"method", method}};
+        Json event = {
+            {"case", name},
+            {"attempt", context.isRetry ? 2 : 1},
+            {"replay", replay},
+            {"request", id},
+            {"generation", slot.generation},
+            {"ordinal", ++slot.ordinal},
+            {"pid", slot.worker->pid()},
+            {"slot", slangTestThreadIndex},
+            {"method", method}};
         std::vector<OutputStamp> before;
         // Multi-tool directives may only forward their declared output to one RPC.
         std::vector<std::string> paths;
@@ -282,23 +346,30 @@ SlangResult execute(TestContext& context, SpawnType mode, const char* method, Js
         {
             auto& args = params["args"];
             for (size_t i = 0; i + 1 < args.size(); ++i)
-                if (args[i] == "-o" && std::find(artifacts().outputs.begin(), artifacts().outputs.end(),
-                    args[i + 1].get<std::string>()) != artifacts().outputs.end())
+                if (args[i] == "-o" &&
+                    std::find(
+                        artifacts().outputs.begin(),
+                        artifacts().outputs.end(),
+                        args[i + 1].get<std::string>()) != artifacts().outputs.end())
                     paths.push_back(args[i + 1].get<std::string>());
         }
         if (!inspectOutputs(paths, before))
         {
             infrastructureFailure();
-            reporter->message(TestMessageType::RunError, "unable to inspect declared output before dispatch");
+            reporter->message(
+                TestMessageType::RunError,
+                "unable to inspect declared output before dispatch");
             return SLANG_FAIL;
         }
         if (fault == Fault::None)
         {
-            auto body = Json{{"jsonrpc", "2.0"}, {"id", id}, {"method", method}, {"params", params}}.dump();
+            auto body =
+                Json{{"jsonrpc", "2.0"}, {"id", id}, {"method", method}, {"params", params}}.dump();
             if (body.size() <= kMaxFrame)
             {
                 trace("dispatch", event);
-                std::string packet = "Content-Length: " + std::to_string(body.size()) + "\r\n\r\n" + body;
+                std::string packet =
+                    "Content-Length: " + std::to_string(body.size()) + "\r\n\r\n" + body;
                 fault = exchange(*slot.worker, deadline, packet, id, output, stage, detail, timing);
                 event.update(timing.fields());
             }
@@ -311,7 +382,9 @@ SlangResult execute(TestContext& context, SpawnType mode, const char* method, Js
             {
                 infrastructureFailure();
                 trace("output_error", event);
-                reporter->message(TestMessageType::RunError, "worker acknowledged success without a fresh declared output");
+                reporter->message(
+                    TestMessageType::RunError,
+                    "worker acknowledged success without a fresh declared output");
                 return SLANG_FAIL;
             }
             slot.previous = name;
@@ -324,12 +397,18 @@ SlangResult execute(TestContext& context, SpawnType mode, const char* method, Js
             }
             return SLANG_OK;
         }
-        event.update(Json{{"fault", description(fault)}, {"stage", stage}, {"detail", detail},
-                          {"stderr", slot.worker->stderrTail()}, {"exit", slot.worker->exitStatus()},
-                          {"last_acknowledged_case", slot.previous}});
+        event.update(Json{
+            {"fault", description(fault)},
+            {"stage", stage},
+            {"detail", detail},
+            {"stderr", slot.worker->stderrTail()},
+            {"exit", slot.worker->exitStatus()},
+            {"last_acknowledged_case", slot.previous}});
         trace("worker_fault", event);
-        reporter->messageFormat(TestMessageType::RunError, "%s", event.dump(
-            -1, ' ', false, Json::error_handler_t::replace).c_str());
+        reporter->messageFormat(
+            TestMessageType::RunError,
+            "%s",
+            event.dump(-1, ' ', false, Json::error_handler_t::replace).c_str());
         slot.worker.reset();
         if (fault == Fault::Cancelled)
             context.stopSchedulingTests.store(true);
@@ -346,21 +425,38 @@ SlangResult execute(TestContext& context, SpawnType mode, const char* method, Js
 }
 } // namespace
 
-SlangResult request(TestContext& context, SpawnType mode, const TestServerProtocol::ExecuteToolTestArgs& args,
-                    ExecuteResult& output)
+SlangResult request(
+    TestContext& context,
+    SpawnType mode,
+    const TestServerProtocol::ExecuteToolTestArgs& args,
+    ExecuteResult& output)
 {
     auto values = Json::array();
     for (const auto& arg : args.args)
         values.push_back(arg.getBuffer());
-    return execute(context, mode, "tool", {{"toolName", args.toolName.getBuffer()}, {"args", values}}, output);
+    return execute(
+        context,
+        mode,
+        "tool",
+        {{"toolName", args.toolName.getBuffer()}, {"args", values}},
+        output);
 }
 
-SlangResult request(TestContext& context, SpawnType mode, const TestServerProtocol::ExecuteUnitTestArgs& args,
-                    ExecuteResult& output)
+SlangResult request(
+    TestContext& context,
+    SpawnType mode,
+    const TestServerProtocol::ExecuteUnitTestArgs& args,
+    ExecuteResult& output)
 {
-    return execute(context, mode, "unitTest", {{"moduleName", args.moduleName.getBuffer()},
-                   {"testName", args.testName.getBuffer()}, {"enabledApis", args.enabledApis},
-                   {"enableDebugLayers", args.enableDebugLayers}}, output);
+    return execute(
+        context,
+        mode,
+        "unitTest",
+        {{"moduleName", args.moduleName.getBuffer()},
+         {"testName", args.testName.getBuffer()},
+         {"enabledApis", args.enabledApis},
+         {"enableDebugLayers", args.enableDebugLayers}},
+        output);
 }
 
 void stopWorkers()
@@ -371,8 +467,13 @@ void stopWorkers()
     {
         if (!slot || !slot->worker)
             continue;
-        auto body = Json{{"jsonrpc", "2.0"}, {"id", ++nextRequest}, {"method", "quit"},
-                         {"params", Json::object()}}.dump();
+        auto body =
+            Json{
+                {"jsonrpc", "2.0"},
+                {"id", ++nextRequest},
+                {"method", "quit"},
+                {"params", Json::object()}}
+                .dump();
         auto packet = "Content-Length: " + std::to_string(body.size()) + "\r\n\r\n" + body;
         slot->worker->write(packet.data(), packet.size(), deadline);
     }
@@ -381,8 +482,12 @@ void stopWorkers()
         if (!slot || !slot->worker)
             continue;
         bool exited = slot->worker->finish(deadline);
-        trace("worker_stop", {{"pid", slot->worker->pid()}, {"generation", slot->generation},
-                              {"exited_before_deadline", exited}, {"exit", slot->worker->exitStatus()}});
+        trace(
+            "worker_stop",
+            {{"pid", slot->worker->pid()},
+             {"generation", slot->generation},
+             {"exited_before_deadline", exited},
+             {"exit", slot->worker->exitStatus()}});
     }
     slots.clear();
 }

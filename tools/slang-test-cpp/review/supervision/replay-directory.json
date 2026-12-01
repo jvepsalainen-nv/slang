@@ -1,0 +1,818 @@
+[
+  {
+    "rep": 0,
+    "mode": "sequential-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149349466529400,
+        1796149349616014400
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149349616021400,
+        1796149349628845400
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149349628851400,
+        1796149349658736400
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 0,
+    "mode": "protected-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149349954225300,
+        1796149350103992300
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149350104008300,
+        1796149350108068300
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149350108080300,
+        1796149350140380300
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 0,
+    "mode": "parallel-isolated",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149350456440300,
+        1796149350621628300
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149350456441800,
+        1796149350621622800
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149350456436100,
+        1796149350639602100
+      ]
+    },
+    "overlapped": true
+  },
+  {
+    "rep": 1,
+    "mode": "sequential-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149350938671100,
+        1796149351104720100
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149351104728100,
+        1796149351109905100
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149351109913100,
+        1796149351139957100
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 1,
+    "mode": "protected-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149351445746300,
+        1796149351606581300
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149351606596300,
+        1796149351626374300
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149351626388300,
+        1796149351655006300
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 1,
+    "mode": "parallel-isolated",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149351963884700,
+        1796149352129953700
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149351964051100,
+        1796149352155507100
+      ],
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149351963084700,
+        1796149352129136700
+      ]
+    },
+    "overlapped": true
+  },
+  {
+    "rep": 2,
+    "mode": "sequential-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149352473776500,
+        1796149352627495500
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149352627504500,
+        1796149352640332500
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149352640338500,
+        1796149352671558500
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 2,
+    "mode": "protected-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149352959861400,
+        1796149353114772400
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149353114788400,
+        1796149353125641400
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149353125653400,
+        1796149353155249400
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 2,
+    "mode": "parallel-isolated",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149353474829600,
+        1796149353656678600
+      ],
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149353474785100,
+        1796149353641660100
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149353474156900,
+        1796149353641267900
+      ]
+    },
+    "overlapped": true
+  },
+  {
+    "rep": 3,
+    "mode": "sequential-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149353951040000,
+        1796149354104421000
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149354104428000,
+        1796149354109089000
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149354109097000,
+        1796149354139860000
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 3,
+    "mode": "protected-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149354431742600,
+        1796149354586598600
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149354586611600,
+        1796149354593635600
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149354593647600,
+        1796149354625026600
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 3,
+    "mode": "parallel-isolated",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149354930014000,
+        1796149355092339000
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149354928917500,
+        1796149355103725500
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149354929810000,
+        1796149355108603000
+      ]
+    },
+    "overlapped": true
+  },
+  {
+    "rep": 4,
+    "mode": "sequential-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149355415120900,
+        1796149355569337900
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149355569345900,
+        1796149355578036900
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149355578043900,
+        1796149355608480900
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 4,
+    "mode": "protected-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149355891389500,
+        1796149356046264500
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149356046277500,
+        1796149356063771500
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149356063783500,
+        1796149356093957500
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 4,
+    "mode": "parallel-isolated",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149356404663000,
+        1796149356570720000
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149356403911600,
+        1796149356577310600
+      ],
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149356404796900,
+        1796149356569470900
+      ]
+    },
+    "overlapped": true
+  },
+  {
+    "rep": 5,
+    "mode": "sequential-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149356879729100,
+        1796149357031705100
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149357031713100,
+        1796149357045652100
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149357045658100,
+        1796149357077143100
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 5,
+    "mode": "protected-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149357368650400,
+        1796149357526685400
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149357526699400,
+        1796149357531774400
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149357531786400,
+        1796149357562362400
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 5,
+    "mode": "parallel-isolated",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149357869703500,
+        1796149358046560500
+      ],
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149357869586100,
+        1796149358031984100
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149357868266700,
+        1796149358032334700
+      ]
+    },
+    "overlapped": true
+  },
+  {
+    "rep": 6,
+    "mode": "sequential-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149358337494700,
+        1796149358505257700
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149358505266700,
+        1796149358514487700
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149358514493700,
+        1796149358544751700
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 6,
+    "mode": "protected-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149358827312900,
+        1796149358982197900
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149358982212900,
+        1796149358985126900
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149358985136900,
+        1796149359014904900
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 6,
+    "mode": "parallel-isolated",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149359317675500,
+        1796149359487322500
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149359317792900,
+        1796149359487946900
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149359316863200,
+        1796149359498951200
+      ]
+    },
+    "overlapped": true
+  },
+  {
+    "rep": 7,
+    "mode": "sequential-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149359787059600,
+        1796149359945659600
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149359945667600,
+        1796149359953095600
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149359953102600,
+        1796149359984748600
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 7,
+    "mode": "protected-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149360277214600,
+        1796149360437865600
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149360437880600,
+        1796149360453416600
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149360453428600,
+        1796149360484101600
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 7,
+    "mode": "parallel-isolated",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149360804175000,
+        1796149360969129000
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149360803698400,
+        1796149360983421400
+      ],
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149360804358100,
+        1796149360967855100
+      ]
+    },
+    "overlapped": true
+  },
+  {
+    "rep": 8,
+    "mode": "sequential-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149361265593600,
+        1796149361429647600
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149361429655600,
+        1796149361437566600
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149361437574600,
+        1796149361467387600
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 8,
+    "mode": "protected-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149361753154100,
+        1796149361907833100
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149361907848100,
+        1796149361921989100
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149361922000100,
+        1796149361950955100
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 8,
+    "mode": "parallel-isolated",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149362263326800,
+        1796149362452209800
+      ],
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149362264276100,
+        1796149362442889100
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149362264055800,
+        1796149362437596800
+      ]
+    },
+    "overlapped": true
+  },
+  {
+    "rep": 9,
+    "mode": "sequential-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149362746539500,
+        1796149362900782500
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149362900791500,
+        1796149362906249500
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149362906256500,
+        1796149362937481500
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 9,
+    "mode": "protected-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149363230058100,
+        1796149363388479100
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149363388500100,
+        1796149363406745100
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149363406758100,
+        1796149363437385100
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 9,
+    "mode": "parallel-isolated",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149363767716200,
+        1796149363932250200
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149363766136800,
+        1796149363933173800
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149363767625700,
+        1796149363952761700
+      ]
+    },
+    "overlapped": true
+  },
+  {
+    "rep": 10,
+    "mode": "sequential-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149364232004900,
+        1796149364400111900
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149364400119900,
+        1796149364406848900
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149364406857900,
+        1796149364437940900
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 10,
+    "mode": "protected-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149364723348000,
+        1796149364870764000
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149364870778000,
+        1796149364875969000
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149364875980000,
+        1796149364905345000
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 10,
+    "mode": "parallel-isolated",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149365219529200,
+        1796149365401780200
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149365220373000,
+        1796149365405127000
+      ],
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149365220530900,
+        1796149365391731900
+      ]
+    },
+    "overlapped": true
+  },
+  {
+    "rep": 11,
+    "mode": "sequential-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149365710714500,
+        1796149365869432500
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149365869446500,
+        1796149365875904500
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149365875910500,
+        1796149365905920500
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 11,
+    "mode": "protected-shared",
+    "exit_codes": [
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149366194243800,
+        1796149366340454800
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149366340470800,
+        1796149366343779800
+      ],
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149366343790800,
+        1796149366374740800
+      ]
+    },
+    "overlapped": false
+  },
+  {
+    "rep": 11,
+    "mode": "parallel-isolated",
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "admission_windows_epoch_ns": {
+      "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+        1796149366704263700,
+        1796149366905723700
+      ],
+      "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+        1796149366704917400,
+        1796149366865268400
+      ],
+      "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+        1796149366704738900,
+        1796149366866544900
+      ]
+    },
+    "overlapped": true
+  }
+]
