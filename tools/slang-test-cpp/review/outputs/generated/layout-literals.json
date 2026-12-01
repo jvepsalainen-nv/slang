@@ -1,0 +1,271 @@
+{
+  "path": "docs/generated/tests/design/cross-cutting/serialization/embed-downstream-ir-spirv.slang-module",
+  "rows": [
+    {
+      "module": "baseline-generated-8.slang-module",
+      "bytes": 9683,
+      "sha256": "a3653e1d3f78999046d17639928cabee7e418358b9def2794eb6b7a174d377f8",
+      "pointer_bytes": "48080585bb050000",
+      "target_ir_offset": 7752,
+      "target_ir_bytes": 1812,
+      "pointer_instruction": 30,
+      "literal_index": 3,
+      "file_offset": 9232,
+      "uses": [
+        {
+          "instruction": 23,
+          "stable_opcode": 361,
+          "operand": 0
+        }
+      ],
+      "sha256_with_pointer_zeroed": "7ec5d40007ad60fbab9f8391a572b2b491330e4e6658691f511d05b18b367690",
+      "arm": "baseline-generated-8"
+    },
+    {
+      "module": "paired_generated-8-r1-stock.slang-module",
+      "bytes": 9683,
+      "sha256": "aebb8a43bcf1cd1c9e9d619e4122fa113df8ad048a7ab98287e11750c336d425",
+      "pointer_bytes": "48080539d3040000",
+      "target_ir_offset": 7752,
+      "target_ir_bytes": 1812,
+      "pointer_instruction": 30,
+      "literal_index": 3,
+      "file_offset": 9232,
+      "uses": [
+        {
+          "instruction": 23,
+          "stable_opcode": 361,
+          "operand": 0
+        }
+      ],
+      "sha256_with_pointer_zeroed": "7ec5d40007ad60fbab9f8391a572b2b491330e4e6658691f511d05b18b367690",
+      "arm": "paired/generated-8-r1-stock"
+    },
+    {
+      "module": "paired_generated-8-r1-prototype.slang-module",
+      "bytes": 9683,
+      "sha256": "9154e7a52fd635cf4ca296a3b112d1e6d7078079700df3c515652560fd370006",
+      "pointer_bytes": "4808944ccc050000",
+      "target_ir_offset": 7752,
+      "target_ir_bytes": 1812,
+      "pointer_instruction": 30,
+      "literal_index": 3,
+      "file_offset": 9232,
+      "uses": [
+        {
+          "instruction": 23,
+          "stable_opcode": 361,
+          "operand": 0
+        }
+      ],
+      "sha256_with_pointer_zeroed": "7ec5d40007ad60fbab9f8391a572b2b491330e4e6658691f511d05b18b367690",
+      "arm": "paired/generated-8-r1-prototype"
+    },
+    {
+      "module": "v3_paired_generated-16-r1-prototype.slang-module",
+      "bytes": 9683,
+      "sha256": "48fde93ad5a328d52da42982892e922096cb5b62441a0134bcc855dd781df681",
+      "pointer_bytes": "48080557de050000",
+      "target_ir_offset": 7752,
+      "target_ir_bytes": 1812,
+      "pointer_instruction": 30,
+      "literal_index": 3,
+      "file_offset": 9232,
+      "uses": [
+        {
+          "instruction": 23,
+          "stable_opcode": 361,
+          "operand": 0
+        }
+      ],
+      "sha256_with_pointer_zeroed": "7ec5d40007ad60fbab9f8391a572b2b491330e4e6658691f511d05b18b367690",
+      "arm": "v3/paired/generated-16-r1-prototype"
+    },
+    {
+      "module": "v3_paired_generated-16-r1-stock.slang-module",
+      "bytes": 9683,
+      "sha256": "331298e9c4bc6d864fd3f129a313bf3e21b05aeff1eb9055adfae86677d2c9ff",
+      "pointer_bytes": "480805d921030000",
+      "target_ir_offset": 7752,
+      "target_ir_bytes": 1812,
+      "pointer_instruction": 30,
+      "literal_index": 3,
+      "file_offset": 9232,
+      "uses": [
+        {
+          "instruction": 23,
+          "stable_opcode": 361,
+          "operand": 0
+        }
+      ],
+      "sha256_with_pointer_zeroed": "7ec5d40007ad60fbab9f8391a572b2b491330e4e6658691f511d05b18b367690",
+      "arm": "v3/paired/generated-16-r1-stock"
+    },
+    {
+      "module": "v3_paired_generated-4-r1-prototype.slang-module",
+      "bytes": 9683,
+      "sha256": "efeab6c09d235c8cf0b71428165ee1a48ebf726b1b36bd8bd777d5eea3bbbfff",
+      "pointer_bytes": "480825fdd1030000",
+      "target_ir_offset": 7752,
+      "target_ir_bytes": 1812,
+      "pointer_instruction": 30,
+      "literal_index": 3,
+      "file_offset": 9232,
+      "uses": [
+        {
+          "instruction": 23,
+          "stable_opcode": 361,
+          "operand": 0
+        }
+      ],
+      "sha256_with_pointer_zeroed": "7ec5d40007ad60fbab9f8391a572b2b491330e4e6658691f511d05b18b367690",
+      "arm": "v3/paired/generated-4-r1-prototype"
+    },
+    {
+      "module": "v3_paired_generated-4-r1-stock.slang-module",
+      "bytes": 9683,
+      "sha256": "c16d99c990887276e210a670d51f2fdb3d1d3b166849370205da9747c65a0f8a",
+      "pointer_bytes": "480805b1bc040000",
+      "target_ir_offset": 7752,
+      "target_ir_bytes": 1812,
+      "pointer_instruction": 30,
+      "literal_index": 3,
+      "file_offset": 9232,
+      "uses": [
+        {
+          "instruction": 23,
+          "stable_opcode": 361,
+          "operand": 0
+        }
+      ],
+      "sha256_with_pointer_zeroed": "7ec5d40007ad60fbab9f8391a572b2b491330e4e6658691f511d05b18b367690",
+      "arm": "v3/paired/generated-4-r1-stock"
+    },
+    {
+      "module": "v3_paired_generated-8-r1-prototype.slang-module",
+      "bytes": 9683,
+      "sha256": "67eed5d145996e553c507f24a10b9140c75e018165bc83ea126fe8eba8dadefa",
+      "pointer_bytes": "4808292830050000",
+      "target_ir_offset": 7752,
+      "target_ir_bytes": 1812,
+      "pointer_instruction": 30,
+      "literal_index": 3,
+      "file_offset": 9232,
+      "uses": [
+        {
+          "instruction": 23,
+          "stable_opcode": 361,
+          "operand": 0
+        }
+      ],
+      "sha256_with_pointer_zeroed": "7ec5d40007ad60fbab9f8391a572b2b491330e4e6658691f511d05b18b367690",
+      "arm": "v3/paired/generated-8-r1-prototype"
+    },
+    {
+      "module": "v3_paired_generated-8-r1-stock.slang-module",
+      "bytes": 9683,
+      "sha256": "817295eafa7b785a744abb33a0a84065b6dd9f590fd1c3ef158e2d45027ba030",
+      "pointer_bytes": "4808059b78040000",
+      "target_ir_offset": 7752,
+      "target_ir_bytes": 1812,
+      "pointer_instruction": 30,
+      "literal_index": 3,
+      "file_offset": 9232,
+      "uses": [
+        {
+          "instruction": 23,
+          "stable_opcode": 361,
+          "operand": 0
+        }
+      ],
+      "sha256_with_pointer_zeroed": "7ec5d40007ad60fbab9f8391a572b2b491330e4e6658691f511d05b18b367690",
+      "arm": "v3/paired/generated-8-r1-stock"
+    },
+    {
+      "module": "v3_physical-scaling_generated-1-prototype.slang-module",
+      "bytes": 9683,
+      "sha256": "c4f519154e54199b572c4d27fc001083090e8fe828fdb5cbeacbe19b22c31228",
+      "pointer_bytes": "480825a940040000",
+      "target_ir_offset": 7752,
+      "target_ir_bytes": 1812,
+      "pointer_instruction": 30,
+      "literal_index": 3,
+      "file_offset": 9232,
+      "uses": [
+        {
+          "instruction": 23,
+          "stable_opcode": 361,
+          "operand": 0
+        }
+      ],
+      "sha256_with_pointer_zeroed": "7ec5d40007ad60fbab9f8391a572b2b491330e4e6658691f511d05b18b367690",
+      "arm": "v3/physical-scaling/generated-1-prototype"
+    },
+    {
+      "module": "v3_physical-scaling_generated-1-stock.slang-module",
+      "bytes": 9683,
+      "sha256": "b7560c3ef5347afa1f0e71faf5f83cedf12c98c91d7a5ba6811b414053d2a3b3",
+      "pointer_bytes": "480805ef17020000",
+      "target_ir_offset": 7752,
+      "target_ir_bytes": 1812,
+      "pointer_instruction": 30,
+      "literal_index": 3,
+      "file_offset": 9232,
+      "uses": [
+        {
+          "instruction": 23,
+          "stable_opcode": 361,
+          "operand": 0
+        }
+      ],
+      "sha256_with_pointer_zeroed": "7ec5d40007ad60fbab9f8391a572b2b491330e4e6658691f511d05b18b367690",
+      "arm": "v3/physical-scaling/generated-1-stock"
+    },
+    {
+      "module": "v3_physical-scaling_generated-16-prototype.slang-module",
+      "bytes": 9683,
+      "sha256": "a2a052da3cd03787c58be545b5ee6236aa699355b2f7526decbb04a2235d078a",
+      "pointer_bytes": "480805754b020000",
+      "target_ir_offset": 7752,
+      "target_ir_bytes": 1812,
+      "pointer_instruction": 30,
+      "literal_index": 3,
+      "file_offset": 9232,
+      "uses": [
+        {
+          "instruction": 23,
+          "stable_opcode": 361,
+          "operand": 0
+        }
+      ],
+      "sha256_with_pointer_zeroed": "7ec5d40007ad60fbab9f8391a572b2b491330e4e6658691f511d05b18b367690",
+      "arm": "v3/physical-scaling/generated-16-prototype"
+    },
+    {
+      "module": "v3_physical-scaling_generated-16-stock.slang-module",
+      "bytes": 9683,
+      "sha256": "648e9bada4d3d0db6a7047a001c22bd4039c62f337e76c14685be71c6741cdf2",
+      "pointer_bytes": "48080503e8030000",
+      "target_ir_offset": 7752,
+      "target_ir_bytes": 1812,
+      "pointer_instruction": 30,
+      "literal_index": 3,
+      "file_offset": 9232,
+      "uses": [
+        {
+          "instruction": 23,
+          "stable_opcode": 361,
+          "operand": 0
+        }
+      ],
+      "sha256_with_pointer_zeroed": "7ec5d40007ad60fbab9f8391a572b2b491330e4e6658691f511d05b18b367690",
+      "arm": "v3/physical-scaling/generated-16-stock"
+    }
+  ],
+  "archive": {
+    "bundle": "retained-layout-modules.zip",
+    "files": 13,
+    "bytes": 39099,
+    "sha256": "f2c379b8d26acfd971f52b835dd8e47c605de74a45d590b77d27e6d4def73fdb"
+  }
+}
