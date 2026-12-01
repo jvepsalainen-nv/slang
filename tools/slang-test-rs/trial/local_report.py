@@ -161,6 +161,9 @@ def render(root):
         out.extend(["", "[Native command coverage and production caller flags](compatibility.md)"])
     if (root/"retained-outputs.md").is_file():
         out.extend(["", "[Full and generated suite output-file differences](retained-outputs.md)"])
+    from repeat_report import render as repeat_report
+    if repeat_report(root):
+        out.extend(["", "[Paired default and generated repetitions, failures and peak memory](paired-full-suites.md)"])
     from four_core_report import render as four_core_report
     four_core_report(root)
     if (root/"candidate-repairs/verified.json").is_file():
