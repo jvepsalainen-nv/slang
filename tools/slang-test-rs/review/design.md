@@ -28,4 +28,12 @@ Three failures from the 16-worker Windows runs were replayed by sending the reco
 
 **Compatibility.** Established compute prefix comparisons remain in use. Unsupported handlers emit an explicit gap and fail the run. The local selector defaults to C++ and can switch back to that binary using the same fixture and native tool directories.
 
+## What the C++ suite exercises
+
+![Native Slang test flow from fixture directives and registered units through process selection, compiler or device work, result checking and final reporting](native-suite-flow.png)
+
+A single fixture can exercise several output targets, compare diagnostics at source locations, inspect generated code and run the compiled program on real devices. Registered units can directly exercise the compiler API or driver behavior. This breadth makes the suite valuable for catching backend-specific regressions. It also makes the available tools, adapter and exact set of case IDs necessary context for comparing pass counts or runtimes.
+
+The checker determines which changes a passing test would detect. In a separate audit of 4,228 fresh passing golden-buffer cases, 4,122 already had equal expected and actual lengths. Another 106 passes across 20 directives in 17 fixtures depended on ignoring surplus readback lines. A zero-length reference can accept any output under that rule. The inventory identifies the affected directives, the observed suffixes, deliberate prefix checks and a tested migration path to an explicit prefix option. This runner trial retains the current policy. [Compute checker evidence and proposed migration](buffer-inventory.md)
+
 [Implementation and reproduction commands](../README.md) · [Measured results and utilization](comparison.md)
