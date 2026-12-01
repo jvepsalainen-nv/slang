@@ -1,0 +1,53 @@
+--- a/source/compiler-core/slang-json-rpc-connection.cpp
++++ b/source/compiler-core/slang-json-rpc-connection.cpp
+@@ -3,6 +3,7 @@
+ 
+ #include "core/slang-process-util.h"
+ #include "core/slang-short-list.h"
++#include "wake-input.h"
+ #include "core/slang-string-util.h"
+ #include "slang-json-native.h"
+ #include "slang-json-rpc.h"
+@@ -47,9 +48,19 @@
+     Process::getStdStream(StdStreamType::In, stdinStream);
+     Process::getStdStream(StdStreamType::Out, stdoutStream);
+ 
++    const char* setting = std::getenv("SLANG_TEST_SERVER_WAKE_INPUT");
++    const bool wake = setting && std::strcmp(setting, "1") == 0 &&
++                      GetFileType(GetStdHandle(STD_INPUT_HANDLE)) == FILE_TYPE_PIPE;
++    if (wake)
++    {
++        ServerProfile::wakeInput = new ServerProfile::WakeInput(stdinStream);
++        stdinStream = ServerProfile::wakeInput;
++    }
+     RefPtr<BufferedReadStream> readStream(new BufferedReadStream(stdinStream));
+ 
+     RefPtr<HTTPPacketConnection> connection = new HTTPPacketConnection(readStream, stdoutStream);
++    if (wake)
++        ServerProfile::wakeConnection = connection.Ptr();
+     return init(connection, defaultCallStyle, process);
+ }
+ 
+--- a/source/core/slang-http.cpp
++++ b/source/core/slang-http.cpp
+@@ -1,4 +1,5 @@
+ #include "slang-http.h"
++#include "wake-input.h"
+ 
+ #include "slang-process.h"
+ #include "slang-string-util.h"
+@@ -380,7 +381,13 @@
+ 
+         if (prevCount == m_readStream->getCount())
+         {
+-            sleepState.sleep();
++            // The parser already considered every buffered byte. Only this dedicated
++            // server stdin can block. Timed waits and other connections keep their policy.
++            if (this == ServerProfile::wakeConnection && timeOutInMs < 0 &&
++                (m_readState == ReadState::Header || m_readState == ReadState::Content))
++                ServerProfile::wakeInput->arm();
++            else
++                sleepState.sleep();
+         }
+         else
+         {

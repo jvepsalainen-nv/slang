@@ -1,0 +1,170 @@
+[
+  {
+    "mode": "original-with-depfile",
+    "command": [
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate\\Release\\bin\\slang-test-cpp.exe",
+      "-use-test-server",
+      "-server-count",
+      "2",
+      "-skip-api-detection",
+      "-disable-retries",
+      "--cpp-events",
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\module-chain-2\\original-with-depfile\\log\\events.jsonl",
+      "tests/library/precompiled-dxil-generics.slang",
+      "tests/library/precompiled-spirv-generics.slang"
+    ],
+    "exit": 0,
+    "products": [
+      {
+        "case": "tests/library/precompiled-dxil-generics.slang",
+        "event": "module_produced",
+        "path": "tests/library/export-library-generics.slang-module",
+        "run": 1796150935289729100,
+        "sha1": "1f208efa3babb57eb89be2f403923cd978145282",
+        "us": 395189
+      },
+      {
+        "case": "tests/library/precompiled-spirv-generics.slang",
+        "event": "module_produced",
+        "path": "tests/library/export-library-generics.slang-module",
+        "run": 1796150935289729100,
+        "sha1": "5e9219ae40c8610d2ef3eefff32eadeea42169e7",
+        "us": 426267
+      }
+    ],
+    "checks": [
+      {
+        "case": "tests/library/precompiled-dxil-generics.slang.1",
+        "event": "module_input_verified",
+        "expected_sha1": "1f208efa3babb57eb89be2f403923cd978145282",
+        "observed_sha1": "1f208efa3babb57eb89be2f403923cd978145282",
+        "path": "tests/library/export-library-generics.slang-module",
+        "run": 1796150935289729100,
+        "us": 395522
+      },
+      {
+        "case": "tests/library/precompiled-spirv-generics.slang.1",
+        "event": "module_input_verified",
+        "expected_sha1": "5e9219ae40c8610d2ef3eefff32eadeea42169e7",
+        "observed_sha1": "5e9219ae40c8610d2ef3eefff32eadeea42169e7",
+        "path": "tests/library/export-library-generics.slang-module",
+        "run": 1796150935289729100,
+        "us": 426619
+      }
+    ],
+    "depfiles": {
+      "dxil.d": "tests/library/linked.dxil: C\\:\\\\Users\\\\jvepsalainen\\\\github\\\\prototypes\\\\output\\\\cpp-runner\\\\production-trial\\\\module-chain-2\\\\original-with-depfile\\\\tests\\\\library\\\\precompiled-dxil-generics.slang C\\:\\\\Users\\\\jvepsalainen\\\\github\\\\prototypes\\\\output\\\\cpp-runner\\\\production-trial\\\\module-chain-2\\\\original-with-depfile\\\\tests\\\\library\\\\export-library-generics.slang-module\n",
+      "spirv.d": "tests/library/linked.spirv: C\\:\\\\Users\\\\jvepsalainen\\\\github\\\\prototypes\\\\output\\\\cpp-runner\\\\production-trial\\\\module-chain-2\\\\original-with-depfile\\\\tests\\\\library\\\\precompiled-spirv-generics.slang C\\:\\\\Users\\\\jvepsalainen\\\\github\\\\prototypes\\\\output\\\\cpp-runner\\\\production-trial\\\\module-chain-2\\\\original-with-depfile\\\\tests\\\\library\\\\export-library-generics.slang-module\n"
+    },
+    "linked_output_sha256": {
+      "linked.dxil": "0759ad2880ad1b8668302440e906c91d9ea3709fa7a59b1616dff6abb6c494e7",
+      "linked.spirv": "fe97dd1c3a78ce00e30b35c12eff8688a39e3fe67edbf8eaf45da45b2bd43231"
+    },
+    "log": "Supported backends: fxc dxc glslang spirv-dis visualstudio genericcpp nvrtc llvm spirv-opt tint\nwarning: Metal compiler not found; -validate-with-downstream-compiler is removed from SIMPLE tests with -target metal\npassed test: 'tests/library/precompiled-dxil-generics.slang' \npassed test: 'tests/library/precompiled-dxil-generics.slang.1' \npassed test: 'tests/library/precompiled-spirv-generics.slang' \npassed test: 'tests/library/precompiled-spirv-generics.slang.1' \nCheck cpu: Supported\n\n===\n100% of tests passed (4/4)\n===\n\n"
+  },
+  {
+    "mode": "hidden-source",
+    "command": [
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate\\Release\\bin\\slang-test-cpp.exe",
+      "-use-test-server",
+      "-server-count",
+      "2",
+      "-skip-api-detection",
+      "-disable-retries",
+      "--cpp-events",
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\module-chain-2\\hidden-source\\log\\events.jsonl",
+      "tests/library/precompiled-dxil-generics.slang",
+      "tests/library/precompiled-spirv-generics.slang"
+    ],
+    "exit": 1,
+    "products": [
+      {
+        "case": "tests/library/precompiled-dxil-generics.slang",
+        "event": "module_produced",
+        "path": "inputs/producer.slang-module",
+        "run": 1796150935830037900,
+        "sha1": "23e4701d02b93262fe4c060c7871989219634a5c",
+        "us": 390707
+      },
+      {
+        "case": "tests/library/precompiled-spirv-generics.slang",
+        "event": "module_produced",
+        "path": "inputs/producer.slang-module",
+        "run": 1796150935830037900,
+        "sha1": "9c1dbc47bef2d1fdc0a120a3f99df55042a142a6",
+        "us": 609934
+      }
+    ],
+    "checks": [
+      {
+        "case": "tests/library/precompiled-dxil-generics.slang.1",
+        "event": "module_input_verified",
+        "expected_sha1": "23e4701d02b93262fe4c060c7871989219634a5c",
+        "observed_sha1": "23e4701d02b93262fe4c060c7871989219634a5c",
+        "path": "inputs/producer.slang-module",
+        "run": 1796150935830037900,
+        "us": 391025
+      },
+      {
+        "case": "tests/library/precompiled-spirv-generics.slang.1",
+        "event": "module_input_verified",
+        "expected_sha1": "9c1dbc47bef2d1fdc0a120a3f99df55042a142a6",
+        "observed_sha1": "9c1dbc47bef2d1fdc0a120a3f99df55042a142a6",
+        "path": "inputs/producer.slang-module",
+        "run": 1796150935830037900,
+        "us": 610283
+      }
+    ],
+    "depfiles": {},
+    "linked_output_sha256": {},
+    "log": "ed backends: fxc dxc glslang spirv-dis visualstudio genericcpp nvrtc llvm spirv-opt tint\nwarning: Metal compiler not found; -validate-with-downstream-compiler is removed from SIMPLE tests with -target metal\npassed test: 'tests/library/precompiled-dxil-generics.slang' \n[tests/library/precompiled-dxil-generics.slang.1] result code = 2\nstandard error = {\nerror[E00001]: cannot open file 'export-library-generics.slang'\n  --> tests/library/precompiled-dxil-generics.slang:12:8\n   |\n12 | import \"export-library-generics\";\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^^ cannot open file 'export-library-generics.slang'\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-dxil-generics.slang:27:36\n   |\n27 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                ^ undefined identifier 'x'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-dxil-generics.slang:27:40\n   |\n27 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                    ^ undefined identifier 'y'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-dxil-generics.slang:27:44\n   |\n27 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                        ^ undefined identifier 'x'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-dxil-generics.slang:27:19\n   |\n27 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |               ^^^^^^^^^^ undefined identifier 'normalFunc'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-dxil-generics.slang:27:71\n   |\n27 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                                                   ^ undefined identifier 'y'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-dxil-generics.slang:27:49\n   |\n27 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                             ^^^^^^^^^^^^^^^^^^^^^ undefined identifier 'normalFuncUsesGeneric'.\n---'\n}\nstandard output = {\n}\n\nFAILED test: 'tests/library/precompiled-dxil-generics.slang.1' \npassed test: 'tests/library/precompiled-spirv-generics.slang' \n[tests/library/precompiled-spirv-generics.slang.1] result code = 2\nstandard error = {\nerror[E00001]: cannot open file 'export-library-generics.slang'\n  --> tests/library/precompiled-spirv-generics.slang:12:8\n   |\n12 | import \"export-library-generics\";\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^^ cannot open file 'export-library-generics.slang'\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-spirv-generics.slang:27:36\n   |\n27 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                ^ undefined identifier 'x'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-spirv-generics.slang:27:40\n   |\n27 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                    ^ undefined identifier 'y'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-spirv-generics.slang:27:44\n   |\n27 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                        ^ undefined identifier 'x'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-spirv-generics.slang:27:19\n   |\n27 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |               ^^^^^^^^^^ undefined identifier 'normalFunc'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-spirv-generics.slang:27:71\n   |\n27 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                                                   ^ undefined identifier 'y'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-spirv-generics.slang:27:49\n   |\n27 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                             ^^^^^^^^^^^^^^^^^^^^^ undefined identifier 'normalFuncUsesGeneric'.\n---'\n}\nstandard output = {\n}\n\nFAILED test: 'tests/library/precompiled-spirv-generics.slang.1' \nCheck cpu: Supported\n\n===\n50% of tests passed (2/4)\n===\n\n2 failing tests:\n---\ntests/library/precompiled-dxil-generics.slang.1\ntests/library/precompiled-spirv-generics.slang.1\n---\n"
+  },
+  {
+    "mode": "source-only",
+    "command": [
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate\\Release\\bin\\slang-test-cpp.exe",
+      "-use-test-server",
+      "-server-count",
+      "2",
+      "-skip-api-detection",
+      "-disable-retries",
+      "--cpp-events",
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\module-chain-2\\source-only\\log\\events.jsonl",
+      "tests/library/precompiled-dxil-generics.slang",
+      "tests/library/precompiled-spirv-generics.slang"
+    ],
+    "exit": 0,
+    "products": [],
+    "checks": [],
+    "depfiles": {
+      "dxil.d": "tests/library/linked.dxil: C\\:\\\\Users\\\\jvepsalainen\\\\github\\\\prototypes\\\\output\\\\cpp-runner\\\\production-trial\\\\module-chain-2\\\\source-only\\\\tests\\\\library\\\\precompiled-dxil-generics.slang C\\:\\\\Users\\\\jvepsalainen\\\\github\\\\prototypes\\\\output\\\\cpp-runner\\\\production-trial\\\\module-chain-2\\\\source-only\\\\tests\\\\library\\\\export-library-generics.slang\n",
+      "spirv.d": "tests/library/linked.spirv: C\\:\\\\Users\\\\jvepsalainen\\\\github\\\\prototypes\\\\output\\\\cpp-runner\\\\production-trial\\\\module-chain-2\\\\source-only\\\\tests\\\\library\\\\precompiled-spirv-generics.slang C\\:\\\\Users\\\\jvepsalainen\\\\github\\\\prototypes\\\\output\\\\cpp-runner\\\\production-trial\\\\module-chain-2\\\\source-only\\\\tests\\\\library\\\\export-library-generics.slang\n"
+    },
+    "linked_output_sha256": {
+      "linked.dxil": "cebc400db0bdb1ee1e401922efd42e596f1c7af53d1defa38bc196fcd35bba19",
+      "linked.spirv": "b9e16afe4da9b2f18597aae34b2bb68809d87026f6797d88656289fe639693ee"
+    },
+    "log": "Supported backends: fxc dxc glslang spirv-dis visualstudio genericcpp nvrtc llvm spirv-opt tint\nwarning: Metal compiler not found; -validate-with-downstream-compiler is removed from SIMPLE tests with -target metal\npassed test: 'tests/library/precompiled-spirv-generics.slang' \npassed test: 'tests/library/precompiled-dxil-generics.slang' \nCheck cpu: Supported\n\n===\n100% of tests passed (2/2)\n===\n\n"
+  },
+  {
+    "mode": "absent-module",
+    "command": [
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate\\Release\\bin\\slang-test-cpp.exe",
+      "-use-test-server",
+      "-server-count",
+      "2",
+      "-skip-api-detection",
+      "-disable-retries",
+      "--cpp-events",
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\module-chain-2\\absent-module\\log\\events.jsonl",
+      "tests/library/precompiled-dxil-generics.slang",
+      "tests/library/precompiled-spirv-generics.slang"
+    ],
+    "exit": 1,
+    "products": [],
+    "checks": [],
+    "depfiles": {},
+    "linked_output_sha256": {},
+    "log": "Supported backends: fxc dxc glslang spirv-dis visualstudio genericcpp nvrtc llvm spirv-opt tint\nwarning: Metal compiler not found; -validate-with-downstream-compiler is removed from SIMPLE tests with -target metal\n[tests/library/precompiled-dxil-generics.slang] [tests/library/precompiled-spirv-generics.slang] result code = 2\nstandard error = {\nerror[E00001]: cannot open file 'export-library-generics.slang'\n  --> tests/library/precompiled-spirv-generics.slang:11:8\n   |\n11 | import \"export-library-generics\";\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^^ cannot open file 'export-library-generics.slang'\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-spirv-generics.slang:26:36\n   |\n26 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                ^ undefined identifier 'x'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-spirv-generics.slang:26:40\n   |\n26 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                    ^ undefined identifier 'y'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-spirv-generics.slang:26:44\n   |\n26 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                        ^ undefined identifier 'x'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-spirv-generics.slang:26:19\n   |\n26 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |               ^^^^^^^^^^ undefined identifier 'normalFunc'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-spirv-generics.slang:26:71\n   |\n26 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                                                   ^ undefined identifier 'y'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-spirv-generics.slang:26:49\n   |\n26 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                             ^^^^^^^^^^^^^^^^^^^^^ undefined identifier 'normalFuncUsesGeneric'.\n---'\n}\nstandard output = {\n}\n\nresult code = 2\nstandard error = {\nerror[E00001]: cannot open file 'export-library-generics.slang'\n  --> tests/library/precompiled-dxil-generics.slang:11:8\n   |\n11 | import \"export-library-generics\";\n   |        ^^^^^^^^^^^^^^^^^^^^^^^^^ cannot open file 'export-library-generics.slang'\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-dxil-generics.slang:26:36\n   |\n26 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                ^ undefined identifier 'x'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-dxil-generics.slang:26:40\n   |\n26 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                    ^ undefined identifier 'y'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-dxil-generics.slang:26:44\n   |\n26 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                        ^ undefined identifier 'x'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-dxil-generics.slang:26:19\n   |\n26 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |               ^^^^^^^^^^ undefined identifier 'normalFunc'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-dxil-generics.slang:26:71\n   |\n26 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                                                   ^ undefined identifier 'y'.\n---'\nerror[E30015]: undefined identifier\n  --> tests/library/precompiled-dxil-generics.slang:26:49\n   |\n26 | payload.val = normalFunc(floor(x * y), x) + normalFuncUsesGeneric(y);\n   |                                             ^^^^^^^^^^^^^^^^^^^^^ undefined identifier 'normalFuncUsesGeneric'.\n---'\n}\nstandard output = {\n}\n\nFAILED test: 'tests/library/precompiled-spirv-generics.slang' \nFAILED test: 'tests/library/precompiled-dxil-generics.slang' \nCheck cpu: Supported\n\n===\n0% of tests passed (0/2)\n===\n\n2 failing tests:\n---\ntests/library/precompiled-dxil-generics.slang\ntests/library/precompiled-spirv-generics.slang\n---\n"
+  }
+]

@@ -1,0 +1,187 @@
+--- a/tools/test-server/test-server-main.cpp
++++ b/tools/test-server/test-server-main.cpp
+@@ -34,6 +34,8 @@
+ SLANG_RHI_EXPORT_AGILITY_SDK
+ #endif
+ 
++#include "probe.h"
++
+ namespace TestServer
+ {
+ using namespace Slang;
+@@ -256,7 +258,7 @@
+     compileRequest->setCommandLineCompilerMode();
+ 
+     {
+-        const SlangResult res = compileRequest->processCommandLineArguments(&argv[1], argc - 1);
++        const SlangResult res = ServerProfile::timed(ServerProfile::CompilerArgs, [&] { return compileRequest->processCommandLineArguments(&argv[1], argc - 1); });
+         if (SLANG_FAILED(res))
+         {
+             // TODO: print usage message
+@@ -272,7 +274,7 @@
+     {
+         // Run the compiler (this will produce any diagnostics through
+         // SLANG_WRITER_TARGET_TYPE_DIAGNOSTIC).
+-        compileRes = compileRequest->compile();
++        compileRes = ServerProfile::timed(ServerProfile::Compile, [&] { return compileRequest->compile(); });
+ 
+         // If the compilation failed, then get out of here...
+         // Turn into an internal Result -> such that return code can be used to vary result to match
+@@ -332,9 +334,11 @@
+ 
+ slang::IGlobalSession* TestServer::getOrCreateGlobalSession()
+ {
++    ServerProfile::Scope profile(ServerProfile::GlobalSession);
+     if (!m_session)
+     {
+         // Just create the global session in the regular way if there isn't one set
++        if (ServerProfile::current) ++ServerProfile::current->sessions;
+         SlangGlobalSessionDesc desc = {};
+         desc.enableGLSL = true;
+         if (SLANG_FAILED(slang_createGlobalSession2(&desc, m_session.writeRef())))
+@@ -349,12 +353,14 @@
+ 
+ ISlangSharedLibrary* TestServer::loadSharedLibrary(const String& name, DiagnosticSink* sink)
+ {
++    ServerProfile::Scope profile(ServerProfile::Lookup);
+     ComPtr<ISlangSharedLibrary> lib;
+     if (m_sharedLibraryMap.tryGetValue(name, lib))
+     {
+         return lib;
+     }
+ 
++    if (ServerProfile::current) ++ServerProfile::current->libraries;
+     auto loader = DefaultSharedLibraryLoader::getSingleton();
+ 
+     ComPtr<ISlangSharedLibrary> sharedLibrary;
+@@ -374,6 +380,7 @@
+ 
+ IUnitTestModule* TestServer::getUnitTestModule(const String& name, DiagnosticSink* sink)
+ {
++    ServerProfile::Scope profile(ServerProfile::Lookup);
+     auto unitTestModulePtr = m_unitTestModules.tryGetValue(name);
+     if (unitTestModulePtr)
+     {
+@@ -419,6 +426,7 @@
+ 
+ TestServer::InnerMainFunc TestServer::getToolFunction(const String& name, DiagnosticSink* sink)
+ {
++    ServerProfile::Scope profile(ServerProfile::Lookup);
+     if (name == "slangc")
+     {
+         return &SlangCTool::innerMain;
+@@ -463,6 +471,7 @@
+         return SLANG_OK;
+     }
+ 
++    ServerProfile::Request profile;
+     const JSONRPCMessageType msgType = m_connection->getMessageType();
+ 
+     switch (msgType)
+@@ -472,6 +481,8 @@
+             JSONRPCCall call;
+             SLANG_RETURN_ON_FAIL(m_connection->getRPCOrSendError(&call));
+ 
++            if (call.id.getKind() == JSONValue::Kind::Integer)
++                profile.id = m_connection->getContainer()->asInteger(call.id);
+             // Do different things
+             if (call.method == TestServerProtocol::QuitArgs::g_methodName)
+             {
+@@ -506,6 +517,7 @@
+ 
+ static Index _findTestIndex(IUnitTestModule* testModule, const String& name)
+ {
++    ServerProfile::Scope profile(ServerProfile::Lookup);
+     const auto testCount = testModule->getTestCount();
+     for (SlangInt i = 0; i < testCount; ++i)
+     {
+@@ -528,6 +540,7 @@
+ 
+     auto sink = m_connection->getSink();
+ 
++    if (ServerProfile::current) { ServerProfile::current->kind = args.moduleName.getBuffer(); ServerProfile::current->unit = args.testName.getBuffer(); }
+     IUnitTestModule* testModule = getUnitTestModule(args.moduleName, m_connection->getSink());
+     if (!testModule)
+     {
+@@ -573,7 +586,7 @@
+ 
+     try
+     {
+-        testFunc(&unitTestContext);
++        ServerProfile::timed(ServerProfile::NativeUnit, [&] { return testFunc(&unitTestContext); });
+     }
+     catch (...)
+     {
+@@ -608,6 +621,7 @@
+ 
+     auto sink = m_connection->getSink();
+ 
++    if (ServerProfile::current) ServerProfile::current->kind = args.toolName.getBuffer();
+     auto func = getToolFunction(args.toolName, sink);
+     if (!func)
+     {
+@@ -654,7 +668,7 @@
+     }
+ 
+     const SlangResult funcRes =
+-        func(&stdWriters, session, int(toolArgs.getCount()), toolArgs.begin());
++        ServerProfile::timed(ServerProfile::NativeTool, [&] { return func(&stdWriters, session, int(toolArgs.getCount()), toolArgs.begin()); });
+ 
+     TestServerProtocol::ExecutionResult result;
+     result.result = funcRes;
+@@ -891,6 +905,8 @@
+     SLANG_RETURN_ON_FAIL(server.init(argc, argv));
+     SLANG_RETURN_ON_FAIL(server.execute());
+ 
++    ServerProfile::Request shutdownProfile;
++    shutdownProfile.kind = "shutdown";
+     // Clean up cached GPU devices before shutdown. The DeviceCache is a static
+     // singleton in render-test-tool that holds Vulkan/CUDA devices. If not cleaned
+     // up explicitly, its destructor runs during process exit (__run_exit_handlers)
+--- a/source/compiler-core/slang-json-rpc-connection.cpp
++++ b/source/compiler-core/slang-json-rpc-connection.cpp
+@@ -6,6 +6,8 @@
+ #include "core/slang-string-util.h"
+ #include "slang-json-native.h"
+ #include "slang-json-rpc.h"
++
++#include "probe.h"
+ 
+ namespace Slang
+ {
+@@ -115,14 +117,15 @@
+     NativeToJSONConverter converter(&m_container, &typeMap, &m_diagnosticSink);
+     JSONValue value;
+ 
+-    SLANG_RETURN_ON_FAIL(converter.convert(rttiInfo, data, value));
++    SLANG_RETURN_ON_FAIL(ServerProfile::timed(ServerProfile::ConvertResult, [&] { return converter.convert(rttiInfo, data, value); }));
+ 
+     // Convert to text
+     JSONWriter writer(JSONWriter::IndentationStyle::Allman);
+ 
+-    m_container.traverseRecursively(value, &writer);
++    ServerProfile::timed(ServerProfile::Serialize, [&] { return m_container.traverseRecursively(value, &writer); });
+     const StringBuilder& builder = writer.getBuilder();
+-    return m_connection->write(builder.getBuffer(), builder.getLength());
++    if (ServerProfile::current) ServerProfile::current->bytes = builder.getLength();
++    return ServerProfile::timed(ServerProfile::Write, [&] { return m_connection->write(builder.getBuffer(), builder.getLength()); });
+ }
+ 
+ SlangResult JSONRPCConnection::sendError(JSONRPC::ErrorCode code, const JSONValue& id)
+@@ -224,7 +227,7 @@
+     response.id = id;
+ 
+     NativeToJSONConverter converter(&m_container, &m_typeMap, &m_diagnosticSink);
+-    SLANG_RETURN_ON_FAIL(converter.convert(rttiInfo, result, response.result));
++    SLANG_RETURN_ON_FAIL(ServerProfile::timed(ServerProfile::ConvertResult, [&] { return converter.convert(rttiInfo, result, response.result); }));
+ 
+     // Send the RPC
+     SLANG_RETURN_ON_FAIL(sendRPC(&response));
+@@ -317,6 +320,7 @@
+     auto content = m_connection->getContent();
+     UnownedStringSlice slice((const char*)content.begin(), content.getCount());
+ 
++    ServerProfile::ParseClock incoming;
+     clearBuffers();
+ 
+     {

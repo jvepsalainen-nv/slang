@@ -20,9 +20,14 @@ def bundle(dest, files, base):
     with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for path in sorted(files):
             name = path.relative_to(base).as_posix()
-            archive.write(path, name)
+            entry = zipfile.ZipInfo(name, date_time=(1980,1,1,0,0,0))
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            with path.open("rb") as source, archive.open(entry,"w") as target:
+                shutil.copyfileobj(source,target)
             records.append(dict(path=name, bytes=path.stat().st_size, sha256=digest(path)))
-        archive.writestr("contents.json", json.dumps(records, indent=2))
+        contents = zipfile.ZipInfo("contents.json", date_time=(1980,1,1,0,0,0))
+        contents.compress_type = zipfile.ZIP_DEFLATED
+        archive.writestr(contents, json.dumps(records, indent=2))
     return dict(bundle=dest.name, files=len(records), bytes=dest.stat().st_size, sha256=digest(dest))
 
 
@@ -69,8 +74,7 @@ def arms(root, dest):
     for suite in ("default", "generated"):
         path = root / f"resources-{suite}-8/history.json"
         assert digest(path) == manifest["histories"][suite]
-        with gzip.open(dest / (suite + "-history.json.gz"), "wb") as stream:
-            stream.write(path.read_bytes())
+        (dest / (suite + "-history.json.gz")).write_bytes(gzip.compress(path.read_bytes(),mtime=0))
     shutil.copyfile(matrix / "matrix.json", dest / "matrix.json")
     (dest / "index.json").write_text(json.dumps(index, indent=2))
 
