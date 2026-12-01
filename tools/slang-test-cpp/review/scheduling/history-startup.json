@@ -1,0 +1,413 @@
+[
+  {
+    "arm": "default-8-r1-prototype",
+    "executable_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+    "policy": "history",
+    "first_dispatch_s": 1.568062,
+    "first_native_ack_s": 26.751221,
+    "first_disposition_s": 26.752118,
+    "all_slots_first_dispatched_s": 1.5827550000000001,
+    "first_for_each_slot": [
+      {
+        "slot": 5,
+        "case": "tests/neural/mma-tiled-layout-test-multi-warps.slang.8 (cuda)",
+        "pid": 40688,
+        "generation": 1,
+        "request": 1,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.568062,
+        "ack_s": 34.589707,
+        "native_rpc_span_s": 33.021645
+      },
+      {
+        "slot": 7,
+        "case": "tests/neural/mma-tiled-layout-test-single-warp.slang.8 (cuda)",
+        "pid": 43960,
+        "generation": 5,
+        "request": 5,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.5681500000000002,
+        "ack_s": 34.346436,
+        "native_rpc_span_s": 32.778285999999994
+      },
+      {
+        "slot": 1,
+        "case": "tests/neural/mma-tiled-layout-test-transpose-single-warp-arbitrary-size.slang.4 (cuda)",
+        "pid": 39724,
+        "generation": 4,
+        "request": 4,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.568206,
+        "ack_s": 34.835922,
+        "native_rpc_span_s": 33.26771599999999
+      },
+      {
+        "slot": 0,
+        "case": "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.8 (cuda)",
+        "pid": 14160,
+        "generation": 3,
+        "request": 3,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.5683150000000001,
+        "ack_s": 32.633458,
+        "native_rpc_span_s": 31.065143
+      },
+      {
+        "slot": 4,
+        "case": "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.8 (cuda)",
+        "pid": 38344,
+        "generation": 2,
+        "request": 2,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.571063,
+        "ack_s": 32.858064999999996,
+        "native_rpc_span_s": 31.287001999999998
+      },
+      {
+        "slot": 3,
+        "case": "tests/neural/mma-tiled-layout-test-transpose-single-warp.slang.4 (cuda)",
+        "pid": 34688,
+        "generation": 7,
+        "request": 7,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.573912,
+        "ack_s": 27.604806,
+        "native_rpc_span_s": 26.030894
+      },
+      {
+        "slot": 2,
+        "case": "tests/neural/mma-tiled-layout-test-transpose-multi-warps-arbitrary-size.slang.4 (cuda)",
+        "pid": 33912,
+        "generation": 6,
+        "request": 6,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.5743040000000001,
+        "ack_s": 33.364836,
+        "native_rpc_span_s": 31.790531999999995
+      },
+      {
+        "slot": 6,
+        "case": "tests/neural/mma-tiled-layout-test-transpose-multi-warps.slang.4 (cuda)",
+        "pid": 22052,
+        "generation": 8,
+        "request": 8,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.5827550000000001,
+        "ack_s": 26.751221,
+        "native_rpc_span_s": 25.168466000000002
+      }
+    ],
+    "cpu_bins_starting_at_5_through_20_s": [
+      {
+        "t": 7.5,
+        "seconds": 5.0,
+        "worker_running": 7.983879639999941,
+        "worker_cpu_active_interval": 8.0,
+        "cores": 7.944280415025661
+      },
+      {
+        "t": 12.5,
+        "seconds": 5.0,
+        "worker_running": 7.893172159988898,
+        "worker_cpu_active_interval": 8.0,
+        "cores": 7.942926468219457
+      },
+      {
+        "t": 17.5,
+        "seconds": 5.0,
+        "worker_running": 7.6263986200094225,
+        "worker_cpu_active_interval": 8.0,
+        "cores": 7.936969984873791
+      },
+      {
+        "t": 22.5,
+        "seconds": 5.0,
+        "worker_running": 7.944767979998142,
+        "worker_cpu_active_interval": 8.0,
+        "cores": 7.9367054932083345
+      }
+    ]
+  },
+  {
+    "arm": "default-8-r2-prototype",
+    "executable_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+    "policy": "history",
+    "first_dispatch_s": 1.7123351,
+    "first_native_ack_s": 26.5930641,
+    "first_disposition_s": 26.5938201,
+    "all_slots_first_dispatched_s": 1.7279931000000002,
+    "first_for_each_slot": [
+      {
+        "slot": 5,
+        "case": "tests/neural/mma-tiled-layout-test-multi-warps.slang.8 (cuda)",
+        "pid": 2952,
+        "generation": 1,
+        "request": 1,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.7123351,
+        "ack_s": 34.626322099999996,
+        "native_rpc_span_s": 32.913987
+      },
+      {
+        "slot": 1,
+        "case": "tests/neural/mma-tiled-layout-test-single-warp.slang.8 (cuda)",
+        "pid": 45024,
+        "generation": 3,
+        "request": 3,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.7124131,
+        "ack_s": 34.4022901,
+        "native_rpc_span_s": 32.689877
+      },
+      {
+        "slot": 6,
+        "case": "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.8 (cuda)",
+        "pid": 44072,
+        "generation": 2,
+        "request": 2,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.7124321,
+        "ack_s": 32.7876731,
+        "native_rpc_span_s": 31.075241
+      },
+      {
+        "slot": 3,
+        "case": "tests/neural/mma-tiled-layout-test-transpose-multi-warps-arbitrary-size.slang.4 (cuda)",
+        "pid": 44076,
+        "generation": 6,
+        "request": 6,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.7125881,
+        "ack_s": 33.2039091,
+        "native_rpc_span_s": 31.491320999999996
+      },
+      {
+        "slot": 7,
+        "case": "tests/neural/mma-tiled-layout-test-transpose-single-warp-arbitrary-size.slang.4 (cuda)",
+        "pid": 44036,
+        "generation": 7,
+        "request": 7,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.7126521000000001,
+        "ack_s": 34.813172099999996,
+        "native_rpc_span_s": 33.100519999999996
+      },
+      {
+        "slot": 0,
+        "case": "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.8 (cuda)",
+        "pid": 44476,
+        "generation": 4,
+        "request": 4,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.7155761,
+        "ack_s": 32.564779099999996,
+        "native_rpc_span_s": 30.849202999999996
+      },
+      {
+        "slot": 2,
+        "case": "tests/neural/mma-tiled-layout-test-transpose-single-warp.slang.4 (cuda)",
+        "pid": 29760,
+        "generation": 5,
+        "request": 5,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.7213631,
+        "ack_s": 27.5797121,
+        "native_rpc_span_s": 25.858348999999997
+      },
+      {
+        "slot": 4,
+        "case": "tests/neural/mma-tiled-layout-test-transpose-multi-warps.slang.4 (cuda)",
+        "pid": 35656,
+        "generation": 8,
+        "request": 8,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.7279931000000002,
+        "ack_s": 26.5930641,
+        "native_rpc_span_s": 24.865071
+      }
+    ],
+    "cpu_bins_starting_at_5_through_20_s": [
+      {
+        "t": 7.5,
+        "seconds": 5.0,
+        "worker_running": 7.946457419998478,
+        "worker_cpu_active_interval": 8.0,
+        "cores": 7.839255483782364
+      },
+      {
+        "t": 12.5,
+        "seconds": 5.0,
+        "worker_running": 7.946433540002909,
+        "worker_cpu_active_interval": 8.0,
+        "cores": 7.907506058762958
+      },
+      {
+        "t": 17.5,
+        "seconds": 5.0,
+        "worker_running": 7.839533340011258,
+        "worker_cpu_active_interval": 8.0,
+        "cores": 7.939210433764113
+      },
+      {
+        "t": 22.5,
+        "seconds": 5.0,
+        "worker_running": 7.8929701799992475,
+        "worker_cpu_active_interval": 8.0,
+        "cores": 7.895606723131671
+      }
+    ]
+  },
+  {
+    "arm": "generated-8-r1-prototype",
+    "executable_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+    "policy": "history",
+    "first_dispatch_s": 1.5592609,
+    "first_native_ack_s": 1.7872539,
+    "first_disposition_s": 1.7947459,
+    "all_slots_first_dispatched_s": 1.5851419,
+    "first_for_each_slot": [
+      {
+        "slot": 5,
+        "case": "docs/generated/tests/conformance/types-vector-and-matrix/vector-swizzle-extract.slang (cpu)",
+        "pid": 42080,
+        "generation": 1,
+        "request": 1,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.5592609,
+        "ack_s": 1.7874159,
+        "native_rpc_span_s": 0.2281550000000001
+      },
+      {
+        "slot": 0,
+        "case": "docs/generated/tests/conformance/types-vector-and-matrix/vector-xyzw-access.slang (cpu)",
+        "pid": 3560,
+        "generation": 3,
+        "request": 3,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.5592789,
+        "ack_s": 1.7872539,
+        "native_rpc_span_s": 0.22797500000000004
+      },
+      {
+        "slot": 4,
+        "case": "docs/generated/tests/conformance/types-vector-and-matrix/matrix-mul-vs-star.slang (cpu)",
+        "pid": 43388,
+        "generation": 2,
+        "request": 2,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.5596059,
+        "ack_s": 1.8011799,
+        "native_rpc_span_s": 0.24157399999999996
+      },
+      {
+        "slot": 3,
+        "case": "docs/generated/tests/conformance/basics-memory-model-consistency/atomic-release-acquire-cross-thread-gpu-functional.slang (dx12)",
+        "pid": 30056,
+        "generation": 4,
+        "request": 4,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.5596309,
+        "ack_s": 2.1766359,
+        "native_rpc_span_s": 0.617005
+      },
+      {
+        "slot": 2,
+        "case": "docs/generated/tests/conformance/basics-memory-model-consistency/atomic-total-order-gpu-functional.slang (dx12)",
+        "pid": 38900,
+        "generation": 5,
+        "request": 5,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.5596709,
+        "ack_s": 2.0475119,
+        "native_rpc_span_s": 0.48784099999999997
+      },
+      {
+        "slot": 6,
+        "case": "docs/generated/tests/conformance/types-vector-and-matrix/vector-unary-elementwise.slang (cpu)",
+        "pid": 9736,
+        "generation": 6,
+        "request": 6,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.5763129,
+        "ack_s": 1.7983599,
+        "native_rpc_span_s": 0.22204699999999988
+      },
+      {
+        "slot": 1,
+        "case": "docs/generated/tests/conformance/types-vector-and-matrix/matrix-elem-access.slang (cpu)",
+        "pid": 41496,
+        "generation": 7,
+        "request": 7,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.5763759,
+        "ack_s": 1.8022069,
+        "native_rpc_span_s": 0.22583100000000011
+      },
+      {
+        "slot": 7,
+        "case": "docs/generated/tests/conformance/types-vector-and-matrix/vector-binary-elementwise.slang (cpu)",
+        "pid": 42164,
+        "generation": 8,
+        "request": 8,
+        "ordinal": 1,
+        "method": "tool",
+        "dispatch_s": 1.5851419,
+        "ack_s": 1.8154239,
+        "native_rpc_span_s": 0.2302820000000001
+      }
+    ],
+    "cpu_bins_starting_at_5_through_20_s": [
+      {
+        "t": 7.5,
+        "seconds": 5.0,
+        "worker_running": 5.820686620031483,
+        "worker_cpu_active_interval": 8.0,
+        "cores": 5.238538927797341
+      },
+      {
+        "t": 12.5,
+        "seconds": 5.0,
+        "worker_running": 6.408748740004375,
+        "worker_cpu_active_interval": 7.783470400003717,
+        "cores": 6.283974521025193
+      },
+      {
+        "t": 17.5,
+        "seconds": 5.0,
+        "worker_running": 6.939914660004433,
+        "worker_cpu_active_interval": 8.0,
+        "cores": 6.919895708484566
+      },
+      {
+        "t": 22.5,
+        "seconds": 5.0,
+        "worker_running": 7.098399219987914,
+        "worker_cpu_active_interval": 8.0,
+        "cores": 7.22214552223669
+      }
+    ]
+  }
+]
