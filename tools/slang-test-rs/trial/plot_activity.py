@@ -37,7 +37,10 @@ def plot(root,normalized=False):
         x=57+column*500
         label(x,611,f"{limit} worker slots",17,True)
         if sti:
-            condition=sti.partition("-")[2].replace("-", " ")
+            state=sti.partition("-")[2]
+            condition={"warm-argv-capped":"warm cache, shorter batches",
+                       "filtered-cold":"empty cache, warning filtered",
+                       "cold":"empty cache","warm":"warm cache"}.get(state,state)
             if interrupted(sti):
                 condition+=" (interrupted)"
             label(x+145,612,"STI: "+condition,10,color=colors["S"])

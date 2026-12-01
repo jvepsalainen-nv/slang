@@ -35,6 +35,22 @@ def report(root):
             label+=" (time to intervention)"
         cores=(m["tree_user_cpu_s"]+m["tree_kernel_cpu_s"])/m["parent_wall_s"]
         lines.append(f"| {label} | {w} | {m['parent_wall_s']:.2f} | {m['wall_s']:.2f} | {m['peak_job_commit_bytes']/2**30:.2f} | {m['parent_cpu_s']:.1f} | {cores:.1f} | {n} | {changed} | {missing} | {dups} | {m['exit_code']} | {m['surviving_descendants']} |")
+    controls={(r["workers"],r["arm"]):r["metric"] for r in rows if r["arm"] in ("A","B")}
+    comparable=[r for r in rows if r["arm"]=="S" and r.get("warning_filtered") and
+                not r["metric"].get("supervisor_intervention") and "parity" in r and
+                all((r["workers"],arm) in controls for arm in ("A","B"))]
+    if comparable:
+        lines+=["","## Elapsed time against the same worker limit","",
+                "Each measurement is one invocation of the complete Windows default suite. Elapsed time ends when the coordinator returns. The STI cache column refers to its prior test timing history. All runs used warm host caches.",
+                "", "| Workers | STI timing history | C++ s | Our Rust s | STI s | STI / C++ | STI / our Rust | STI verdict events | Distinct STI IDs |",
+                "|---:|---|---:|---:|---:|---:|---:|---:|---:|"]
+        for r in sorted(comparable,key=lambda r:(r["workers"],r["key"])):
+            w=r["workers"];a=controls[w,"A"]["parent_wall_s"];b=controls[w,"B"]["parent_wall_s"]
+            t=r["metric"]["parent_wall_s"];p=r["parity"]
+            history="warm" if r.get("cache_before") else "empty"
+            if r.get("batch_override"):history+=f", {r['batch_override']} selectors per batch"
+            lines.append(f"| {w} | {history} | {a:.1f} | {b:.1f} | {t:.1f} | {t/a:.2f}× | {t/b:.2f}× | {p['sti_reported_occurrences']:,} | {r['reported_ids']:,} |")
+        lines+=["","The process-tree memory peaks and verdict discrepancies appear above. [CPU cores and workers actually running](runtime-activity.md)"]
     lines+=["","The per-case STI reconciliation preserves each test event from the published binary, including duplicates. An unmatched native verdict does not automatically mean the test was skipped: a wrapper can filter it, fail to parse it, or lose it after a worker crash. The raw event CSV, process logs, per-ID differences, cache hashes and native/Rust attempt records are archived. Use the same-case ledger before interpreting elapsed differences. A missing terminal report is itself a rollout issue.",
             "","STI’s longest-first timing history and its GPU launch staggering can be evaluated independently in the replacement runner. Reusing the C++ interpreter has a different migration boundary from replacing it. The original C++ binary remains necessary for every STI batch. [Scheduler implementation](https://github.com/expipiplus1/slang-test-interceptor/blob/0308da67cd6a904a839c28cd661c1b8f2098c9d8/src/scheduler.rs)"]
     if (d/"intervention.json").exists():
