@@ -90,12 +90,16 @@ def audit(root):
 
     def capped():
         rows=read("matched-class/results.json")
+        calibration=read("matched-class/calibration.json")
+        assert read("matched-class/native-uncapped.json")["exit_code"] in (0,1)
+        assert calibration["stock_ids"]==calibration["rebuilt_ids"]>0
+        assert not any(calibration[key] for key in ("missing","extra","repeated"))
         assert {r["arm"] for r in rows}=={"A","B"}
         observed=next(r for r in rows if r["arm"]=="A")["native_gpu_observed"]
         assert observed["limit"]==observed["peak"]==4
-        return observed
+        return dict(gpu=observed, uncapped_verdict_changes=calibration["changed_verdicts"])
     evidence("Eight workers, four GPU permits in both implementations",
-             ["native-limit-build/build-inputs.json","matched-class/native-uncapped.json","matched-class/results.json",
+            ["native-limit-build/build-inputs.json","matched-class/native-uncapped.json","matched-class/calibration.json","matched-class/results.json",
               "matched-class/1-parity-8.json","matched-class/parity-native-uncapped.json"],capped)
     evidence("Four physical cores, clean repetition",["four-workers/pinned-repeat/A4.json",
              "four-workers/pinned/B4.json","four-workers/pinned-repeat/parity.json","four-workers/comparison.md"],

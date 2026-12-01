@@ -13,6 +13,30 @@ from parallel_study import measure, read, trace
 from stage import stage
 
 
+def validate_calibration(out, metric):
+    if metric["exit_code"] not in (0, 1):
+        raise RuntimeError(f"Uncapped coordinator exited with status {metric['exit_code']}")
+    reference = out.parent / "matched-full"
+    stem = out / "calibration-vs-frozen"
+    compare(out / "native-uncapped.log", reference / "1-B8-events.jsonl", stem)
+
+    def native_finals(path):
+        with path.open(encoding="utf-8") as stream:
+            return {r["case"]: r["native"] for r in map(json.loads, stream) if r["native"]}
+
+    stock = native_finals(reference / "1-parity-8.jsonl")
+    rebuilt = native_finals(stem.with_suffix(".jsonl"))
+    changed = {case: [stock[case], rebuilt[case]] for case in sorted(stock.keys() & rebuilt.keys())
+               if stock[case] != rebuilt[case]}
+    calibration = dict(stock_ids=len(stock), rebuilt_ids=len(rebuilt),
+                       missing=sorted(stock.keys() - rebuilt.keys()), extra=sorted(rebuilt.keys() - stock.keys()),
+                       repeated=sorted(case for case, finals in rebuilt.items() if len(finals) != 1),
+                       changed_verdicts=changed)
+    (out / "calibration.json").write_text(json.dumps(calibration, indent=2), encoding="utf-8")
+    if not stock or calibration["missing"] or calibration["extra"] or calibration["repeated"]:
+        raise RuntimeError("Uncapped coordinator did not produce the stock native case IDs exactly once")
+
+
 def compiler_files(ledger):
     groups=defaultdict(list)
     with ledger.open(encoding="utf-8") as stream:
@@ -70,6 +94,7 @@ def run(args):
         env.pop("SLANG_TRIAL_GPU_LIMIT",None)
         metric,_=measure(cwd,out/"native-uncapped",[str(via),"-use-test-server","-server-count","8"],env=env)
         (out/"native-uncapped-metric.json").write_text(json.dumps(metric,indent=2))
+        validate_calibration(out, metric)
     for rep,order in enumerate(orders,1):
         for config in order:
             arm, workers=config[0],config[1:]

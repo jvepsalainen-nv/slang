@@ -51,7 +51,7 @@ target_include_directories(slang-test-capped PRIVATE "${CMAKE_BINARY_DIR}" "${SO
     "${SOURCE}/tools" "${SOURCE}/tools/slang-test" "${SOURCE}/prelude" "${spv}" "${DIST}/../include"
     "${SOURCE}/external/unordered_dense/include" "${SOURCE}/external/spirv-headers/include"
     "${SOURCE}/external/nlohmann-json/include" "${SOURCE}/external/stb" "${SOURCE}/external/slang-rhi/include")
-target_compile_definitions(slang-test-capped PRIVATE SLANG_ENABLE_SPVDB=1 SPVDB_SKIP_STB_IMAGE_IMPL=1 NOMINMAX WIN32_LEAN_AND_MEAN
+target_compile_definitions(slang-test-capped PRIVATE SLANG_ENABLE_MIMALLOC=1 SLANG_ENABLE_SPVDB=1 SPVDB_SKIP_STB_IMAGE_IMPL=1 NOMINMAX WIN32_LEAN_AND_MEAN
     _CRT_SECURE_NO_WARNINGS)
 target_compile_options(slang-test-capped PRIVATE /bigobj /Zc:__cplusplus /utf-8)
 target_link_directories(slang-test-capped PRIVATE "${DIST}/../lib")
