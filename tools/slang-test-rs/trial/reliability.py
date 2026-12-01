@@ -12,13 +12,15 @@ def classify(msg):
     return "other"
 def audit(root):
     data={}
-    for d in sorted(root.glob("local-*-*")):
+    runs = [*root.glob("local-*-*"), *root.glob("repeat-windows-docs-*")]
+    for d in sorted(runs):
         if not d.is_dir() or not (d/"inputs.json").exists():continue
         row={}
         if (d/"A.json").exists():
             s=(d/"A.log").read_text(encoding="utf-8",errors="replace")
             row["A"]=dict(native_timeout_reports=len(re.findall(r"test server did not answer in waitForResult",s)),
               native_loss_replays=len(re.findall(r"retrying once on a freshly spawned test server",s)),
+              native_signal_reports=dict(Counter(re.findall(r"server killed by signal (\d+)",s))),
               native_pending_reports=s.count("failed(pending retry) '"),aborted="Stopped scheduling new tests" in s,
               denominator="native console omits successful RPCs",measurement=json.loads((d/"A.json").read_text()))
         for arm in "BC":

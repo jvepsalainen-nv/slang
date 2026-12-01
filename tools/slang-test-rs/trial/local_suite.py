@@ -19,6 +19,7 @@ def main():
     p.add_argument("--fixture-tar",type=Path,help="optional git archive of the exact source revision")
     p.add_argument("--user",help="unprivileged Linux user for a root-owned cgroup supervisor")
     p.add_argument("--scratch",type=Path,help="optional root for new per-arm fixture directories")
+    p.add_argument("--gpu-workers",type=int,help="GPU limit for C. Defaults to the total worker count for matched parallelism.")
     args=p.parse_args()
     args.out=args.out.resolve();args.source=args.source.resolve();args.native=args.native.resolve();args.rust=args.rust.resolve()
     args.out.mkdir(parents=True,exist_ok=False)
@@ -27,6 +28,8 @@ def main():
         user=pwd.getpwnam(args.user)
         os.chown(args.out,user.pw_uid,user.pw_gid)
     workers=4 if args.suite=="docs" else 8
+    gpu_limit=workers if args.gpu_workers is None else args.gpu_workers
+    if not 1<=gpu_limit<=workers:p.error("--gpu-workers must be in [1, total workers]")
     suffix=".exe" if os.name=="nt" else ""
     tools=Path(__file__).parent
     hashes={}
@@ -35,7 +38,7 @@ def main():
         with path.open("rb") as f:hashes[str(path)]=hashlib.file_digest(f,"sha256").hexdigest()
     with args.rust.open("rb") as f:hashes[str(args.rust)]=hashlib.file_digest(f,"sha256").hexdigest()
     meta=dict(hashes=hashes,host=platform.node(),os=platform.platform(),order=args.order,
-        suite=args.suite,workers=workers,revision=subprocess.check_output(["git","-c","safe.directory="+str(args.source),"-C",str(args.source),"rev-parse","HEAD"],text=True).strip(),
+        suite=args.suite,workers=workers,bounded_gpu_limit=gpu_limit,revision=subprocess.check_output(["git","-c","safe.directory="+str(args.source),"-C",str(args.source),"rev-parse","HEAD"],text=True).strip(),
         timeout_ms=os.getenv("SLANG_TEST_RPC_TIMEOUT_MS","120000"),cache="OS warm, fresh fixture and worker tree")
     (args.out/"inputs.json").write_text(json.dumps(meta,indent=2))
     scratch=(args.scratch.resolve()/args.out.name) if args.scratch else args.out
@@ -56,7 +59,7 @@ def main():
         else:
             exe=args.rust
             cli+=["--bin-dir",str(args.native),"--events",str(args.out/(arm+"-events.jsonl"))]
-            if arm=="C":cli+=["--batch-size","128","--cpu-workers",str(workers),"--gpu-workers",str(max(1,workers//2))]
+            if arm=="C":cli+=["--batch-size","128","--cpu-workers",str(workers),"--gpu-workers",str(gpu_limit)]
         supervisor=[sys.executable,str(tools/("measure_windows.py" if os.name=="nt" else "measure_linux.py"))]
         if args.user:supervisor+=["--user",args.user]
         ret=subprocess.run([*supervisor,str(cwd),str(args.out/arm),str(exe),*cli]).returncode

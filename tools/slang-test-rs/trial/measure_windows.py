@@ -61,6 +61,11 @@ def measure(cwd, path, command):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     hp = ht = None
+    live = None
+    from windows_telemetry import Telemetry
+    from windows_activity import Activity
+    telemetry = Telemetry()
+    activity = Activity()
     try:
         check(k.SetInformationJobObject(job, 9, C.byref(extended), C.sizeof(extended)))
         with path.with_suffix('.log').open('wb') as log, open('NUL','rb') as null:
@@ -84,9 +89,32 @@ def measure(cwd, path, command):
                 raise
             if k.ResumeThread(W.HANDLE(ht)) == -1:
                 raise C.WinError(C.get_last_error())
-            samples=[]
-            while _winapi.WaitForSingleObject(hp, 2000) == 258:
-                samples.append(dict(t_s=time.perf_counter()-start,**sample(k,job)))
+            samples=[]; scheduler_samples=[]; next_memory=2.0
+            live=path.with_suffix(".activity-live.jsonl").open("w",encoding="utf-8",buffering=1)
+            window_begin=0;last_stamp=last_usage=0.0
+            observer_start=time.process_time()
+            sti=Path(command[0]).name.lower()=="sti.exe"
+            while _winapi.WaitForSingleObject(hp, 250) == 258:
+                cpu=Accounting();ids=ProcessIdList()
+                check(k.QueryInformationJobObject(job,1,C.byref(cpu),C.sizeof(cpu),None))
+                check(k.QueryInformationJobObject(job,3,C.byref(ids),C.sizeof(ids),None))
+                t=time.perf_counter()-start
+                usage=sum(cpu.times[:2])/10_000_000
+                scheduler_samples.append(dict(t_s=t,tree_cpu_s=usage,
+                    **activity.sample(set(ids.pids[:ids.count]),pid,sti)))
+                if t>=next_memory:
+                    samples.append(dict(t_s=t,tree_cpu_s=usage,**sample(k,job),**telemetry.sample()))
+                    window=scheduler_samples[window_begin:]
+                    point=dict(t_s=t,core_equivalents=(usage-last_usage)/(t-last_stamp),
+                        avg_cores_so_far=usage/t,logical_cpus=os.cpu_count(),
+                        alive_native_workers=window[-1]["worker_live"],
+                        mean_native_workers_running=sum(s["worker_running"] for s in window)/len(window),
+                        mean_job_groups_running=sum(s["job_running"] for s in window)/len(window),
+                        mean_groups_receiving_cpu=sum(s["job_cpu_active_interval"] for s in window)/len(window),
+                        nvidia=samples[-1]["nvidia"])
+                    live.write(json.dumps(point)+"\n")
+                    window_begin=len(scheduler_samples);last_stamp=t;last_usage=usage
+                    next_memory=t+2.0
             parent_wall = time.perf_counter()-start
             rc = _winapi.GetExitCodeProcess(hp)
             accounting = Accounting()
@@ -100,11 +128,21 @@ def measure(cwd, path, command):
             record = dict(command=command, pid=pid, exit_code=rc, wall_s=time.perf_counter()-start,
                           parent_wall_s=parent_wall,peak_job_commit_bytes=extended.peak_job, processes=accounting.total,
                           surviving_descendants=accounting.active)
+            record["observer_cpu_s"]=time.process_time()-observer_start
+            record["logical_cpus"]=os.cpu_count()
+            record["tree_user_cpu_s"] = accounting.times[0] / 10_000_000
+            record["tree_kernel_cpu_s"] = accounting.times[1] / 10_000_000
+            times = [C.c_uint64() for _ in range(4)]
+            check(k.GetProcessTimes(W.HANDLE(hp), *(C.byref(t) for t in times)))
+            record["parent_cpu_s"] = (times[2].value + times[3].value) / 10_000_000
             record["survivors"]=sample(k,job,include_all=True)
+            path.with_suffix('.activity.json').write_text(json.dumps(scheduler_samples))
             path.with_suffix('.workers.json').write_text(json.dumps(samples))
             path.with_suffix('.json').write_text(json.dumps(record, indent=2))
             return rc or int(bool(accounting.active))
     finally:
+        if live:live.close()
+        telemetry.close()
         if ht: _winapi.CloseHandle(ht)
         if hp: _winapi.CloseHandle(hp)
         k.CloseHandle(job)

@@ -13,15 +13,17 @@ def package(root):
     audit(root)
     files=[]
     for p in root.iterdir():
-        if p.is_file() and p.name in {"decision.md","host.json","local-protocol.txt","repeat-protocol.txt","protocol.txt","reliability.json","generated-repetitions.json"}:
+        if p.is_file() and p.name in {"decision.md","parallelism.md","scaling-costs.md","scaling-costs.json","runtime-activity.md","runtime-live.md","runtime-activity.json","runtime-activity.png","ellie-comparison.md","matched-limits.md","host.json","local-protocol.txt","repeat-protocol.txt","matched-protocol.txt","protocol.txt","reliability.json","generated-repetitions.json","adapters-windows.log","adapters-linux.log","native-limit-build.log"}:
             files.append(p)
-        if p.is_dir() and (p.name.startswith(("local-windows-","local-linux-","repeat-windows-docs-")) or
-                             p.name in {"controls-corrected","controls-frozen","linux-controls-frozen","transport-v4","transport-frozen","linux-transport-frozen","linux-oom-frozen","abort-frozen","local-slice"}):
+        if p.name=="native-limit-build" and (p/"build-inputs.json").exists():
+            files.extend(p/k for k in ("build-inputs.json","CMakeLists.txt","slang-test-main.cpp","native_gpu_limit.h","build.cmd"))
+        if p.is_dir() and (p.name.startswith(("local-windows-","local-linux-","repeat-windows-docs-","matched-")) or
+                             p.name in {"controls-corrected","controls-frozen","linux-controls-frozen","transport-v4","transport-frozen","linux-transport-frozen","linux-oom-frozen","abort-frozen","local-slice","parallel-full","parallel-scale","ellie-full"}):
             for base,dirs,names in os.walk(p):
                 dirs[:]=[d for d in dirs if not d.startswith("fixtures-")]
                 for name in names:
                     file=Path(base)/name
-                    if file.suffix in {".json",".jsonl",".log",".txt"}:files.append(file)
+                    if file.suffix in {".json",".jsonl",".log",".txt",".tsv",".csv"}:files.append(file)
     # Include the branch's exact reproduction scripts in addition to the artifact IDs and binary hashes.
     scripts=Path(__file__).parent
     destination=root/"local-trial-evidence.zip"
@@ -32,7 +34,7 @@ def package(root):
             with p.open("rb") as f:stamps[name]=hashlib.file_digest(f,"sha256").hexdigest()
             z.write(p,name)
         for p in scripts.glob("*"):
-            if p.is_file() and p.suffix in {".py",".rs"}:z.write(p,"reproduction/"+p.name)
+            if p.is_file() and p.suffix in {".py",".rs",".h"}:z.write(p,"reproduction/"+p.name)
         z.writestr("sha256.json",json.dumps(stamps,indent=2))
     with zipfile.ZipFile(destination) as z:
         failed=z.testzip()

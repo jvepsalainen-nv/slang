@@ -25,6 +25,7 @@ def render(root):
                 r=read(meta);peak=r.get("peak_job_commit_bytes",r.get("memory_peak_bytes"))
                 target=directory/"A.json";a=read(target) if target.exists() else None
                 duration=r["wall_s"];ratio=f"{100*(duration/a['wall_s']-1):+.1f}%" if a else "pending"
+                if arm=="C" and suite!="cpu":ratio="different GPU limit"
                 rem=r["surviving_descendants"];rem=rem if isinstance(rem,int) else len(rem)
                 ledger=directory/("parity-"+arm+".json" if arm!="A" else "parity-B.json")
                 states=None
@@ -65,8 +66,16 @@ def render(root):
         for arm in "ABC":
             rows=[read(p/(arm+".json")) for p in series]
             times=[r["wall_s"] for r in rows];parents=[r["parent_wall_s"] for r in rows];peaks=[r["peak_job_commit_bytes"]/2**30 for r in rows]
-            matches=len(rows) if arm=="A" else sum(not any(read(p/("parity-"+arm+".json"))["issues"].get(k,0) for k in ("final-verdict","missing-rust-manifest","missing-rust-final","missing-native-final","duplicate-rust")) for p in series)
+            matches=len(rows) if arm=="A" else sum(not any(read(p/("parity-"+arm+".json"))["issues"].get(k,0) for k in ("final-verdict","missing-rust-manifest","missing-rust-final","missing-native-final","duplicate-rust","repeated-native-report")) for p in series)
             out.append(f"| {arm} | {len(rows)} | {statistics.median(times):.2f} | {min(times):.2f}–{max(times):.2f} | {statistics.median(parents):.2f} | {statistics.median(peaks):.2f} | {matches}/{len(rows)} |")
+        out+=["", "Percent changes below are medians of the within-round Rust/C++ ratios. Negative values mean less elapsed time or memory.","",
+              "| Arm | Tree elapsed | Parent elapsed | Peak tree commit |", "|---|---:|---:|---:|"]
+        for arm in "BC":
+            paired = [(read(p/(arm+".json")), read(p/"A.json")) for p in series]
+            changes = [statistics.median(100*(rust[k]/native[k]-1) for rust,native in paired)
+                       for k in ("wall_s", "parent_wall_s", "peak_job_commit_bytes")]
+            out.append(f"| {arm} | {changes[0]:+.1f}% | {changes[1]:+.1f}% | {changes[2]:+.1f}% |")
+        out+=["", "All three repeated arms have four total slots and can run four GPU-class cases. In these repetitions C changes worker lifetime alone. The older survey C used two GPU slots on the generated suite."]
         for p in series:
             entry=dict(path=p.name,order=read(p/"inputs.json")["order"])
             for arm in "ABC":
@@ -118,7 +127,8 @@ def render(root):
     observed=Counter((f.get("worker_exit"),f.get("case","").split("/")[1] if "/" in f.get("case","") else "unit") for f in linux.get("fault_records",[]))
     if observed:
         groups=", ".join(f"{n} {status} exits in {suite}" for (status,suite),n in observed.most_common(3) if status)
-        out.append(f"\nOn the unfiltered WSL run the persistent Rust coordinator recorded {groups}. This failure cluster survived worker restarts. The recorded signals locate the failure in the native execution process. They do not establish which compiler or driver component caused it.")
+        native_signals=rel.get("local-linux-default",{}).get("A",{}).get("native_signal_reports",{})
+        out.append(f"\nOn the unfiltered WSL run the persistent Rust coordinator recorded {groups}. Native C++ also reported {native_signals.get('11',0)} signal-11 and {native_signals.get('6',0)} signal-6 worker terminations. The same fixtures could take down fresh workers. The signals locate the failure in the native execution process. They do not establish which compiler or driver component caused it.")
     out+=["","C++ console output reports worker problems and pending retries but does not identify every successful RPC. Per-RPC rate comparisons against C++ would need equivalent native instrumentation. The JSON ledger keeps each Rust fault's case, previous case, PID, request ordinal and recorded exit status.",
         "","## Reproduction and decision","",
         "The local branch is \x60trial/rust-slang-test\x60. Build the runner with \x60cargo build --release --locked --manifest-path tools/slang-test-rs/Cargo.toml\x60 in the trial worktree. When its submodules are supplied by another checkout, set \x60SLANG_EXTERNAL_DIR\x60 to that checkout's external directory.",
@@ -126,6 +136,20 @@ def render(root):
         "\x60\x60\x60text","python tools/slang-test-rs/trial/local_suite.py SOURCE NATIVE_BIN RUST_EXE OUTPUT --suite default --order CAB","\x60\x60\x60","",
         "Use \x60--suite docs\x60 for the generated corpus. On Linux, run the cgroup supervisor with permission to create a fresh memory-accounted cgroup and pass \x60--user USER\x60 so the tested tools run unprivileged. Each output directory contains inputs.json, the native log, B/C JSONL events, measurement JSON for all arms, and per-case parity JSONL. The initial diagnostic iterations are preserved separately in the parent directory.",
         "","C++ remains authoritative. Local standalone selectors provide rollback by invoking the original slang-test binary with the same fixture and native tool directories. Promotion requires closing executable coverage gaps, resolving changed verdicts, and rerunning full equivalent workloads. The measured times include scheduling, worker lifetime, result handling and the work each runner actually performed. Both arms capture console output. Rust also writes a detailed JSONL event stream with dispatch and final-record flushes. Its I/O cost is included. These experiments cannot isolate the effect of the implementation language."]
+    from activity_report import render as activity_report
+    if activity_report(root):out.extend(["","[CPU occupancy and concurrently executing workers over time](runtime-activity.md)"])
+    from scaling_costs import render as scaling_report
+    from ellie_report import report as interceptor_report
+    scaling_report(root)
+    if (root/"scaling-costs.md").exists():out.extend(["","[Eight-to-sixteen worker scaling and backend request durations](scaling-costs.md)"])
+    if interceptor_report(root):out.extend(["","[Comparison with Ellie Hermaszewska’s Slang Test Interceptor](ellie-comparison.md)"])
+    from matched_report import matched_report
+    if matched_report(root):
+        out[4:4]=["","[Head-to-head measurements at identical worker limits](matched-limits.md) include 16 workers, the full Windows suite and a compiler-only throughput test. Arm C in the survey had its own GPU cap and serves as a policy experiment."]
+    from parallel_report import report
+    report(root)
+    if (root/"parallelism.md").is_file():
+        out.extend(["","The full Windows two-factor experiment isolates recycling from the GPU permit limit. A separate mixed-workload experiment measures C++ and Rust at one, four, eight and sixteen workers. [Parallelism measurements](parallelism.md)"])
     (root/"decision.md").write_text("\n".join(out)+"\n",encoding="utf-8")
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("root",type=Path);render(p.parse_args().root)
