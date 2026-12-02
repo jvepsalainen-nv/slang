@@ -2,6 +2,10 @@
 
 `slang-test-cpp` changes when native work starts and how the coordinator supervises it. A selected file becomes an ordered group of subtests. The coordinator prepares groups, chooses eligible work and commits case verdicts. Native workers execute the same compiler, render tools and unit registries used by stock. Stock remains the authoritative production gate. This document describes the Windows blocking-input prototype and the evidence behind its design choices. [Trial requirements and promotion criteria](PLAN.md) · [Native discovery and test policies](../slang-test/slang-test-main.cpp)
 
+## Implementation size
+
+The blocking-read prototype has **17,044 maintained C++ lines**, compared with **14,421** in stock `slang-test` at the pinned baseline, an increase of **2,623 lines (18.2%)**. The build compiles 14,614 lines of native test driver and headers, plus 2,430 lines for the independent coordinator, process supervision and both platform implementations. Keeping the stock test commands, expectations, retries and console reporting accounts for most of the retained source. Counting the separate native test-server as well gives 18,110 lines in the prototype and 15,426 in stock. The measured Windows runner binaries are 2,052,096 and 1,860,096 bytes, respectively. Counts include blank lines and comments and exclude the shared libraries, build scripts and Python review tools. [Per-file counts and pinned source revisions](review/blocking-default/code-size.json) · [Native build inputs](CMakeLists.txt)
+
 ## Where elapsed time goes
 
 | Design choice | Why it reduces elapsed time | Controlled observation on eight physical cores |

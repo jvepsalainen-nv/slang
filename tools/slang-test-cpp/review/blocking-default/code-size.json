@@ -1,0 +1,112 @@
+{
+  "stock": {
+    "source_commit": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+    "runner_executable_bytes": 1860096,
+    "directories": {
+      "slang-test": {
+        "total": 14421,
+        "files": {
+          "tools/slang-test/diagnostic-annotation-util.cpp": 867,
+          "tools/slang-test/diagnostic-annotation-util.h": 232,
+          "tools/slang-test/directory-util.cpp": 36,
+          "tools/slang-test/directory-util.h": 59,
+          "tools/slang-test/filecheck.h": 34,
+          "tools/slang-test/options.cpp": 819,
+          "tools/slang-test/options.h": 206,
+          "tools/slang-test/parse-diagnostic-util.cpp": 548,
+          "tools/slang-test/parse-diagnostic-util.h": 130,
+          "tools/slang-test/slang-test-main.cpp": 8475,
+          "tools/slang-test/slang-test-optimization-options.h": 159,
+          "tools/slang-test/slangc-tool.cpp": 79,
+          "tools/slang-test/slangc-tool.h": 19,
+          "tools/slang-test/slangi-tool-impl.h": 234,
+          "tools/slang-test/slangi-tool.cpp": 10,
+          "tools/slang-test/slangi-tool.h": 19,
+          "tools/slang-test/test-context.cpp": 403,
+          "tools/slang-test/test-context.h": 260,
+          "tools/slang-test/test-output-path-util.cpp": 107,
+          "tools/slang-test/test-output-path-util.h": 32,
+          "tools/slang-test/test-reporter.cpp": 1085,
+          "tools/slang-test/test-reporter.h": 309,
+          "tools/slang-test/test-target-util.cpp": 185,
+          "tools/slang-test/test-target-util.h": 114
+        }
+      },
+      "slang-test-cpp": {
+        "total": 0,
+        "files": {}
+      },
+      "test-server": {
+        "total": 1005,
+        "files": {
+          "tools/test-server/test-server-diagnostic-defs.h": 31,
+          "tools/test-server/test-server-diagnostics.cpp": 15,
+          "tools/test-server/test-server-diagnostics.h": 22,
+          "tools/test-server/test-server-main.cpp": 937
+        }
+      }
+    }
+  },
+  "prototype": {
+    "source_commit": "5740d025f5706365cd798fd2fedcab9bdaa05eb1",
+    "runner_executable_bytes": 2052096,
+    "directories": {
+      "slang-test": {
+        "total": 14614,
+        "files": {
+          "tools/slang-test/diagnostic-annotation-util.cpp": 867,
+          "tools/slang-test/diagnostic-annotation-util.h": 232,
+          "tools/slang-test/directory-util.cpp": 36,
+          "tools/slang-test/directory-util.h": 59,
+          "tools/slang-test/filecheck.h": 34,
+          "tools/slang-test/options.cpp": 819,
+          "tools/slang-test/options.h": 206,
+          "tools/slang-test/parse-diagnostic-util.cpp": 548,
+          "tools/slang-test/parse-diagnostic-util.h": 130,
+          "tools/slang-test/slang-test-main.cpp": 8653,
+          "tools/slang-test/slang-test-optimization-options.h": 159,
+          "tools/slang-test/slangc-tool.cpp": 79,
+          "tools/slang-test/slangc-tool.h": 19,
+          "tools/slang-test/slangi-tool-impl.h": 234,
+          "tools/slang-test/slangi-tool.cpp": 10,
+          "tools/slang-test/slangi-tool.h": 19,
+          "tools/slang-test/test-context.cpp": 403,
+          "tools/slang-test/test-context.h": 260,
+          "tools/slang-test/test-output-path-util.cpp": 107,
+          "tools/slang-test/test-output-path-util.h": 32,
+          "tools/slang-test/test-reporter.cpp": 1098,
+          "tools/slang-test/test-reporter.h": 311,
+          "tools/slang-test/test-target-util.cpp": 185,
+          "tools/slang-test/test-target-util.h": 114
+        }
+      },
+      "slang-test-cpp": {
+        "total": 2430,
+        "files": {
+          "tools/slang-test-cpp/artifacts.cpp": 114,
+          "tools/slang-test-cpp/artifacts.h": 37,
+          "tools/slang-test-cpp/control.cpp": 112,
+          "tools/slang-test-cpp/control.h": 8,
+          "tools/slang-test-cpp/coordinator.cpp": 550,
+          "tools/slang-test-cpp/native-api.h": 42,
+          "tools/slang-test-cpp/trace.cpp": 122,
+          "tools/slang-test-cpp/trace.h": 15,
+          "tools/slang-test-cpp/worker-process-linux.cpp": 408,
+          "tools/slang-test-cpp/worker-process-win.cpp": 354,
+          "tools/slang-test-cpp/worker-process.h": 47,
+          "tools/slang-test-cpp/worker.cpp": 598,
+          "tools/slang-test-cpp/worker.h": 23
+        }
+      },
+      "test-server": {
+        "total": 1066,
+        "files": {
+          "tools/test-server/test-server-diagnostic-defs.h": 31,
+          "tools/test-server/test-server-diagnostics.cpp": 15,
+          "tools/test-server/test-server-diagnostics.h": 22,
+          "tools/test-server/test-server-main.cpp": 998
+        }
+      }
+    }
+  }
+}
