@@ -12,6 +12,7 @@
 #include <chrono>
 #include <cinttypes>
 #include <cstdio>
+#include <filesystem>
 #include <mutex>
 
 #ifdef _WIN32
@@ -421,6 +422,38 @@ String ReplayContext::generateTimestampFolderName()
     return String(buffer);
 }
 
+// Creating the leaf is the claim. Multiple processes can choose the same millisecond.
+static String claimRecordingDirectory(const String& base, const String& timestamp)
+{
+    namespace fs = std::filesystem;
+    std::error_code error;
+#ifdef _WIN32
+    fs::path parent(base.toWString().begin());
+#else
+    fs::path parent(base.getBuffer());
+#endif
+    if (!parent.empty())
+    {
+        fs::create_directories(parent, error);
+        if (error)
+            return String();
+    }
+
+    String leaf = timestamp;
+    for (uint32_t suffix = 0;;)
+    {
+        if (fs::create_directory(parent / leaf.getBuffer(), error))
+            return Path::combine(base, leaf);
+        if ((error && error != std::errc::file_exists) || suffix == UINT32_MAX)
+            return String();
+
+        // Fixed-width suffixes keep findLatestReplayFolder's lexical ordering.
+        char extension[10];
+        snprintf(extension, sizeof(extension), "-%08" PRIx32, ++suffix);
+        leaf = timestamp + extension;
+    }
+}
+
 void ReplayContext::setupRecordingMirror()
 {
     // Check for SLANG_RECORD_PATH environment variable for explicit path
@@ -430,23 +463,19 @@ void ReplayContext::setupRecordingMirror()
             envPath)) &&
         envPath.getLength() > 0)
     {
-        // Use the explicit path directly
+        // An explicitly named mirror is owned by the caller and uses that exact path.
         m_currentReplayPath = envPath.toString();
+        if (!Path::createDirectoryRecursive(m_currentReplayPath))
+            m_currentReplayPath = String();
     }
     else
     {
-        // Generate timestamped folder path
-        String timestamp = generateTimestampFolderName();
-        m_currentReplayPath = Path::combine(m_replayDirectory, timestamp);
+        m_currentReplayPath =
+            claimRecordingDirectory(m_replayDirectory, generateTimestampFolderName());
     }
 
-    // Create the directory structure
-    if (!Path::createDirectoryRecursive(m_currentReplayPath))
-    {
-        // If we can't create the directory, just record without mirroring
-        m_currentReplayPath = String();
+    if (!m_currentReplayPath.getLength())
         return;
-    }
 
     // Set up mirror file for main stream
     String streamPath = Path::combine(m_currentReplayPath, "stream.bin");

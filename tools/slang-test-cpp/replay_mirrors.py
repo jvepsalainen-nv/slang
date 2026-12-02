@@ -66,7 +66,7 @@ def run(arms, out):
             for root in (".slang-replays", ".slang-replays-test", ".slang-replays-fs-test"):
                 totals, issues = Counter(), Counter()
                 for directory in sorted((fixture/root).iterdir()):
-                    if not directory.is_dir() or not re.fullmatch(r"\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d-\d{3}", directory.name):
+                    if not directory.is_dir() or not re.fullmatch(r"\d{4}-\d\d-\d\d_\d\d-\d\d-\d\d-\d{3}(?:-[0-9a-f]{8})?", directory.name):
                         continue
                     row = inspect(name,directory,fixture,decoder)
                     totals["sessions"] += 1

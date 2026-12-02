@@ -19,7 +19,7 @@ def replay_sessions(changes):
     for path, entry in changes.items():
         parts = path.split("/", 2)
         if (len(parts) == 3 and parts[0] in roots and
-                re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{3}", parts[1])):
+                re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{2}-[0-9]{2}-[0-9]{2}-[0-9]{3}(?:-[0-9a-f]{8})?", parts[1])):
             sessions[(parts[0], parts[1])].append((parts[2], entry["change"], entry["git_blob"], entry.get("bytes")))
     counts = defaultdict(Counter)
     for (root, _), files in sessions.items():
