@@ -1,0 +1,930 @@
+{
+  "4-poll": {
+    "windows": {
+      "tail": {
+        "start_s": 56.6054123,
+        "end_s": 64.6036793,
+        "wall_s": 7.998267,
+        "mean_cores": 0.8073577644056035,
+        "queue_empty_s": 0.0,
+        "queue_empty_and_slot_free_s": 0.0,
+        "rpc_slot_s": 30.966395,
+        "mean_inflight": 3.8716380685966096,
+        "native_service_slot_s": 6.8004911,
+        "input_wait_in_rpc_slot_s": 23.9965175,
+        "postwrite_wait_lower_slot_s": 23.4821453,
+        "postwrite_wait_lower_fraction": 0.7583105912070165,
+        "unjoined_slot_s": 0.0,
+        "requests": 2024,
+        "joined_requests": 2024,
+        "requests_with_postwrite_input_wait": 2016,
+        "whole_native_calls": 2020,
+        "whole_call_stage_slot_s": {
+          "compile": 5.955295,
+          "compiler_args": 0.221715,
+          "native_tool_other": 0.124665,
+          "native_unit": 0.0,
+          "lookup": 0.0,
+          "global_session": 0.0,
+          "protocol": 0.040839,
+          "convert_result": 0.043144,
+          "serialize": 0.31401,
+          "write": 0.091358
+        },
+        "wait_lower_slot_s_by_requested_ms": {
+          "1": 23.4668954,
+          "2": 0.0152499
+        },
+        "observed_one_ms_sleep_duration_ms": {
+          "p50": 12.348,
+          "p95": 15.4737
+        },
+        "native_kinds": {
+          "slangc": 2024
+        },
+        "inflight_main_thread_samples": {
+          "wait-4": 162,
+          "state-2": 35,
+          "wait-0": 3
+        },
+        "storage_coverage": 1.0,
+        "storage_read_MBps": 0.006657078467581198,
+        "storage_write_MBps": 0.7578247680072455,
+        "storage_queue": 0.026498676814066452,
+        "storage_read_nonzero_interval_s": 0.157412,
+        "max_sample_mean_storage_read_ms": 9.0136,
+        "tree_logical_io_and_fault_deltas": {
+          "read_bytes": 180065844.88991505,
+          "write_bytes": 175916541.56619826,
+          "hard_faults": 0.0
+        },
+        "direct_worker_logical_io_and_fault_deltas": {
+          "read_bytes": 4820728.189017069,
+          "write_bytes": 170266249.96588582,
+          "hard_faults": 0.0
+        },
+        "gpu_counter_coverage": 1.0,
+        "tree_gpu_context_coverage": 1.0,
+        "tree_gpu_engine_sum_pct": 0.0,
+        "tree_gpu_nonzero_interval_s": 0.0,
+        "nvml_device_busy_pct": 0.0
+      },
+      "lowest_file_bin": {
+        "start_s": 55.0,
+        "end_s": 60.0,
+        "wall_s": 5.0,
+        "mean_cores": 1.0633372257392921,
+        "queue_empty_s": 0.0,
+        "queue_empty_and_slot_free_s": 0.0,
+        "rpc_slot_s": 19.136083,
+        "mean_inflight": 3.8272166,
+        "native_service_slot_s": 5.1796827,
+        "input_wait_in_rpc_slot_s": 13.8477494,
+        "postwrite_wait_lower_slot_s": 13.3287767,
+        "postwrite_wait_lower_fraction": 0.6965258616405458,
+        "unjoined_slot_s": 0.0,
+        "requests": 1250,
+        "joined_requests": 1250,
+        "requests_with_postwrite_input_wait": 1248,
+        "whole_native_calls": 1244,
+        "whole_call_stage_slot_s": {
+          "compile": 4.492624,
+          "compiler_args": 0.140983,
+          "native_tool_other": 0.084449,
+          "native_unit": 0.0,
+          "lookup": 0.0,
+          "global_session": 0.0,
+          "protocol": 0.027494,
+          "convert_result": 0.037965,
+          "serialize": 0.305372,
+          "write": 0.077364
+        },
+        "wait_lower_slot_s_by_requested_ms": {
+          "1": 13.2351034,
+          "2": 0.0936733
+        },
+        "observed_one_ms_sleep_duration_ms": {
+          "p50": 11.4966,
+          "p95": 15.4613
+        },
+        "native_kinds": {
+          "slangc": 1250
+        },
+        "inflight_main_thread_samples": {
+          "wait-4": 104,
+          "state-2": 20,
+          "wait-0": 2
+        },
+        "storage_coverage": 1.0,
+        "storage_read_MBps": 0.0,
+        "storage_write_MBps": 0.7871377553038417,
+        "storage_queue": 0.04096740162371659,
+        "storage_read_nonzero_interval_s": 0.0,
+        "max_sample_mean_storage_read_ms": 0.0,
+        "tree_logical_io_and_fault_deltas": {
+          "read_bytes": 169268413.04815325,
+          "write_bytes": 166304857.932172,
+          "hard_faults": 0.0
+        },
+        "direct_worker_logical_io_and_fault_deltas": {
+          "read_bytes": 3385931.000413817,
+          "write_bytes": 162698331.17066026,
+          "hard_faults": 0.0
+        },
+        "gpu_counter_coverage": 1.0,
+        "tree_gpu_context_coverage": 1.0,
+        "tree_gpu_engine_sum_pct": 0.0,
+        "tree_gpu_nonzero_interval_s": 0.0,
+        "nvml_device_busy_pct": 0.0
+      },
+      "early_control": {
+        "start_s": 5.0,
+        "end_s": 15.0,
+        "wall_s": 10.0,
+        "mean_cores": 2.847451453068762,
+        "queue_empty_s": 0.0,
+        "queue_empty_and_slot_free_s": 0.0,
+        "rpc_slot_s": 39.069386,
+        "mean_inflight": 3.9069386,
+        "native_service_slot_s": 35.9877547,
+        "input_wait_in_rpc_slot_s": 2.3327451,
+        "postwrite_wait_lower_slot_s": 2.2906963,
+        "postwrite_wait_lower_fraction": 0.058631489627198136,
+        "unjoined_slot_s": 0.0,
+        "requests": 341,
+        "joined_requests": 341,
+        "requests_with_postwrite_input_wait": 262,
+        "whole_native_calls": 334,
+        "whole_call_stage_slot_s": {
+          "compile": 0.580531,
+          "compiler_args": 0.01705,
+          "native_tool_other": 34.464928,
+          "native_unit": 0.0,
+          "lookup": 0.000968,
+          "global_session": 0.0,
+          "protocol": 0.004925,
+          "convert_result": 0.004244,
+          "serialize": 0.027296,
+          "write": 0.010225
+        },
+        "wait_lower_slot_s_by_requested_ms": {
+          "1": 2.0532777,
+          "2": 0.2374186
+        },
+        "observed_one_ms_sleep_duration_ms": {
+          "p50": 11.3999,
+          "p95": 15.5703
+        },
+        "native_kinds": {
+          "render-test": 189,
+          "slangc": 152
+        },
+        "inflight_main_thread_samples": {
+          "state-2": 195,
+          "wait-0": 30,
+          "wait-4": 25,
+          "wait-27": 2,
+          "state-3": 1
+        },
+        "storage_coverage": 1.0,
+        "storage_read_MBps": 0.014341462002676922,
+        "storage_write_MBps": 4.879708861384165,
+        "storage_queue": 0.04258772426372117,
+        "storage_read_nonzero_interval_s": 0.6342918,
+        "max_sample_mean_storage_read_ms": 0.5262,
+        "tree_logical_io_and_fault_deltas": {
+          "read_bytes": 227223153.02634653,
+          "write_bytes": 78456533.68661197,
+          "hard_faults": 14.0
+        },
+        "direct_worker_logical_io_and_fault_deltas": {
+          "read_bytes": 215154877.19120082,
+          "write_bytes": 77896111.47747366,
+          "hard_faults": 14.0
+        },
+        "gpu_counter_coverage": 1.0,
+        "tree_gpu_context_coverage": 1.0,
+        "tree_gpu_engine_sum_pct": 80.41844650207409,
+        "tree_gpu_nonzero_interval_s": 10.0,
+        "nvml_device_busy_pct": 24.3405063
+      }
+    },
+    "wall_s": 105.16545009997208,
+    "file_count": 4248,
+    "order_sha256": "01d236117d070e007ecba61a084cdf62dd98833d947139ccdfae740498a075a4",
+    "launch_ns": 1796196349824520400,
+    "empty_ns": 1796196454990032700,
+    "cases": {
+      "unique": 6880,
+      "final_counts": {
+        "pass": 6603,
+        "fail": 192,
+        "expected-fail": 67,
+        "ignored": 18
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "matched_stock": {
+      "stock_ids": 6880,
+      "candidate_ids": 6880,
+      "differences": {}
+    },
+    "cases_sha256": "77f22b96e52dc1f427ca148286167235d05ba6c83fb219a482c399583e0155cb",
+    "remaining": 0
+  },
+  "8-wake": {
+    "windows": {
+      "tail": {
+        "start_s": 29.0000736,
+        "end_s": 30.8713056,
+        "wall_s": 1.871232,
+        "mean_cores": 4.849745973757361,
+        "queue_empty_s": 1.834628,
+        "queue_empty_and_slot_free_s": 1.768992,
+        "rpc_slot_s": 7.084614,
+        "mean_inflight": 3.786069284834804,
+        "native_service_slot_s": 6.5494577,
+        "input_wait_in_rpc_slot_s": 0.445842,
+        "postwrite_wait_lower_slot_s": 0.0061166,
+        "postwrite_wait_lower_fraction": 0.0008633639038061918,
+        "unjoined_slot_s": 0.0,
+        "requests": 2022,
+        "joined_requests": 2022,
+        "requests_with_postwrite_input_wait": 41,
+        "whole_native_calls": 2018,
+        "whole_call_stage_slot_s": {
+          "compile": 5.766996,
+          "compiler_args": 0.167715,
+          "native_tool_other": 0.127782,
+          "native_unit": 0.0,
+          "lookup": 0.0,
+          "global_session": 0.0,
+          "protocol": 0.029704,
+          "convert_result": 0.037331,
+          "serialize": 0.30057,
+          "write": 0.106699
+        },
+        "wait_lower_slot_s_by_requested_ms": {
+          "-1": 0.0061166
+        },
+        "observed_one_ms_sleep_duration_ms": {},
+        "native_kinds": {
+          "slangc": 2022
+        },
+        "inflight_main_thread_samples": {
+          "state-2": 32,
+          "wait-0": 12,
+          "state-3": 1
+        },
+        "storage_coverage": 1.0,
+        "storage_read_MBps": 0.039390697813407476,
+        "storage_write_MBps": 4.085987794790965,
+        "storage_queue": 0.022370897703294996,
+        "storage_read_nonzero_interval_s": 0.3203536,
+        "max_sample_mean_storage_read_ms": 0.5428499999999999,
+        "tree_logical_io_and_fault_deltas": {
+          "read_bytes": 171038916.15555573,
+          "write_bytes": 166950652.3093153,
+          "hard_faults": 0.0
+        },
+        "direct_worker_logical_io_and_fault_deltas": {
+          "read_bytes": 4625325.0839145435,
+          "write_bytes": 161651062.15845394,
+          "hard_faults": 0.0
+        },
+        "gpu_counter_coverage": 1.0,
+        "tree_gpu_context_coverage": 1.0,
+        "tree_gpu_engine_sum_pct": 0.0,
+        "tree_gpu_nonzero_interval_s": 0.0,
+        "nvml_device_busy_pct": 0.0
+      },
+      "lowest_file_bin": {
+        "start_s": 5.0,
+        "end_s": 10.0,
+        "wall_s": 5.0,
+        "mean_cores": 5.899708759369167,
+        "queue_empty_s": 0.0,
+        "queue_empty_and_slot_free_s": 0.0,
+        "rpc_slot_s": 39.35618,
+        "mean_inflight": 7.871236,
+        "native_service_slot_s": 39.3174458,
+        "input_wait_in_rpc_slot_s": 0.0214611,
+        "postwrite_wait_lower_slot_s": 0.0001259,
+        "postwrite_wait_lower_fraction": 3.198989332806182e-06,
+        "unjoined_slot_s": 0.0,
+        "requests": 227,
+        "joined_requests": 227,
+        "requests_with_postwrite_input_wait": 11,
+        "whole_native_calls": 211,
+        "whole_call_stage_slot_s": {
+          "compile": 0.21931,
+          "compiler_args": 0.005589,
+          "native_tool_other": 35.968638,
+          "native_unit": 0.0,
+          "lookup": 0.000745,
+          "global_session": 0.0,
+          "protocol": 0.002696,
+          "convert_result": 0.002049,
+          "serialize": 0.010929,
+          "write": 0.005104
+        },
+        "wait_lower_slot_s_by_requested_ms": {
+          "-1": 0.0001259
+        },
+        "observed_one_ms_sleep_duration_ms": {},
+        "native_kinds": {
+          "render-test": 167,
+          "slangc": 60
+        },
+        "inflight_main_thread_samples": {
+          "state-2": 191,
+          "wait-4": 5,
+          "wait-0": 29,
+          "wait-27": 12,
+          "state-1": 4,
+          "state-3": 1,
+          "wait-6": 2
+        },
+        "storage_coverage": 1.0,
+        "storage_read_MBps": 0.034398623240191044,
+        "storage_write_MBps": 7.719537699895451,
+        "storage_queue": 0.07564770557293488,
+        "storage_read_nonzero_interval_s": 0.6443985,
+        "max_sample_mean_storage_read_ms": 10.0322,
+        "tree_logical_io_and_fault_deltas": {
+          "read_bytes": 194908024.81999442,
+          "write_bytes": 61944275.14279463,
+          "hard_faults": 2.0
+        },
+        "direct_worker_logical_io_and_fault_deltas": {
+          "read_bytes": 190208546.02554733,
+          "write_bytes": 61550848.053343266,
+          "hard_faults": 2.0
+        },
+        "gpu_counter_coverage": 1.0,
+        "tree_gpu_context_coverage": 1.0,
+        "tree_gpu_engine_sum_pct": 84.91523987626425,
+        "tree_gpu_nonzero_interval_s": 5.0,
+        "nvml_device_busy_pct": 43.42135002
+      },
+      "early_control": {
+        "start_s": 5.0,
+        "end_s": 15.0,
+        "wall_s": 10.0,
+        "mean_cores": 6.393555362042031,
+        "queue_empty_s": 0.0,
+        "queue_empty_and_slot_free_s": 0.0,
+        "rpc_slot_s": 78.856655,
+        "mean_inflight": 7.8856655,
+        "native_service_slot_s": 78.0984631,
+        "input_wait_in_rpc_slot_s": 0.0538262,
+        "postwrite_wait_lower_slot_s": 0.0008875,
+        "postwrite_wait_lower_fraction": 1.1254598613141782e-05,
+        "unjoined_slot_s": 0.584575,
+        "requests": 571,
+        "joined_requests": 567,
+        "requests_with_postwrite_input_wait": 24,
+        "whole_native_calls": 551,
+        "whole_call_stage_slot_s": {
+          "compile": 0.903851,
+          "compiler_args": 0.017113,
+          "native_tool_other": 74.040615,
+          "native_unit": 0.0,
+          "lookup": 0.000996,
+          "global_session": 0.328583,
+          "protocol": 0.007692,
+          "convert_result": 0.005471,
+          "serialize": 0.027106,
+          "write": 0.023383
+        },
+        "wait_lower_slot_s_by_requested_ms": {
+          "-1": 0.0008875
+        },
+        "observed_one_ms_sleep_duration_ms": {},
+        "native_kinds": {
+          "render-test": 214,
+          "slangc": 172,
+          "slangi": 181
+        },
+        "inflight_main_thread_samples": {
+          "state-2": 403,
+          "wait-4": 6,
+          "wait-0": 49,
+          "wait-27": 15,
+          "state-1": 13,
+          "state-3": 1,
+          "wait-6": 2
+        },
+        "storage_coverage": 1.0,
+        "storage_read_MBps": 0.018838628297008088,
+        "storage_write_MBps": 6.553258017404385,
+        "storage_queue": 0.06746962602539547,
+        "storage_read_nonzero_interval_s": 0.8037383,
+        "max_sample_mean_storage_read_ms": 10.0322,
+        "tree_logical_io_and_fault_deltas": {
+          "read_bytes": 269973199.9501556,
+          "write_bytes": 90350395.66470501,
+          "hard_faults": 2.0
+        },
+        "direct_worker_logical_io_and_fault_deltas": {
+          "read_bytes": 256839623.06623563,
+          "write_bytes": 89332358.59929189,
+          "hard_faults": 2.0
+        },
+        "gpu_counter_coverage": 1.0,
+        "tree_gpu_context_coverage": 1.0,
+        "tree_gpu_engine_sum_pct": 57.77061105521465,
+        "tree_gpu_nonzero_interval_s": 6.8426186,
+        "nvml_device_busy_pct": 28.68460623
+      }
+    },
+    "wall_s": 52.83968690002803,
+    "file_count": 4248,
+    "order_sha256": "01d236117d070e007ecba61a084cdf62dd98833d947139ccdfae740498a075a4",
+    "launch_ns": 1796196462595325000,
+    "empty_ns": 1796196515435058000,
+    "cases": {
+      "unique": 6880,
+      "final_counts": {
+        "pass": 6603,
+        "fail": 192,
+        "expected-fail": 67,
+        "ignored": 18
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "matched_stock": {
+      "stock_ids": 6880,
+      "candidate_ids": 6880,
+      "differences": {}
+    },
+    "cases_sha256": "77f22b96e52dc1f427ca148286167235d05ba6c83fb219a482c399583e0155cb",
+    "remaining": 0
+  },
+  "8-poll": {
+    "windows": {
+      "tail": {
+        "start_s": 32.7480711,
+        "end_s": 35.4164621,
+        "wall_s": 2.668391,
+        "mean_cores": 2.109357345949416,
+        "queue_empty_s": 0.000839,
+        "queue_empty_and_slot_free_s": 0.000713,
+        "rpc_slot_s": 20.305825,
+        "mean_inflight": 7.609763711540025,
+        "native_service_slot_s": 8.4286637,
+        "input_wait_in_rpc_slot_s": 11.0052061,
+        "postwrite_wait_lower_slot_s": 10.7136904,
+        "postwrite_wait_lower_fraction": 0.5276166026251088,
+        "unjoined_slot_s": 0.0,
+        "requests": 2093,
+        "joined_requests": 2093,
+        "requests_with_postwrite_input_wait": 1094,
+        "whole_native_calls": 2081,
+        "whole_call_stage_slot_s": {
+          "compile": 7.492596,
+          "compiler_args": 0.240889,
+          "native_tool_other": 0.14894,
+          "native_unit": 0.0,
+          "lookup": 3.4e-05,
+          "global_session": 0.000191,
+          "protocol": 0.042371,
+          "convert_result": 0.050571,
+          "serialize": 0.309403,
+          "write": 0.13003
+        },
+        "wait_lower_slot_s_by_requested_ms": {
+          "1": 10.5907385,
+          "2": 0.1229519
+        },
+        "observed_one_ms_sleep_duration_ms": {
+          "p50": 10.7078,
+          "p95": 15.6874
+        },
+        "native_kinds": {
+          "slangc": 2093
+        },
+        "inflight_main_thread_samples": {
+          "state-2": 54,
+          "wait-4": 60,
+          "state-1": 17
+        },
+        "storage_coverage": 1.0,
+        "storage_read_MBps": 0.0015324223393488557,
+        "storage_write_MBps": 4.711456377003143,
+        "storage_queue": 0.030388897554188592,
+        "storage_read_nonzero_interval_s": 0.1575645,
+        "max_sample_mean_storage_read_ms": 0.522,
+        "tree_logical_io_and_fault_deltas": {
+          "read_bytes": 180553690.4965717,
+          "write_bytes": 176649197.6370517,
+          "hard_faults": 0.0
+        },
+        "direct_worker_logical_io_and_fault_deltas": {
+          "read_bytes": 4775192.06217591,
+          "write_bytes": 170871634.0120889,
+          "hard_faults": 0.0
+        },
+        "gpu_counter_coverage": 1.0,
+        "tree_gpu_context_coverage": 1.0,
+        "tree_gpu_engine_sum_pct": 0.0,
+        "tree_gpu_nonzero_interval_s": 0.0,
+        "nvml_device_busy_pct": 0.7476549726033404
+      },
+      "lowest_file_bin": {
+        "start_s": 30.0,
+        "end_s": 35.0,
+        "wall_s": 5.0,
+        "mean_cores": 1.9794863173085333,
+        "queue_empty_s": 0.0,
+        "queue_empty_and_slot_free_s": 0.0,
+        "rpc_slot_s": 37.4686509,
+        "mean_inflight": 7.49373018,
+        "native_service_slot_s": 15.0236778,
+        "input_wait_in_rpc_slot_s": 21.3259528,
+        "postwrite_wait_lower_slot_s": 20.2379628,
+        "postwrite_wait_lower_fraction": 0.5401305441717945,
+        "unjoined_slot_s": 0.0,
+        "requests": 2985,
+        "joined_requests": 2985,
+        "requests_with_postwrite_input_wait": 2073,
+        "whole_native_calls": 2976,
+        "whole_call_stage_slot_s": {
+          "compile": 13.125771,
+          "compiler_args": 0.351105,
+          "native_tool_other": 0.245947,
+          "native_unit": 0.0,
+          "lookup": 4.3e-05,
+          "global_session": 0.00021,
+          "protocol": 0.076646,
+          "convert_result": 0.138569,
+          "serialize": 0.813705,
+          "write": 0.267147
+        },
+        "wait_lower_slot_s_by_requested_ms": {
+          "1": 19.2536279,
+          "8": 0.0116796,
+          "2": 0.9429821,
+          "4": 0.0296732
+        },
+        "observed_one_ms_sleep_duration_ms": {
+          "p50": 10.8663,
+          "p95": 15.4302
+        },
+        "native_kinds": {
+          "slangc": 2985
+        },
+        "inflight_main_thread_samples": {
+          "wait-4": 130,
+          "state-2": 88,
+          "state-1": 21
+        },
+        "storage_coverage": 1.0,
+        "storage_read_MBps": 0.0,
+        "storage_write_MBps": 2.560204494995189,
+        "storage_queue": 0.022222283869549934,
+        "storage_read_nonzero_interval_s": 0.0,
+        "max_sample_mean_storage_read_ms": 0.0,
+        "tree_logical_io_and_fault_deltas": {
+          "read_bytes": 460451683.0102666,
+          "write_bytes": 446088558.8026063,
+          "hard_faults": 0.0
+        },
+        "direct_worker_logical_io_and_fault_deltas": {
+          "read_bytes": 18033128.920008037,
+          "write_bytes": 434971485.77583873,
+          "hard_faults": 0.0
+        },
+        "gpu_counter_coverage": 1.0,
+        "tree_gpu_context_coverage": 1.0,
+        "tree_gpu_engine_sum_pct": 0.0,
+        "tree_gpu_nonzero_interval_s": 0.0,
+        "nvml_device_busy_pct": 0.48035676
+      },
+      "early_control": {
+        "start_s": 5.0,
+        "end_s": 15.0,
+        "wall_s": 10.0,
+        "mean_cores": 5.80300224801853,
+        "queue_empty_s": 0.0,
+        "queue_empty_and_slot_free_s": 0.0,
+        "rpc_slot_s": 78.911833,
+        "mean_inflight": 7.8911833,
+        "native_service_slot_s": 74.3337084,
+        "input_wait_in_rpc_slot_s": 3.3175111,
+        "postwrite_wait_lower_slot_s": 3.2837359,
+        "postwrite_wait_lower_fraction": 0.041612718589365424,
+        "unjoined_slot_s": 0.432974,
+        "requests": 541,
+        "joined_requests": 537,
+        "requests_with_postwrite_input_wait": 395,
+        "whole_native_calls": 522,
+        "whole_call_stage_slot_s": {
+          "compile": 1.058653,
+          "compiler_args": 0.021574,
+          "native_tool_other": 70.59035,
+          "native_unit": 0.0,
+          "lookup": 0.001072,
+          "global_session": 0.282941,
+          "protocol": 0.009049,
+          "convert_result": 0.005809,
+          "serialize": 0.027767,
+          "write": 0.026563
+        },
+        "wait_lower_slot_s_by_requested_ms": {
+          "1": 3.0350267,
+          "2": 0.1890679,
+          "4": 0.0289074,
+          "32": 0.0307339
+        },
+        "observed_one_ms_sleep_duration_ms": {
+          "p50": 9.7414,
+          "p95": 15.9989
+        },
+        "native_kinds": {
+          "render-test": 214,
+          "slangc": 172,
+          "slangi": 151
+        },
+        "inflight_main_thread_samples": {
+          "wait-0": 65,
+          "state-2": 361,
+          "wait-4": 33,
+          "state-3": 2,
+          "state-1": 13,
+          "wait-27": 17
+        },
+        "storage_coverage": 1.0,
+        "storage_read_MBps": 0.00327545953391986,
+        "storage_write_MBps": 6.9920491322607985,
+        "storage_queue": 0.10019955255397645,
+        "storage_read_nonzero_interval_s": 0.3245217,
+        "max_sample_mean_storage_read_ms": 0.5351,
+        "tree_logical_io_and_fault_deltas": {
+          "read_bytes": 274014976.56441486,
+          "write_bytes": 91653421.0858849,
+          "hard_faults": 1.0
+        },
+        "direct_worker_logical_io_and_fault_deltas": {
+          "read_bytes": 260790345.09831107,
+          "write_bytes": 90701535.0709789,
+          "hard_faults": 1.0
+        },
+        "gpu_counter_coverage": 1.0,
+        "tree_gpu_context_coverage": 1.0,
+        "tree_gpu_engine_sum_pct": 59.28776796968252,
+        "tree_gpu_nonzero_interval_s": 7.2052746,
+        "nvml_device_busy_pct": 32.07069219
+      }
+    },
+    "wall_s": 58.529020500020124,
+    "file_count": 4248,
+    "order_sha256": "01d236117d070e007ecba61a084cdf62dd98833d947139ccdfae740498a075a4",
+    "launch_ns": 1796196523167906800,
+    "empty_ns": 1796196581697003800,
+    "cases": {
+      "unique": 6880,
+      "final_counts": {
+        "pass": 6603,
+        "fail": 192,
+        "expected-fail": 67,
+        "ignored": 18
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "matched_stock": {
+      "stock_ids": 6880,
+      "candidate_ids": 6880,
+      "differences": {}
+    },
+    "cases_sha256": "77f22b96e52dc1f427ca148286167235d05ba6c83fb219a482c399583e0155cb",
+    "remaining": 0
+  },
+  "4-wake": {
+    "windows": {
+      "tail": {
+        "start_s": 46.222438,
+        "end_s": 49.344585,
+        "wall_s": 3.122147,
+        "mean_cores": 2.7615315808865253,
+        "queue_empty_s": 2.498508,
+        "queue_empty_and_slot_free_s": 1.983922,
+        "rpc_slot_s": 6.892188,
+        "mean_inflight": 2.207515533381356,
+        "native_service_slot_s": 6.3341117,
+        "input_wait_in_rpc_slot_s": 0.4737449,
+        "postwrite_wait_lower_slot_s": 0.000427,
+        "postwrite_wait_lower_fraction": 6.195420090107815e-05,
+        "unjoined_slot_s": 0.0,
+        "requests": 2068,
+        "joined_requests": 2068,
+        "requests_with_postwrite_input_wait": 75,
+        "whole_native_calls": 2063,
+        "whole_call_stage_slot_s": {
+          "compile": 5.603157,
+          "compiler_args": 0.164144,
+          "native_tool_other": 0.108325,
+          "native_unit": 0.0,
+          "lookup": 1e-05,
+          "global_session": 0.0,
+          "protocol": 0.03269,
+          "convert_result": 0.030692,
+          "serialize": 0.296826,
+          "write": 0.083171
+        },
+        "wait_lower_slot_s_by_requested_ms": {
+          "-1": 0.000427
+        },
+        "observed_one_ms_sleep_duration_ms": {},
+        "native_kinds": {
+          "slangc": 2068
+        },
+        "inflight_main_thread_samples": {
+          "state-2": 41,
+          "wait-0": 8
+        },
+        "storage_coverage": 1.0,
+        "storage_read_MBps": 0.0013122950895588417,
+        "storage_write_MBps": 2.961296333143214,
+        "storage_queue": 0.035413708371500346,
+        "storage_read_nonzero_interval_s": 0.1603154,
+        "max_sample_mean_storage_read_ms": 0.5049,
+        "tree_logical_io_and_fault_deltas": {
+          "read_bytes": 177179509.00018984,
+          "write_bytes": 173192370.47766894,
+          "hard_faults": 0.0
+        },
+        "direct_worker_logical_io_and_fault_deltas": {
+          "read_bytes": 4798665.343654931,
+          "write_bytes": 167384202.26373503,
+          "hard_faults": 0.0
+        },
+        "gpu_counter_coverage": 1.0,
+        "tree_gpu_context_coverage": 1.0,
+        "tree_gpu_engine_sum_pct": 0.0,
+        "tree_gpu_nonzero_interval_s": 0.0,
+        "nvml_device_busy_pct": 0.0
+      },
+      "lowest_file_bin": {
+        "start_s": 10.0,
+        "end_s": 15.0,
+        "wall_s": 5.0,
+        "mean_cores": 3.1630255627997244,
+        "queue_empty_s": 0.0,
+        "queue_empty_and_slot_free_s": 0.0,
+        "rpc_slot_s": 19.676549,
+        "mean_inflight": 3.9353098,
+        "native_service_slot_s": 19.6617315,
+        "input_wait_in_rpc_slot_s": 0.0041142,
+        "postwrite_wait_lower_slot_s": 1.15e-05,
+        "postwrite_wait_lower_fraction": 5.844520804943997e-07,
+        "unjoined_slot_s": 0.0,
+        "requests": 125,
+        "joined_requests": 125,
+        "requests_with_postwrite_input_wait": 2,
+        "whole_native_calls": 117,
+        "whole_call_stage_slot_s": {
+          "compile": 0.049374,
+          "compiler_args": 0.001446,
+          "native_tool_other": 18.662172,
+          "native_unit": 0.0,
+          "lookup": 0.000439,
+          "global_session": 0.0,
+          "protocol": 0.001342,
+          "convert_result": 0.000757,
+          "serialize": 0.002162,
+          "write": 0.001949
+        },
+        "wait_lower_slot_s_by_requested_ms": {
+          "-1": 1.15e-05
+        },
+        "observed_one_ms_sleep_duration_ms": {},
+        "native_kinds": {
+          "render-test": 109,
+          "slangc": 16
+        },
+        "inflight_main_thread_samples": {
+          "state-2": 104,
+          "wait-0": 13,
+          "wait-4": 1,
+          "wait-27": 5,
+          "state-3": 1
+        },
+        "storage_coverage": 1.0,
+        "storage_read_MBps": 0.07962747982974132,
+        "storage_write_MBps": 5.972512415058512,
+        "storage_queue": 0.034108185885391815,
+        "storage_read_nonzero_interval_s": 0.4966166,
+        "max_sample_mean_storage_read_ms": 5.3481,
+        "tree_logical_io_and_fault_deltas": {
+          "read_bytes": 128051980.6452348,
+          "write_bytes": 40106566.84256477,
+          "hard_faults": 5.0
+        },
+        "direct_worker_logical_io_and_fault_deltas": {
+          "read_bytes": 126782457.3139706,
+          "write_bytes": 39868367.838657,
+          "hard_faults": 5.0
+        },
+        "gpu_counter_coverage": 1.0,
+        "tree_gpu_context_coverage": 1.0,
+        "tree_gpu_engine_sum_pct": 80.69969592937784,
+        "tree_gpu_nonzero_interval_s": 5.0,
+        "nvml_device_busy_pct": 29.67589336
+      },
+      "early_control": {
+        "start_s": 5.0,
+        "end_s": 15.0,
+        "wall_s": 10.0,
+        "mean_cores": 3.1937137268115876,
+        "queue_empty_s": 0.0,
+        "queue_empty_and_slot_free_s": 0.0,
+        "rpc_slot_s": 39.145919,
+        "mean_inflight": 3.9145919,
+        "native_service_slot_s": 39.084604,
+        "input_wait_in_rpc_slot_s": 0.0362905,
+        "postwrite_wait_lower_slot_s": 4.77e-05,
+        "postwrite_wait_lower_fraction": 1.21851782302007e-06,
+        "unjoined_slot_s": 0.0,
+        "requests": 343,
+        "joined_requests": 343,
+        "requests_with_postwrite_input_wait": 9,
+        "whole_native_calls": 336,
+        "whole_call_stage_slot_s": {
+          "compile": 0.482313,
+          "compiler_args": 0.011401,
+          "native_tool_other": 37.534582,
+          "native_unit": 0.0,
+          "lookup": 0.00089,
+          "global_session": 0.0,
+          "protocol": 0.003743,
+          "convert_result": 0.003312,
+          "serialize": 0.024049,
+          "write": 0.01091
+        },
+        "wait_lower_slot_s_by_requested_ms": {
+          "-1": 4.77e-05
+        },
+        "observed_one_ms_sleep_duration_ms": {},
+        "native_kinds": {
+          "slangc": 135,
+          "render-test": 208
+        },
+        "inflight_main_thread_samples": {
+          "state-2": 207,
+          "wait-0": 29,
+          "state-3": 2,
+          "wait-27": 10,
+          "wait-4": 1
+        },
+        "storage_coverage": 1.0,
+        "storage_read_MBps": 0.17083958407919617,
+        "storage_write_MBps": 7.137432541345927,
+        "storage_queue": 0.04835427915896555,
+        "storage_read_nonzero_interval_s": 1.2899164,
+        "max_sample_mean_storage_read_ms": 5.3481,
+        "tree_logical_io_and_fault_deltas": {
+          "read_bytes": 258330052.99304536,
+          "write_bytes": 85839708.9011778,
+          "hard_faults": 5.0
+        },
+        "direct_worker_logical_io_and_fault_deltas": {
+          "read_bytes": 248269717.79547065,
+          "write_bytes": 85272145.67875782,
+          "hard_faults": 5.0
+        },
+        "gpu_counter_coverage": 1.0,
+        "tree_gpu_context_coverage": 1.0,
+        "tree_gpu_engine_sum_pct": 81.58246952196208,
+        "tree_gpu_nonzero_interval_s": 10.0,
+        "nvml_device_busy_pct": 29.64915533
+      }
+    },
+    "wall_s": 86.02000630000839,
+    "file_count": 4248,
+    "order_sha256": "01d236117d070e007ecba61a084cdf62dd98833d947139ccdfae740498a075a4",
+    "launch_ns": 1796196589329400100,
+    "empty_ns": 1796196675349441200,
+    "cases": {
+      "unique": 6880,
+      "final_counts": {
+        "pass": 6603,
+        "fail": 192,
+        "expected-fail": 67,
+        "ignored": 18
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "matched_stock": {
+      "stock_ids": 6880,
+      "candidate_ids": 6880,
+      "differences": {}
+    },
+    "cases_sha256": "77f22b96e52dc1f427ca148286167235d05ba6c83fb219a482c399583e0155cb",
+    "remaining": 0
+  }
+}

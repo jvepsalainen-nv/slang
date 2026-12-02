@@ -13,6 +13,9 @@ add_executable(test-server-profile
 if(WAKE_VARIANT)
     target_sources(test-server-profile PRIVATE "${OVERLAY}/source/core/slang-http.cpp")
 endif()
+if(TRACE_INPUT_WAITS)
+    target_compile_definitions(test-server-profile PRIVATE SLANG_TRACE_INPUT_WAITS)
+endif()
 target_include_directories(test-server-profile PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}" "${ROOT}/tools/test-server" "${ROOT}/source/compiler-core" "${ROOT}/source/core"
     $<TARGET_PROPERTY:slang-test-cpp,INCLUDE_DIRECTORIES>)

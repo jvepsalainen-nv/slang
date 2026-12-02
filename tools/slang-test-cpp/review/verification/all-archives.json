@@ -219,5 +219,11 @@
   "supervision/sidecar-interleaving/sidecar-linux-detached.zip": "810a33942d1b2d0c45de68770c9d756330ef3bac50a7f13ee1152d8893dd5e7a",
   "supervision/sidecar-interleaving/sidecar-linux-faults.zip": "bca116157258595447d386c54cbfb0255f7fa068edd3c4501a66258289f5c13e",
   "supervision/sidecar-interleaving/sidecar-linux-protected.zip": "da158f810e8b2202d33406b9f172e93fc5a85c91b6458d5aab7351c8ec2ebb87",
-  "supervision/sidecar-interleaving/sidecar-protected.zip": "ea4af3c5d5f58a70f576327855c9f259d87af86aa8c7c01a00957347a96b4ade"
+  "supervision/sidecar-interleaving/sidecar-protected.zip": "ea4af3c5d5f58a70f576327855c9f259d87af86aa8c7c01a00957347a96b4ade",
+  "worker-waits/4-poll.zip": "2a0391182233fe2e860d3854d369216df2d91c5e931ab0b75dc02aeac20f46ef",
+  "worker-waits/4-wake.zip": "39980511463d5b4038b1d942a1a0c1e0eb259a57ba737e07ba9f54f5f44a3bd0",
+  "worker-waits/8-poll.zip": "216945e104841910ad78b970cf858972878e453fb9a6fb8429dae4449d076294",
+  "worker-waits/8-wake.zip": "25aa5dc47ccd5bf9e175d4a166187ea72b59cfa585e2e9c17ec060e163f4334b",
+  "worker-waits/diagnostic-server.zip": "e253b277f6e7c1c080c4dfef5ae64b597265e5fd8a8b63448571df16ce53f194",
+  "worker-waits/pipe-control.zip": "4c914b0ffd864848bbc7b9fc5a81deefec1f2b43502443f84186cb76387151ac"
 }

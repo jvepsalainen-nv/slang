@@ -2,6 +2,8 @@
 
 The old middle-of-run collapse largely disappeared at 16 servers, became shorter and shallower at eight, and remained visible at four. Read-ahead kept the native servers supplied during the file phase. With four servers, the queue contained work throughout the lowest 15 seconds, yet the process tree used only 1.01 cores on average. With 16 servers, even the lowest 15-second interval inside the suite, excluding the first and last five seconds, averaged 7.00 cores.
 
+The follow-up worker trace attributes most of the remaining late-file RPC time to native stdin polling sleeps after a request arrives. It compares blocking input at both server counts and correlates the waits with CPU, storage and GPU activity. [Worker wait diagnosis](../worker-waits/README.md)
+
 ## Generated suite
 
 Each entry is one exclusive Windows Release run on the same eight physical performance cores (affinity mask `0xc03c03`). The stock, serial and parallel columns respectively use the authoritative coordinator, the previous prototype and the new prototype. Each configuration used the same compiler, native workers, case selection, normal retries and server/device cap. Both prototypes used the same history ordering. Each ran from a fresh fixture with shared warm OS and driver caches. [Measured intervals](intervals.json) · [Per-arm results and archives](results.json)

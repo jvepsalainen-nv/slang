@@ -1,0 +1,25 @@
+--- a/source/core/slang-http.cpp
++++ b/source/core/slang-http.cpp
+@@ -386,6 +386,11 @@
+             if (this == ServerProfile::wakeConnection && timeOutInMs < 0 &&
+                 (m_readState == ReadState::Header || m_readState == ReadState::Content))
+                 ServerProfile::wakeInput->arm();
++            else if (this == ServerProfile::inputTraceConnection && sleepState.m_intervalInMs > 0)
++            {
++                ServerProfile::InputWait wait(int(sleepState.m_intervalInMs));
++                sleepState.sleep();
++            }
+             else
+                 sleepState.sleep();
+         }
+--- a/source/compiler-core/slang-json-rpc-connection.cpp
++++ b/source/compiler-core/slang-json-rpc-connection.cpp
+@@ -61,6 +61,8 @@
+     RefPtr<BufferedReadStream> readStream(new BufferedReadStream(stdinStream));
+ 
+     RefPtr<HTTPPacketConnection> connection = new HTTPPacketConnection(readStream, stdoutStream);
++    if (std::getenv("SLANG_TEST_INPUT_WAIT_DIR"))
++        ServerProfile::inputTraceConnection = connection.Ptr();
+     if (wake)
+         ServerProfile::wakeConnection = connection.Ptr();
+     return init(connection, defaultCallStyle, process);

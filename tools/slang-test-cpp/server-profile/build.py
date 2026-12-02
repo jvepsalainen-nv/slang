@@ -28,6 +28,10 @@ def build(args):
     subprocess.run(["git","apply","--no-index","--whitespace=nowarn",str(here/"profile.patch")],cwd=overlay,check=True)
     if args.wake_variant:
         subprocess.run(["git","apply","--no-index","--whitespace=nowarn",str(here/"wake.patch")],cwd=overlay,check=True)
+    if args.trace_input_waits:
+        if not args.wake_variant:
+            raise ValueError("Input wait tracing requires the wake variant")
+        subprocess.run(["git","apply","--no-index","--whitespace=nowarn",str(here/"input-wait.patch")],cwd=overlay,check=True)
     if args.cuda_activity:
         # Flush while the server is alive. Windows loader-lock teardown is too late.
         server = overlay / "tools/test-server/test-server-main.cpp"
@@ -45,6 +49,7 @@ def build(args):
     vs = subprocess.check_output([vswhere,"-latest","-products","*","-property","installationPath"],text=True).strip()
     commands = [
         ["cmake","-G","Ninja","-S",str(here),"-B",str(args.out/"obj"),"-DCMAKE_BUILD_TYPE=Release",
+         "-DTRACE_INPUT_WAITS="+("ON" if args.trace_input_waits else "OFF"),
          "-DWAKE_VARIANT="+("ON" if args.wake_variant else "OFF"),"-DOVERLAY="+overlay.as_posix(),"-DDIST="+args.bin.as_posix(),"-DEXTERNAL="+args.external.as_posix(),
          "-DSLANG_RHI_AGILITY_SDK_VERSION="+str(agility_version(args.bin/"test-server.exe"))],
         ["cmake","--build",str(args.out/"obj"),"--target","test-server-profile","--parallel","4"]]
@@ -74,6 +79,9 @@ def build(args):
                     stock_sha256=digest(runtime/"slang-test.exe"),candidate_sha256=digest(candidate),
                     cuda_activity_flush=args.cuda_activity, wake_variant=args.wake_variant, wake_patch_sha256=digest(here/"wake.patch"),
                     patch_sha256=digest(here/"profile.patch"),probe_sha256=digest(here/"probe.h"))
+    if args.trace_input_waits:
+        evidence["input_wait_sources"] = {name:digest(here/name) for name in
+                                          ("input-wait.patch","input-wait.h","wake-input.h")}
     (args.out/"build.json").write_text(json.dumps(evidence,indent=2))
 
 
@@ -82,6 +90,7 @@ if __name__=="__main__":
     for name in ("bin","external","candidate","out","harness"):
         p.add_argument("--"+name,type=lambda s:Path(s).resolve(),required=True)
     p.add_argument("--wake-variant",action="store_true")
+    p.add_argument("--trace-input-waits",action="store_true")
     p.add_argument("--cuda-activity",action="store_true")
     args=p.parse_args()
     sys.path.append(str(args.harness))

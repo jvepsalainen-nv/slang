@@ -3,6 +3,9 @@
 #include "core/slang-stream.h"
 
 #include <windows.h>
+#ifdef SLANG_TRACE_INPUT_WAITS
+#include "input-wait.h"
+#endif
 
 namespace ServerProfile
 {
@@ -22,6 +25,9 @@ public:
         if (!length || m_eof)
             return SLANG_OK;
         DWORD count = 0;
+#ifdef SLANG_TRACE_INPUT_WAITS
+        ServerProfile::InputWait wait(-1);
+#endif
         if (!ReadFile(GetStdHandle(STD_INPUT_HANDLE), buffer, DWORD(length), &count, nullptr))
         {
             const DWORD err = GetLastError();
