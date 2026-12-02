@@ -1,0 +1,286 @@
+{
+  "candidate": "generated-8-r1-prototype",
+  "stock": "generated-8-r1-stock",
+  "case_trace": [
+    {
+      "attempt": 1,
+      "case": "slang-unit-test-tool/replayContextDtorLeavesSingletonClean.internal",
+      "event": "dispatch",
+      "generation": 1,
+      "method": "unitTest",
+      "ordinal": 796,
+      "pid": 42080,
+      "replay": 0,
+      "request": 6419,
+      "run": 1796158078183482500,
+      "slot": 5,
+      "us": 68310116,
+      "local_time": "2026-12-01T22:49:06.493598+02:00"
+    },
+    {
+      "attempt": 1,
+      "case": "slang-unit-test-tool/replayContextRecordStaticCallSkipsLockWhenIdle.internal",
+      "event": "dispatch",
+      "generation": 3,
+      "method": "unitTest",
+      "ordinal": 808,
+      "pid": 3560,
+      "replay": 0,
+      "request": 6422,
+      "run": 1796158078183482500,
+      "slot": 0,
+      "us": 68310334,
+      "local_time": "2026-12-01T22:49:06.493817+02:00"
+    },
+    {
+      "attempt": 1,
+      "case": "slang-unit-test-tool/replayContextDtorLeavesSingletonClean.internal",
+      "decode_us": 11,
+      "event": "ack",
+      "first_byte_after_write_us": 18516,
+      "generation": 1,
+      "method": "unitTest",
+      "ordinal": 796,
+      "pid": 42080,
+      "read_after_first_byte_us": 4,
+      "read_bytes": 228,
+      "replay": 0,
+      "request": 6419,
+      "run": 1796158078183482500,
+      "slot": 5,
+      "us": 68328688,
+      "write_bytes": 212,
+      "write_us": 1,
+      "local_time": "2026-12-01T22:49:06.512171+02:00"
+    },
+    {
+      "attempt": 1,
+      "case": "slang-unit-test-tool/replayContextRecordStaticCallSkipsLockWhenIdle.internal",
+      "decode_us": 9,
+      "event": "ack",
+      "first_byte_after_write_us": 18358,
+      "generation": 3,
+      "method": "unitTest",
+      "ordinal": 808,
+      "pid": 3560,
+      "read_after_first_byte_us": 2,
+      "read_bytes": 228,
+      "replay": 0,
+      "request": 6422,
+      "run": 1796158078183482500,
+      "slot": 0,
+      "us": 68328741,
+      "write_bytes": 221,
+      "write_us": 1,
+      "local_time": "2026-12-01T22:49:06.512223+02:00"
+    },
+    {
+      "case": "slang-unit-test-tool/replayContextDtorLeavesSingletonClean.internal",
+      "event": "disposition",
+      "result": 1,
+      "run": 1796158078183482500,
+      "us": 68328769,
+      "local_time": "2026-12-01T22:49:06.512251+02:00"
+    },
+    {
+      "case": "slang-unit-test-tool/replayContextRecordStaticCallSkipsLockWhenIdle.internal",
+      "event": "disposition",
+      "result": 1,
+      "run": 1796158078183482500,
+      "us": 68328794,
+      "local_time": "2026-12-01T22:49:06.512276+02:00"
+    },
+    {
+      "attempt": 1,
+      "case": "slang-unit-test-tool/replayFileSystemProxyGetPathType.internal",
+      "event": "dispatch",
+      "generation": 4,
+      "method": "unitTest",
+      "ordinal": 773,
+      "pid": 30056,
+      "replay": 0,
+      "request": 6522,
+      "run": 1796158078183482500,
+      "slot": 3,
+      "us": 68477184,
+      "local_time": "2026-12-01T22:49:06.660667+02:00"
+    },
+    {
+      "attempt": 1,
+      "case": "slang-unit-test-tool/replayContextFullRoundTrip.internal",
+      "event": "dispatch",
+      "generation": 12,
+      "method": "unitTest",
+      "ordinal": 737,
+      "pid": 16672,
+      "replay": 0,
+      "request": 6528,
+      "run": 1796158078183482500,
+      "slot": 4,
+      "us": 68481054,
+      "local_time": "2026-12-01T22:49:06.664536+02:00"
+    },
+    {
+      "attempt": 1,
+      "case": "slang-unit-test-tool/replayContextFullRoundTrip.internal",
+      "decode_us": 13,
+      "event": "ack",
+      "first_byte_after_write_us": 11639,
+      "generation": 12,
+      "method": "unitTest",
+      "ordinal": 737,
+      "pid": 16672,
+      "read_after_first_byte_us": 4,
+      "read_bytes": 228,
+      "replay": 0,
+      "request": 6528,
+      "run": 1796158078183482500,
+      "slot": 4,
+      "us": 68492725,
+      "write_bytes": 201,
+      "write_us": 2,
+      "local_time": "2026-12-01T22:49:06.676208+02:00"
+    },
+    {
+      "case": "slang-unit-test-tool/replayContextFullRoundTrip.internal",
+      "event": "disposition",
+      "result": 1,
+      "run": 1796158078183482500,
+      "us": 68492745,
+      "local_time": "2026-12-01T22:49:06.676228+02:00"
+    },
+    {
+      "attempt": 1,
+      "case": "slang-unit-test-tool/replayFileSystemProxyGetPathType.internal",
+      "decode_us": 13,
+      "event": "ack",
+      "first_byte_after_write_us": 15607,
+      "generation": 4,
+      "method": "unitTest",
+      "ordinal": 773,
+      "pid": 30056,
+      "read_after_first_byte_us": 5,
+      "read_bytes": 228,
+      "replay": 0,
+      "request": 6522,
+      "run": 1796158078183482500,
+      "slot": 3,
+      "us": 68492827,
+      "write_bytes": 207,
+      "write_us": 1,
+      "local_time": "2026-12-01T22:49:06.676310+02:00"
+    },
+    {
+      "case": "slang-unit-test-tool/replayFileSystemProxyGetPathType.internal",
+      "event": "disposition",
+      "result": 1,
+      "run": 1796158078183482500,
+      "us": 68492847,
+      "local_time": "2026-12-01T22:49:06.676329+02:00"
+    }
+  ],
+  "examples": {
+    "bundle": "mirror-examples.zip",
+    "files": 14,
+    "bytes": 4470,
+    "sha256": "3bfed3109893ccb430dbde1912cc923d62808d096f7bf631ee3359cfc35aed8f"
+  },
+  "combined": {
+    "candidate_path": ".slang-replays/2026-12-01_22-49-06-674",
+    "prefix_path": ".slang-replays/2026-12-01_22-50-18-079",
+    "suffix_path": ".slang-replays/2026-12-01_22-50-19-078",
+    "prefix_length": 93,
+    "suffix_offset": 93,
+    "length": 155,
+    "index_matches_suffix": true
+  },
+  "second_header": {
+    "candidate_path": ".slang-replays/2026-12-01_22-49-06-509",
+    "stock_path": ".slang-replays/2026-12-01_22-50-19-047",
+    "first_five_hex": "0363000000",
+    "identical_from_offset": 5
+  },
+  "decoder_summaries": {
+    "generated": {
+      ".slang-replays": {
+        "totals": {
+          "sessions": 92,
+          "indexed_calls": 82,
+          "sessions_with_decoder_messages": 2
+        },
+        "issues": {}
+      },
+      ".slang-replays-test": {
+        "totals": {
+          "sessions": 4,
+          "indexed_calls": 0,
+          "sessions_with_decoder_messages": 0
+        },
+        "issues": {}
+      },
+      ".slang-replays-fs-test": {
+        "totals": {
+          "sessions": 1,
+          "indexed_calls": 1,
+          "sessions_with_decoder_messages": 0
+        },
+        "issues": {}
+      },
+      "decoder_sha256": "27d3e13ea91dcde16a7fbb7ca45174f9f495bc40b45c078cffc92ce37deac417"
+    },
+    "generated-8-r1-stock": {
+      ".slang-replays": {
+        "totals": {
+          "sessions": 85,
+          "indexed_calls": 87,
+          "sessions_with_decoder_messages": 0
+        },
+        "issues": {}
+      },
+      ".slang-replays-test": {
+        "totals": {
+          "sessions": 4,
+          "indexed_calls": 0,
+          "sessions_with_decoder_messages": 0
+        },
+        "issues": {}
+      },
+      ".slang-replays-fs-test": {
+        "totals": {
+          "sessions": 1,
+          "indexed_calls": 1,
+          "sessions_with_decoder_messages": 0
+        },
+        "issues": {}
+      },
+      "decoder_sha256": "27d3e13ea91dcde16a7fbb7ca45174f9f495bc40b45c078cffc92ce37deac417"
+    },
+    "generated-8-r1-prototype": {
+      ".slang-replays": {
+        "totals": {
+          "sessions": 77,
+          "indexed_calls": 92,
+          "sessions_with_decoder_messages": 2
+        },
+        "issues": {}
+      },
+      ".slang-replays-test": {
+        "totals": {
+          "sessions": 4,
+          "indexed_calls": 0,
+          "sessions_with_decoder_messages": 0
+        },
+        "issues": {}
+      },
+      ".slang-replays-fs-test": {
+        "totals": {
+          "sessions": 1,
+          "indexed_calls": 1,
+          "sessions_with_decoder_messages": 0
+        },
+        "issues": {}
+      },
+      "decoder_sha256": "27d3e13ea91dcde16a7fbb7ca45174f9f495bc40b45c078cffc92ce37deac417"
+    }
+  }
+}
