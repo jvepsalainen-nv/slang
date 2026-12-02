@@ -27,3 +27,14 @@ Extract the matching executable into the pinned SDK's bin directory and restore 
 ```powershell
 python -B tools/slang-test-cpp/faults.py $exe $out --modes stderr-sequence stderr-failed stderr-burst-late
 ```
+
+## Complete Windows suites
+
+The corrected executable preserved every final verdict from the first eight-core stock run on each suite. Stock retried the debug-info unit on default. The corrected coordinator passed it on the first attempt. On generated, all attempt sequences matched. Both suites exited 1, every console case had a corresponding coordinator disposition, and the supervisor found zero remaining descendants. These runs validate diagnostics after the timing binary was frozen. [Per-suite counts, worker faults and archive digests](full-suites/summary.json)
+
+| Suite | Cases | Native stderr records | Characters captured | Worker faults reading a reply | Shutdowns with unsolicited stdout |
+|---|---:|---:|---:|---:|---:|
+| Default | 21,892 | 132 | 83,703 | 0 | 2 |
+| Generated | 6,880 | 11 | 3,947 | 4 | 2 |
+
+All 143 stderr records identified a worker PID and parsed successfully, with zero omitted bytes. On generated, two cases each lost the original reply and the reply from a fresh worker on replay. The archives include the affected case IDs, console, case ledger, process events and cleanup results. [Default run](full-suites/default.zip) · [Generated run](full-suites/generated.zip)
