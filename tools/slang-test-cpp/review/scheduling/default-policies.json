@@ -36,6 +36,43 @@
     "exit_code": 1,
     "empty_after_cleanup": true
   },
+  "resources": {
+    "arm": "default-8-resources-prototype",
+    "exe_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+    "case_ledger_sha256": "6e515c54a42d7f21314eec0ee00fef8f9e387981eb2d247a9dc1d256489f19d5",
+    "case_summary": {
+      "unique": 21892,
+      "final_counts": {
+        "pass": 20647,
+        "ignored": 1012,
+        "fail": 233
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "first_events": {
+      "dispatch": {
+        "case": "tests/autodiff-dstdlib/dstdlib-abs.slang (llvm)",
+        "from_launch_s": 1.6181457000000001
+      },
+      "ack": {
+        "case": "tests/autodiff-dstdlib/dstdlib-detach.slang (llvm)",
+        "from_launch_s": 1.8457557
+      },
+      "disposition": {
+        "case": "tests/autodiff-dstdlib/dstdlib-atan2.slang (llvm)",
+        "from_launch_s": 1.8574637
+      }
+    },
+    "elapsed_s": 387.32906770001864,
+    "mean_cores": 5.818373026796438,
+    "s_at_7_6_cores": 85.0,
+    "frac_at_7_6_cores": 0.21945164225534294,
+    "eligible_idle_slot_seconds": 0.11223400000207656,
+    "peak_tree_commit_bytes": 45038276608,
+    "exit_code": 1,
+    "empty_after_cleanup": true
+  },
   "history": {
     "arm": "default-8-r1-prototype",
     "exe_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
