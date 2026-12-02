@@ -1,0 +1,76 @@
+{
+  "compatible": {
+    "arm": "default-8-compatible-prototype",
+    "exe_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+    "case_ledger_sha256": "6e515c54a42d7f21314eec0ee00fef8f9e387981eb2d247a9dc1d256489f19d5",
+    "case_summary": {
+      "unique": 21892,
+      "final_counts": {
+        "pass": 20647,
+        "ignored": 1012,
+        "fail": 233
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "first_events": {
+      "dispatch": {
+        "case": "tests/autodiff-dstdlib/dstdlib-abs.slang (llvm)",
+        "from_launch_s": 1.5585023999999998
+      },
+      "ack": {
+        "case": "tests/autodiff-dstdlib/dstdlib-detach.slang (llvm)",
+        "from_launch_s": 1.7784073999999999
+      },
+      "disposition": {
+        "case": "tests/autodiff-dstdlib/dstdlib-detach.slang (llvm)",
+        "from_launch_s": 1.7932564
+      }
+    },
+    "elapsed_s": 386.9047632999718,
+    "mean_cores": 5.835092286650492,
+    "s_at_7_6_cores": 90.0,
+    "frac_at_7_6_cores": 0.2326153837765547,
+    "eligible_idle_slot_seconds": 0.11575099999862451,
+    "peak_tree_commit_bytes": 44934594560,
+    "exit_code": 1,
+    "empty_after_cleanup": true
+  },
+  "history": {
+    "arm": "default-8-r1-prototype",
+    "exe_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+    "case_ledger_sha256": "6e515c54a42d7f21314eec0ee00fef8f9e387981eb2d247a9dc1d256489f19d5",
+    "case_summary": {
+      "unique": 21892,
+      "final_counts": {
+        "pass": 20647,
+        "ignored": 1012,
+        "fail": 233
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "first_events": {
+      "dispatch": {
+        "case": "tests/neural/mma-tiled-layout-test-multi-warps.slang.8 (cuda)",
+        "from_launch_s": 1.568062
+      },
+      "ack": {
+        "case": "tests/neural/mma-tiled-layout-test-transpose-multi-warps.slang.4 (cuda)",
+        "from_launch_s": 26.751221
+      },
+      "disposition": {
+        "case": "tests/neural/mma-tiled-layout-test-transpose-multi-warps.slang.4 (cuda)",
+        "from_launch_s": 26.752118
+      }
+    },
+    "elapsed_s": 359.07369500002824,
+    "mean_cores": 6.091759589907659,
+    "s_at_7_6_cores": 65.0,
+    "frac_at_7_6_cores": 0.18102133602405737,
+    "eligible_idle_slot_seconds": 0.13758199999999182,
+    "peak_tree_commit_bytes": 38837473280,
+    "exit_code": 1,
+    "empty_after_cleanup": true
+  }
+}
