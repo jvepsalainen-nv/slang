@@ -1,0 +1,169 @@
+{
+  "rust_event_counts": {
+    "manifest": 21844,
+    "backend_probe": 1,
+    "api_probe": 7,
+    "worker_start": 24,
+    "dispatch": 21217,
+    "rpc": 21217,
+    "attempt": 21850,
+    "final": 21844,
+    "worker_stop": 24,
+    "profile": 4,
+    "retry_limit": 1
+  },
+  "rust_final_statuses": {
+    "passed": 20467,
+    "ignored": 987,
+    "gap": 144,
+    "failed": 246
+  },
+  "raw_bundle": {
+    "bundle": "default-8-reference-rust.zip",
+    "files": 8,
+    "bytes": 1694491,
+    "sha256": "f59d7e48f28fd960a9817ababfb1ca66b005ad8c2dd6ecd1f4a79045614bc208"
+  },
+  "suite": "default",
+  "counts": {
+    "stock": 21892,
+    "prototype": 21892,
+    "rust": 21844
+  },
+  "issues": {
+    "stock": {
+      "first": 153,
+      "missing-rust": 73,
+      "final": 151,
+      "missing-stock": 25
+    },
+    "prototype": {
+      "first": 152,
+      "missing-rust": 73,
+      "final": 151,
+      "missing-prototype": 25
+    }
+  },
+  "final_transitions": {
+    "stock": [
+      {
+        "cpp_final": "passed",
+        "rust_final": "gap",
+        "cases": 137,
+        "example": "tests/bugs/gh-7499.slang (cpu)"
+      },
+      {
+        "cpp_final": "ignored",
+        "rust_final": "case absent",
+        "cases": 40,
+        "example": "tests/autodiff/dynamic-dispatch-higher-order.slang.1 (cuda)"
+      },
+      {
+        "cpp_final": "passed",
+        "rust_final": "case absent",
+        "cases": 33,
+        "example": "tests/bugs/texture2d-gather.hlsl (dx11)"
+      },
+      {
+        "cpp_final": "case absent",
+        "rust_final": "ignored",
+        "cases": 14,
+        "example": "tests/bugs/texture2d-gather.hlsl.1 (metal)"
+      },
+      {
+        "cpp_final": "passed",
+        "rust_final": "failed",
+        "cases": 13,
+        "example": "tests/bugs/gh-11858-malformed-utf8.slang"
+      },
+      {
+        "cpp_final": "case absent",
+        "rust_final": "gap",
+        "cases": 7,
+        "example": "tests/bugs/texture2d-gather.hlsl"
+      },
+      {
+        "cpp_final": "case absent",
+        "rust_final": "passed",
+        "cases": 4,
+        "example": "tests/compute/performance-profile.slang"
+      },
+      {
+        "cpp_final": "passed",
+        "rust_final": "ignored",
+        "cases": 1,
+        "example": "tests/language-feature/switch-fallthrough/fallthrough-target-legalization.slang.1"
+      }
+    ],
+    "prototype": [
+      {
+        "cpp_final": "passed",
+        "rust_final": "gap",
+        "cases": 137,
+        "example": "tests/bugs/gh-7499.slang (cpu)"
+      },
+      {
+        "cpp_final": "ignored",
+        "rust_final": "case absent",
+        "cases": 40,
+        "example": "tests/autodiff/dynamic-dispatch-higher-order.slang.1 (cuda)"
+      },
+      {
+        "cpp_final": "passed",
+        "rust_final": "case absent",
+        "cases": 33,
+        "example": "tests/bugs/texture2d-gather.hlsl (dx11)"
+      },
+      {
+        "cpp_final": "case absent",
+        "rust_final": "ignored",
+        "cases": 14,
+        "example": "tests/bugs/texture2d-gather.hlsl.1 (metal)"
+      },
+      {
+        "cpp_final": "passed",
+        "rust_final": "failed",
+        "cases": 13,
+        "example": "tests/bugs/gh-11858-malformed-utf8.slang"
+      },
+      {
+        "cpp_final": "case absent",
+        "rust_final": "gap",
+        "cases": 7,
+        "example": "tests/bugs/texture2d-gather.hlsl"
+      },
+      {
+        "cpp_final": "case absent",
+        "rust_final": "passed",
+        "cases": 4,
+        "example": "tests/compute/performance-profile.slang"
+      },
+      {
+        "cpp_final": "passed",
+        "rust_final": "ignored",
+        "cases": 1,
+        "example": "tests/language-feature/switch-fallthrough/fallthrough-target-legalization.slang.1"
+      }
+    ]
+  },
+  "parent_seconds": {
+    "stock": 424.404902499984,
+    "prototype": 359.07369500002824,
+    "rust": 358.3145038000075
+  },
+  "exit_codes": {
+    "stock": 1,
+    "prototype": 1,
+    "rust": 1
+  },
+  "executable_sha256": {
+    "stock": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+    "prototype": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+    "rust": "c58a9d1582faf320cdce8d8a7b969c38e63fcf2a5929b73c287ae455f22f0f88"
+  },
+  "rpc_workload": {
+    "prototype_dispatches": 21278,
+    "rust_dispatches": 21217,
+    "differing_dispatch_sequence_cases": 48
+  }
+}
