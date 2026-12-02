@@ -8,6 +8,19 @@ The design explains the measured costs of preparing work, waking workers and cho
 
 On Windows, install the coordinator and its matching `test-server.exe` together. The prototype requests blocking stdin reads when it launches a native worker. Stock uses its existing input policy. The framing parser handles buffered messages, split frames and EOF in both modes.
 
+## Where to review the implementation
+
+The runner is a C++20 executable. The CMake target compiles the new coordinator together with the existing C++ directive parser, expectation checks and reporter. Python drives the experiments from outside the measured process tree. [Native build target](CMakeLists.txt) · [Stock driver integration](../slang-test/slang-test-main.cpp)
+
+| Review subject | Files |
+|---|---|
+| Discovery, bounded source reads, group ordering and admission | [coordinator.cpp](coordinator.cpp) |
+| Output provenance and freshness | [artifacts.cpp](artifacts.cpp) |
+| Worker requests, replies, replay and quarantine | [worker.cpp](worker.cpp) |
+| Process creation, pipes and descendant cleanup | [Windows](worker-process-win.cpp) · [Linux](worker-process-linux.cpp) |
+| Blocking stdin and native request execution | [test-server-main.cpp](../test-server/test-server-main.cpp) |
+| External benchmark, fault injections and CPU charts | [Measurement](measure.py) · [Fault controls](faults.py) · [Plotting](plot.py) |
+
 ## Build and reproduce locally
 
 With an initialized Slang source build on Windows or Linux, explicitly build the `slang-test-cpp` target. The measured Windows executable was linked against the archived Release SDK. The following PowerShell builds that configuration and runs the fixed matrix in a new directory. It assumes the workstation checkout names and saved Release distribution recorded in the [stock protocol](review/baseline/default/protocol.json). Run from the C++ review checkout.
