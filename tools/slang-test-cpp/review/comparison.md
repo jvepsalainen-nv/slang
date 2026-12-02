@@ -39,7 +39,7 @@ Increasing concurrency also raised GPU memory occupancy on the default suite. Wi
 
 ## Scaling the hardware allocation
 
-Each of these eight pairs used one worker per physical core. The one-core runs used one performance core. The sixteen-core runs used eight performance and eight efficiency cores. The mixed selection had 168 cases, the compiler selection had 6,133, the complete generated suite had 6,880, and the default suite had 21,892. Seven pairs had byte-identical per-case console ledgers, including every reported attempt and final verdict. The sixteen-core default pair differed on one case. Times are single observations on this workstation. [All eight pairs](physical-scaling/progress.json) · [Mixed, compiler and generated ledger hashes](physical-scaling/mixed-compiler-generated.json)
+Each of these eight pairs used one worker per physical core. The one-core runs used one performance core. The sixteen-core runs used eight performance and eight efficiency cores. The mixed selection had 168 cases, the compiler selection had 6,133, the complete generated suite had 6,880, and the default suite had 21,892. Seven pairs had byte-identical per-case console ledgers, including every reported attempt and final verdict. The sixteen-core default pair differed on one case. Times are single observations on this workstation. [Per-run evidence for all eight pairs](physical-scaling/README.md) · [Mixed, compiler and generated ledger hashes](physical-scaling/mixed-compiler-generated.json)
 
 | Suite | Physical cores and workers | Stock seconds | Prototype seconds | Mean cores, stock | Mean cores, prototype |
 |---|---:|---:|---:|---:|---:|
@@ -75,6 +75,8 @@ With four worker slots and a single device permit, a separate functional control
 ## Correctness and recovery
 
 The separate sixteen-physical-core default pair differed on one final verdict out of 21,892. Stock encountered a denied LLVM output write in `gh-7522`. It skipped file retries after 229 failures exceeded its Release limit of 16. The prototype wrote the expected four bytes and passed. This pair is excluded from equal-outcome runtime claims. [Case ledger, console excerpts and retained files](outputs/denied-write/README.md)
+
+In the third eight-core default pair, stock failed one LLVM case after the native renderer reported a denied write to the output of `global-const-inline.slang`. Stock left an empty file. The prototype wrote the expected bytes and passed. Both sides passed that case in the first two pairs. The third pair contributes to the predeclared five-run time distribution and has different first and final verdicts. In six separate controls on `gh-7522`, the scored coordinator correctly failed both denied writes but lost the native error message seen on stock. [Run records and controlled errors](outputs/denied-write/README.md)
 
 Two native units have a second shared-directory dependency. One snapshots the fixture's `*.dbg.spv` files while another creates and removes a debug sidecar. Holding the real writer's file across the reader's snapshots reproduced the full-suite stock assertion in three of three runs on stock and three of three on the scored prototype. A supplemental coordinator reserves that scan across both units. All 18 Windows and three Linux control pairs passed. Shared-fixture traces showed zero overlap between the two units. [Source, controlled runs and raw diagnostics](supervision/sidecar-interleaving/README.md)
 

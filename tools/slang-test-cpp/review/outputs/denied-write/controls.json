@@ -1,0 +1,157 @@
+{
+  "runs": [
+    {
+      "runner": "stock",
+      "mode": "writable",
+      "cases": {
+        "tests/bugs/gh-7522.slang (cpu)": "pass",
+        "tests/bugs/gh-7522.slang (cuda)": "pass",
+        "tests/bugs/gh-7522.slang (llvm)": "pass"
+      },
+      "exit": 0,
+      "remaining_after_cleanup": 0,
+      "command": [
+        "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+        "-use-test-server",
+        "-server-count",
+        "16",
+        "-disable-retries",
+        "tests/bugs/gh-7522.slang"
+      ],
+      "runner_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "source_sha256": "64024f5c47581b147ac07c8b63b224037422d4e0e178555778292b749f317fdc",
+      "final_bytes_hex": "310a310a",
+      "output_open_diagnostic": []
+    },
+    {
+      "runner": "stock",
+      "mode": "locked-empty",
+      "cases": {
+        "tests/bugs/gh-7522.slang (cpu)": "pass",
+        "tests/bugs/gh-7522.slang (cuda)": "pass",
+        "tests/bugs/gh-7522.slang (llvm)": "fail"
+      },
+      "exit": 1,
+      "remaining_after_cleanup": 0,
+      "command": [
+        "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+        "-use-test-server",
+        "-server-count",
+        "16",
+        "-disable-retries",
+        "tests/bugs/gh-7522.slang"
+      ],
+      "runner_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "source_sha256": "64024f5c47581b147ac07c8b63b224037422d4e0e178555778292b749f317fdc",
+      "final_bytes_hex": "",
+      "output_open_diagnostic": [
+        "error: failed to open output file 'tests/bugs/gh-7522.slang.llvm.actual.txt' for writing: Permission denied (errno 13)"
+      ]
+    },
+    {
+      "runner": "stock",
+      "mode": "locked-passing",
+      "cases": {
+        "tests/bugs/gh-7522.slang (cpu)": "pass",
+        "tests/bugs/gh-7522.slang (cuda)": "pass",
+        "tests/bugs/gh-7522.slang (llvm)": "fail"
+      },
+      "exit": 1,
+      "remaining_after_cleanup": 0,
+      "command": [
+        "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+        "-use-test-server",
+        "-server-count",
+        "16",
+        "-disable-retries",
+        "tests/bugs/gh-7522.slang"
+      ],
+      "runner_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "source_sha256": "64024f5c47581b147ac07c8b63b224037422d4e0e178555778292b749f317fdc",
+      "final_bytes_hex": "310a310a",
+      "output_open_diagnostic": [
+        "error: failed to open output file 'tests/bugs/gh-7522.slang.llvm.actual.txt' for writing: Permission denied (errno 13)"
+      ]
+    },
+    {
+      "runner": "prototype",
+      "mode": "writable",
+      "cases": {
+        "tests/bugs/gh-7522.slang (cpu)": "pass",
+        "tests/bugs/gh-7522.slang (cuda)": "pass",
+        "tests/bugs/gh-7522.slang (llvm)": "pass"
+      },
+      "exit": 0,
+      "remaining_after_cleanup": 0,
+      "command": [
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate-v3\\Release\\bin\\slang-test-cpp.exe",
+        "-use-test-server",
+        "-server-count",
+        "16",
+        "-disable-retries",
+        "tests/bugs/gh-7522.slang",
+        "--cpp-events",
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\denied-output\\prototype-writable\\events.jsonl"
+      ],
+      "runner_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+      "source_sha256": "64024f5c47581b147ac07c8b63b224037422d4e0e178555778292b749f317fdc",
+      "final_bytes_hex": "310a310a",
+      "output_open_diagnostic": []
+    },
+    {
+      "runner": "prototype",
+      "mode": "locked-empty",
+      "cases": {
+        "tests/bugs/gh-7522.slang (cpu)": "pass",
+        "tests/bugs/gh-7522.slang (cuda)": "pass",
+        "tests/bugs/gh-7522.slang (llvm)": "fail"
+      },
+      "exit": 1,
+      "remaining_after_cleanup": 0,
+      "command": [
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate-v3\\Release\\bin\\slang-test-cpp.exe",
+        "-use-test-server",
+        "-server-count",
+        "16",
+        "-disable-retries",
+        "tests/bugs/gh-7522.slang",
+        "--cpp-events",
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\denied-output\\prototype-locked-empty\\events.jsonl"
+      ],
+      "runner_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+      "source_sha256": "64024f5c47581b147ac07c8b63b224037422d4e0e178555778292b749f317fdc",
+      "final_bytes_hex": "",
+      "output_open_diagnostic": []
+    },
+    {
+      "runner": "prototype",
+      "mode": "locked-passing",
+      "cases": {
+        "tests/bugs/gh-7522.slang (cpu)": "pass",
+        "tests/bugs/gh-7522.slang (cuda)": "pass",
+        "tests/bugs/gh-7522.slang (llvm)": "fail"
+      },
+      "exit": 1,
+      "remaining_after_cleanup": 0,
+      "command": [
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate-v3\\Release\\bin\\slang-test-cpp.exe",
+        "-use-test-server",
+        "-server-count",
+        "16",
+        "-disable-retries",
+        "tests/bugs/gh-7522.slang",
+        "--cpp-events",
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\denied-output\\prototype-locked-passing\\events.jsonl"
+      ],
+      "runner_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+      "source_sha256": "64024f5c47581b147ac07c8b63b224037422d4e0e178555778292b749f317fdc",
+      "final_bytes_hex": "310a310a",
+      "output_open_diagnostic": []
+    }
+  ],
+  "diagnostic_parity": false,
+  "missing_native_diagnostic": [
+    "prototype-locked-empty",
+    "prototype-locked-passing"
+  ]
+}

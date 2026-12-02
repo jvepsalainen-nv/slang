@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\jvepsalainen\github\prototypes\output\cpp-runner\production-trial\v3\export-denied-output.py", line 33, in <module>
+    assert bool(row["output_open_diagnostic"]) == (mode != "writable"), row
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'runner': 'prototype', 'mode': 'locked-empty', 'cases': {'tests/bugs/gh-7522.slang (cpu)': 'pass', 'tests/bugs/gh-7522.slang (cuda)': 'pass', 'tests/bugs/gh-7522.slang (llvm)': 'fail'}, 'exit': 1, 'remaining_after_cleanup': 0, 'command': ['C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate-v3\\Release\\bin\\slang-test-cpp.exe', '-use-test-server', '-server-count', '16', '-disable-retries', 'tests/bugs/gh-7522.slang', '--cpp-events', 'C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\denied-output\\prototype-locked-empty\\events.jsonl'], 'runner_sha256': '322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9', 'source_sha256': '64024f5c47581b147ac07c8b63b224037422d4e0e178555778292b749f317fdc', 'final_bytes_hex': '', 'output_open_diagnostic': []}

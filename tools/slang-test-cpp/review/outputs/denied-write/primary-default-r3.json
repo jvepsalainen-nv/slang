@@ -1,0 +1,143 @@
+[
+  {
+    "arm": "default-8-r1-stock",
+    "case": {
+      "case": "tests/bugs/inlining/global-const-inline.slang (llvm)",
+      "first": "pass",
+      "final": "pass",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1
+    },
+    "source_sha256": "eff07a3a74b2465fdeb354ff96dc41a9d397b73c6e1662c2c9b3a8833f735d86",
+    "runner_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+    "retained_path": "tests/bugs/inlining/global-const-inline.slang.llvm.actual.txt",
+    "retained_bytes_hex": "300a31310a32320a33330a",
+    "console": [
+      {
+        "line": 4282,
+        "text": "passed test: 'tests/bugs/inlining/global-const-inline.slang (llvm)' "
+      }
+    ]
+  },
+  {
+    "arm": "default-8-r1-prototype",
+    "case": {
+      "case": "tests/bugs/inlining/global-const-inline.slang (llvm)",
+      "first": "pass",
+      "final": "pass",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1
+    },
+    "source_sha256": "eff07a3a74b2465fdeb354ff96dc41a9d397b73c6e1662c2c9b3a8833f735d86",
+    "runner_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+    "retained_path": "tests/bugs/inlining/global-const-inline.slang.llvm.actual.txt",
+    "retained_bytes_hex": "300a31310a32320a33330a",
+    "console": [
+      {
+        "line": 15467,
+        "text": "passed test: 'tests/bugs/inlining/global-const-inline.slang (llvm)' "
+      }
+    ]
+  },
+  {
+    "arm": "default-8-r2-stock",
+    "case": {
+      "case": "tests/bugs/inlining/global-const-inline.slang (llvm)",
+      "first": "pass",
+      "final": "pass",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1
+    },
+    "source_sha256": "eff07a3a74b2465fdeb354ff96dc41a9d397b73c6e1662c2c9b3a8833f735d86",
+    "runner_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+    "retained_path": "tests/bugs/inlining/global-const-inline.slang.llvm.actual.txt",
+    "retained_bytes_hex": "300a31310a32320a33330a",
+    "console": [
+      {
+        "line": 4283,
+        "text": "passed test: 'tests/bugs/inlining/global-const-inline.slang (llvm)' "
+      }
+    ]
+  },
+  {
+    "arm": "default-8-r2-prototype",
+    "case": {
+      "case": "tests/bugs/inlining/global-const-inline.slang (llvm)",
+      "first": "pass",
+      "final": "pass",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1
+    },
+    "source_sha256": "eff07a3a74b2465fdeb354ff96dc41a9d397b73c6e1662c2c9b3a8833f735d86",
+    "runner_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+    "retained_path": "tests/bugs/inlining/global-const-inline.slang.llvm.actual.txt",
+    "retained_bytes_hex": "300a31310a32320a33330a",
+    "console": [
+      {
+        "line": 15464,
+        "text": "passed test: 'tests/bugs/inlining/global-const-inline.slang (llvm)' "
+      }
+    ]
+  },
+  {
+    "arm": "default-8-r3-stock",
+    "case": {
+      "case": "tests/bugs/inlining/global-const-inline.slang (llvm)",
+      "first": "fail",
+      "final": "fail",
+      "reports": [
+        "pending-failure",
+        "fail"
+      ],
+      "final_reports": 1
+    },
+    "source_sha256": "eff07a3a74b2465fdeb354ff96dc41a9d397b73c6e1662c2c9b3a8833f735d86",
+    "runner_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+    "retained_path": "tests/bugs/inlining/global-const-inline.slang.llvm.actual.txt",
+    "retained_bytes_hex": "",
+    "console": [
+      {
+        "line": 4311,
+        "text": "error: failed to open output file 'tests/bugs/inlining/global-const-inline.slang.llvm.actual.txt' for writing: Permission denied (errno 13)"
+      },
+      {
+        "line": 4338,
+        "text": "failed(pending retry) 'tests/bugs/inlining/global-const-inline.slang (llvm)'"
+      },
+      {
+        "line": 30274,
+        "text": "FAILED test: 'tests/bugs/inlining/global-const-inline.slang (llvm)' "
+      }
+    ]
+  },
+  {
+    "arm": "default-8-r3-prototype",
+    "case": {
+      "case": "tests/bugs/inlining/global-const-inline.slang (llvm)",
+      "first": "pass",
+      "final": "pass",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1
+    },
+    "source_sha256": "eff07a3a74b2465fdeb354ff96dc41a9d397b73c6e1662c2c9b3a8833f735d86",
+    "runner_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+    "retained_path": "tests/bugs/inlining/global-const-inline.slang.llvm.actual.txt",
+    "retained_bytes_hex": "300a31310a32320a33330a",
+    "console": [
+      {
+        "line": 15455,
+        "text": "passed test: 'tests/bugs/inlining/global-const-inline.slang (llvm)' "
+      }
+    ]
+  }
+]
