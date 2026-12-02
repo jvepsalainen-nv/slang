@@ -65,3 +65,5 @@ The event streams identify the RPC method of each dispatch, including replays. D
 | mixed | 168 | 168 | 0 | 0 | [mixed ledger](mixed-signals.jsonl.gz) |
 
 The run archives retain the protocols, executable digests, process-tree samples and raw coordinator events. [Run archives](../arms/index.json) · [Machine-readable comparison](summary.json)
+
+A separate functional capture checked native arguments and render outputs for the mixed control. [Mixed-control request comparison](mixed-wire/README.md)

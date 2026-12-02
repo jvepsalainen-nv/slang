@@ -1,0 +1,186 @@
+{
+  "cases": 168,
+  "equal": 126,
+  "cpp_dispatches": 168,
+  "rust_dispatches": 168,
+  "differing_cases": [
+    "tests/autodiff-dstdlib/determinant.slang (cuda)",
+    "tests/autodiff-dstdlib/determinant.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-abs.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-abs.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-atan2.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-atan2.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-clamp.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-clamp.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-copysign.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-copysign.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-detach.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-detach.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-dot.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-dot.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-elementary-bwd.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-elementary-bwd.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-inverse-hyperbolic.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-inverse-hyperbolic.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-log.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-log.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-log2-exp2-log10.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-log2-exp2-log10.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-max-min.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-max-min.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-mul-mat-mat.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-mul-mat-mat.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-mul-mat-vec.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-mul-mat-vec.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-mul-vec-mat.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-mul-vec-mat.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-pow.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-pow.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-sqrt.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-sqrt.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-unary.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-unary.slang (llvm)",
+    "tests/autodiff-dstdlib/dstdlib-vector.slang (cuda)",
+    "tests/autodiff-dstdlib/dstdlib-vector.slang (llvm)",
+    "tests/autodiff-dstdlib/vector-cross.slang (cuda)",
+    "tests/autodiff-dstdlib/vector-cross.slang (llvm)",
+    "tests/autodiff-dstdlib/vector-length.slang (cuda)",
+    "tests/autodiff-dstdlib/vector-length.slang (llvm)"
+  ],
+  "captured_case_ledger_sha256": "8c6fff012812e8b4b27b80b52efbb9311aee281fc17eb0b0cbec914c6a98a737",
+  "scored_case_ledger_sha256": "8c6fff012812e8b4b27b80b52efbb9311aee281fc17eb0b0cbec914c6a98a737",
+  "saved_rust_events_sha256": "1e05dae28cb8878962985a8e10b0b28348c3fea18021b9b6d0e2371d0d76f145",
+  "source_hashes": {
+    "tests/autodiff-dstdlib/determinant.slang": {
+      "captured": "e0656c35be839750f60ea8b39f2513e6bd8b3debdb8e7bf5bc32b69b89742fcd",
+      "prototype": "e0656c35be839750f60ea8b39f2513e6bd8b3debdb8e7bf5bc32b69b89742fcd",
+      "rust": "e0656c35be839750f60ea8b39f2513e6bd8b3debdb8e7bf5bc32b69b89742fcd",
+      "stock": "e0656c35be839750f60ea8b39f2513e6bd8b3debdb8e7bf5bc32b69b89742fcd"
+    },
+    "tests/autodiff-dstdlib/dstdlib-abs.slang": {
+      "captured": "e233a6330cb9987bb891495da23fd535341682d68ba64cb0d79ee1259a691dff",
+      "prototype": "e233a6330cb9987bb891495da23fd535341682d68ba64cb0d79ee1259a691dff",
+      "rust": "e233a6330cb9987bb891495da23fd535341682d68ba64cb0d79ee1259a691dff",
+      "stock": "e233a6330cb9987bb891495da23fd535341682d68ba64cb0d79ee1259a691dff"
+    },
+    "tests/autodiff-dstdlib/dstdlib-atan2.slang": {
+      "captured": "03afe75f79ea4fdc4dcc9d3189ad71555716252d2aa78babe03a9b043d76b78c",
+      "prototype": "03afe75f79ea4fdc4dcc9d3189ad71555716252d2aa78babe03a9b043d76b78c",
+      "rust": "03afe75f79ea4fdc4dcc9d3189ad71555716252d2aa78babe03a9b043d76b78c",
+      "stock": "03afe75f79ea4fdc4dcc9d3189ad71555716252d2aa78babe03a9b043d76b78c"
+    },
+    "tests/autodiff-dstdlib/dstdlib-clamp.slang": {
+      "captured": "4b567e7aaba130c7ae5542515e8889670652732c7c7d3ff6252e140612633c95",
+      "prototype": "4b567e7aaba130c7ae5542515e8889670652732c7c7d3ff6252e140612633c95",
+      "rust": "4b567e7aaba130c7ae5542515e8889670652732c7c7d3ff6252e140612633c95",
+      "stock": "4b567e7aaba130c7ae5542515e8889670652732c7c7d3ff6252e140612633c95"
+    },
+    "tests/autodiff-dstdlib/dstdlib-copysign.slang": {
+      "captured": "95efdf055f12af2b30d8dcadf6dc071edd00ff0118b05bc8404b6b43bda2351d",
+      "prototype": "95efdf055f12af2b30d8dcadf6dc071edd00ff0118b05bc8404b6b43bda2351d",
+      "rust": "95efdf055f12af2b30d8dcadf6dc071edd00ff0118b05bc8404b6b43bda2351d",
+      "stock": "95efdf055f12af2b30d8dcadf6dc071edd00ff0118b05bc8404b6b43bda2351d"
+    },
+    "tests/autodiff-dstdlib/dstdlib-detach.slang": {
+      "captured": "3c26dab25decf516cee967f0258c5e13bf3d6c1d5ded975102b6205e911512c2",
+      "prototype": "3c26dab25decf516cee967f0258c5e13bf3d6c1d5ded975102b6205e911512c2",
+      "rust": "3c26dab25decf516cee967f0258c5e13bf3d6c1d5ded975102b6205e911512c2",
+      "stock": "3c26dab25decf516cee967f0258c5e13bf3d6c1d5ded975102b6205e911512c2"
+    },
+    "tests/autodiff-dstdlib/dstdlib-dot.slang": {
+      "captured": "3f56165ef9edd48c88a537104eadb5611c3f5ee0a4062abdad2518fa6e52e805",
+      "prototype": "3f56165ef9edd48c88a537104eadb5611c3f5ee0a4062abdad2518fa6e52e805",
+      "rust": "3f56165ef9edd48c88a537104eadb5611c3f5ee0a4062abdad2518fa6e52e805",
+      "stock": "3f56165ef9edd48c88a537104eadb5611c3f5ee0a4062abdad2518fa6e52e805"
+    },
+    "tests/autodiff-dstdlib/dstdlib-elementary-bwd.slang": {
+      "captured": "4f4c6ade19b11220a6beaa2ad030c0c51380b0fc595d3741934c3ff0dc9b41a5",
+      "prototype": "4f4c6ade19b11220a6beaa2ad030c0c51380b0fc595d3741934c3ff0dc9b41a5",
+      "rust": "4f4c6ade19b11220a6beaa2ad030c0c51380b0fc595d3741934c3ff0dc9b41a5",
+      "stock": "4f4c6ade19b11220a6beaa2ad030c0c51380b0fc595d3741934c3ff0dc9b41a5"
+    },
+    "tests/autodiff-dstdlib/dstdlib-inverse-hyperbolic.slang": {
+      "captured": "4b64dad1f87b3bc41b0b1cba02812cbf49af7fdedaf055ad0a02cdb9987fb568",
+      "prototype": "4b64dad1f87b3bc41b0b1cba02812cbf49af7fdedaf055ad0a02cdb9987fb568",
+      "rust": "4b64dad1f87b3bc41b0b1cba02812cbf49af7fdedaf055ad0a02cdb9987fb568",
+      "stock": "4b64dad1f87b3bc41b0b1cba02812cbf49af7fdedaf055ad0a02cdb9987fb568"
+    },
+    "tests/autodiff-dstdlib/dstdlib-log.slang": {
+      "captured": "d66e688f6f7d5d29a6d0411cad3d4ea2d137ee45ea82156d7b62a51af26c3553",
+      "prototype": "d66e688f6f7d5d29a6d0411cad3d4ea2d137ee45ea82156d7b62a51af26c3553",
+      "rust": "d66e688f6f7d5d29a6d0411cad3d4ea2d137ee45ea82156d7b62a51af26c3553",
+      "stock": "d66e688f6f7d5d29a6d0411cad3d4ea2d137ee45ea82156d7b62a51af26c3553"
+    },
+    "tests/autodiff-dstdlib/dstdlib-log2-exp2-log10.slang": {
+      "captured": "a5886ac132487d23e10235be88ab46707b1bdb7c1a66df4bf394308f52fe4cdc",
+      "prototype": "a5886ac132487d23e10235be88ab46707b1bdb7c1a66df4bf394308f52fe4cdc",
+      "rust": "a5886ac132487d23e10235be88ab46707b1bdb7c1a66df4bf394308f52fe4cdc",
+      "stock": "a5886ac132487d23e10235be88ab46707b1bdb7c1a66df4bf394308f52fe4cdc"
+    },
+    "tests/autodiff-dstdlib/dstdlib-max-min.slang": {
+      "captured": "a6beaa13135d290532d2016fb1454ac2a69e6d3540549c645667e5fc89c7ed4f",
+      "prototype": "a6beaa13135d290532d2016fb1454ac2a69e6d3540549c645667e5fc89c7ed4f",
+      "rust": "a6beaa13135d290532d2016fb1454ac2a69e6d3540549c645667e5fc89c7ed4f",
+      "stock": "a6beaa13135d290532d2016fb1454ac2a69e6d3540549c645667e5fc89c7ed4f"
+    },
+    "tests/autodiff-dstdlib/dstdlib-mul-mat-mat.slang": {
+      "captured": "6b2ebe0dd0a68ff8013897e0415d9d3417c7d33507fbf1ef7bc9c217701d62b4",
+      "prototype": "6b2ebe0dd0a68ff8013897e0415d9d3417c7d33507fbf1ef7bc9c217701d62b4",
+      "rust": "6b2ebe0dd0a68ff8013897e0415d9d3417c7d33507fbf1ef7bc9c217701d62b4",
+      "stock": "6b2ebe0dd0a68ff8013897e0415d9d3417c7d33507fbf1ef7bc9c217701d62b4"
+    },
+    "tests/autodiff-dstdlib/dstdlib-mul-mat-vec.slang": {
+      "captured": "9a11282b20c0b9a0ee7b03f73ffe17652dd8b210f9e7ae47770cc90406371f00",
+      "prototype": "9a11282b20c0b9a0ee7b03f73ffe17652dd8b210f9e7ae47770cc90406371f00",
+      "rust": "9a11282b20c0b9a0ee7b03f73ffe17652dd8b210f9e7ae47770cc90406371f00",
+      "stock": "9a11282b20c0b9a0ee7b03f73ffe17652dd8b210f9e7ae47770cc90406371f00"
+    },
+    "tests/autodiff-dstdlib/dstdlib-mul-vec-mat.slang": {
+      "captured": "118e4a3e8266e7371b0a8521bb6939e3137119b60e6514786ea44a7eb840e29f",
+      "prototype": "118e4a3e8266e7371b0a8521bb6939e3137119b60e6514786ea44a7eb840e29f",
+      "rust": "118e4a3e8266e7371b0a8521bb6939e3137119b60e6514786ea44a7eb840e29f",
+      "stock": "118e4a3e8266e7371b0a8521bb6939e3137119b60e6514786ea44a7eb840e29f"
+    },
+    "tests/autodiff-dstdlib/dstdlib-pow.slang": {
+      "captured": "ae80f28021fde002b9fad70013c1199c2657098a4c7df1e03a4f4519d6ddd576",
+      "prototype": "ae80f28021fde002b9fad70013c1199c2657098a4c7df1e03a4f4519d6ddd576",
+      "rust": "ae80f28021fde002b9fad70013c1199c2657098a4c7df1e03a4f4519d6ddd576",
+      "stock": "ae80f28021fde002b9fad70013c1199c2657098a4c7df1e03a4f4519d6ddd576"
+    },
+    "tests/autodiff-dstdlib/dstdlib-sqrt.slang": {
+      "captured": "79f94ad996dd05846a243410b9ab224cf63a4559898d270bca5d365e3d503e44",
+      "prototype": "79f94ad996dd05846a243410b9ab224cf63a4559898d270bca5d365e3d503e44",
+      "rust": "79f94ad996dd05846a243410b9ab224cf63a4559898d270bca5d365e3d503e44",
+      "stock": "79f94ad996dd05846a243410b9ab224cf63a4559898d270bca5d365e3d503e44"
+    },
+    "tests/autodiff-dstdlib/dstdlib-unary.slang": {
+      "captured": "1b036aae87264a7c75644b7bbb551fbf9d1a64d57324b9a71c1078edfb95b885",
+      "prototype": "1b036aae87264a7c75644b7bbb551fbf9d1a64d57324b9a71c1078edfb95b885",
+      "rust": "1b036aae87264a7c75644b7bbb551fbf9d1a64d57324b9a71c1078edfb95b885",
+      "stock": "1b036aae87264a7c75644b7bbb551fbf9d1a64d57324b9a71c1078edfb95b885"
+    },
+    "tests/autodiff-dstdlib/dstdlib-vector.slang": {
+      "captured": "5416232aefed451fd971d296a6998fa230c72fbba9ed4aa56f5dec6e15c2a001",
+      "prototype": "5416232aefed451fd971d296a6998fa230c72fbba9ed4aa56f5dec6e15c2a001",
+      "rust": "5416232aefed451fd971d296a6998fa230c72fbba9ed4aa56f5dec6e15c2a001",
+      "stock": "5416232aefed451fd971d296a6998fa230c72fbba9ed4aa56f5dec6e15c2a001"
+    },
+    "tests/autodiff-dstdlib/vector-cross.slang": {
+      "captured": "7f2cda4660a1877ee7dada28f57d35cedba44ba25b7ed9948c04111b15256633",
+      "prototype": "7f2cda4660a1877ee7dada28f57d35cedba44ba25b7ed9948c04111b15256633",
+      "rust": "7f2cda4660a1877ee7dada28f57d35cedba44ba25b7ed9948c04111b15256633",
+      "stock": "7f2cda4660a1877ee7dada28f57d35cedba44ba25b7ed9948c04111b15256633"
+    },
+    "tests/autodiff-dstdlib/vector-length.slang": {
+      "captured": "405b1af3aa09021fad064d7fc64f1cf29ff0e77759ded61d591166f1770f03b9",
+      "prototype": "405b1af3aa09021fad064d7fc64f1cf29ff0e77759ded61d591166f1770f03b9",
+      "rust": "405b1af3aa09021fad064d7fc64f1cf29ff0e77759ded61d591166f1770f03b9",
+      "stock": "405b1af3aa09021fad064d7fc64f1cf29ff0e77759ded61d591166f1770f03b9"
+    }
+  },
+  "identical_shader_inputs": 21,
+  "cpp_explicit_slang_only": 42,
+  "identical_output_bytes_in_four_runs": 168,
+  "cpp_shutdown_requests": 8,
+  "remaining_after_cleanup": 0
+}

@@ -147,6 +147,9 @@ def write_report(rows, out):
                      f"[{suite} ledger]({suite}-signals.jsonl.gz) |")
     lines += ["", "The run archives retain the protocols, executable digests, process-tree samples and "
               "raw coordinator events. [Run archives](../arms/index.json) · [Machine-readable comparison](summary.json)"]
+    if (out / "mixed-wire/README.md").is_file():
+        lines += ["", "A separate functional capture checked native arguments and render outputs for the mixed "
+                  "control. [Mixed-control request comparison](mixed-wire/README.md)"]
     (out/"README.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
 
 
