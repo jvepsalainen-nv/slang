@@ -11,7 +11,7 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def compare_console_signals(stock_dir, candidate_dir, differences, baseline_ids=None):
+def compare_console_signals(stock_dir, candidate_dir, differences, baseline_ids=None, fixed_cohort=None):
     def cases(directory):
         with (directory / "cases.jsonl").open(encoding="utf-8") as stream:
             rows = {}
@@ -24,6 +24,7 @@ def compare_console_signals(stock_dir, candidate_dir, differences, baseline_ids=
 
     stock, candidate = cases(stock_dir), cases(candidate_dir)
     counts = Counter()
+    cohort_differences = Counter()
     for case in sorted(stock.keys() | candidate.keys()):
         before, after = stock.get(case), candidate.get(case)
         if before is None or after is None:
@@ -35,9 +36,16 @@ def compare_console_signals(stock_dir, candidate_dir, differences, baseline_ids=
         if reasons:
             counts.update(reasons)
             counts["cases"] += 1
+            if fixed_cohort is not None and case in fixed_cohort:
+                cohort_differences.update(reasons)
+                cohort_differences["cases"] += 1
             differences.write(json.dumps(dict(stock_arm=stock_dir.name, candidate_arm=candidate_dir.name,
                                                case=case, reasons=reasons, stock=before, candidate=after)) + "\n")
     result = dict(stock_ids=len(stock), candidate_ids=len(candidate), differences=dict(counts))
+    if fixed_cohort is not None:
+        result["fixed_cohort"] = dict(expected=len(fixed_cohort), stock_present=len(fixed_cohort & stock.keys()),
+                                      candidate_present=len(fixed_cohort & candidate.keys()),
+                                      differences=dict(cohort_differences))
     if baseline_ids is not None:
         result["baseline_id_differences"] = {
             "stock_missing": sorted(baseline_ids - stock.keys()),
@@ -95,6 +103,7 @@ def report(root, out):
         if not ids or len(ids) != len(set(ids)):
             raise ValueError(f"Incomplete or duplicated baseline case inventory in {ledger}")
         baselines[suite] = set(ids)
+    pre_neural = {name for name in baselines["default"] if name.startswith("tests/") and name < "tests/neural/"}
     signals = {}
     with gzip.open(out / "paired-console-differences.jsonl.gz", "wt", encoding="utf-8") as stream:
         for key, row in rows.items():
@@ -104,7 +113,9 @@ def report(root, out):
             if key.endswith(("-compatible-prototype", "-resources-prototype")):
                 # The two additional scheduling policies use the preselected first stock repetition.
                 stock_key = f"{row['suite']}-8-r1-stock"
-            signals[key] = compare_console_signals(root / stock_key, root / key, stream, baselines.get(row["suite"]))
+            signals[key] = compare_console_signals(
+                root / stock_key, root / key, stream, baselines.get(row["suite"]),
+                pre_neural if row["suite"] == "default" else None)
             signals[key]["stock_arm"] = stock_key
     (out / "paired-console-signals.json").write_text(json.dumps(signals, indent=2))
     (out / "arm-metrics.json").write_text(json.dumps(list(rows.values()), indent=2))
@@ -167,6 +178,19 @@ def report(root, out):
         memory = "yes" if s["all_pairs_within_memory_limit"] else "no"
         lines.append(f"| {suite} | {timing} (≤{s['time_ratio_limit']:.2f}) | "
                      f"{memory} (≤{s['peak_memory_ratio_limit']:.2f}) | {matched} |")
+    lines += ["", "## Fixed pre-neural outcomes across default-suite comparisons", "",
+              f"The pre-tuning stock ledger defines these {len(pre_neural):,} case IDs. Their paths start with "
+              "`tests/` and sort before `tests/neural/`. The columns count reported cases, including skips. "
+              "Changing execution order preserves membership. Each row uses its paired stock run, except the "
+              "two supplemental scheduling policies, which use the first eight-worker stock run.", "",
+              "| Prototype arm | Stock IDs present | Prototype IDs present | Differing cases | Changed first | Changed final |",
+              "|---|---:|---:|---:|---:|---:|"]
+    for key, pair in signals.items():
+        if "fixed_cohort" in pair:
+            cohort = pair["fixed_cohort"]
+            diff = cohort["differences"]
+            lines.append(f"| {key} | {cohort['stock_present']} | {cohort['candidate_present']} | "
+                         f"{diff.get('cases', 0)} | {diff.get('first', 0)} | {diff.get('final', 0)} |")
     lines += ["", "## Utilization and cleanup across all arms", "",
               "The mean-core column divides job CPU seconds by parent wall time. Windows reads final job accounting after allowing descendants up to 15 seconds to exit, so it can include CPU consumed after the parent exits. The 7.6-core threshold uses time-weighted five-second means from samples taken while the parent ran. A partial final bin uses its observed width. Fractions use the entire parent wall time. The machine-readable table also records the sampled mean and the interval from the last sample to parent exit. A dash identifies a run with sampling disabled. The Rust rows retain absolute measurements and the outcome differences in their parity ledgers.", "",
               "| Arm | Parent s | Mean cores | Seconds ≥7.6 | Wall % ≥7.6 | Peak GiB | Tree empty s | Surviving processes before forced cleanup |",

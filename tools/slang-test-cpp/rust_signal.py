@@ -10,6 +10,15 @@ def compare(matrix, suite, out):
     stem = f"{suite}-8-"
     rust = matrix / (stem + ("reference" if full else "control") + "-rust")
     cpp = [matrix / (stem + ("r1" if full else "control") + "-" + name) for name in ("stock","prototype")]
+    times, exits, binaries = {}, {}, {}
+    manifest = json.loads((matrix/"matrix.json").read_bytes())
+    for name, directory in zip(("stock","prototype","rust"),[*cpp,rust]):
+        run = json.loads((directory/"run.json").read_bytes())
+        times[name] = run["parent_wall_s"]
+        exits[name] = run["exit_code"]
+        binaries[name] = json.loads((directory/"protocol.json").read_bytes())["executable_sha256"]
+        if binaries[name] != manifest["candidate" if name == "prototype" else name]:
+            raise ValueError(f"{directory.name} executable differs from the frozen matrix")
     names = {"pass":"passed","fail":"failed","ignored":"ignored","expected-fail":"expected-failure"}
     cases = defaultdict(dict)
     for name,directory in zip(("stock","prototype"),cpp):
@@ -70,9 +79,49 @@ def compare(matrix, suite, out):
                         issues[name]["multiplicity"] += 1
             stream.write(json.dumps(dict(case=case, **row, prototype_rpc_methods=cpp_methods,
                                          rust_rpc_methods=rust_methods))+"\n")
-    times = {key:json.loads((directory/"run.json").read_text())["parent_wall_s"]
-             for key,directory in zip(("stock","prototype","rust"),[*cpp,rust])}
-    return dict(suite=suite,counts=counts,issues=issues,parent_seconds=times,rpc_workload=workload)
+    return dict(suite=suite,counts=counts,issues=issues,parent_seconds=times,exit_codes=exits,
+                executable_sha256=binaries,rpc_workload=workload)
+
+def write_report(rows, out):
+    lines = ["# Saved Rust candidate on eight physical cores", "",
+             "All three coordinators used eight worker slots. The full-suite C++ times are from the "
+             "preselected first pair. The compiler and mixed controls use their fixed selections. "
+             "The elapsed times cover the complete invocation. The saved Rust executable has SHA-256 "
+             f"`{rows[0]['executable_sha256']['rust']}`.", "",
+             "| Suite | Stock C++ s | C++ prototype s | Saved Rust s | Stock IDs | C++ prototype IDs | Rust IDs | Exit codes, stock / prototype / Rust |",
+             "|---|---:|---:|---:|---:|---:|---:|---|"]
+    for r in rows:
+        t, ids, exits = r["parent_seconds"], r["counts"], r["exit_codes"]
+        lines.append(f"| {r['suite']} | {t['stock']:.2f} | {t['prototype']:.2f} | {t['rust']:.2f} | "
+                     f"{ids['stock']} | {ids['prototype']} | {ids['rust']} | "
+                     f"{exits['stock']} / {exits['prototype']} / {exits['rust']} |")
+    lines += ["", "## Outcomes compared with Rust", "",
+              "Missing IDs count cases present only on the opposite side. First and final differences "
+              "apply to shared IDs and include missing signals. Multiplicity counts shared cases whose "
+              "Rust manifest or final count, or C++ final count, differed from one.", "",
+              "| Suite | C++ comparison | Missing from C++ | Missing from Rust | Changed first | Changed final | Multiplicity |",
+              "|---|---|---:|---:|---:|---:|---:|"]
+    for r in rows:
+        for name in ("stock","prototype"):
+            issues = r["issues"][name]
+            lines.append(f"| {r['suite']} | {name} | {issues.get('missing-'+name, 0)} | "
+                         f"{issues.get('missing-rust', 0)} | {issues.get('first', 0)} | "
+                         f"{issues.get('final', 0)} | {issues.get('multiplicity', 0)} |")
+    lines += ["", "## Native work issued by the two prototypes", "",
+              "The event streams identify the RPC method of each dispatch, including replays. "
+              "Different per-case method sequences establish a workload difference. Matching method "
+              "sequences leave tool arguments and work inside each request unverified. "
+              "A whole-run time includes all differing cases, even when a subset of cases agrees.", "",
+              "| Suite | C++ dispatches | Rust dispatches | Cases with different dispatch sequences | Cases with dispatches and no corresponding ledger entry | Per-case evidence |",
+              "|---|---:|---:|---:|---:|---|"]
+    for r in rows:
+        w, suite = r["rpc_workload"], r["suite"]
+        lines.append(f"| {suite} | {w['prototype_dispatches']} | {w['rust_dispatches']} | "
+                     f"{w.get('differing_dispatch_sequence_cases', 0)} | {w.get('dispatch_without_case_ledger', 0)} | "
+                     f"[{suite} ledger]({suite}-signals.jsonl.gz) |")
+    lines += ["", "The run archives retain the protocols, executable digests, process-tree samples and "
+              "raw coordinator events. [Run archives](../arms/index.json) · [Machine-readable comparison](summary.json)"]
+    (out/"README.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
 
 
 if __name__=="__main__":
@@ -83,3 +132,4 @@ if __name__=="__main__":
     args=p.parse_args()
     rows=[compare(args.matrix,suite,args.out) for suite in ("default","generated","compiler","mixed")]
     (args.out/"summary.json").write_text(json.dumps(rows,indent=2))
+    write_report(rows,args.out)
