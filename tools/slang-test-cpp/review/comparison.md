@@ -12,27 +12,27 @@ Every primary run uses eight physical performance cores on the same Windows work
 
 Median elapsed time fell from **423.94 to 359.84 seconds** (15.1%). The median paired time ratio was 0.853, with individual ratios from 0.846 to 0.868. The largest prototype-to-stock peak memory ratio was 0.901. All five pairs met the default timing and memory targets individually. [Timings, peak commit, case-ledger hashes and discrepancies](arms/default-five-pairs.json)
 
-| Pair | Stock s | Prototype s | Stock peak GiB | Prototype peak GiB | Case outcomes |
-|---:|---:|---:|---:|---:|---|
-| 1 | 424.40 | 359.07 | 42.09 | 36.17 | Stock retried the debug-info unit. All finals matched. |
-| 2 | 423.94 | 358.68 | 42.26 | 35.81 | Every reported attempt matched. |
-| 3 | 424.44 | 368.21 | 42.73 | 38.18 | Stock failed the LLVM output write. One final differed. |
-| 4 | 420.11 | 360.38 | 41.70 | 37.57 | Every reported attempt matched. |
-| 5 | 421.89 | 359.84 | 41.90 | 34.00 | Prototype retried the file-lock unit. All finals matched. |
+| Pair | Stock s | Prototype s | Stock peak GiB | Prototype peak GiB | Case outcomes | Time at ≥7.6 cores, stock / prototype |
+|---:|---:|---:|---:|---:|---|---|
+| 1 | 424.40 | 359.07 | 42.09 | 36.17 | Stock retried the debug-info unit. All finals matched. | 70 s (16.5%) / 65 s (18.1%) |
+| 2 | 423.94 | 358.68 | 42.26 | 35.81 | Every reported attempt matched. | 80 s (18.9%) / 75 s (20.9%) |
+| 3 | 424.44 | 368.21 | 42.73 | 38.18 | Stock failed the LLVM output write. One final differed. | 65 s (15.3%) / 70 s (19.0%) |
+| 4 | 420.11 | 360.38 | 41.70 | 37.57 | Every reported attempt matched. | 70 s (16.7%) / 70 s (19.4%) |
+| 5 | 421.89 | 359.84 | 41.90 | 34.00 | Prototype retried the file-lock unit. All finals matched. | 80 s (19.0%) / 75 s (20.8%) |
 
-The prototype spent 65–75 seconds per run at or above 7.6 cores, measured in five-second bins. Each run lasted more than 358 seconds. All ten processes exited 1 for suite failures and all ten trees were empty after cleanup. The fifth prototype run's extra attempt followed a native `lockCounter == 0` assertion. [File-lock test](https://github.com/shader-slang/slang/blob/783706505ad5635cde24d2f59e6f393bc52d4e95/tools/slang-unit-test/unit-test-lock-file.cpp#L13-L139) · [Denied-write evidence for pair three](outputs/denied-write/README.md)
+The percentages use parent wall time and time-weighted CPU measurements in five-second bins. The prototype met the 7.6-core threshold for 18.1–20.9% of each default run. All ten processes exited 1 for suite failures and all ten trees were empty after cleanup. The fifth prototype run's extra attempt followed a native `lockCounter == 0` assertion. [File-lock test](https://github.com/shader-slang/slang/blob/783706505ad5635cde24d2f59e6f393bc52d4e95/tools/slang-unit-test/unit-test-lock-file.cpp#L13-L139) · [Denied-write evidence for pair three](outputs/denied-write/README.md)
 
 ## Five generated-suite pairs on eight physical cores
 
 Median elapsed time fell from **79.33 to 70.01 seconds** (11.7%). The slowest prototype run still finished before the fastest stock run. The largest paired peak memory increase was 6.4%, within the 10% ceiling. All 6,880 final verdicts matched in every pair. In the first pair the prototype retried `lockFileSync` and passed. The other four pairs had identical first and final verdicts. [Per-pair resource measurements, outcomes and discrepancies](arms/generated-five-pairs.json)
 
-| Pair | Stock s | Prototype s | Stock peak GiB | Prototype peak GiB |
-|---:|---:|---:|---:|---:|
-| 1 | 78.92 | 72.95 | 13.67 | 13.59 |
-| 2 | 79.73 | 67.59 | 13.45 | 12.55 |
-| 3 | 79.02 | 70.01 | 13.42 | 13.00 |
-| 4 | 79.33 | 67.79 | 13.57 | 13.05 |
-| 5 | 79.75 | 72.64 | 12.65 | 13.46 |
+| Pair | Stock s | Prototype s | Stock peak GiB | Prototype peak GiB | Time at ≥7.6 cores, stock / prototype |
+|---:|---:|---:|---:|---:|---|
+| 1 | 78.92 | 72.95 | 13.67 | 13.59 | 0 s (0.0%) / 0 s (0.0%) |
+| 2 | 79.73 | 67.59 | 13.45 | 12.55 | 0 s (0.0%) / 0 s (0.0%) |
+| 3 | 79.02 | 70.01 | 13.42 | 13.00 | 0 s (0.0%) / 5 s (7.1%) |
+| 4 | 79.33 | 67.79 | 13.57 | 13.05 | 0 s (0.0%) / 0 s (0.0%) |
+| 5 | 79.75 | 72.64 | 12.65 | 13.46 | 0 s (0.0%) / 0 s (0.0%) |
 
 The prototype reached 7.6 cores for one five-second interval in pair three. No other generated prototype run and no generated stock run reached that threshold with eight workers. All ten trees were empty after cleanup.
 
