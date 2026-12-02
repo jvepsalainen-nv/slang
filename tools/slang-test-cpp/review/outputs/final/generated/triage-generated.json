@@ -1,0 +1,44 @@
+{
+  "arms": [
+    "generated-8-r1-stock",
+    "generated-8-r1-prototype",
+    "generated-8-r2-stock"
+  ],
+  "counts": {
+    "equivalent native module dump": 1
+  },
+  "rows": [
+    {
+      "path": "docs/generated/tests/design/cross-cutting/serialization/embed-downstream-ir-spirv.slang-module",
+      "raw_sha256": [
+        "817295eafa7b785a744abb33a0a84065b6dd9f590fd1c3ef158e2d45027ba030",
+        "67eed5d145996e553c507f24a10b9140c75e018165bc83ea126fe8eba8dadefa",
+        "a665cd72cb40533b504a4345e347f33e75090cb89c3624751474cf56ba8b2fbe"
+      ],
+      "bytes": [
+        9683,
+        9683,
+        9683
+      ],
+      "stock_repeats_differ": true,
+      "native_dump": [
+        {
+          "exit": 0,
+          "output_sha256": "847562bbcbf4db545d116b19515808bbf0c26478e852291346950245139639ed",
+          "bytes": 1097
+        },
+        {
+          "exit": 0,
+          "output_sha256": "847562bbcbf4db545d116b19515808bbf0c26478e852291346950245139639ed",
+          "bytes": 1097
+        },
+        {
+          "exit": 0,
+          "output_sha256": "847562bbcbf4db545d116b19515808bbf0c26478e852291346950245139639ed",
+          "bytes": 1097
+        }
+      ],
+      "classification": "equivalent native module dump"
+    }
+  ]
+}

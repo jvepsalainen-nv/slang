@@ -1,0 +1,30 @@
+{
+  "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+  "subtree": "docs/generated/tests",
+  "tracked": 4551,
+  "arms": [
+    "generated-8-r1-stock",
+    "generated-8-r2-stock"
+  ],
+  "counts": {
+    "identical": 556,
+    "different": 1,
+    "equivalent-text": 1
+  },
+  "differences": [
+    {
+      "path": "docs/generated/tests/design/cross-cutting/serialization/embed-downstream-ir-spirv.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "61d8906ba33e7301ee8ffaf40862e3c009474983",
+        "bytes": 9683
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "2a26e7667085dbf5736e8d5e9bc769f9aada28a7",
+        "bytes": 9683
+      },
+      "classification": "different"
+    }
+  ]
+}
