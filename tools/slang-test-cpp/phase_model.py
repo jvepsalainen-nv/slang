@@ -50,7 +50,7 @@ def replay(jobs, slots, permits, release_all):
     return now-start
 
 
-def model(directory, out):
+def model(directory, out=None):
     protocol = json.loads((directory / "protocol.json").read_text())
     slots, permits = protocol["worker_ceiling"], protocol["gpu_ceiling"]
     catalogue, queued, active, groups = {}, {}, {}, []
@@ -87,6 +87,12 @@ def model(directory, out):
         stats[ph]=dict(groups=len(jobs),observed_s=span,resource_bound_s=floor,
                        observed_release_bound_s=arrivals, feasible_same_releases_s=feasible,
                        all_ready_feasible_s=all_ready,observed_minus_feasible_s=span-feasible)
+        last_admission = max(j["start"] for j in jobs)
+        last_release = max(j["ready"] for j in jobs)
+        phase_done = max(j["end"] for j in jobs)
+        stats[ph].update(last_enqueued_s=last_release, last_admitted_s=last_admission,
+                         last_done_s=phase_done, drain_after_last_enqueue_s=phase_done-last_release,
+                         drain_after_last_admission_s=phase_done-last_admission)
     pre = [j for j in groups if protocol["suite"]=="default" and j["group"].startswith("tests/") and j["group"]<"tests/neural/"]
     import hashlib
     initial = [j for j in pre if j["phase"] == "files"]
@@ -94,8 +100,10 @@ def model(directory, out):
     report=dict(phases=stats,pre_neural_groups=len(initial), pre_neural_group_names_sha256=hashlib.sha256(workload).hexdigest(),
                 pre_neural_initial_groups_done_s=max((j["end"] for j in initial),default=None),
                 pre_neural_last_group_done_s=max((j["end"] for j in pre),default=None))
-    out.parent.mkdir(parents=True,exist_ok=True)
-    out.write_text(json.dumps(report,indent=2))
+    if out is not None:
+        out.parent.mkdir(parents=True,exist_ok=True)
+        out.write_text(json.dumps(report,indent=2))
+    return report
 
 
 if __name__=="__main__":
