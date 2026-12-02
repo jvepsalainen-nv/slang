@@ -9,11 +9,36 @@ VERDICT = re.compile(r"(passed test:|FAILED test:|failed\(expected\) test:|ignor
 STATES = {"passed test:": "pass", "FAILED test:": "fail", "failed(expected) test:": "expected-fail",
           "ignored test:": "ignored", "failed(pending retry)": "pending-failure"}
 
+def reporter_text(line):
+    # Worker stderr can quote a test verdict. The supervisor wraps these bytes in
+    # one JSON object. Preserve any adjacent native reporter output on the same line.
+    prefix = "test-server stderr "
+    start = line.find(prefix)
+    if start < 0:
+        return line
+    pieces = []
+    keep = 0
+    decoder = json.JSONDecoder()
+    while start >= 0:
+        payload = start + len(prefix)
+        try:
+            data, end = decoder.raw_decode(line, payload)
+        except (ValueError, RecursionError):
+            end = payload
+        else:
+            if (isinstance(data, dict) and isinstance(data.get("text"), str)
+                    and isinstance(data.get("pid"), int) and isinstance(data.get("omitted_bytes"), int)):
+                pieces.append(line[keep:start])
+                keep = end
+        start = line.find(prefix, end)
+    pieces.append(line[keep:])
+    return " ".join(pieces)
+
 def ledger(directory):
     observed = defaultdict(list)
-    for line in (directory / "run.log").read_text(encoding="utf-8", errors="replace").splitlines():
+    for line in (directory / "run.log").read_text(encoding="utf-8", errors="replace").split("\n"):
         # A concurrent native diagnostic can end immediately before a console result.
-        for match in VERDICT.finditer(line):
+        for match in VERDICT.finditer(reporter_text(line)):
             observed[match[2]].append(STATES[match[1]])
     rows = {}
     counts = Counter()
