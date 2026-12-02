@@ -1,0 +1,33 @@
+{
+  "independently_checked_selected_tree_comparisons": [
+    {
+      "stock": "default-8-r1-stock",
+      "compared_run": "default-8-r1-prototype",
+      "paths": 13872,
+      "previous_ledger": "outputs/final/default/outputs-default-r1-paths.jsonl.gz",
+      "sha256": "1a53fd01724ae5295953c4c66db985b1cf5512df1254848dca927947ae32567c"
+    },
+    {
+      "stock": "default-8-r1-stock",
+      "compared_run": "default-8-r2-stock",
+      "paths": 13872,
+      "previous_ledger": "outputs/final/default/outputs-default-stock-repetition-paths.jsonl.gz",
+      "sha256": "c2118ee109bc1fa4d528c47b2dbb9fe4bffed736592634094441d08d93c8aecd"
+    },
+    {
+      "stock": "generated-8-r1-stock",
+      "compared_run": "generated-8-r1-prototype",
+      "paths": 558,
+      "previous_ledger": "outputs/final/generated/outputs-generated-r1-paths.jsonl.gz",
+      "sha256": "5e1d26cc83f97486100c6409fdc1fa48f7c7a5b14f5a47a205f8691b9df157de"
+    },
+    {
+      "stock": "generated-8-r1-stock",
+      "compared_run": "generated-8-r2-stock",
+      "paths": 558,
+      "previous_ledger": "outputs/final/generated/outputs-generated-stock-repetition-paths.jsonl.gz",
+      "sha256": "6e5e4fc2c658d76063ef69d09fe8895b7a423d061749215266f46b657a9981fb"
+    }
+  ],
+  "whole_fixture_ledger_sha256": "116b719e7fe1bfb184d587cb0a39a7394567ae2fb162a012f8c98fb132809257"
+}

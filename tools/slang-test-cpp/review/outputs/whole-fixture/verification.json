@@ -1,0 +1,346 @@
+{
+  "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+  "arms": 56,
+  "comparisons": 40,
+  "changed_path_differences": 16081,
+  "summary_sha256": "116b719e7fe1bfb184d587cb0a39a7394567ae2fb162a012f8c98fb132809257",
+  "differences_sha256": "74bd71182dc5a4ae6c299b3932016133898455684020784d49c3546dfbf0db87",
+  "ledgers": [
+    {
+      "arm": "compiler-8-control-prototype",
+      "changed_paths": 197,
+      "ledger": "compiler-8-control-prototype.jsonl.gz",
+      "sha256": "1ffc3a90c05636f8cba7017c3a662ed074f52685b83d5bca2a82fde0d4f314b1"
+    },
+    {
+      "arm": "compiler-8-control-rust",
+      "changed_paths": 199,
+      "ledger": "compiler-8-control-rust.jsonl.gz",
+      "sha256": "3904e426ea3103aabc53cf4bb9e2147001a65a9d66fb04ef744d8a30cc2a079c"
+    },
+    {
+      "arm": "compiler-8-control-stock",
+      "changed_paths": 197,
+      "ledger": "compiler-8-control-stock.jsonl.gz",
+      "sha256": "cae75504a9838f46448c133a1bbf09bf8472664069f3263c4dfba4d9a8a9cd7d"
+    },
+    {
+      "arm": "compiler-8-overhead1-off-prototype",
+      "changed_paths": 197,
+      "ledger": "compiler-8-overhead1-off-prototype.jsonl.gz",
+      "sha256": "cb6416977d2f425c2ecf155b7ab173381330898f4c73b25c8509b9b4f3ee6df3"
+    },
+    {
+      "arm": "compiler-8-overhead1-off-stock",
+      "changed_paths": 197,
+      "ledger": "compiler-8-overhead1-off-stock.jsonl.gz",
+      "sha256": "7bb69609aa073df1bcaf47d6429b2729debe37caafa34e5f16ccf07dccf497ff"
+    },
+    {
+      "arm": "compiler-8-overhead1-on-prototype",
+      "changed_paths": 197,
+      "ledger": "compiler-8-overhead1-on-prototype.jsonl.gz",
+      "sha256": "747949236b667622fcfff3dd0f39951ff202b656320709b11ecf9c99dc9292b6"
+    },
+    {
+      "arm": "compiler-8-overhead1-on-stock",
+      "changed_paths": 197,
+      "ledger": "compiler-8-overhead1-on-stock.jsonl.gz",
+      "sha256": "3e1c8facd01bf23dd99940e063699c34c1e26a55d6b78c2e6feba77d7cb794ae"
+    },
+    {
+      "arm": "compiler-8-overhead2-off-prototype",
+      "changed_paths": 197,
+      "ledger": "compiler-8-overhead2-off-prototype.jsonl.gz",
+      "sha256": "49dd90a34cca528c2f0c563debdc9ff88b8a01d2ab281afc034bb76579a6a3f9"
+    },
+    {
+      "arm": "compiler-8-overhead2-off-stock",
+      "changed_paths": 197,
+      "ledger": "compiler-8-overhead2-off-stock.jsonl.gz",
+      "sha256": "ae9923fe81a018ad82780c79de2ff85e53cc04bd00e6299baf63a0bd6c3b068b"
+    },
+    {
+      "arm": "compiler-8-overhead2-on-prototype",
+      "changed_paths": 197,
+      "ledger": "compiler-8-overhead2-on-prototype.jsonl.gz",
+      "sha256": "e52bf05257ff75775ba59d3e03c48ac096e2c0050fc2a3d063001c376f190153"
+    },
+    {
+      "arm": "compiler-8-overhead2-on-stock",
+      "changed_paths": 197,
+      "ledger": "compiler-8-overhead2-on-stock.jsonl.gz",
+      "sha256": "1ec64331061d91987fa6fac4fc26a1f216fffbcb1adf7e58975a0899324b6261"
+    },
+    {
+      "arm": "compiler-8-overhead3-off-prototype",
+      "changed_paths": 197,
+      "ledger": "compiler-8-overhead3-off-prototype.jsonl.gz",
+      "sha256": "8f5f14bba95d1b4f0835eab5156e97de6c4cb9f38b16428cc424fabaa375574c"
+    },
+    {
+      "arm": "compiler-8-overhead3-off-stock",
+      "changed_paths": 197,
+      "ledger": "compiler-8-overhead3-off-stock.jsonl.gz",
+      "sha256": "b822f523bb7515766896f4bf297d5ea93e5cc8667251a964125e45093b85dd35"
+    },
+    {
+      "arm": "compiler-8-overhead3-on-prototype",
+      "changed_paths": 197,
+      "ledger": "compiler-8-overhead3-on-prototype.jsonl.gz",
+      "sha256": "7db5a2785f15dd4eeea0117f61c389000c07943807391dbd3a5c1a138a09d902"
+    },
+    {
+      "arm": "compiler-8-overhead3-on-stock",
+      "changed_paths": 197,
+      "ledger": "compiler-8-overhead3-on-stock.jsonl.gz",
+      "sha256": "413d3fcbc4a4c16d714552bfea69528874b285cdd60bfee0fc0fef81b7b2b1f1"
+    },
+    {
+      "arm": "default-16-r1-prototype",
+      "changed_paths": 14062,
+      "ledger": "default-16-r1-prototype.jsonl.gz",
+      "sha256": "cac3c2ff603e0bb6a0f97693053a5274fd69e738ebe61578903735003178b2fc"
+    },
+    {
+      "arm": "default-16-r1-stock",
+      "changed_paths": 14138,
+      "ledger": "default-16-r1-stock.jsonl.gz",
+      "sha256": "e9f5f9941f6489d620a8dbb26f115d8c4e688844480e3ae9cab898e2a1856c23"
+    },
+    {
+      "arm": "default-4-r1-prototype",
+      "changed_paths": 14122,
+      "ledger": "default-4-r1-prototype.jsonl.gz",
+      "sha256": "5201595d02802cce0101c86c26916fe5908d42b6f1b854cccdd50b0fe8428577"
+    },
+    {
+      "arm": "default-4-r1-stock",
+      "changed_paths": 14152,
+      "ledger": "default-4-r1-stock.jsonl.gz",
+      "sha256": "65b4d54cac833b740e26d7e4d33b590fa8b20b37f8d18a649a490f374a3f1c52"
+    },
+    {
+      "arm": "default-8-cold-prototype",
+      "changed_paths": 14074,
+      "ledger": "default-8-cold-prototype.jsonl.gz",
+      "sha256": "c535ae2bdd3f6f0e337e2c459700610380d05dd47b4d7b9c710b1d5b2140e038"
+    },
+    {
+      "arm": "default-8-cold-stock",
+      "changed_paths": 14128,
+      "ledger": "default-8-cold-stock.jsonl.gz",
+      "sha256": "6981e63619612ea5acd2bcc1dd5bfeabb234f882366fbf8d2d252f954f92e61e"
+    },
+    {
+      "arm": "default-8-compatible-prototype",
+      "changed_paths": 14148,
+      "ledger": "default-8-compatible-prototype.jsonl.gz",
+      "sha256": "9fb45f83f7960cb46a503b08863bac190e15f30143f2ff9fcc6ffc818ec8e135"
+    },
+    {
+      "arm": "default-8-r1-prototype",
+      "changed_paths": 14074,
+      "ledger": "default-8-r1-prototype.jsonl.gz",
+      "sha256": "03ae4a808e533365ce8fc9670dffa3556f6f83fe146d8ec78c649497d47545ce"
+    },
+    {
+      "arm": "default-8-r1-stock",
+      "changed_paths": 14112,
+      "ledger": "default-8-r1-stock.jsonl.gz",
+      "sha256": "f98785f86aeb1fba0c30229b23b6aa7e5551e113c180a44c6110efa68235b2ab"
+    },
+    {
+      "arm": "default-8-r2-prototype",
+      "changed_paths": 14080,
+      "ledger": "default-8-r2-prototype.jsonl.gz",
+      "sha256": "76b005c7c7e7d5ef1d4b9b4b5e30fef50862d9945f9ee10519cbb9d4579fc39a"
+    },
+    {
+      "arm": "default-8-r2-stock",
+      "changed_paths": 14126,
+      "ledger": "default-8-r2-stock.jsonl.gz",
+      "sha256": "a5dbc1d3c45a8bc912c9e4a4e3f74c8a068fe1f515ceaba2f0a05a46b1098aeb"
+    },
+    {
+      "arm": "default-8-r3-prototype",
+      "changed_paths": 14080,
+      "ledger": "default-8-r3-prototype.jsonl.gz",
+      "sha256": "77fe19f48cd9960ddfc0e115133ae256988cb69e9ccac86f5058135a3260e423"
+    },
+    {
+      "arm": "default-8-r3-stock",
+      "changed_paths": 14135,
+      "ledger": "default-8-r3-stock.jsonl.gz",
+      "sha256": "ccab4bfc7879186e2a114c57ebf11edab1457ce61d590eb8ad055adff6f0d55b"
+    },
+    {
+      "arm": "default-8-r4-prototype",
+      "changed_paths": 14080,
+      "ledger": "default-8-r4-prototype.jsonl.gz",
+      "sha256": "9aa7adb3f740cc980ef72cc4d7895452dae8b82233622cc6f96c491bc0729484"
+    },
+    {
+      "arm": "default-8-r4-stock",
+      "changed_paths": 14126,
+      "ledger": "default-8-r4-stock.jsonl.gz",
+      "sha256": "c86f89f5195ac01596b04bbd5dde4188be480bda48ebec472fef4f31fd78641f"
+    },
+    {
+      "arm": "default-8-r5-prototype",
+      "changed_paths": 14078,
+      "ledger": "default-8-r5-prototype.jsonl.gz",
+      "sha256": "3f639385d0db3bafb2749395e4c5a6d9d082c8b3b1dcd3a37ee48e89e9edc734"
+    },
+    {
+      "arm": "default-8-r5-stock",
+      "changed_paths": 14116,
+      "ledger": "default-8-r5-stock.jsonl.gz",
+      "sha256": "f1e21a151dacb48767236dda6847a2a2bf550398c62e2f1a733c83d5c61819d1"
+    },
+    {
+      "arm": "default-8-reference-rust",
+      "changed_paths": 13405,
+      "ledger": "default-8-reference-rust.jsonl.gz",
+      "sha256": "8183034925817f0f11dc4181ca40b2271a3628a5dcd86045f4a89bf5713481a8"
+    },
+    {
+      "arm": "default-8-resources-prototype",
+      "changed_paths": 14158,
+      "ledger": "default-8-resources-prototype.jsonl.gz",
+      "sha256": "fe28ed4294cd831e02e658b682917fed15d7b496e01c5b67da2294dbe891e1ff"
+    },
+    {
+      "arm": "generated-16-r1-prototype",
+      "changed_paths": 751,
+      "ledger": "generated-16-r1-prototype.jsonl.gz",
+      "sha256": "6fbe942362801b8679312c23bf1e7ab852463e655e5b0c122c89e190e8bbfe5e"
+    },
+    {
+      "arm": "generated-16-r1-stock",
+      "changed_paths": 813,
+      "ledger": "generated-16-r1-stock.jsonl.gz",
+      "sha256": "4c93c9919cc2195698b26e64eceac24a57544352de7b6091d00f5275f23faa2e"
+    },
+    {
+      "arm": "generated-4-r1-prototype",
+      "changed_paths": 785,
+      "ledger": "generated-4-r1-prototype.jsonl.gz",
+      "sha256": "e4ec2c8c40174b0f4e07f9576e469058f757577e4bd24f85a8e955f801229fd3"
+    },
+    {
+      "arm": "generated-4-r1-stock",
+      "changed_paths": 789,
+      "ledger": "generated-4-r1-stock.jsonl.gz",
+      "sha256": "0023578bdb7df4f83cab8de502154d14c01f7b4b8e20528c60a25f12af0c8e67"
+    },
+    {
+      "arm": "generated-8-cold-prototype",
+      "changed_paths": 741,
+      "ledger": "generated-8-cold-prototype.jsonl.gz",
+      "sha256": "9ff3ab2c7476a9f50044515d11998ddd4bf5bf6673f2555cf18c21ed723812cc"
+    },
+    {
+      "arm": "generated-8-cold-stock",
+      "changed_paths": 771,
+      "ledger": "generated-8-cold-stock.jsonl.gz",
+      "sha256": "26c032b738fee9a6733c9b28344710831525873b55be4e124c8faeee788bf239"
+    },
+    {
+      "arm": "generated-8-compatible-prototype",
+      "changed_paths": 829,
+      "ledger": "generated-8-compatible-prototype.jsonl.gz",
+      "sha256": "b1cd35c144d099fa345111afdbdc2490a93d569064f73a95a590033d41593a6b"
+    },
+    {
+      "arm": "generated-8-r1-prototype",
+      "changed_paths": 737,
+      "ledger": "generated-8-r1-prototype.jsonl.gz",
+      "sha256": "983dd298efe7d7a17801d3f26c836d0390c8117515a4655e89199a4d78fa2869"
+    },
+    {
+      "arm": "generated-8-r1-stock",
+      "changed_paths": 753,
+      "ledger": "generated-8-r1-stock.jsonl.gz",
+      "sha256": "58e3c98bdab9b2026739294e8c2ab556b5015c6ae0fe1eab2864aae10aad3707"
+    },
+    {
+      "arm": "generated-8-r2-prototype",
+      "changed_paths": 743,
+      "ledger": "generated-8-r2-prototype.jsonl.gz",
+      "sha256": "fa15b999c4d523721eb4c5e004983c5e99a1ebff4423699e4214abd4970ef96d"
+    },
+    {
+      "arm": "generated-8-r2-stock",
+      "changed_paths": 782,
+      "ledger": "generated-8-r2-stock.jsonl.gz",
+      "sha256": "86f3400058d5ba48b224b7dcad26df0667c059f0f094f73c06cf1a0538e2627a"
+    },
+    {
+      "arm": "generated-8-r3-prototype",
+      "changed_paths": 749,
+      "ledger": "generated-8-r3-prototype.jsonl.gz",
+      "sha256": "7e4e2e6134f0d1d40330796acf87f3f94050ac0780ec85ec75fe72a4aa59cb6b"
+    },
+    {
+      "arm": "generated-8-r3-stock",
+      "changed_paths": 763,
+      "ledger": "generated-8-r3-stock.jsonl.gz",
+      "sha256": "054e0121652b4cc7ed3fcb9d17aea3bcfa81e96a91c00c3c47a9c8e64ebd7a0e"
+    },
+    {
+      "arm": "generated-8-r4-prototype",
+      "changed_paths": 739,
+      "ledger": "generated-8-r4-prototype.jsonl.gz",
+      "sha256": "060b848a518ec07774f0caa48983f4319220ba8b3bfd0eb970114ce109ef27bf"
+    },
+    {
+      "arm": "generated-8-r4-stock",
+      "changed_paths": 777,
+      "ledger": "generated-8-r4-stock.jsonl.gz",
+      "sha256": "c22b215b96adfff3df53849cf8284ccab8798f7ea67b98cf955b95ad45881ca4"
+    },
+    {
+      "arm": "generated-8-r5-prototype",
+      "changed_paths": 755,
+      "ledger": "generated-8-r5-prototype.jsonl.gz",
+      "sha256": "4900c12ac1b3a95c715a2b2fe0903b578016b843d97c6cbe516fee52c054252f"
+    },
+    {
+      "arm": "generated-8-r5-stock",
+      "changed_paths": 787,
+      "ledger": "generated-8-r5-stock.jsonl.gz",
+      "sha256": "b74113c89d45dad60fee7b4124699bbdf91210fde82406f16e4584383e2162b6"
+    },
+    {
+      "arm": "generated-8-reference-rust",
+      "changed_paths": 811,
+      "ledger": "generated-8-reference-rust.jsonl.gz",
+      "sha256": "803b8650103fb5c2cc1b4140ce55492edb4f8293407bc92728f37fb2b96e5536"
+    },
+    {
+      "arm": "generated-8-resources-prototype",
+      "changed_paths": 823,
+      "ledger": "generated-8-resources-prototype.jsonl.gz",
+      "sha256": "de5cb88141f6d9c84d7b8799eefc6302d3459aab12a846d7639600694a93940f"
+    },
+    {
+      "arm": "mixed-8-control-prototype",
+      "changed_paths": 168,
+      "ledger": "mixed-8-control-prototype.jsonl.gz",
+      "sha256": "7f84dc316713d96e19436d4a9246c7325634d83bbd1c8ed597ba6b2ccb3bd5ae"
+    },
+    {
+      "arm": "mixed-8-control-rust",
+      "changed_paths": 168,
+      "ledger": "mixed-8-control-rust.jsonl.gz",
+      "sha256": "ea637c246751a3f112a61239c35b30ac21e555625aab69af8b176225dd2d292d"
+    },
+    {
+      "arm": "mixed-8-control-stock",
+      "changed_paths": 168,
+      "ledger": "mixed-8-control-stock.jsonl.gz",
+      "sha256": "396884c8232be0ebd5206094b1b8814718592640b8c21ce4d074a899b096d625"
+    }
+  ]
+}
