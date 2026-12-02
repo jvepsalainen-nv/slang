@@ -8,6 +8,8 @@ The initial stock baseline selected 21,892 IDs in the default suite and 6,880 in
 
 Every primary run uses eight physical performance cores on the same Windows workstation. Four, eight and sixteen server slots test the effect of worker concurrency at fixed CPU capacity. Separate one-core and sixteen-core observations change both the hardware allocation and the worker cap. The sixteen-core allocation includes eight efficiency cores. Windows Job Object peak commit measures the maximum committed memory across the process tree. [Stock topology and affinity](baseline/default/protocol.json) · [Early scaling controls](shutdown-stress/README.md)
 
+An independent pass over all 20 primary case ledgers compared each run with the pre-tuning stock inventory. Every default run contained precisely the same 21,892 IDs and every generated run the same 6,880. Comparing the complete sequences of console reports within each pair found three default case differences across five pairs and one generated case difference. One of those four differences changed a final verdict. [Default per-pair checks](arms/default-five-pairs.json) · [Generated per-pair checks](arms/generated-five-pairs.json)
+
 ## Five default-suite pairs on eight physical cores
 
 Median elapsed time fell from **423.94 to 359.84 seconds** (15.1%). The median paired time ratio was 0.853, with individual ratios from 0.846 to 0.868. The largest prototype-to-stock peak memory ratio was 0.901. All five pairs met the default timing and memory targets individually. [Timings, peak commit, case-ledger hashes and discrepancies](arms/default-five-pairs.json)
