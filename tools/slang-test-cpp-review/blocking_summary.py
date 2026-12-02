@@ -35,7 +35,7 @@ def summarize(root,review):
     pairs={}
     intervals=[]
     residual=[]
-    producers=read(Path(__file__).with_name("review")/"outputs/default-control/single-writers.json")
+    producers=read((Path(__file__).resolve().parents[1] / "slang-test-cpp" / "review")/"outputs/default-control/single-writers.json")
     for name in dict.fromkeys(k.rsplit("-",1)[0] for k,_,_,_ in schedule()):
         item=read(review/name/"pair.json")
         arms=item["arms"]

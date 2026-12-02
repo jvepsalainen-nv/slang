@@ -2,7 +2,7 @@
 
 The native renderer reports a denied output write on its process stderr. Its JSON-RPC response can contain a valid tool failure and an empty diagnostic string. The scored coordinator kept a bounded copy of stderr for worker and transport faults. On an ordinary tool failure it reported the verdict and dropped that native message. [Reproduction on the scored build](../../outputs/denied-write/README.md)
 
-The supplemental coordinator emits a worker's pending stderr after an exchange and again during shutdown. A record carries the native PID, a diagnostic excerpt and the number of earlier bytes omitted. Each emission retains at most the last 4,096 source bytes. Because a worker can write after acknowledging a request, the record names the worker and leaves the case unattributed. The native JSON-RPC frames and the reported case verdicts keep their existing formats. [Coordinator and pipe changes](https://github.com/jvepsalainen-nv/slang/commit/740d00575) · [Native fixture control driver](../../../denied_output_control.py)
+The supplemental coordinator emits a worker's pending stderr after an exchange and again during shutdown. A record carries the native PID, a diagnostic excerpt and the number of earlier bytes omitted. Each emission retains at most the last 4,096 source bytes. Because a worker can write after acknowledging a request, the record names the worker and leaves the case unattributed. The native JSON-RPC frames and the reported case verdicts keep their existing formats. [Coordinator and pipe changes](https://github.com/jvepsalainen-nv/slang/commit/740d00575) · [Native fixture control driver](../../../../slang-test-cpp-review/denied_output_control.py)
 
 ## Native renderer on Windows
 
@@ -25,7 +25,7 @@ In the shutdown control the worker wrote 262,144 exclamation marks and a 23-byte
 Extract the matching executable into the pinned SDK's bin directory and restore Linux execution permission with `chmod +x slang-test-cpp` if needed. Run the following from the checkout with a fresh output directory to reproduce the direct-stderr injections. [Windows executable](windows-executable.zip) · [Linux executable](linux-executable.zip) · [Source and executable digests](index.json)
 
 ```powershell
-python -B tools/slang-test-cpp/faults.py $exe $out --modes stderr-sequence stderr-failed stderr-burst-late
+python -B tools/slang-test-cpp-review/faults.py $exe $out --modes stderr-sequence stderr-failed stderr-burst-late
 ```
 
 ## Complete Windows suites

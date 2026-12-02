@@ -69,7 +69,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     roots = [Path(json.loads((args.evidence/f"matched-default-8-{side}/protocol.json").read_bytes())["fixture"])
              for side in ("stock","prototype")]
-    ref = Path(__file__).with_name("review")/"outputs/default-control/single-writers.json"
+    ref = (Path(__file__).resolve().parents[1] / "slang-test-cpp" / "review")/"outputs/default-control/single-writers.json"
     fingerprints = json.loads(ref.read_bytes())
     rows = json.loads((args.evidence/"default-triage/summary.json").read_bytes())["rows"]
     result = [classify(r["path"],roots,fingerprints) for r in rows if r["classification"]=="unresolved"]

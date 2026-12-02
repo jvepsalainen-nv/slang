@@ -19,7 +19,7 @@ Use Python 3.11 or later. The source checkout must be at 783706505ad5635cde24d2f
 $distribution = Join-Path $env:TEMP 'slang-suite-study-febf6319fcac45ccb72a8a02ee24d532/ci/Release/bin'
 foreach ($suite in 'default', 'generated') {
     $out = "../output/cpp-runner/reproduction/$suite"
-    python -B tools/slang-test-cpp/measure.py --source ../slang --bin $distribution --harness ../slang-rust-trial/tools/slang-test-rs/trial --suite $suite --workers 8 --out $out
-    python -B tools/slang-test-cpp/ledger.py $out
+    python -B tools/slang-test-cpp-review/measure.py --source ../slang --bin $distribution --harness ../slang-rust-trial/tools/slang-test-rs/trial --suite $suite --workers 8 --out $out
+    python -B tools/slang-test-cpp-review/ledger.py $out
 }
 ```

@@ -3,7 +3,7 @@ project(slang_native_server_profile LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreaded)
 get_filename_component(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../.." ABSOLUTE)
-add_subdirectory(.. coordinator-config EXCLUDE_FROM_ALL)
+add_subdirectory("${ROOT}/tools/slang-test-cpp" coordinator-config EXCLUDE_FROM_ALL)
 add_executable(test-server-profile
     "${ROOT}/cmake/slang-app.manifest"
     "${OVERLAY}/tools/test-server/test-server-main.cpp"

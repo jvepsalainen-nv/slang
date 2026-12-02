@@ -49,7 +49,7 @@ Keep bounded reads in the opt-in C++ prototype. The generated-suite evidence sup
 Use an unused output directory and the corrected Release SDK from the replay trial. The native compiler and test-server are shared inputs. The measured serial and parallel coordinators are available as binaries. Each measurement stages a fresh copy of the pinned suite, takes the workstation mutex, applies the CPU affinity to the process tree, and saves the command, binary hashes, case log, CPU and GPU samples and cleanup status. The prototype arms also save the admission and RPC events. [Corrected SDK and serial coordinator](../replay-isolation/README.md#reproduction-on-the-trial-workstation) · [Measured parallel executable](parallel-reader-executable.zip)
 
 ~~~powershell
-$tool = 'tools/slang-test-cpp'
+$tool = 'tools/slang-test-cpp-review'
 $h = '../slang-rust-trial/tools/slang-test-rs/trial'
 $out = '../output/cpp-runner/source-reads-reproduction'
 $corrected = (Resolve-Path '../output/cpp-runner/replay-isolation/matched/Release/bin').Path
@@ -75,4 +75,4 @@ python -B "$tool/plot.py" $out generated "$out/review/generated-core-utilization
 python -B "$tool/plot.py" $out generated "$out/review/serial-vs-parallel.png" --reference serial
 ~~~
 
-The measured launch order is recorded separately. Each ZIP contains a SHA-256 manifest. The nine run archives include the original logs and samples, per-case console signals, and hashes of every replay member. The compressed output comparisons list both sides of each retained file change. [Measured intervals](intervals.json) · [Results and archive inventory](results.json) · [Offline archive verifier](../../verify_archives.py)
+The measured launch order is recorded separately. Each ZIP contains a SHA-256 manifest. The nine run archives include the original logs and samples, per-case console signals, and hashes of every replay member. The compressed output comparisons list both sides of each retained file change. [Measured intervals](intervals.json) · [Results and archive inventory](results.json) · [Offline archive verifier](../../../slang-test-cpp-review/verify_archives.py)

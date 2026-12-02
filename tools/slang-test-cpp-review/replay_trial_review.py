@@ -106,7 +106,7 @@ def main():
     from host_lock import local_experiment
     here = Path(__file__).resolve().parent
     with local_experiment():
-        known = read(here/"review/outputs/generated-fixture/primary-replay-matches.json")["examples"]
+        known = read(here.parent/"slang-test-cpp/review/outputs/generated-fixture/primary-replay-matches.json")["examples"]
         examples = {(v["stream.bin"], v["index.bin"]): k for k,v in known.items()}
         reference = args.evidence/"matched-collision/fixed/reference"
         references = {(digest(d/"stream.bin"),digest(d/"index.bin")): r.name for r in reference.iterdir()

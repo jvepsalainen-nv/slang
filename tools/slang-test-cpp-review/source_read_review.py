@@ -107,7 +107,7 @@ def phase_metrics(arm, slots):
 def main(evidence, repo, out):
     from output_audit import normalized, retained_files, staged_blobs
     out.mkdir(parents=True, exist_ok=True)
-    examples = read(Path(__file__).with_name("review")/"outputs/generated-fixture/primary-replay-matches.json")["examples"]
+    examples = read((Path(__file__).resolve().parents[1] / "slang-test-cpp" / "review")/"outputs/generated-fixture/primary-replay-matches.json")["examples"]
     damage = {(v["stream.bin"],v["index.bin"]):k for k,v in examples.items()}
     tracked = None
     test_products = executable_products(repo)

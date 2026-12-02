@@ -17,7 +17,7 @@ Across 21,278 acknowledged default-suite exchanges, write-to-first-response-byte
 
 ## Which processes used the CPU
 
-A separate pair profiled the default suite with eight servers on the same eight performance cores. The sampler identified each process by PID and creation time, recorded its latest observed CPU counter every 250 ms, and reconciled those observations against the final Windows Job Object CPU total. A short-lived process or the last interval before a process exited could contribute CPU time between samples. These measurements used the first candidate executable identified above. [Sampler](../../process_profile.py) · [Stock process ledger and run protocol](process-cpu/stock.json) · [Prototype process ledger and run protocol](process-cpu/prototype.json)
+A separate pair profiled the default suite with eight servers on the same eight performance cores. The sampler identified each process by PID and creation time, recorded its latest observed CPU counter every 250 ms, and reconciled those observations against the final Windows Job Object CPU total. A short-lived process or the last interval before a process exited could contribute CPU time between samples. These measurements used the first candidate executable identified above. [Sampler](../../../slang-test-cpp-review/process_profile.py) · [Stock process ledger and run protocol](process-cpu/stock.json) · [Prototype process ledger and run protocol](process-cpu/prototype.json)
 
 | CPU seconds | Stock | First prototype |
 |---|---:|---:|

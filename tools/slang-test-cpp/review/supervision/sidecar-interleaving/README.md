@@ -25,11 +25,11 @@ The same supplemental source passed 69 supervisor controls on each operating sys
 
 ## Repeat the controlled interleaving on Windows
 
-Use the frozen Windows executable alongside its matching SDK and name a fresh output directory for each command. The first two commands use the original compiler throughout. The third builds a private compiler launcher with Visual Studio and runs the two coordinators under the same controlled conditions. Each experiment acquires the workstation measurement mutex. The launcher delays affect elapsed time, so these runs contribute correctness evidence only. [Control driver](../../../debug_sidecar_control.py) · [Test-only compiler launcher](../../../sidecar-interleave.cpp.in)
+Use the frozen Windows executable alongside its matching SDK and name a fresh output directory for each command. The first two commands use the original compiler throughout. The third builds a private compiler launcher with Visual Studio and runs the two coordinators under the same controlled conditions. Each experiment acquires the workstation measurement mutex. The launcher delays affect elapsed time, so these runs contribute correctness evidence only. [Control driver](../../../../slang-test-cpp-review/debug_sidecar_control.py) · [Test-only compiler launcher](../../../../slang-test-cpp-review/sidecar-interleave.cpp.in)
 
 ```powershell
-python -B tools/slang-test-cpp/debug_sidecar_control.py $stockExe "$out/stock-normal" $harness --stock
-python -B tools/slang-test-cpp/debug_sidecar_control.py $frozenExe "$out/prototype-normal" $harness
-python -B tools/slang-test-cpp/debug_sidecar_control.py $frozenExe "$out/coordinated" $harness --interleave --repetitions 3
-python -B tools/slang-test-cpp/debug_sidecar_control.py $correctedExe "$out/protected" $harness --require-reservation
+python -B tools/slang-test-cpp-review/debug_sidecar_control.py $stockExe "$out/stock-normal" $harness --stock
+python -B tools/slang-test-cpp-review/debug_sidecar_control.py $frozenExe "$out/prototype-normal" $harness
+python -B tools/slang-test-cpp-review/debug_sidecar_control.py $frozenExe "$out/coordinated" $harness --interleave --repetitions 3
+python -B tools/slang-test-cpp-review/debug_sidecar_control.py $correctedExe "$out/protected" $harness --require-reservation
 ```

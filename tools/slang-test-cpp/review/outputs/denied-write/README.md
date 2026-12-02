@@ -12,7 +12,7 @@ Both cases use the native compute-test path. The coordinator attempts to clear t
 
 ## Reproducing a denied write
 
-Six Windows controls ran the same three backends, with sixteen worker slots on the same sixteen physical cores and retries disabled. The writable runs passed all three backends and wrote `31 0a 31 0a`. In the four other runs a Windows handle allowed reads and denied writes and deletion. The LLVM test failed on both runners with both an empty file and a file already containing the expected bytes. CPU and CUDA passed throughout. Every run left zero processes after cleanup. The controlled handle reproduces the error. The identity of the original holder remains unknown. [Control driver](../../../denied_output_control.py) · [Run records](controls.json) · [Console logs, traces and retained files](controls.zip)
+Six Windows controls ran the same three backends, with sixteen worker slots on the same sixteen physical cores and retries disabled. The writable runs passed all three backends and wrote `31 0a 31 0a`. In the four other runs a Windows handle allowed reads and denied writes and deletion. The LLVM test failed on both runners with both an empty file and a file already containing the expected bytes. CPU and CUDA passed throughout. Every run left zero processes after cleanup. The controlled handle reproduces the error. The identity of the original holder remains unknown. [Control driver](../../../../slang-test-cpp-review/denied_output_control.py) · [Run records](controls.json) · [Console logs, traces and retained files](controls.zip)
 
 The scored prototype lost the native reason for both failures. Stock printed `Permission denied (errno 13)` with the LLVM output path in both runs. The native tool writes that message directly to process stderr. Its JSON reply reported exit code 1 with an empty diagnostic field. The prototype drains worker stderr into a 4 KiB tail and reads it only when the worker or its transport fails. A valid reply carrying a tool failure bypasses that path. The original run summary checked verdict and bytes. A separate diagnostic-parity check failed on the retained console logs. [Failed diagnostic check](diagnostic-parity-failure.txt) · [Native write error](https://github.com/shader-slang/slang/blob/783706505ad5635cde24d2f59e6f393bc52d4e95/tools/render-test/render-test-main.cpp#L1414) · [Scored worker](https://github.com/jvepsalainen-nv/slang/blob/25881a7a2c0b418895a4d7bbd90747aa0bea7eb9/tools/slang-test-cpp/worker.cpp)
 
@@ -20,7 +20,7 @@ To repeat the six controls on the trial workstation, use the two sixteen-core ar
 
 ```powershell
 $runs = '../output/cpp-runner/production-trial/v3/physical-scaling'
-python -B tools/slang-test-cpp/denied_output_control.py ../slang "$runs/default-16-stock" "$runs/default-16-prototype" ../output/cpp-runner/reproduction/denied-write ../slang-rust-trial/tools/slang-test-rs/trial
+python -B tools/slang-test-cpp-review/denied_output_control.py ../slang "$runs/default-16-stock" "$runs/default-16-prototype" ../output/cpp-runner/reproduction/denied-write ../slang-rust-trial/tools/slang-test-rs/trial
 ```
 
 The supplemental Windows coordinator preserved the renderer's errno and LLVM output path with both kinds of locked file. The writable and locked runs reproduced stock's verdicts and file contents across the same three backends. [Corrected native controls](../../supervision/native-stderr/README.md#native-renderer-on-windows)

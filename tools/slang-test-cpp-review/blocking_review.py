@@ -102,7 +102,7 @@ def main():
     sys.path.append(str(args.harness))
     from host_lock import local_experiment
     from output_audit import staged_blobs
-    known=read(Path(__file__).with_name("review")/"outputs/generated-fixture/primary-replay-matches.json")["examples"]
+    known=read((Path(__file__).resolve().parents[1] / "slang-test-cpp" / "review")/"outputs/generated-fixture/primary-replay-matches.json")["examples"]
     known={(v["stream.bin"],v["index.bin"]):k for k,v in known.items()}
     tracked=products=None
     for key,suite,slots,side in schedule():

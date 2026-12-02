@@ -124,7 +124,7 @@ def report(root, out):
     out.mkdir(parents=True, exist_ok=True)
     baselines = {}
     for suite in ("default", "generated"):
-        ledger = Path(__file__).parent / "review/baseline" / suite / "cases.jsonl.gz"
+        ledger = Path(__file__).resolve().parents[1] / "slang-test-cpp/review/baseline" / suite / "cases.jsonl.gz"
         with gzip.open(ledger, "rt", encoding="utf-8") as stream:
             ids = [r["case"] for r in map(json.loads, stream)]
         if not ids or len(ids) != len(set(ids)):

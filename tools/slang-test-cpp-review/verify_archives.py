@@ -48,5 +48,5 @@ def verify(review):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("review", nargs="?", type=Path, default=Path(__file__).with_name("review"))
+    parser.add_argument("review", nargs="?", type=Path, default=(Path(__file__).resolve().parents[1] / "slang-test-cpp" / "review"))
     verify(parser.parse_args().review.resolve())

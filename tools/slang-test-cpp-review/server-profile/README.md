@@ -12,10 +12,10 @@ Native meta-tests also launch servers. Windows reused six PIDs in the full defau
 
 The native input stream peeks for bytes and the framing loop backs off while it waits. The optional Windows variant arms one synchronous read when the parser has examined its buffered bytes and an indefinite server-side stdin wait would sleep. The original parser owns content length, message boundaries, EOF and protocol errors. Output framing, isolation, request concurrency and the coordinator’s request deadlines are the same in both variants. Finite waits and other connections keep their existing behavior.
 
-Build into a new local directory using the same `$dist`, `$harness`, and `$exe` as the [coordinator reproduction](../README.md).
+Build into a new local directory using the same `$dist`, `$harness`, and `$exe` as the [coordinator reproduction](../README.md#build-and-reproduce-locally).
 
 ```powershell
-$server = 'tools/slang-test-cpp/server-profile'
+$server = 'tools/slang-test-cpp-review/server-profile'
 $out = '../output/cpp-runner/server-reproduction'
 python -B "$server/build.py" --wake-variant --bin $dist --external ../slang/external --candidate $exe --out "$out/sdk" --harness $harness
 python -B "$server/pipe_control.py" "$dist/test-server.exe" "$out/sdk/Release/bin/test-server.exe" "$out/pipe-control" $harness

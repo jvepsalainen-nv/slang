@@ -12,12 +12,12 @@ The supplemental coordinator validates the pair using the native conversion befo
 | Slang failure and exit code 4 every time | Accepted the first reply as a skip | Rejected both replies on separate worker generations and failed the case |
 | Slang failure and exit code 0 once, then a valid success | Passed on the first contradictory reply | Replayed once on a fresh worker and passed on its valid reply |
 
-The corrected executable passed all 78 supervision checks on Windows and all 78 on Linux. The Linux executable also passed three forced-parent-death tests with a detached descendant. All checks reported zero surviving processes. The primary timing matrix used the frozen Windows executable. [Supervision driver](../../../faults.py) · [Detached descendant control](../../../detached_control.py)
+The corrected executable passed all 78 supervision checks on Windows and all 78 on Linux. The Linux executable also passed three forced-parent-death tests with a detached descendant. All checks reported zero surviving processes. The primary timing matrix used the frozen Windows executable. [Supervision driver](../../../../slang-test-cpp-review/faults.py) · [Detached descendant control](../../../../slang-test-cpp-review/detached_control.py)
 
 To reproduce the three injections, provide the installed coordinator and a fresh output directory. Each control saves the exact reply sent, the coordinator's event stream and the final console output.
 
 ```powershell
-python -B tools/slang-test-cpp/faults.py $exe $out --modes contradictory-pass contradictory-skip contradictory-once
+python -B tools/slang-test-cpp-review/faults.py $exe $out --modes contradictory-pass contradictory-skip contradictory-once
 ```
 
 ## Windows full-suite validation

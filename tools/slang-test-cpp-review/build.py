@@ -16,7 +16,7 @@ def main():
     sys.path.insert(0, str(args.harness))
     from build_native_limit import agility_version, clone_layout
     from host_lock import local_experiment
-    here = Path(__file__).resolve().parent
+    here = Path(__file__).resolve().parents[1] / "slang-test-cpp"
     with local_experiment():
         args.out.mkdir(parents=True, exist_ok=True)
         vswhere = Path(os.environ["ProgramFiles(x86)"]) / "Microsoft Visual Studio/Installer/vswhere.exe"
