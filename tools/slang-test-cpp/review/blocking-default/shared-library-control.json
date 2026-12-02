@@ -1,0 +1,152 @@
+{
+  "spirv-generics": {
+    "command": [
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\blocking-default\\stock\\Release\\bin\\slang-test.exe",
+      "-use-test-server",
+      "-server-count",
+      "1",
+      "-disable-retries",
+      "-v",
+      "tests/library/shared-library-control.slang"
+    ],
+    "directives": [
+      "//TEST:COMPILE: tests/library/export-library-generics.slang -o tests/library/export-library-generics.slang-module -target spirv -embed-downstream-ir -profile lib_6_6 -incomplete-library",
+      "//TEST:COMPILE: tests/library/precompiled-spirv-generics.slang -target spirv -stage anyhit -entry anyhit -skip-spirv-validation -o tests/library/linked.spirv"
+    ],
+    "cases": [
+      "tests/library/shared-library-control.slang",
+      "tests/library/shared-library-control.slang.1"
+    ],
+    "files": {
+      "export-library-generics.slang-module": {
+        "sha256": "b0ff85d7e7fd06599b33493adafc3275450dc44f277fbe29ffa824e431cfd097",
+        "bytes": 87812,
+        "dump": {
+          "exit": 0,
+          "output_sha256": "a2ea0c47ff46db992beba0f769d8dc7261e5c1d791352047c72f9640b1ba0bb4",
+          "bytes": 52945
+        }
+      },
+      "linked.spirv": {
+        "sha256": "fe97dd1c3a78ce00e30b35c12eff8688a39e3fe67edbf8eaf45da45b2bd43231",
+        "bytes": 2016
+      }
+    }
+  },
+  "dxil-generics": {
+    "command": [
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\blocking-default\\stock\\Release\\bin\\slang-test.exe",
+      "-use-test-server",
+      "-server-count",
+      "1",
+      "-disable-retries",
+      "-v",
+      "tests/library/shared-library-control.slang"
+    ],
+    "directives": [
+      "//TEST(windows):COMPILE: tests/library/export-library-generics.slang -o tests/library/export-library-generics.slang-module -target dxil -embed-downstream-ir -profile lib_6_6 -incomplete-library",
+      "//TEST(windows):COMPILE: tests/library/precompiled-dxil-generics.slang -target dxil -stage anyhit -entry anyhit -o tests/library/linked.dxil"
+    ],
+    "cases": [
+      "tests/library/shared-library-control.slang",
+      "tests/library/shared-library-control.slang.1"
+    ],
+    "files": {
+      "export-library-generics.slang-module": {
+        "sha256": "7653074382940ef0a8034f673ace503d461dd01430d99ad158d49fdedaf6488e",
+        "bytes": 88228,
+        "dump": {
+          "exit": 0,
+          "output_sha256": "aeefea51c9d2cf673a03211fc86a4f68e1fa3a2572e8b8ec2c3a5c3267f6a68e",
+          "bytes": 47803
+        }
+      },
+      "linked.dxil": {
+        "sha256": "0759ad2880ad1b8668302440e906c91d9ea3709fa7a59b1616dff6abb6c494e7",
+        "bytes": 3428
+      }
+    }
+  },
+  "spirv-pointer": {
+    "command": [
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\blocking-default\\stock\\Release\\bin\\slang-test.exe",
+      "-use-test-server",
+      "-server-count",
+      "1",
+      "-disable-retries",
+      "-v",
+      "tests/library/shared-library-control.slang"
+    ],
+    "directives": [
+      "//TEST:COMPILE: tests/library/module-library-pointer-param.slang -o tests/library/module-library-pointer-param.slang-module -target spirv -embed-downstream-ir -incomplete-library",
+      "//TEST:COMPILE: tests/library/precompiled-spirv-pointer-param.slang -target spirv -stage anyhit -entry anyhit -skip-spirv-validation -o tests/library/linked.spirv"
+    ],
+    "cases": [
+      "tests/library/shared-library-control.slang",
+      "tests/library/shared-library-control.slang.1"
+    ],
+    "files": {
+      "linked.spirv": {
+        "sha256": "5ae7a1b2a5ce49873319bf4bc8841695ce2552517320ffa49f6214bcca42bc9e",
+        "bytes": 948
+      }
+    }
+  },
+  "dxil-then-spirv-consumer": {
+    "command": [
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\blocking-default\\stock\\Release\\bin\\slang-test.exe",
+      "-use-test-server",
+      "-server-count",
+      "1",
+      "-disable-retries",
+      "-v",
+      "tests/library/shared-library-control.slang"
+    ],
+    "directives": [
+      "//TEST(windows):COMPILE: tests/library/export-library-generics.slang -o tests/library/export-library-generics.slang-module -target dxil -embed-downstream-ir -profile lib_6_6 -incomplete-library",
+      "//TEST:COMPILE: tests/library/precompiled-spirv-generics.slang -target spirv -stage anyhit -entry anyhit -skip-spirv-validation -o tests/library/linked.spirv"
+    ],
+    "cases": [
+      "tests/library/shared-library-control.slang",
+      "tests/library/shared-library-control.slang.1"
+    ],
+    "files": {
+      "export-library-generics.slang-module": {
+        "sha256": "d8ad3587072b3a6f72df905422fa587b055a71c19d658681a31e7bd5f601e286",
+        "bytes": 88228,
+        "dump": {
+          "exit": 0,
+          "output_sha256": "aeefea51c9d2cf673a03211fc86a4f68e1fa3a2572e8b8ec2c3a5c3267f6a68e",
+          "bytes": 47803
+        }
+      },
+      "linked.spirv": {
+        "sha256": "b9e16afe4da9b2f18597aae34b2bb68809d87026f6797d88656289fe639693ee",
+        "bytes": 1568
+      }
+    }
+  },
+  "uncompiled-source": {
+    "command": [
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\blocking-default\\stock\\Release\\bin\\slang-test.exe",
+      "-use-test-server",
+      "-server-count",
+      "1",
+      "-disable-retries",
+      "-v",
+      "tests/library/shared-library-control.slang"
+    ],
+    "directives": [
+      "//TEST:COMPILE: tests/library/precompiled-spirv-generics.slang -target spirv -stage anyhit -entry anyhit -skip-spirv-validation -o tests/library/linked.spirv"
+    ],
+    "cases": [
+      "tests/library/shared-library-control.slang"
+    ],
+    "files": {
+      "linked.spirv": {
+        "sha256": "b9e16afe4da9b2f18597aae34b2bb68809d87026f6797d88656289fe639693ee",
+        "bytes": 1568
+      }
+    }
+  }
+}

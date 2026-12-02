@@ -1,5 +1,7 @@
 # Independent C++ test coordinator
 
+The blocking-read review includes every 1/2/4/8/16-server full-suite comparison on eight physical cores, the exit-status reproduction and the rollout decision. [Current Windows trial](review/blocking-default/README.md) · [CI configurations](review/blocking-default/ci/README.md)
+
 The trial executable drives the same native test servers, compiler DLLs, unit registries, FileCheck expectations and render tools as the pinned stock Release. The production gate is `slang-test`. The review target is opt-in. The [trial plan](PLAN.md) defines the eight-core experiment and the promotion criteria.
 
 The local trial report links the baseline, worker supervision results, native-server investigations and retained-output comparisons. [Trial report](review/comparison.md)

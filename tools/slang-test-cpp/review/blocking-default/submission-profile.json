@@ -1,0 +1,54 @@
+[
+  {
+    "slots": 4,
+    "begin_s": 46.3456304,
+    "end_s": 49.7419994,
+    "window_s": 3.396369,
+    "empty_queue_with_free_worker_s": 2.403382,
+    "wall_s": 87.48153699998511,
+    "producer_s": {
+      "await_next_source": 3.1641031,
+      "timestamp_revalidation": 0.066692,
+      "native_preparation": 0.1172643,
+      "submit": 0.0454001
+    },
+    "overlap_starved_s": {
+      "await_next_source": 2.2323508,
+      "timestamp_revalidation": 0.0521319,
+      "native_preparation": 0.0954088,
+      "submit": 0.0234068
+    },
+    "free_unattributed_s": 8.370000000024191e-05,
+    "fully_contained_sources": 1998,
+    "contained_gather_s": 0.0169122,
+    "contained_unused_expected_s": 0.0892782,
+    "file_groups": 4248,
+    "remaining": 0
+  },
+  {
+    "slots": 8,
+    "begin_s": 31.9344187,
+    "end_s": 34.0362817,
+    "window_s": 2.101863,
+    "empty_queue_with_free_worker_s": 2.041586,
+    "wall_s": 56.36823939997703,
+    "producer_s": {
+      "await_next_source": 1.6374962,
+      "timestamp_revalidation": 0.096884,
+      "native_preparation": 0.1598588,
+      "submit": 0.2009996
+    },
+    "overlap_starved_s": {
+      "await_next_source": 1.6122169,
+      "timestamp_revalidation": 0.0964555,
+      "native_preparation": 0.1581106,
+      "submit": 0.1684847
+    },
+    "free_unattributed_s": 0.006318300000000221,
+    "fully_contained_sources": 1998,
+    "contained_gather_s": 0.0269961,
+    "contained_unused_expected_s": 0.1171328,
+    "file_groups": 4248,
+    "remaining": 0
+  }
+]

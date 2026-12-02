@@ -1,0 +1,162 @@
+[
+  {
+    "label": "reader-window-4-default",
+    "readers": 4,
+    "case_comparison": {
+      "stock_ids": 6880,
+      "candidate_ids": 6880,
+      "differences": {
+        "first": 1,
+        "reports": 1,
+        "cases": 1
+      }
+    },
+    "elapsed": 88.91413879999891,
+    "clean": 0,
+    "peak_bytes": 8180137984,
+    "phase": {
+      "slots": 4,
+      "begin_s": 47.485736,
+      "end_s": 50.934173,
+      "window_s": 3.448437,
+      "empty_queue_with_free_worker_s": 2.576377,
+      "wall_s": 88.91413879999891,
+      "producer_s": {
+        "await_next_source": 3.1980981,
+        "timestamp_revalidation": 0.0725591,
+        "native_preparation": 0.1243112,
+        "submit": 0.0502198
+      },
+      "overlap_starved_s": {
+        "await_next_source": 2.3859029,
+        "timestamp_revalidation": 0.0595264,
+        "native_preparation": 0.1042036,
+        "submit": 0.0265516
+      },
+      "free_unattributed_s": 0.00019249999999981782,
+      "fully_contained_sources": 1998,
+      "contained_gather_s": 0.0185567,
+      "contained_unused_expected_s": 0.0939658,
+      "file_groups": 4248,
+      "remaining": 0
+    }
+  },
+  {
+    "label": "reader-window-4-wide",
+    "readers": 8,
+    "case_comparison": {
+      "stock_ids": 6880,
+      "candidate_ids": 6880,
+      "differences": {
+        "first": 1,
+        "reports": 1,
+        "cases": 1
+      }
+    },
+    "elapsed": 86.18136480002431,
+    "clean": 0,
+    "peak_bytes": 7922618368,
+    "phase": {
+      "slots": 4,
+      "begin_s": 45.5906282,
+      "end_s": 47.7577752,
+      "window_s": 2.167147,
+      "empty_queue_with_free_worker_s": 0.152818,
+      "wall_s": 86.18136480002431,
+      "producer_s": {
+        "await_next_source": 0.8999314,
+        "timestamp_revalidation": 0.081467,
+        "native_preparation": 0.1397574,
+        "submit": 1.0427124
+      },
+      "overlap_starved_s": {
+        "await_next_source": 0.1343821,
+        "timestamp_revalidation": 0.0054932,
+        "native_preparation": 0.0094079,
+        "submit": 0.0034743
+      },
+      "free_unattributed_s": 6.050000000001887e-05,
+      "fully_contained_sources": 1998,
+      "contained_gather_s": 0.0200359,
+      "contained_unused_expected_s": 0.1058151,
+      "file_groups": 4248,
+      "remaining": 0
+    }
+  },
+  {
+    "label": "reader-window-8-wide",
+    "readers": 16,
+    "case_comparison": {
+      "stock_ids": 6880,
+      "candidate_ids": 6880,
+      "differences": {}
+    },
+    "elapsed": 53.55353460001061,
+    "clean": 0,
+    "peak_bytes": 14545010688,
+    "phase": {
+      "slots": 8,
+      "begin_s": 29.640901,
+      "end_s": 31.411931,
+      "window_s": 1.77103,
+      "empty_queue_with_free_worker_s": 1.312799,
+      "wall_s": 53.55353460001061,
+      "producer_s": {
+        "await_next_source": 0.9347348,
+        "timestamp_revalidation": 0.2160874,
+        "native_preparation": 0.2559541,
+        "submit": 0.3504379
+      },
+      "overlap_starved_s": {
+        "await_next_source": 0.6330232,
+        "timestamp_revalidation": 0.1792306,
+        "native_preparation": 0.207835,
+        "submit": 0.2806733
+      },
+      "free_unattributed_s": 0.012036900000000017,
+      "fully_contained_sources": 1998,
+      "contained_gather_s": 0.0449112,
+      "contained_unused_expected_s": 0.1851529,
+      "file_groups": 4248,
+      "remaining": 0
+    }
+  },
+  {
+    "label": "reader-window-8-default",
+    "readers": 8,
+    "case_comparison": {
+      "stock_ids": 6880,
+      "candidate_ids": 6880,
+      "differences": {}
+    },
+    "elapsed": 53.84461140003987,
+    "clean": 0,
+    "peak_bytes": 13525127168,
+    "phase": {
+      "slots": 8,
+      "begin_s": 29.2106453,
+      "end_s": 31.2334303,
+      "window_s": 2.022785,
+      "empty_queue_with_free_worker_s": 1.943354,
+      "wall_s": 53.84461140003987,
+      "producer_s": {
+        "await_next_source": 1.5558749,
+        "timestamp_revalidation": 0.1100729,
+        "native_preparation": 0.1691324,
+        "submit": 0.1802034
+      },
+      "overlap_starved_s": {
+        "await_next_source": 1.5138682,
+        "timestamp_revalidation": 0.1080455,
+        "native_preparation": 0.1660757,
+        "submit": 0.1482799
+      },
+      "free_unattributed_s": 0.007084700000000055,
+      "fully_contained_sources": 1998,
+      "contained_gather_s": 0.0257084,
+      "contained_unused_expected_s": 0.1285195,
+      "file_groups": 4248,
+      "remaining": 0
+    }
+  }
+]

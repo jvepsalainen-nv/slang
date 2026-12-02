@@ -1,0 +1,1579 @@
+{
+  "primary": {
+    "generated": {
+      "wall_s": {
+        "stock": 77.6319635999971,
+        "prototype": 54.368079799984116,
+        "ratio_of_medians": 0.7003311172202031,
+        "paired_ratios": [
+          0.6855374352675939,
+          0.7003311172202031,
+          0.6795697949887196,
+          0.6975685490724565,
+          0.7042059629859979
+        ],
+        "median_ratio": 0.6975685490724565
+      },
+      "peak_tree_gib": {
+        "stock": 14.174758911132812,
+        "prototype": 12.940486907958984,
+        "ratio_of_medians": 0.9129246563619199,
+        "paired_ratios": [
+          0.9518100807495927,
+          0.8736132515074843,
+          0.8757624229832095,
+          0.9224388211725624,
+          1.0237184389572835
+        ],
+        "median_ratio": 0.9224388211725624
+      },
+      "mean_cores": {
+        "stock": 4.6490363144965645,
+        "prototype": 6.455997361105569,
+        "ratio_of_medians": 1.3886743239614117,
+        "paired_ratios": [
+          1.4623602299020853,
+          1.3724158762710392,
+          1.3871754112414432,
+          1.4701789835756058,
+          1.356250986881578
+        ],
+        "median_ratio": 1.3871754112414432
+      },
+      "seconds_at_7_6_cores": {
+        "stock": 0,
+        "prototype": 10.0,
+        "ratio_of_medians": null,
+        "paired_ratios": [],
+        "median_ratio": null
+      },
+      "fraction_at_7_6_cores": {
+        "stock": 0.0,
+        "prototype": 0.1854122372340878,
+        "ratio_of_medians": null,
+        "paired_ratios": [],
+        "median_ratio": null
+      }
+    },
+    "default": {
+      "wall_s": {
+        "stock": 430.5904136999743,
+        "prototype": 347.35213030001614,
+        "ratio_of_medians": 0.8066880247409393,
+        "paired_ratios": [
+          0.7758526644953155,
+          0.8300091363822589,
+          0.8068993190407987,
+          0.8181074857727535,
+          0.8035924440151272
+        ],
+        "median_ratio": 0.8068993190407987
+      },
+      "peak_tree_gib": {
+        "stock": 42.21794509887695,
+        "prototype": 37.854366302490234,
+        "ratio_of_medians": 0.8966416109034451,
+        "paired_ratios": [
+          0.9094938047101818,
+          0.9551324382635062,
+          0.7869144172390801,
+          0.8678943626204361,
+          0.9152209739825782
+        ],
+        "median_ratio": 0.9094938047101818
+      },
+      "mean_cores": {
+        "stock": 5.226478198505891,
+        "prototype": 6.38714294323748,
+        "ratio_of_medians": 1.222073966569571,
+        "paired_ratios": [
+          1.2632976115550223,
+          1.20016009228174,
+          1.2237904827637394,
+          1.2062969288960423,
+          1.2233941327738398
+        ],
+        "median_ratio": 1.2233941327738398
+      },
+      "seconds_at_7_6_cores": {
+        "stock": 60.0,
+        "prototype": 70.0,
+        "ratio_of_medians": 1.1666666666666667,
+        "paired_ratios": [
+          2.0,
+          1.1538461538461537,
+          1.0,
+          1.1666666666666667,
+          1.1818181818181819
+        ],
+        "median_ratio": 1.1666666666666667
+      },
+      "fraction_at_7_6_cores": {
+        "stock": 0.1414352485058341,
+        "prototype": 0.20169451177630163,
+        "ratio_of_medians": 1.4260554840965396,
+        "paired_ratios": [
+          2.5778090242185097,
+          1.39016078651302,
+          1.239311988996037,
+          1.4260554840965396,
+          1.470668608969567
+        ],
+        "median_ratio": 1.4260554840965396
+      }
+    }
+  },
+  "performance_gates": {
+    "default": {
+      "timing_limit": 0.9,
+      "median_time_pass": true,
+      "paired_time_range": [
+        0.7758526644953155,
+        0.8300091363822589
+      ],
+      "memory_limit": 1.1,
+      "largest_paired_memory_ratio": 0.9551324382635062,
+      "all_peak_memory_pass": true
+    },
+    "generated": {
+      "timing_limit": 1.05,
+      "median_time_pass": true,
+      "paired_time_range": [
+        0.6795697949887196,
+        0.7042059629859979
+      ],
+      "memory_limit": 1.1,
+      "largest_paired_memory_ratio": 1.0237184389572835,
+      "all_peak_memory_pass": true
+    }
+  },
+  "pairs": {
+    "generated-8-r1": {
+      "metrics": {
+        "wall_s": {
+          "stock": 79.54976460000034,
+          "prototype": 54.53434160002507,
+          "ratio": 0.6855374352675939
+        },
+        "peak_tree_gib": {
+          "stock": 13.521339416503906,
+          "prototype": 12.869747161865234,
+          "ratio": 0.9518100807495927
+        },
+        "mean_cores": {
+          "stock": 4.395047575037054,
+          "prototype": 6.4271427822617895,
+          "ratio": 1.4623602299020853
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 0,
+          "prototype": 10.0,
+          "ratio": null
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.0,
+          "prototype": 0.1833706927892094,
+          "ratio": null
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 37,
+          "gpu_busy_median_percent": 1,
+          "gpu_busy_peak_percent": 73
+        },
+        {
+          "gpu_busy_samples": 25,
+          "gpu_busy_median_percent": 1,
+          "gpu_busy_peak_percent": 75,
+          "schedule": {
+            "admitted_groups": 5070,
+            "max_queued": 64,
+            "max_active_groups": 8,
+            "max_device_groups": 8,
+            "distinct_reserved_paths": 14,
+            "paths_reserved_by_multiple_groups": 2,
+            "verified_module_inputs": 8,
+            "selected": 6880,
+            "final": 6880,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 6880,
+        "candidate_ids": 6880,
+        "differences": {}
+      },
+      "outputs": {},
+      "residual": {},
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    },
+    "default-8-r1": {
+      "metrics": {
+        "wall_s": {
+          "stock": 443.8879559999914,
+          "prototype": 344.3916533999727,
+          "ratio": 0.7758526644953155
+        },
+        "peak_tree_gib": {
+          "stock": 41.62135696411133,
+          "prototype": 37.854366302490234,
+          "ratio": 0.9094938047101818
+        },
+        "mean_cores": {
+          "stock": 5.0726131325807895,
+          "prototype": 6.4082200547319506,
+          "ratio": 1.2632976115550223
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 35.0,
+          "prototype": 70.0,
+          "ratio": 2.0
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.07884872641149263,
+          "prototype": 0.20325695849168204,
+          "ratio": 2.5778090242185097
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 207,
+          "gpu_busy_median_percent": 7,
+          "gpu_busy_peak_percent": 69
+        },
+        {
+          "gpu_busy_samples": 161,
+          "gpu_busy_median_percent": 16,
+          "gpu_busy_peak_percent": 73,
+          "schedule": {
+            "admitted_groups": 6351,
+            "max_queued": 64,
+            "max_active_groups": 8,
+            "max_device_groups": 8,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 103,
+            "selected": 21892,
+            "final": 21892,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 21892,
+        "candidate_ids": 21892,
+        "differences": {
+          "first": 1,
+          "reports": 1,
+          "cases": 1
+        }
+      },
+      "outputs": {
+        "unresolved": 18,
+        "identical decoded DLL after PE metadata normalization": 1,
+        "identical SPIR-V after debug-path substitution": 31,
+        "equivalent native module dump": 14,
+        "identical decoded module after fixture path substitution": 1
+      },
+      "residual": {
+        "two shader float values differ": 3,
+        "only unchecked array elements differ": 1,
+        "two high-level declaration pointers in target IR": 1,
+        "both match controlled stock library products": 1,
+        "identical module after verified SDK-relative source paths": 8,
+        "module bytes agree after exact fixture-path substitution": 2,
+        "matching shader and debug pair after paths and linked build identifier": 2
+      },
+      "program_differences": [
+        "class-com.exe"
+      ],
+      "export_layouts": {
+        "class-com.exe": {
+          "images": [
+            {
+              "normalized_sha256": "4263bdfed82af6b176cbe57ac1ede78f0816f3e0ef42e08500e5fe1760b463cf",
+              "module": "sla4CA3.tmp.exe",
+              "symbol": "createFoo",
+              "ordinal": 1,
+              "export_rva": 150608,
+              "export_size": 76
+            },
+            {
+              "normalized_sha256": "4263bdfed82af6b176cbe57ac1ede78f0816f3e0ef42e08500e5fe1760b463cf",
+              "module": "sla7D8.tmp.exe",
+              "symbol": "createFoo",
+              "ordinal": 1,
+              "export_rva": 150608,
+              "export_size": 76
+            }
+          ],
+          "equivalent": true
+        }
+      },
+      "replay_sessions": [
+        143,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": [
+        {
+          "side": "stock",
+          "extra": 1,
+          "root": ".slang-replays-test",
+          "copies": 2,
+          "directories": [
+            "2026-12-02_10-15-55-679",
+            "2026-12-02_10-16-15-697"
+          ],
+          "members": {
+            "index.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stream.bin": "363071e2a96abbdb6fb87af77b0d8542868923086e226c2d20f956f094a61f32"
+          },
+          "stream_hex": "037b00000009c3f54840"
+        }
+      ]
+    },
+    "generated-1-r1": {
+      "metrics": {
+        "wall_s": {
+          "stock": 514.4005094000022,
+          "prototype": 308.99520210002083,
+          "ratio": 0.6006899224505696
+        },
+        "peak_tree_gib": {
+          "stock": 2.9868316650390625,
+          "prototype": 2.8570899963378906,
+          "ratio": 0.9565621088661268
+        },
+        "mean_cores": {
+          "stock": 0.6421613489171996,
+          "prototype": 1.074905444300352,
+          "ratio": 1.6738868605418833
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 0,
+          "prototype": 0,
+          "ratio": null
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.0,
+          "prototype": 0.0,
+          "ratio": null
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 246,
+          "gpu_busy_median_percent": 0.0,
+          "gpu_busy_peak_percent": 18
+        },
+        {
+          "gpu_busy_samples": 146,
+          "gpu_busy_median_percent": 1.0,
+          "gpu_busy_peak_percent": 20,
+          "schedule": {
+            "admitted_groups": 5070,
+            "max_queued": 64,
+            "max_active_groups": 1,
+            "max_device_groups": 1,
+            "distinct_reserved_paths": 14,
+            "paths_reserved_by_multiple_groups": 2,
+            "verified_module_inputs": 8,
+            "selected": 6880,
+            "final": 6880,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 6880,
+        "candidate_ids": 6880,
+        "differences": {}
+      },
+      "outputs": {},
+      "residual": {},
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    },
+    "default-1-r1": {
+      "metrics": {
+        "wall_s": {
+          "stock": 2332.927489200025,
+          "prototype": 1933.1279137999518,
+          "ratio": 0.8286275174642626
+        },
+        "peak_tree_gib": {
+          "stock": 12.555763244628906,
+          "prototype": 12.256584167480469,
+          "ratio": 0.9761719720801186
+        },
+        "mean_cores": {
+          "stock": 0.8306288489336985,
+          "prototype": 0.9992548792091464,
+          "ratio": 1.2030100814484326
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 0,
+          "prototype": 0,
+          "ratio": null
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.0,
+          "prototype": 0.0,
+          "ratio": null
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 1095,
+          "gpu_busy_median_percent": 0,
+          "gpu_busy_peak_percent": 79
+        },
+        {
+          "gpu_busy_samples": 905,
+          "gpu_busy_median_percent": 1,
+          "gpu_busy_peak_percent": 37,
+          "schedule": {
+            "admitted_groups": 6351,
+            "max_queued": 64,
+            "max_active_groups": 1,
+            "max_device_groups": 1,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 103,
+            "selected": 21892,
+            "final": 21892,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 21892,
+        "candidate_ids": 21892,
+        "differences": {}
+      },
+      "outputs": {
+        "unresolved": 18,
+        "identical decoded DLL after PE metadata normalization": 1,
+        "identical SPIR-V after debug-path substitution": 31,
+        "equivalent native module dump": 14,
+        "identical decoded module after fixture path substitution": 1
+      },
+      "residual": {
+        "two shader float values differ": 2,
+        "only unchecked array elements differ": 2,
+        "two high-level declaration pointers in target IR": 1,
+        "both match controlled stock library products": 1,
+        "identical module after verified SDK-relative source paths": 8,
+        "module bytes agree after exact fixture-path substitution": 2,
+        "matching shader and debug pair after paths and linked build identifier": 2
+      },
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    },
+    "generated-2-r1": {
+      "metrics": {
+        "wall_s": {
+          "stock": 263.7162420999957,
+          "prototype": 160.38128400000278,
+          "ratio": 0.6081585370808883
+        },
+        "peak_tree_gib": {
+          "stock": 5.037090301513672,
+          "prototype": 4.908000946044922,
+          "ratio": 0.9743722371961531
+        },
+        "mean_cores": {
+          "stock": 1.273622729208477,
+          "prototype": 2.163399252995094,
+          "ratio": 1.6986185966856837
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 0,
+          "prototype": 0,
+          "ratio": null
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.0,
+          "prototype": 0.0,
+          "ratio": null
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 125,
+          "gpu_busy_median_percent": 1,
+          "gpu_busy_peak_percent": 35
+        },
+        {
+          "gpu_busy_samples": 75,
+          "gpu_busy_median_percent": 1,
+          "gpu_busy_peak_percent": 32,
+          "schedule": {
+            "admitted_groups": 5070,
+            "max_queued": 64,
+            "max_active_groups": 2,
+            "max_device_groups": 2,
+            "distinct_reserved_paths": 14,
+            "paths_reserved_by_multiple_groups": 2,
+            "verified_module_inputs": 8,
+            "selected": 6880,
+            "final": 6880,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 6880,
+        "candidate_ids": 6880,
+        "differences": {}
+      },
+      "outputs": {},
+      "residual": {},
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    },
+    "default-2-r1": {
+      "metrics": {
+        "wall_s": {
+          "stock": 1250.5440167000052,
+          "prototype": 1039.3947716000257,
+          "ratio": 0.8311540879167372
+        },
+        "peak_tree_gib": {
+          "stock": 16.03131866455078,
+          "prototype": 15.204689025878906,
+          "ratio": 0.9484365786764779
+        },
+        "mean_cores": {
+          "stock": 1.6233684883456623,
+          "prototype": 1.9551041197482484,
+          "ratio": 1.2043501729793031
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 0,
+          "prototype": 0,
+          "ratio": null
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.0,
+          "prototype": 0.0,
+          "ratio": null
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 586,
+          "gpu_busy_median_percent": 2.0,
+          "gpu_busy_peak_percent": 36
+        },
+        {
+          "gpu_busy_samples": 487,
+          "gpu_busy_median_percent": 2,
+          "gpu_busy_peak_percent": 39,
+          "schedule": {
+            "admitted_groups": 6351,
+            "max_queued": 64,
+            "max_active_groups": 2,
+            "max_device_groups": 2,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 103,
+            "selected": 21892,
+            "final": 21892,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 21892,
+        "candidate_ids": 21892,
+        "differences": {}
+      },
+      "outputs": {
+        "unresolved": 17,
+        "matches independent stock bytes": 2,
+        "identical decoded DLL after PE metadata normalization": 1,
+        "identical SPIR-V after debug-path substitution": 31,
+        "equivalent native module dump": 14,
+        "identical decoded module after fixture path substitution": 1
+      },
+      "residual": {
+        "two shader float values differ": 2,
+        "only unchecked array elements differ": 1,
+        "two high-level declaration pointers in target IR": 1,
+        "both match controlled stock library products": 1,
+        "identical module after verified SDK-relative source paths": 8,
+        "module bytes agree after exact fixture-path substitution": 2,
+        "matching shader and debug pair after paths and linked build identifier": 2
+      },
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    },
+    "generated-4-r1": {
+      "metrics": {
+        "wall_s": {
+          "stock": 142.90254460001597,
+          "prototype": 87.37784380000085,
+          "ratio": 0.6114505801458702
+        },
+        "peak_tree_gib": {
+          "stock": 7.842098236083984,
+          "prototype": 7.3549957275390625,
+          "ratio": 0.9378862016413403
+        },
+        "mean_cores": {
+          "stock": 2.503235691157595,
+          "prototype": 4.208017547807656,
+          "ratio": 1.6810312998780004
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 0,
+          "prototype": 0,
+          "ratio": null
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.0,
+          "prototype": 0.0,
+          "ratio": null
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 68,
+          "gpu_busy_median_percent": 0.0,
+          "gpu_busy_peak_percent": 28
+        },
+        {
+          "gpu_busy_samples": 42,
+          "gpu_busy_median_percent": 0.5,
+          "gpu_busy_peak_percent": 38,
+          "schedule": {
+            "admitted_groups": 5070,
+            "max_queued": 64,
+            "max_active_groups": 4,
+            "max_device_groups": 4,
+            "distinct_reserved_paths": 14,
+            "paths_reserved_by_multiple_groups": 2,
+            "verified_module_inputs": 8,
+            "selected": 6880,
+            "final": 6880,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 6880,
+        "candidate_ids": 6880,
+        "differences": {
+          "first": 1,
+          "reports": 1,
+          "cases": 1
+        }
+      },
+      "outputs": {},
+      "residual": {},
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    },
+    "default-4-r1": {
+      "metrics": {
+        "wall_s": {
+          "stock": 697.1816273999866,
+          "prototype": 576.3690009000129,
+          "ratio": 0.8267128367244521
+        },
+        "peak_tree_gib": {
+          "stock": 23.08934783935547,
+          "prototype": 21.860084533691406,
+          "ratio": 0.9467605878599654
+        },
+        "mean_cores": {
+          "stock": 3.055135550463935,
+          "prototype": 3.7401441119036973,
+          "ratio": 1.2242154399125569
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 0,
+          "prototype": 0,
+          "ratio": null
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.0,
+          "prototype": 0.0,
+          "ratio": null
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 326,
+          "gpu_busy_median_percent": 5.0,
+          "gpu_busy_peak_percent": 60
+        },
+        {
+          "gpu_busy_samples": 269,
+          "gpu_busy_median_percent": 5,
+          "gpu_busy_peak_percent": 53,
+          "schedule": {
+            "admitted_groups": 6351,
+            "max_queued": 64,
+            "max_active_groups": 4,
+            "max_device_groups": 4,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 103,
+            "selected": 21892,
+            "final": 21892,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 21892,
+        "candidate_ids": 21892,
+        "differences": {}
+      },
+      "outputs": {
+        "matches independent stock bytes": 1,
+        "unresolved": 19,
+        "identical SPIR-V after debug-path substitution": 31,
+        "equivalent native module dump": 14,
+        "identical decoded module after fixture path substitution": 1
+      },
+      "residual": {
+        "two shader float values differ": 2,
+        "only unchecked array elements differ": 2,
+        "identical decoded DLL after temporary export name and RVA adjustment": 1,
+        "two high-level declaration pointers in target IR": 1,
+        "both match controlled stock library products": 1,
+        "identical module after verified SDK-relative source paths": 8,
+        "module bytes agree after exact fixture-path substitution": 2,
+        "matching shader and debug pair after paths and linked build identifier": 2
+      },
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    },
+    "generated-16-r1": {
+      "metrics": {
+        "wall_s": {
+          "stock": 62.89209390000906,
+          "prototype": 55.73232220002683,
+          "ratio": 0.8861578418526593
+        },
+        "peak_tree_gib": {
+          "stock": 23.551982879638672,
+          "prototype": 25.305816650390625,
+          "ratio": 1.0744665015983936
+        },
+        "mean_cores": {
+          "stock": 6.217991415928094,
+          "prototype": 6.509070691474352,
+          "ratio": 1.0468124280134297
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 0,
+          "prototype": 10.0,
+          "ratio": null
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.0,
+          "prototype": 0.17942909258489836,
+          "ratio": null
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 29,
+          "gpu_busy_median_percent": 1,
+          "gpu_busy_peak_percent": 69
+        },
+        {
+          "gpu_busy_samples": 26,
+          "gpu_busy_median_percent": 0.0,
+          "gpu_busy_peak_percent": 69,
+          "schedule": {
+            "admitted_groups": 5070,
+            "max_queued": 128,
+            "max_active_groups": 16,
+            "max_device_groups": 16,
+            "distinct_reserved_paths": 14,
+            "paths_reserved_by_multiple_groups": 2,
+            "verified_module_inputs": 8,
+            "selected": 6880,
+            "final": 6880,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 6880,
+        "candidate_ids": 6880,
+        "differences": {}
+      },
+      "outputs": {},
+      "residual": {},
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    },
+    "default-16-r1": {
+      "metrics": {
+        "wall_s": {
+          "stock": 437.6038306999835,
+          "prototype": 448.1409835999948,
+          "ratio": 1.0240792062609603
+        },
+        "peak_tree_gib": {
+          "stock": 65.32268905639648,
+          "prototype": 64.01895523071289,
+          "ratio": 0.9800416387549813
+        },
+        "mean_cores": {
+          "stock": 5.896814810492693,
+          "prototype": 6.615036023230691,
+          "ratio": 1.1217981632151661
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 75.0,
+          "prototype": 95.0,
+          "ratio": 1.2666666666666666
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.17138789639942434,
+          "prototype": 0.21198686011006718,
+          "ratio": 1.2368834938963589
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 203,
+          "gpu_busy_median_percent": 12,
+          "gpu_busy_peak_percent": 91
+        },
+        {
+          "gpu_busy_samples": 207,
+          "gpu_busy_median_percent": 15,
+          "gpu_busy_peak_percent": 77,
+          "schedule": {
+            "admitted_groups": 6351,
+            "max_queued": 128,
+            "max_active_groups": 16,
+            "max_device_groups": 16,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 103,
+            "selected": 21892,
+            "final": 21892,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 21892,
+        "candidate_ids": 21892,
+        "differences": {}
+      },
+      "outputs": {
+        "matches independent stock bytes": 1,
+        "unresolved": 19,
+        "identical decoded DLL after PE metadata normalization": 1,
+        "identical SPIR-V after debug-path substitution": 31,
+        "equivalent native module dump": 13,
+        "identical decoded module after fixture path substitution": 1
+      },
+      "residual": {
+        "two shader float values differ": 2,
+        "only unchecked array elements differ": 1,
+        "two high-level declaration pointers in target IR": 1,
+        "both match controlled stock library products": 2,
+        "both match isolated stock producers": 1,
+        "identical module after verified SDK-relative source paths": 8,
+        "module bytes agree after exact fixture-path substitution": 2,
+        "matching shader and debug pair after paths and linked build identifier": 2
+      },
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    },
+    "generated-8-r2": {
+      "metrics": {
+        "wall_s": {
+          "stock": 77.6319635999971,
+          "prototype": 54.368079799984116,
+          "ratio": 0.7003311172202031
+        },
+        "peak_tree_gib": {
+          "stock": 14.616832733154297,
+          "prototype": 12.769458770751953,
+          "ratio": 0.8736132515074843
+        },
+        "mean_cores": {
+          "stock": 4.70871607580996,
+          "prototype": 6.462316699294255,
+          "ratio": 1.3724158762710392
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 0,
+          "prototype": 15.0,
+          "ratio": null
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.0,
+          "prototype": 0.27589718186082385,
+          "ratio": null
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 36,
+          "gpu_busy_median_percent": 0.0,
+          "gpu_busy_peak_percent": 68
+        },
+        {
+          "gpu_busy_samples": 25,
+          "gpu_busy_median_percent": 0,
+          "gpu_busy_peak_percent": 60,
+          "schedule": {
+            "admitted_groups": 5070,
+            "max_queued": 64,
+            "max_active_groups": 8,
+            "max_device_groups": 8,
+            "distinct_reserved_paths": 14,
+            "paths_reserved_by_multiple_groups": 2,
+            "verified_module_inputs": 8,
+            "selected": 6880,
+            "final": 6880,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 6880,
+        "candidate_ids": 6880,
+        "differences": {}
+      },
+      "outputs": {},
+      "residual": {},
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    },
+    "default-8-r2": {
+      "metrics": {
+        "wall_s": {
+          "stock": 421.51881209999556,
+          "prototype": 349.864465199993,
+          "ratio": 0.8300091363822589
+        },
+        "peak_tree_gib": {
+          "stock": 41.868896484375,
+          "prototype": 39.99034118652344,
+          "ratio": 0.9551324382635062
+        },
+        "mean_cores": {
+          "stock": 5.287019371442244,
+          "prototype": 6.3452696567254705,
+          "ratio": 1.20016009228174
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 65.0,
+          "prototype": 75.0,
+          "ratio": 1.1538461538461537
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.15420426831289386,
+          "prototype": 0.21436872692151732,
+          "ratio": 1.39016078651302
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 197,
+          "gpu_busy_median_percent": 10,
+          "gpu_busy_peak_percent": 69
+        },
+        {
+          "gpu_busy_samples": 162,
+          "gpu_busy_median_percent": 16.0,
+          "gpu_busy_peak_percent": 66,
+          "schedule": {
+            "admitted_groups": 6351,
+            "max_queued": 64,
+            "max_active_groups": 8,
+            "max_device_groups": 8,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 103,
+            "selected": 21892,
+            "final": 21892,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 21892,
+        "candidate_ids": 21892,
+        "differences": {}
+      },
+      "outputs": {
+        "unresolved": 19,
+        "identical SPIR-V after debug-path substitution": 31,
+        "equivalent native module dump": 14,
+        "identical decoded module after fixture path substitution": 1
+      },
+      "residual": {
+        "two shader float values differ": 3,
+        "only unchecked array elements differ": 1,
+        "identical decoded DLL after temporary export name and RVA adjustment": 1,
+        "two high-level declaration pointers in target IR": 1,
+        "both match controlled stock library products": 1,
+        "identical module after verified SDK-relative source paths": 8,
+        "module bytes agree after exact fixture-path substitution": 2,
+        "matching shader and debug pair after paths and linked build identifier": 2
+      },
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    },
+    "generated-8-r3": {
+      "metrics": {
+        "wall_s": {
+          "stock": 78.63188739999896,
+          "prototype": 53.435855599993374,
+          "ratio": 0.6795697949887196
+        },
+        "peak_tree_gib": {
+          "stock": 14.776252746582031,
+          "prototype": 12.940486907958984,
+          "ratio": 0.8757624229832095
+        },
+        "mean_cores": {
+          "stock": 4.6490363144965645,
+          "prototype": 6.449028861438175,
+          "ratio": 1.3871754112414432
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 0,
+          "prototype": 10.0,
+          "ratio": null
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.0,
+          "prototype": 0.18714026167855052,
+          "ratio": null
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 36,
+          "gpu_busy_median_percent": 0.0,
+          "gpu_busy_peak_percent": 79
+        },
+        {
+          "gpu_busy_samples": 24,
+          "gpu_busy_median_percent": 0.0,
+          "gpu_busy_peak_percent": 65,
+          "schedule": {
+            "admitted_groups": 5070,
+            "max_queued": 64,
+            "max_active_groups": 8,
+            "max_device_groups": 8,
+            "distinct_reserved_paths": 14,
+            "paths_reserved_by_multiple_groups": 2,
+            "verified_module_inputs": 8,
+            "selected": 6880,
+            "final": 6880,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 6880,
+        "candidate_ids": 6880,
+        "differences": {}
+      },
+      "outputs": {},
+      "residual": {},
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    },
+    "default-8-r3": {
+      "metrics": {
+        "wall_s": {
+          "stock": 430.5904136999743,
+          "prototype": 347.44311160000507,
+          "ratio": 0.8068993190407987
+        },
+        "peak_tree_gib": {
+          "stock": 42.279014587402344,
+          "prototype": 33.26996612548828,
+          "ratio": 0.7869144172390801
+        },
+        "mean_cores": {
+          "stock": 5.209453238229706,
+          "prototype": 6.375279293348258,
+          "ratio": 1.2237904827637394
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 65.0,
+          "prototype": 65.0,
+          "ratio": 1.0
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.15095552044800173,
+          "prototype": 0.18708098629634495,
+          "ratio": 1.239311988996037
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 201,
+          "gpu_busy_median_percent": 10,
+          "gpu_busy_peak_percent": 70
+        },
+        {
+          "gpu_busy_samples": 162,
+          "gpu_busy_median_percent": 16.0,
+          "gpu_busy_peak_percent": 78,
+          "schedule": {
+            "admitted_groups": 6351,
+            "max_queued": 64,
+            "max_active_groups": 8,
+            "max_device_groups": 8,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 103,
+            "selected": 21892,
+            "final": 21892,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 21892,
+        "candidate_ids": 21892,
+        "differences": {}
+      },
+      "outputs": {
+        "unresolved": 18,
+        "identical decoded DLL after PE metadata normalization": 1,
+        "identical SPIR-V after debug-path substitution": 31,
+        "equivalent native module dump": 14,
+        "identical decoded module after fixture path substitution": 1
+      },
+      "residual": {
+        "two shader float values differ": 2,
+        "only unchecked array elements differ": 1,
+        "two high-level declaration pointers in target IR": 1,
+        "both match isolated stock producers": 1,
+        "both match controlled stock library products": 1,
+        "identical module after verified SDK-relative source paths": 8,
+        "module bytes agree after exact fixture-path substitution": 2,
+        "matching shader and debug pair after paths and linked build identifier": 2
+      },
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    },
+    "generated-8-r4": {
+      "metrics": {
+        "wall_s": {
+          "stock": 77.3169501000084,
+          "prototype": 53.93387269997038,
+          "ratio": 0.6975685490724565
+        },
+        "peak_tree_gib": {
+          "stock": 14.174758911132812,
+          "prototype": 13.075347900390625,
+          "ratio": 0.9224388211725624
+        },
+        "mean_cores": {
+          "stock": 4.413448468396879,
+          "prototype": 6.488559183331039,
+          "ratio": 1.4701789835756058
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 0,
+          "prototype": 10.0,
+          "ratio": null
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.0,
+          "prototype": 0.1854122372340878,
+          "ratio": null
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 36,
+          "gpu_busy_median_percent": 1.0,
+          "gpu_busy_peak_percent": 56
+        },
+        {
+          "gpu_busy_samples": 25,
+          "gpu_busy_median_percent": 0,
+          "gpu_busy_peak_percent": 48,
+          "schedule": {
+            "admitted_groups": 5070,
+            "max_queued": 64,
+            "max_active_groups": 8,
+            "max_device_groups": 8,
+            "distinct_reserved_paths": 14,
+            "paths_reserved_by_multiple_groups": 2,
+            "verified_module_inputs": 8,
+            "selected": 6880,
+            "final": 6880,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 6880,
+        "candidate_ids": 6880,
+        "differences": {}
+      },
+      "outputs": {},
+      "residual": {},
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    },
+    "default-8-r4": {
+      "metrics": {
+        "wall_s": {
+          "stock": 424.2223959999974,
+          "prototype": 347.05951780005125,
+          "ratio": 0.8181074857727535
+        },
+        "peak_tree_gib": {
+          "stock": 42.21794509887695,
+          "prototype": 36.640716552734375,
+          "ratio": 0.8678943626204361
+        },
+        "mean_cores": {
+          "stock": 5.294834787553304,
+          "prototype": 6.38714294323748,
+          "ratio": 1.2062969288960423
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 60.0,
+          "prototype": 70.0,
+          "ratio": 1.1666666666666667
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.1414352485058341,
+          "prototype": 0.20169451177630163,
+          "ratio": 1.4260554840965396
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 198,
+          "gpu_busy_median_percent": 9.5,
+          "gpu_busy_peak_percent": 85
+        },
+        {
+          "gpu_busy_samples": 162,
+          "gpu_busy_median_percent": 15.5,
+          "gpu_busy_peak_percent": 73,
+          "schedule": {
+            "admitted_groups": 6351,
+            "max_queued": 64,
+            "max_active_groups": 8,
+            "max_device_groups": 8,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 103,
+            "selected": 21892,
+            "final": 21892,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 21892,
+        "candidate_ids": 21892,
+        "differences": {}
+      },
+      "outputs": {
+        "matches independent stock bytes": 1,
+        "unresolved": 17,
+        "identical SPIR-V after debug-path substitution": 31,
+        "equivalent native module dump": 14,
+        "identical decoded module after fixture path substitution": 1
+      },
+      "residual": {
+        "two shader float values differ": 1,
+        "only unchecked array elements differ": 1,
+        "identical decoded DLL after temporary export name and RVA adjustment": 1,
+        "two high-level declaration pointers in target IR": 1,
+        "both match controlled stock library products": 1,
+        "identical module after verified SDK-relative source paths": 8,
+        "module bytes agree after exact fixture-path substitution": 2,
+        "matching shader and debug pair after paths and linked build identifier": 2
+      },
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    },
+    "generated-8-r5": {
+      "metrics": {
+        "wall_s": {
+          "stock": 77.31130090000806,
+          "prototype": 54.44307909999043,
+          "ratio": 0.7042059629859979
+        },
+        "peak_tree_gib": {
+          "stock": 13.487579345703125,
+          "prototype": 13.807483673095703,
+          "ratio": 1.0237184389572835
+        },
+        "mean_cores": {
+          "stock": 4.7601789223024396,
+          "prototype": 6.455997361105569,
+          "ratio": 1.356250986881578
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 0,
+          "prototype": 5.0,
+          "ratio": null
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.0,
+          "prototype": 0.09183903781079272,
+          "ratio": null
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 36,
+          "gpu_busy_median_percent": 0.0,
+          "gpu_busy_peak_percent": 68
+        },
+        {
+          "gpu_busy_samples": 26,
+          "gpu_busy_median_percent": 0.0,
+          "gpu_busy_peak_percent": 51,
+          "schedule": {
+            "admitted_groups": 5070,
+            "max_queued": 64,
+            "max_active_groups": 8,
+            "max_device_groups": 8,
+            "distinct_reserved_paths": 14,
+            "paths_reserved_by_multiple_groups": 2,
+            "verified_module_inputs": 8,
+            "selected": 6880,
+            "final": 6880,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 6880,
+        "candidate_ids": 6880,
+        "differences": {}
+      },
+      "outputs": {},
+      "residual": {},
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    },
+    "default-8-r5": {
+      "metrics": {
+        "wall_s": {
+          "stock": 432.24912440002663,
+          "prototype": 347.35213030001614,
+          "ratio": 0.8035924440151272
+        },
+        "peak_tree_gib": {
+          "stock": 42.331207275390625,
+          "prototype": 38.742408752441406,
+          "ratio": 0.9152209739825782
+        },
+        "mean_cores": {
+          "stock": 5.226478198505891,
+          "prototype": 6.394042763122495,
+          "ratio": 1.2233941327738398
+        },
+        "seconds_at_7_6_cores": {
+          "stock": 55.0,
+          "prototype": 65.0,
+          "ratio": 1.1818181818181819
+        },
+        "fraction_at_7_6_cores": {
+          "stock": 0.12724143762313336,
+          "prototype": 0.18712998807250147,
+          "ratio": 1.470668608969567
+        }
+      },
+      "resources": [
+        {
+          "gpu_busy_samples": 202,
+          "gpu_busy_median_percent": 9.0,
+          "gpu_busy_peak_percent": 84
+        },
+        {
+          "gpu_busy_samples": 162,
+          "gpu_busy_median_percent": 13.5,
+          "gpu_busy_peak_percent": 68,
+          "schedule": {
+            "admitted_groups": 6352,
+            "max_queued": 64,
+            "max_active_groups": 8,
+            "max_device_groups": 8,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 103,
+            "selected": 21892,
+            "final": 21892,
+            "errors": {},
+            "examples": []
+          }
+        }
+      ],
+      "console": {
+        "stock_ids": 21892,
+        "candidate_ids": 21892,
+        "differences": {
+          "first": 1,
+          "reports": 1,
+          "cases": 1
+        }
+      },
+      "outputs": {
+        "unresolved": 18,
+        "identical decoded DLL after PE metadata normalization": 1,
+        "identical SPIR-V after debug-path substitution": 31,
+        "equivalent native module dump": 14,
+        "identical decoded module after fixture path substitution": 1
+      },
+      "residual": {
+        "two shader float values differ": 2,
+        "only unchecked array elements differ": 1,
+        "two high-level declaration pointers in target IR": 1,
+        "both match isolated stock producers": 1,
+        "both match controlled stock library products": 1,
+        "identical module after verified SDK-relative source paths": 8,
+        "module bytes agree after exact fixture-path substitution": 2,
+        "matching shader and debug pair after paths and linked build identifier": 2
+      },
+      "program_differences": [],
+      "export_layouts": {},
+      "replay_sessions": [
+        142,
+        142
+      ],
+      "matched_recordings": 142,
+      "extra_recordings": []
+    }
+  }
+}

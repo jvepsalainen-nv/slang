@@ -1,5 +1,7 @@
 # Independent C++ Slang test coordinator trial
 
+The current Windows candidate enables blocking input and has its own five-pair primary results. The older coordinator below used a different binary. [Latest results and rollout decision](blocking-default/README.md) · [CI configurations](blocking-default/ci/README.md)
+
 The blocking-read prototype completed both suites with sixteen test servers sharing sixteen physical cores (eight performance and eight efficiency cores). Generated took **44.94 s** versus **55.53 s** for stock, and default took **284.76 s** versus **390.86 s**. All final verdicts matched in these single pairs. Stock retried one replay unit in each suite. On the fixed-eight-core allocation with sixteen servers, the prototype had taken 448.14 s on default versus 437.60 s for stock. [Sixteen-core default pair](matched-blocking/default-16-r1/pair.json) · [Sixteen-core generated pair](matched-blocking/generated-16-r1/pair.json) · [CPU allocation and binary hashes](matched-blocking/matrix.json) · [Matched native requests at sixteen servers](matched-blocking/physical-core-effect.json)
 
 For code review, the design traces a file group from source read through result acknowledgement. It shows which optimizations have controlled measurements and what happens to outputs, descendants and the verdict when a worker dies. [Coordinator design](../DESIGN.md)

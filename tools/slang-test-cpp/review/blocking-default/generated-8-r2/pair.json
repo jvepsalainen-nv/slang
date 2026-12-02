@@ -1,0 +1,295 @@
+{
+  "arms": [
+    {
+      "arm": "generated-8-r2-stock",
+      "wall_s": 77.6319635999971,
+      "mean_cores": 4.70871607580996,
+      "seconds_at_7_6_cores": 0,
+      "peak_tree_gib": 14.616832733154297,
+      "exit": 1,
+      "survivors_at_grace": {
+        "processes": 1,
+        "sampled": [
+          {
+            "pid": 40292,
+            "name": "mspdbsrv.exe",
+            "private_bytes": 16039936
+          }
+        ]
+      },
+      "remaining_after_cleanup": 0,
+      "supervisor_intervention": null,
+      "cases": {
+        "unique": 6880,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+      "recording_roots": {
+        ".slang-replays": 137,
+        ".slang-replays-test": 4,
+        ".slang-replays-fs-test": 1
+      },
+      "suffixed_recordings": 56,
+      "structural_findings": [],
+      "known_corruption": [],
+      "isolated_signatures_found": {},
+      "event_kinds": {},
+      "faults": [],
+      "event_console_mismatch": null,
+      "archive": {
+        "bundle": "generated-8-r2-stock.zip",
+        "files": 10,
+        "bytes": 214185,
+        "sha256": "abd25d9710ecbb2a69fc3d00e2561587d587e80872e13d352941898fa7283e3f"
+      }
+    },
+    {
+      "arm": "generated-8-r2-prototype",
+      "wall_s": 54.368079799984116,
+      "mean_cores": 6.462316699294255,
+      "seconds_at_7_6_cores": 15.0,
+      "peak_tree_gib": 12.769458770751953,
+      "exit": 1,
+      "survivors_at_grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining_after_cleanup": 0,
+      "supervisor_intervention": null,
+      "cases": {
+        "unique": 6880,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "executable_sha256": "6d1eb442bef6d80a1bddc34577cdd74df792a6f00127b02e2475460e1e882373",
+      "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+      "recording_roots": {
+        ".slang-replays": 137,
+        ".slang-replays-test": 4,
+        ".slang-replays-fs-test": 1
+      },
+      "suffixed_recordings": 47,
+      "structural_findings": [],
+      "known_corruption": [],
+      "isolated_signatures_found": {},
+      "event_kinds": {
+        "start": 1,
+        "manifest": 6885,
+        "queued": 5070,
+        "admitted": 5070,
+        "dispatch": 6880,
+        "ack": 6876,
+        "disposition": 6880,
+        "pending_retry": 192,
+        "group_done": 5070,
+        "worker_fault": 4,
+        "module_produced": 8,
+        "module_input_verified": 8,
+        "discovery_complete": 5,
+        "worker_stop": 8,
+        "shutdown_fault": 2,
+        "accounted": 1
+      },
+      "faults": [
+        {
+          "attempt": 1,
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "decode_us": null,
+          "detail": "",
+          "event": "worker_fault",
+          "exit": "3221225477",
+          "fault": "worker or connection exited",
+          "first_byte_after_write_us": null,
+          "generation": 2,
+          "last_acknowledged_case": "docs/generated/tests/conformance/basics-execution-divergence-reconvergence/if-divergence-reconvergence-emission.slang.6",
+          "method": "tool",
+          "ordinal": 65,
+          "pid": 40536,
+          "read_after_first_byte_us": null,
+          "read_bytes": 0,
+          "replay": 0,
+          "request": 576,
+          "run": 1796212773403659300,
+          "slot": 1,
+          "stage": "read",
+          "stderr": "",
+          "us": 11832149,
+          "write_bytes": 333,
+          "write_us": 5
+        },
+        {
+          "attempt": 1,
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "decode_us": null,
+          "detail": "",
+          "event": "worker_fault",
+          "exit": "3221225477",
+          "fault": "worker or connection exited",
+          "first_byte_after_write_us": null,
+          "generation": 8,
+          "last_acknowledged_case": "docs/generated/tests/conformance/basics-execution-divergence-reconvergence/switch-fallthrough-reconvergence-emission.slang.6",
+          "method": "tool",
+          "ordinal": 81,
+          "pid": 39812,
+          "read_after_first_byte_us": null,
+          "read_bytes": 0,
+          "replay": 0,
+          "request": 614,
+          "run": 1796212773403659300,
+          "slot": 0,
+          "stage": "read",
+          "stderr": "",
+          "us": 11910298,
+          "write_bytes": 265,
+          "write_us": 4
+        },
+        {
+          "attempt": 1,
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "decode_us": null,
+          "detail": "",
+          "event": "worker_fault",
+          "exit": "3221225477",
+          "fault": "worker or connection exited",
+          "first_byte_after_write_us": null,
+          "generation": 9,
+          "last_acknowledged_case": "",
+          "method": "tool",
+          "ordinal": 1,
+          "pid": 31784,
+          "read_after_first_byte_us": null,
+          "read_bytes": 0,
+          "replay": 1,
+          "request": 601,
+          "run": 1796212773403659300,
+          "slot": 1,
+          "stage": "read",
+          "stderr": "",
+          "us": 12064883,
+          "write_bytes": 333,
+          "write_us": 3
+        },
+        {
+          "attempt": 1,
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "decode_us": null,
+          "detail": "",
+          "event": "worker_fault",
+          "exit": "3221225477",
+          "fault": "worker or connection exited",
+          "first_byte_after_write_us": null,
+          "generation": 10,
+          "last_acknowledged_case": "",
+          "method": "tool",
+          "ordinal": 1,
+          "pid": 19296,
+          "read_after_first_byte_us": null,
+          "read_bytes": 0,
+          "replay": 1,
+          "request": 621,
+          "run": 1796212773403659300,
+          "slot": 0,
+          "stage": "read",
+          "stderr": "",
+          "us": 12141955,
+          "write_bytes": 265,
+          "write_us": 7
+        },
+        {
+          "event": "shutdown_fault",
+          "exit": "0",
+          "exited_before_deadline": true,
+          "fault": "unsolicited stdout during shutdown",
+          "generation": 7,
+          "last_acknowledged_case": "gfx-unit-test-tool/mutableShaderObjectD3D11.internal",
+          "ordinal": 844,
+          "pid": 22996,
+          "run": 1796212773403659300,
+          "shutdown_elapsed_us": 150858,
+          "shutdown_grace_ms": 30000,
+          "stderr": "",
+          "stdout_bytes": 138,
+          "stdout_excerpt": "  Stripped SPIR-V size: 3877 bytes\r\n  Debug SPIR-V size: 15471 bytes\r\n  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c\r\n",
+          "us": 54237553
+        },
+        {
+          "event": "shutdown_fault",
+          "exit": "0",
+          "exited_before_deadline": true,
+          "fault": "unsolicited stdout during shutdown",
+          "generation": 11,
+          "last_acknowledged_case": "slang-unit-test-tool/spirvValidationAcceptingValidatorReportsNothing.internal",
+          "ordinal": 739,
+          "pid": 31576,
+          "run": 1796212773403659300,
+          "shutdown_elapsed_us": 185459,
+          "shutdown_grace_ms": 30000,
+          "stderr": "skipped metal: the downstream tool is not available\r\nerror: line 36: Expected input to be int scalar or vector: ConvertSToF\r\n  %r = OpConvertSToF %float %float_1\r\n\r\n",
+          "stdout_bytes": 2571,
+          "stdout_excerpt": "; SPIR-V\r\n; Version: 1.5\r\n; Generator: Khronos Slang Compiler; 0\r\n; Bound: 24\r\n; Schema: 0\r\n               OpCapability Shader\r\n               OpExtension \"SPV_KHR_storage_buffer_storage_class\"\r\n               OpMemoryModel Logical GLSL450\r\n               ",
+          "us": 54271689
+        }
+      ],
+      "event_console_mismatch": [],
+      "archive": {
+        "bundle": "generated-8-r2-prototype.zip",
+        "files": 11,
+        "bytes": 1041929,
+        "sha256": "db0ba778e2403500595aacb98e3e2ccb071877140ace073413c1473aac7530cc"
+      }
+    }
+  ],
+  "case_comparison": {
+    "stock_ids": 6880,
+    "candidate_ids": 6880,
+    "differences": {}
+  },
+  "tracked": 14069,
+  "retained_counts": {
+    "identical": 556,
+    "equivalent declaration pointer": 1,
+    "equivalent text": 1
+  },
+  "output_triage": {},
+  "emitted_program_counts": [
+    0,
+    0
+  ],
+  "differing_programs": [],
+  "sdk_differences": [
+    "class-com.exe",
+    "class-new-single-arg.exe",
+    "class.exe",
+    "cpu-hello-world-test.exe",
+    "gfx-smoke.exe",
+    "gh-7499.exe",
+    "interface-lvalue.exe",
+    "pointer-basics.exe",
+    "pointer-deref.exe",
+    "ptr-extension.exe",
+    "raw-string-literal.exe",
+    "slang-test-cpp.exe",
+    "string-passing.exe",
+    "test-server.exe",
+    "type-prelude.exe"
+  ],
+  "replay_counts": [
+    142,
+    142
+  ],
+  "matched_replays": 142
+}
