@@ -1,0 +1,48 @@
+[
+  {
+    "run": 46740706653,
+    "servers": 2,
+    "job_url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950323",
+    "runner_labels": [
+      "Linux",
+      "self-hosted",
+      "build",
+      "GCP"
+    ],
+    "step_s": 1624.0,
+    "conclusion": "success"
+  },
+  {
+    "run": 46793045429,
+    "servers": 1,
+    "job_url": "https://github.com/shader-slang/slang/actions/runs/46793045429/job/143160068505",
+    "runner_labels": [
+      "ubuntu-22.04"
+    ],
+    "step_s": 2305.0,
+    "conclusion": "success"
+  },
+  {
+    "run": 46462871266,
+    "servers": 2,
+    "job_url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756432",
+    "runner_labels": [
+      "Linux",
+      "self-hosted",
+      "build",
+      "GCP"
+    ],
+    "step_s": 1624.0,
+    "conclusion": "success"
+  },
+  {
+    "run": 46558974850,
+    "servers": 1,
+    "job_url": "https://github.com/shader-slang/slang/actions/runs/46558974850/job/142341207960",
+    "runner_labels": [
+      "ubuntu-22.04"
+    ],
+    "step_s": 2054.0,
+    "conclusion": "success"
+  }
+]

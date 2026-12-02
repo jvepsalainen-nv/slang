@@ -1,0 +1,3658 @@
+{
+  "cutoff_utc": "2026-11-21T13:26:14Z",
+  "through_utc": "2026-12-02T14:00:00Z",
+  "successful_first_attempts_inspected": 12,
+  "required_test_jobs": [
+    "test-linux-debug-gcc-aarch64-cpu",
+    "test-linux-debug-gcc-x86_64-cpu",
+    "test-linux-debug-gcc-x86_64-sm80",
+    "test-linux-debug-gcc-x86_64-t4",
+    "test-linux-release-gcc-aarch64-cpu",
+    "test-linux-release-gcc-x86_64-cpu",
+    "test-linux-release-gcc-x86_64-sm80",
+    "test-linux-release-gcc-x86_64-t4",
+    "test-macos-debug-clang-aarch64",
+    "test-macos-release-clang-aarch64",
+    "test-windows-debug-cl-aarch64-cpu",
+    "test-windows-debug-cl-x86_64-cpu",
+    "test-windows-debug-cl-x86_64-t4",
+    "test-windows-release-cl-aarch64-cpu",
+    "test-windows-release-cl-x86_64-cpu",
+    "test-windows-release-cl-x86_64-t4"
+  ],
+  "included": 12,
+  "unique_revisions": 12,
+  "last_jobs": {
+    "sanitizer-linux-clang-x86_64": 2,
+    "test-windows-debug-cl-aarch64-cpu": 5,
+    "test-windows-debug-cl-x86_64-rhi": 1,
+    "test-windows-debug-cl-x86_64-t4": 3,
+    "test-windows-debug-cl-x86_64-cpu": 1
+  },
+  "runs": [
+    {
+      "id": 46740706653,
+      "sha": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+      "event": "merge_group",
+      "created": "2026-12-01T20:42:27Z",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46740706653",
+      "last_dependency": "sanitizer-linux-clang-x86_64",
+      "last_job_url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950323",
+      "gate_url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/143025488199",
+      "windows_debug_test_s": 6533.0,
+      "ordinary_test_s": 12272.0,
+      "savings_at_20pct_s": {
+        "x64_debug_cpu": 0.0,
+        "windows_debug": 0.0,
+        "sanitizer": 324.8,
+        "windows_debug_and_sanitizer": 324.8
+      },
+      "direct": [
+        {
+          "name": "build-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950627",
+          "ended": "2026-12-01T20:47:01Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-debug-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950390",
+          "ended": "2026-12-01T21:25:12Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976951063",
+          "ended": "2026-12-01T20:46:32Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-wasm",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950140",
+          "ended": "2026-12-01T21:30:19Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950469",
+          "ended": "2026-12-01T21:24:49Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-27-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950909",
+          "ended": "2026-12-01T21:35:17Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950193",
+          "ended": "2026-12-01T21:11:56Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950353",
+          "ended": "2026-12-01T21:05:55Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950878",
+          "ended": "2026-12-01T21:07:38Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976951154",
+          "ended": "2026-12-01T21:02:13Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950687",
+          "ended": "2026-12-01T21:09:29Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976951074",
+          "ended": "2026-12-01T20:55:10Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-capability-atoms-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/143004988129",
+          "ended": "2026-12-01T21:25:40Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-cmdline-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/143004988110",
+          "ended": "2026-12-01T21:25:36Z",
+          "test_step_s": null
+        },
+        {
+          "name": "filter",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976766685",
+          "ended": "2026-12-01T20:42:38Z",
+          "test_step_s": null
+        },
+        {
+          "name": "sanitizer-linux-clang-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950323",
+          "ended": "2026-12-01T21:55:57Z",
+          "test_step_s": 1624.0
+        },
+        {
+          "name": "static-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950908",
+          "ended": "2026-12-01T20:47:33Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950769",
+          "ended": "2026-12-01T20:46:02Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950868",
+          "ended": "2026-12-01T20:46:35Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950797",
+          "ended": "2026-12-01T20:46:07Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950723",
+          "ended": "2026-12-01T20:54:37Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950804",
+          "ended": "2026-12-01T20:59:18Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-benchmark",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142985209645",
+          "ended": "2026-12-01T20:56:22Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-compile-regression",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142985209680",
+          "ended": "2026-12-01T21:07:27Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-falcor-perf",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142985209606",
+          "ended": "2026-12-01T20:58:37Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142979788379",
+          "ended": "2026-12-01T20:51:11Z",
+          "test_step_s": 194.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/143005237994",
+          "ended": "2026-12-01T21:29:04Z",
+          "test_step_s": 197.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/143005238021",
+          "ended": "2026-12-01T21:36:10Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/143005238069",
+          "ended": "2026-12-01T21:42:45Z",
+          "test_step_s": 852.0
+        },
+        {
+          "name": "test-linux-release-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142979469460",
+          "ended": "2026-12-01T20:50:00Z",
+          "test_step_s": 167.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/143004988316",
+          "ended": "2026-12-01T21:29:51Z",
+          "test_step_s": 238.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/143004988231",
+          "ended": "2026-12-01T21:33:56Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/143004988215",
+          "ended": "2026-12-01T21:42:11Z",
+          "test_step_s": 842.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142996385518",
+          "ended": "2026-12-01T21:18:44Z",
+          "test_step_s": 368.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142996385229",
+          "ended": "2026-12-01T21:17:32Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142992342683",
+          "ended": "2026-12-01T21:19:36Z",
+          "test_step_s": 744.0
+        },
+        {
+          "name": "test-macos-release-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142992342674",
+          "ended": "2026-12-01T21:09:43Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-materialx-windows-release",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142985209695",
+          "ended": "2026-12-01T21:04:22Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142993496283",
+          "ended": "2026-12-01T21:48:14Z",
+          "test_step_s": 2374.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142989890654",
+          "ended": "2026-12-01T21:34:03Z",
+          "test_step_s": 1865.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142989890605",
+          "ended": "2026-12-01T21:35:02Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142989890568",
+          "ended": "2026-12-01T21:48:02Z",
+          "test_step_s": 2294.0
+        },
+        {
+          "name": "test-windows-release-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142994745142",
+          "ended": "2026-12-01T21:14:12Z",
+          "test_step_s": 234.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142985209492",
+          "ended": "2026-12-01T20:59:53Z",
+          "test_step_s": 249.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142985209819",
+          "ended": "2026-12-01T21:13:06Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142985209751",
+          "ended": "2026-12-01T21:12:42Z",
+          "test_step_s": 633.0
+        },
+        {
+          "name": "wait-for-human-priority",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976877646",
+          "ended": "2026-12-01T20:42:44Z",
+          "test_step_s": null
+        }
+      ]
+    },
+    {
+      "id": 46720410041,
+      "sha": "00313a8042055a4df06fa48e0026330f991e9bd0",
+      "event": "pull_request",
+      "created": "2026-12-01T18:55:39Z",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46720410041",
+      "last_dependency": "test-windows-debug-cl-aarch64-cpu",
+      "last_job_url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142922592201",
+      "gate_url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142950394387",
+      "windows_debug_test_s": 7077.0,
+      "ordinary_test_s": 12739.0,
+      "savings_at_20pct_s": {
+        "x64_debug_cpu": 0.0,
+        "windows_debug": 475.2,
+        "sanitizer": 0.0,
+        "windows_debug_and_sanitizer": 475.2
+      },
+      "direct": [
+        {
+          "name": "build-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387264",
+          "ended": "2026-12-01T19:15:18Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-debug-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387360",
+          "ended": "2026-12-01T19:18:23Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387446",
+          "ended": "2026-12-01T19:00:35Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-wasm",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387261",
+          "ended": "2026-12-01T19:18:42Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387979",
+          "ended": "2026-12-01T19:10:10Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-27-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387046",
+          "ended": "2026-12-01T19:43:56Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387184",
+          "ended": "2026-12-01T19:23:30Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387349",
+          "ended": "2026-12-01T19:22:39Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387483",
+          "ended": "2026-12-01T19:22:40Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387515",
+          "ended": "2026-12-01T19:12:56Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387624",
+          "ended": "2026-12-01T19:23:47Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387687",
+          "ended": "2026-12-01T19:08:12Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-capability-atoms-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142913945400",
+          "ended": "2026-12-01T19:10:31Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-cmdline-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142913945402",
+          "ended": "2026-12-01T19:10:29Z",
+          "test_step_s": null
+        },
+        {
+          "name": "filter",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142903959866",
+          "ended": "2026-12-01T18:56:07Z",
+          "test_step_s": null
+        },
+        {
+          "name": "sanitizer-linux-clang-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387556",
+          "ended": "2026-12-01T19:37:25Z",
+          "test_step_s": 1245.0
+        },
+        {
+          "name": "static-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387622",
+          "ended": "2026-12-01T18:59:31Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387620",
+          "ended": "2026-12-01T18:59:47Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387315",
+          "ended": "2026-12-01T19:01:44Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387721",
+          "ended": "2026-12-01T19:01:55Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387940",
+          "ended": "2026-12-01T19:06:28Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387691",
+          "ended": "2026-12-01T19:13:29Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-benchmark",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142912591350",
+          "ended": "2026-12-01T19:09:25Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-compile-regression",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142912591276",
+          "ended": "2026-12-01T19:19:20Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-falcor-perf",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142912590918",
+          "ended": "2026-12-01T19:11:29Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142917496325",
+          "ended": "2026-12-01T19:19:00Z",
+          "test_step_s": 171.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142919630634",
+          "ended": "2026-12-01T19:22:58Z",
+          "test_step_s": 233.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142919630751",
+          "ended": "2026-12-01T19:25:03Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142919630644",
+          "ended": "2026-12-01T19:34:41Z",
+          "test_step_s": 846.0
+        },
+        {
+          "name": "test-linux-release-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142907335495",
+          "ended": "2026-12-01T19:03:58Z",
+          "test_step_s": 161.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142913945685",
+          "ended": "2026-12-01T19:15:30Z",
+          "test_step_s": 181.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142913945772",
+          "ended": "2026-12-01T19:16:14Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142913946253",
+          "ended": "2026-12-01T19:27:16Z",
+          "test_step_s": 837.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142923177862",
+          "ended": "2026-12-01T19:35:15Z",
+          "test_step_s": 644.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142923178008",
+          "ended": "2026-12-01T19:28:55Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142922581263",
+          "ended": "2026-12-01T19:35:28Z",
+          "test_step_s": 692.0
+        },
+        {
+          "name": "test-macos-release-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142922581131",
+          "ended": "2026-12-01T19:26:56Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-materialx-windows-release",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142912590912",
+          "ended": "2026-12-01T19:14:36Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142922592201",
+          "ended": "2026-12-01T20:03:26Z",
+          "test_step_s": 2376.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142915862000",
+          "ended": "2026-12-01T19:59:16Z",
+          "test_step_s": 2734.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142915861885",
+          "ended": "2026-12-01T19:51:28Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142915861947",
+          "ended": "2026-12-01T19:53:36Z",
+          "test_step_s": 1967.0
+        },
+        {
+          "name": "test-windows-release-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142923365373",
+          "ended": "2026-12-01T19:28:19Z",
+          "test_step_s": 218.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142912591167",
+          "ended": "2026-12-01T19:12:52Z",
+          "test_step_s": 241.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142912591179",
+          "ended": "2026-12-01T19:24:40Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142912590931",
+          "ended": "2026-12-01T19:19:36Z",
+          "test_step_s": 587.0
+        },
+        {
+          "name": "wait-for-human-priority",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904272490",
+          "ended": "2026-12-01T18:56:17Z",
+          "test_step_s": null
+        }
+      ]
+    },
+    {
+      "id": 46471740928,
+      "sha": "2aab99547615d928f52c7246450590f8f8a6c1fe",
+      "event": "pull_request",
+      "created": "2026-11-30T17:18:00Z",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46471740928",
+      "last_dependency": "sanitizer-linux-clang-x86_64",
+      "last_job_url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035382860",
+      "gate_url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142088242516",
+      "windows_debug_test_s": 6772.0,
+      "ordinary_test_s": 12731.0,
+      "savings_at_20pct_s": {
+        "x64_debug_cpu": 0.0,
+        "windows_debug": 0.0,
+        "sanitizer": 255.0,
+        "windows_debug_and_sanitizer": 255.0
+      },
+      "direct": [
+        {
+          "name": "build-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035383404",
+          "ended": "2026-11-30T17:22:37Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-debug-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035382922",
+          "ended": "2026-11-30T17:35:25Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035383657",
+          "ended": "2026-11-30T17:22:11Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-wasm",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035382750",
+          "ended": "2026-11-30T17:32:42Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035382868",
+          "ended": "2026-11-30T17:31:52Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-27-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035384248",
+          "ended": "2026-11-30T18:03:25Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035382503",
+          "ended": "2026-11-30T17:38:26Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035383641",
+          "ended": "2026-11-30T17:41:08Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035383708",
+          "ended": "2026-11-30T17:47:16Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035383430",
+          "ended": "2026-11-30T17:34:59Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035383462",
+          "ended": "2026-11-30T17:47:33Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035383702",
+          "ended": "2026-11-30T17:37:54Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-capability-atoms-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142044324160",
+          "ended": "2026-11-30T17:32:16Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-cmdline-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142044323926",
+          "ended": "2026-11-30T17:32:24Z",
+          "test_step_s": null
+        },
+        {
+          "name": "filter",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035132671",
+          "ended": "2026-11-30T17:18:13Z",
+          "test_step_s": null
+        },
+        {
+          "name": "sanitizer-linux-clang-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035382860",
+          "ended": "2026-11-30T18:39:47Z",
+          "test_step_s": 1275.0
+        },
+        {
+          "name": "static-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035383193",
+          "ended": "2026-11-30T17:21:27Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035383491",
+          "ended": "2026-11-30T17:21:34Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035383725",
+          "ended": "2026-11-30T17:24:00Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035383460",
+          "ended": "2026-11-30T17:24:04Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035383744",
+          "ended": "2026-11-30T17:30:17Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035383209",
+          "ended": "2026-11-30T17:34:12Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-benchmark",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142048273691",
+          "ended": "2026-11-30T17:41:48Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-compile-regression",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142048273649",
+          "ended": "2026-11-30T17:48:57Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-falcor-perf",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142048273493",
+          "ended": "2026-11-30T17:38:57Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142038225176",
+          "ended": "2026-11-30T17:26:17Z",
+          "test_step_s": 178.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142046636656",
+          "ended": "2026-11-30T17:39:54Z",
+          "test_step_s": 192.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142046636132",
+          "ended": "2026-11-30T17:42:28Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142046636364",
+          "ended": "2026-11-30T17:51:50Z",
+          "test_step_s": 844.0
+        },
+        {
+          "name": "test-linux-release-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142037922279",
+          "ended": "2026-11-30T17:25:48Z",
+          "test_step_s": 164.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142044325236",
+          "ended": "2026-11-30T17:36:23Z",
+          "test_step_s": 187.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142044325004",
+          "ended": "2026-11-30T17:38:36Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142044325069",
+          "ended": "2026-11-30T17:48:38Z",
+          "test_step_s": 841.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142048625341",
+          "ended": "2026-11-30T17:51:44Z",
+          "test_step_s": 719.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142048625412",
+          "ended": "2026-11-30T17:42:48Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142050377616",
+          "ended": "2026-11-30T17:52:09Z",
+          "test_step_s": 603.0
+        },
+        {
+          "name": "test-macos-release-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142050377647",
+          "ended": "2026-11-30T17:47:02Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-materialx-windows-release",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142048273500",
+          "ended": "2026-11-30T17:45:42Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142054343822",
+          "ended": "2026-11-30T18:28:06Z",
+          "test_step_s": 2373.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142046356762",
+          "ended": "2026-11-30T18:14:48Z",
+          "test_step_s": 2350.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142046356573",
+          "ended": "2026-11-30T18:16:21Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142046356847",
+          "ended": "2026-11-30T18:24:59Z",
+          "test_step_s": 2049.0
+        },
+        {
+          "name": "test-windows-release-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142054525088",
+          "ended": "2026-11-30T17:52:51Z",
+          "test_step_s": 239.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142048273461",
+          "ended": "2026-11-30T17:44:06Z",
+          "test_step_s": 335.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142048273568",
+          "ended": "2026-11-30T17:56:05Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142048273286",
+          "ended": "2026-11-30T17:55:34Z",
+          "test_step_s": 644.0
+        },
+        {
+          "name": "wait-for-human-priority",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035260842",
+          "ended": "2026-11-30T17:18:24Z",
+          "test_step_s": null
+        }
+      ]
+    },
+    {
+      "id": 46462871266,
+      "sha": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+      "event": "merge_group",
+      "created": "2026-11-30T16:31:28Z",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46462871266",
+      "last_dependency": "test-windows-debug-cl-x86_64-rhi",
+      "last_job_url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142021324610",
+      "gate_url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142050454237",
+      "windows_debug_test_s": 6721.0,
+      "ordinary_test_s": 12955.0,
+      "savings_at_20pct_s": {
+        "x64_debug_cpu": 0.0,
+        "windows_debug": 0.0,
+        "sanitizer": 0.0,
+        "windows_debug_and_sanitizer": 0.0
+      },
+      "direct": [
+        {
+          "name": "build-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756614",
+          "ended": "2026-11-30T16:43:11Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-debug-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756345",
+          "ended": "2026-11-30T16:43:03Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756636",
+          "ended": "2026-11-30T16:44:20Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-wasm",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756385",
+          "ended": "2026-11-30T16:48:03Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756363",
+          "ended": "2026-11-30T16:43:41Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-27-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756452",
+          "ended": "2026-11-30T17:13:28Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756374",
+          "ended": "2026-11-30T16:45:00Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756134",
+          "ended": "2026-11-30T17:06:04Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756644",
+          "ended": "2026-11-30T16:59:46Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756760",
+          "ended": "2026-11-30T16:57:41Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003757031",
+          "ended": "2026-11-30T16:59:14Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756739",
+          "ended": "2026-11-30T16:50:27Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-capability-atoms-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142011875056",
+          "ended": "2026-11-30T16:44:03Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-cmdline-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142011875247",
+          "ended": "2026-11-30T16:44:21Z",
+          "test_step_s": null
+        },
+        {
+          "name": "filter",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003550112",
+          "ended": "2026-11-30T16:31:39Z",
+          "test_step_s": null
+        },
+        {
+          "name": "sanitizer-linux-clang-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756432",
+          "ended": "2026-11-30T17:19:07Z",
+          "test_step_s": 1624.0
+        },
+        {
+          "name": "static-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756583",
+          "ended": "2026-11-30T16:42:15Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756454",
+          "ended": "2026-11-30T16:44:11Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756612",
+          "ended": "2026-11-30T16:44:30Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756843",
+          "ended": "2026-11-30T16:37:57Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756753",
+          "ended": "2026-11-30T16:49:56Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003756675",
+          "ended": "2026-11-30T16:46:31Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-benchmark",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142016468213",
+          "ended": "2026-11-30T16:51:38Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-compile-regression",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142016468078",
+          "ended": "2026-11-30T17:17:37Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-falcor-perf",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142016468111",
+          "ended": "2026-11-30T16:51:32Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142011536602",
+          "ended": "2026-11-30T16:46:51Z",
+          "test_step_s": 171.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142011445453",
+          "ended": "2026-11-30T16:47:40Z",
+          "test_step_s": 231.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142011445557",
+          "ended": "2026-11-30T16:49:39Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142011445374",
+          "ended": "2026-11-30T16:59:34Z",
+          "test_step_s": 851.0
+        },
+        {
+          "name": "test-linux-release-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142012308648",
+          "ended": "2026-11-30T16:47:37Z",
+          "test_step_s": 157.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142011875981",
+          "ended": "2026-11-30T16:47:30Z",
+          "test_step_s": 190.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142011875532",
+          "ended": "2026-11-30T16:56:09Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142011875552",
+          "ended": "2026-11-30T17:05:29Z",
+          "test_step_s": 828.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142012751228",
+          "ended": "2026-11-30T16:58:21Z",
+          "test_step_s": 724.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142012751168",
+          "ended": "2026-11-30T16:51:04Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142027021478",
+          "ended": "2026-11-30T17:19:48Z",
+          "test_step_s": 759.0
+        },
+        {
+          "name": "test-macos-release-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142027021864",
+          "ended": "2026-11-30T17:10:30Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-materialx-windows-release",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142016468183",
+          "ended": "2026-11-30T16:59:33Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142022723792",
+          "ended": "2026-11-30T17:40:22Z",
+          "test_step_s": 2348.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142021324750",
+          "ended": "2026-11-30T17:37:38Z",
+          "test_step_s": 2353.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142021324610",
+          "ended": "2026-11-30T17:41:15Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142021324648",
+          "ended": "2026-11-30T17:41:03Z",
+          "test_step_s": 2020.0
+        },
+        {
+          "name": "test-windows-release-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142022372673",
+          "ended": "2026-11-30T17:04:05Z",
+          "test_step_s": 224.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142016468134",
+          "ended": "2026-11-30T16:56:35Z",
+          "test_step_s": 331.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142016468044",
+          "ended": "2026-11-30T17:21:24Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142016468207",
+          "ended": "2026-11-30T17:08:08Z",
+          "test_step_s": 678.0
+        },
+        {
+          "name": "wait-for-human-priority",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46462871266/job/142003665619",
+          "ended": "2026-11-30T16:31:47Z",
+          "test_step_s": null
+        }
+      ]
+    },
+    {
+      "id": 46425743217,
+      "sha": "cfdaaf485d9261e969315a099a40583802c37cec",
+      "event": "pull_request",
+      "created": "2026-11-30T13:10:37Z",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46425743217",
+      "last_dependency": "test-windows-debug-cl-x86_64-t4",
+      "last_job_url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141885430464",
+      "gate_url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141913733862",
+      "windows_debug_test_s": 6812.0,
+      "ordinary_test_s": 12569.0,
+      "savings_at_20pct_s": {
+        "x64_debug_cpu": 0.0,
+        "windows_debug": 310.0,
+        "sanitizer": 0.0,
+        "windows_debug_and_sanitizer": 310.0
+      },
+      "direct": [
+        {
+          "name": "build-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350870",
+          "ended": "2026-11-30T13:15:26Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-debug-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350404",
+          "ended": "2026-11-30T13:26:15Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350932",
+          "ended": "2026-11-30T13:16:59Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-wasm",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350409",
+          "ended": "2026-11-30T13:36:35Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350497",
+          "ended": "2026-11-30T13:25:10Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-27-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350824",
+          "ended": "2026-11-30T13:54:28Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350248",
+          "ended": "2026-11-30T13:34:21Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350259",
+          "ended": "2026-11-30T13:19:59Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350588",
+          "ended": "2026-11-30T13:37:05Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872351030",
+          "ended": "2026-11-30T13:33:23Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350875",
+          "ended": "2026-11-30T13:38:45Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350797",
+          "ended": "2026-11-30T13:25:06Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-capability-atoms-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141880557928",
+          "ended": "2026-11-30T13:25:55Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-cmdline-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141880557922",
+          "ended": "2026-11-30T13:25:29Z",
+          "test_step_s": null
+        },
+        {
+          "name": "filter",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872102104",
+          "ended": "2026-11-30T13:10:53Z",
+          "test_step_s": null
+        },
+        {
+          "name": "sanitizer-linux-clang-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350346",
+          "ended": "2026-11-30T13:56:27Z",
+          "test_step_s": 1617.0
+        },
+        {
+          "name": "static-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350721",
+          "ended": "2026-11-30T13:14:10Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350640",
+          "ended": "2026-11-30T13:16:44Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350925",
+          "ended": "2026-11-30T13:17:48Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350966",
+          "ended": "2026-11-30T13:16:26Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872350898",
+          "ended": "2026-11-30T13:20:30Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872351261",
+          "ended": "2026-11-30T13:26:21Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-benchmark",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141880516605",
+          "ended": "2026-11-30T13:26:23Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-compile-regression",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141880516518",
+          "ended": "2026-11-30T13:52:00Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-falcor-perf",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141880516285",
+          "ended": "2026-11-30T13:26:06Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141874896035",
+          "ended": "2026-11-30T13:19:18Z",
+          "test_step_s": 178.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141881201416",
+          "ended": "2026-11-30T13:31:39Z",
+          "test_step_s": 187.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141881201362",
+          "ended": "2026-11-30T13:39:08Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141881201396",
+          "ended": "2026-11-30T13:52:42Z",
+          "test_step_s": 815.0
+        },
+        {
+          "name": "test-linux-release-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141875802032",
+          "ended": "2026-11-30T13:20:47Z",
+          "test_step_s": 162.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141880558329",
+          "ended": "2026-11-30T13:29:23Z",
+          "test_step_s": 172.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141880558048",
+          "ended": "2026-11-30T13:42:24Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141880558001",
+          "ended": "2026-11-30T13:53:45Z",
+          "test_step_s": 834.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141885999886",
+          "ended": "2026-11-30T13:46:57Z",
+          "test_step_s": 696.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141886000165",
+          "ended": "2026-11-30T13:40:27Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141877546091",
+          "ended": "2026-11-30T13:32:49Z",
+          "test_step_s": 684.0
+        },
+        {
+          "name": "test-macos-release-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141877546029",
+          "ended": "2026-11-30T13:23:24Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-materialx-windows-release",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141880516727",
+          "ended": "2026-11-30T13:31:55Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141887614531",
+          "ended": "2026-11-30T14:17:42Z",
+          "test_step_s": 2359.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141885430567",
+          "ended": "2026-11-30T14:13:13Z",
+          "test_step_s": 2347.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141885430456",
+          "ended": "2026-11-30T14:14:00Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141885430464",
+          "ended": "2026-11-30T14:19:10Z",
+          "test_step_s": 2106.0
+        },
+        {
+          "name": "test-windows-release-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141888624971",
+          "ended": "2026-11-30T13:43:37Z",
+          "test_step_s": 223.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141880516762",
+          "ended": "2026-11-30T13:30:02Z",
+          "test_step_s": 257.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141880516574",
+          "ended": "2026-11-30T13:43:41Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141880516561",
+          "ended": "2026-11-30T13:46:46Z",
+          "test_step_s": 670.0
+        },
+        {
+          "name": "wait-for-human-priority",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425743217/job/141872245061",
+          "ended": "2026-11-30T13:11:03Z",
+          "test_step_s": null
+        }
+      ]
+    },
+    {
+      "id": 46425668104,
+      "sha": "a40eb05e3d1dc563684b5b7c1cd0bb0f55a52848",
+      "event": "pull_request",
+      "created": "2026-11-30T13:10:12Z",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46425668104",
+      "last_dependency": "test-windows-debug-cl-x86_64-t4",
+      "last_job_url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141887549266",
+      "gate_url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141915578838",
+      "windows_debug_test_s": 6709.0,
+      "ordinary_test_s": 12738.0,
+      "savings_at_20pct_s": {
+        "x64_debug_cpu": 0.0,
+        "windows_debug": 406.4,
+        "sanitizer": 0.0,
+        "windows_debug_and_sanitizer": 406.4
+      },
+      "direct": [
+        {
+          "name": "build-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872022226",
+          "ended": "2026-11-30T13:27:37Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-debug-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872021663",
+          "ended": "2026-11-30T13:24:26Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872021750",
+          "ended": "2026-11-30T13:30:20Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-wasm",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872021647",
+          "ended": "2026-11-30T13:38:39Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872021751",
+          "ended": "2026-11-30T13:25:06Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-27-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872021850",
+          "ended": "2026-11-30T13:58:21Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872021853",
+          "ended": "2026-11-30T13:26:05Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872022028",
+          "ended": "2026-11-30T13:49:12Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872022050",
+          "ended": "2026-11-30T13:36:38Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872021968",
+          "ended": "2026-11-30T13:36:58Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872022193",
+          "ended": "2026-11-30T13:38:43Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872022051",
+          "ended": "2026-11-30T13:34:57Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-capability-atoms-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141880518571",
+          "ended": "2026-11-30T13:25:26Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-cmdline-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141880518662",
+          "ended": "2026-11-30T13:25:28Z",
+          "test_step_s": null
+        },
+        {
+          "name": "filter",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141871853364",
+          "ended": "2026-11-30T13:10:23Z",
+          "test_step_s": null
+        },
+        {
+          "name": "sanitizer-linux-clang-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872021947",
+          "ended": "2026-11-30T14:01:34Z",
+          "test_step_s": 1591.0
+        },
+        {
+          "name": "static-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872022233",
+          "ended": "2026-11-30T13:21:33Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872022176",
+          "ended": "2026-11-30T13:24:33Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872022529",
+          "ended": "2026-11-30T13:20:02Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872022257",
+          "ended": "2026-11-30T13:26:03Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872022090",
+          "ended": "2026-11-30T13:26:18Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141872022189",
+          "ended": "2026-11-30T13:20:57Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-benchmark",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141886357952",
+          "ended": "2026-11-30T13:37:07Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-compile-regression",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141886357956",
+          "ended": "2026-11-30T13:46:04Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-falcor-perf",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141886357683",
+          "ended": "2026-11-30T13:35:57Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141882008472",
+          "ended": "2026-11-30T13:31:31Z",
+          "test_step_s": 188.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141880136101",
+          "ended": "2026-11-30T13:28:38Z",
+          "test_step_s": 190.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141880136267",
+          "ended": "2026-11-30T13:43:13Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141880136297",
+          "ended": "2026-11-30T13:52:42Z",
+          "test_step_s": 842.0
+        },
+        {
+          "name": "test-linux-release-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141883611804",
+          "ended": "2026-11-30T13:33:41Z",
+          "test_step_s": 159.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141880518828",
+          "ended": "2026-11-30T13:29:19Z",
+          "test_step_s": 182.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141880518866",
+          "ended": "2026-11-30T13:42:40Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141880518771",
+          "ended": "2026-11-30T13:52:23Z",
+          "test_step_s": 838.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141881101650",
+          "ended": "2026-11-30T13:38:03Z",
+          "test_step_s": 660.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141881101760",
+          "ended": "2026-11-30T13:31:00Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141894896309",
+          "ended": "2026-11-30T14:02:24Z",
+          "test_step_s": 718.0
+        },
+        {
+          "name": "test-macos-release-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141894896292",
+          "ended": "2026-11-30T13:55:04Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-materialx-windows-release",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141886357837",
+          "ended": "2026-11-30T13:41:53Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141887351554",
+          "ended": "2026-11-30T14:17:12Z",
+          "test_step_s": 2348.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141887549058",
+          "ended": "2026-11-30T14:16:29Z",
+          "test_step_s": 2329.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141887549141",
+          "ended": "2026-11-30T14:10:07Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141887549266",
+          "ended": "2026-11-30T14:21:59Z",
+          "test_step_s": 2032.0
+        },
+        {
+          "name": "test-windows-release-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141888600848",
+          "ended": "2026-11-30T13:44:01Z",
+          "test_step_s": 235.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141886357727",
+          "ended": "2026-11-30T13:41:14Z",
+          "test_step_s": 338.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141886357389",
+          "ended": "2026-11-30T13:50:04Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141886357671",
+          "ended": "2026-11-30T13:53:33Z",
+          "test_step_s": 688.0
+        },
+        {
+          "name": "wait-for-human-priority",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46425668104/job/141871957763",
+          "ended": "2026-11-30T13:10:30Z",
+          "test_step_s": null
+        }
+      ]
+    },
+    {
+      "id": 46389356496,
+      "sha": "8f7ed3cd86ed32ca59f97ce0c691471e8b466be9",
+      "event": "merge_group",
+      "created": "2026-11-30T09:19:02Z",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46389356496",
+      "last_dependency": "test-windows-debug-cl-x86_64-cpu",
+      "last_job_url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141759585576",
+      "gate_url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141787123866",
+      "windows_debug_test_s": 7514.0,
+      "ordinary_test_s": 13037.0,
+      "savings_at_20pct_s": {
+        "x64_debug_cpu": 247.0,
+        "windows_debug": 552.0,
+        "sanitizer": 0.0,
+        "windows_debug_and_sanitizer": 552.0
+      },
+      "direct": [
+        {
+          "name": "build-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747840783",
+          "ended": "2026-11-30T09:29:07Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-debug-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747840560",
+          "ended": "2026-11-30T09:28:02Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747840820",
+          "ended": "2026-11-30T09:29:44Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-wasm",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747840705",
+          "ended": "2026-11-30T09:31:24Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747840615",
+          "ended": "2026-11-30T09:30:29Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-27-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747840711",
+          "ended": "2026-11-30T10:07:26Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747840556",
+          "ended": "2026-11-30T09:51:46Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747840534",
+          "ended": "2026-11-30T09:51:35Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747840948",
+          "ended": "2026-11-30T09:44:43Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747841180",
+          "ended": "2026-11-30T09:41:29Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747840983",
+          "ended": "2026-11-30T09:47:38Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747841192",
+          "ended": "2026-11-30T09:34:38Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-capability-atoms-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141753684268",
+          "ended": "2026-11-30T09:30:44Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-cmdline-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141753684271",
+          "ended": "2026-11-30T09:30:57Z",
+          "test_step_s": null
+        },
+        {
+          "name": "filter",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747640337",
+          "ended": "2026-11-30T09:19:15Z",
+          "test_step_s": null
+        },
+        {
+          "name": "sanitizer-linux-clang-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747840691",
+          "ended": "2026-11-30T09:58:37Z",
+          "test_step_s": 1597.0
+        },
+        {
+          "name": "static-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747840892",
+          "ended": "2026-11-30T09:27:44Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747841157",
+          "ended": "2026-11-30T09:28:59Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747841191",
+          "ended": "2026-11-30T09:31:35Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747841186",
+          "ended": "2026-11-30T09:30:14Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747840827",
+          "ended": "2026-11-30T09:31:52Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747841057",
+          "ended": "2026-11-30T09:32:14Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-benchmark",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141755918554",
+          "ended": "2026-11-30T09:38:31Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-compile-regression",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141755918605",
+          "ended": "2026-11-30T09:45:44Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-falcor-perf",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141755918320",
+          "ended": "2026-11-30T09:35:41Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141752948507",
+          "ended": "2026-11-30T09:33:01Z",
+          "test_step_s": 183.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141752372757",
+          "ended": "2026-11-30T09:33:39Z",
+          "test_step_s": 295.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141752372849",
+          "ended": "2026-11-30T09:35:15Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141752372902",
+          "ended": "2026-11-30T09:44:31Z",
+          "test_step_s": 846.0
+        },
+        {
+          "name": "test-linux-release-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141753266824",
+          "ended": "2026-11-30T09:33:18Z",
+          "test_step_s": 161.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141753684662",
+          "ended": "2026-11-30T09:34:26Z",
+          "test_step_s": 180.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141753684775",
+          "ended": "2026-11-30T09:36:28Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141753684870",
+          "ended": "2026-11-30T09:46:36Z",
+          "test_step_s": 842.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141765064774",
+          "ended": "2026-11-30T09:58:51Z",
+          "test_step_s": 394.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141765064876",
+          "ended": "2026-11-30T09:55:57Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141764962572",
+          "ended": "2026-11-30T10:01:05Z",
+          "test_step_s": 514.0
+        },
+        {
+          "name": "test-macos-release-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141764962744",
+          "ended": "2026-11-30T09:56:39Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-materialx-windows-release",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141755918468",
+          "ended": "2026-11-30T09:41:14Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141761306918",
+          "ended": "2026-11-30T10:26:44Z",
+          "test_step_s": 2435.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141759585576",
+          "ended": "2026-11-30T10:32:43Z",
+          "test_step_s": 3029.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141759585505",
+          "ended": "2026-11-30T10:23:31Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141759585759",
+          "ended": "2026-11-30T10:28:36Z",
+          "test_step_s": 2050.0
+        },
+        {
+          "name": "test-windows-release-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141762866587",
+          "ended": "2026-11-30T09:52:27Z",
+          "test_step_s": 216.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141755918620",
+          "ended": "2026-11-30T09:40:42Z",
+          "test_step_s": 325.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141755918559",
+          "ended": "2026-11-30T09:48:29Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141755918645",
+          "ended": "2026-11-30T09:53:27Z",
+          "test_step_s": 633.0
+        },
+        {
+          "name": "wait-for-human-priority",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46389356496/job/141747747593",
+          "ended": "2026-11-30T09:19:26Z",
+          "test_step_s": null
+        }
+      ]
+    },
+    {
+      "id": 46383187732,
+      "sha": "e17d4161f7723589912f3ca4810329d4edfea4dc",
+      "event": "merge_group",
+      "created": "2026-11-30T08:36:42Z",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46383187732",
+      "last_dependency": "test-windows-debug-cl-aarch64-cpu",
+      "last_job_url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141740191524",
+      "gate_url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141761657906",
+      "windows_debug_test_s": 5799.0,
+      "ordinary_test_s": 11066.0,
+      "savings_at_20pct_s": {
+        "x64_debug_cpu": 0.0,
+        "windows_debug": 473.4,
+        "sanitizer": 0.0,
+        "windows_debug_and_sanitizer": 473.4
+      },
+      "direct": [
+        {
+          "name": "build-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727100816",
+          "ended": "2026-11-30T08:41:07Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-debug-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727100593",
+          "ended": "2026-11-30T08:52:01Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727101023",
+          "ended": "2026-11-30T08:41:01Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-wasm",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727100768",
+          "ended": "2026-11-30T08:48:17Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727101076",
+          "ended": "2026-11-30T08:51:11Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-27-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727100871",
+          "ended": "2026-11-30T09:28:27Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727100659",
+          "ended": "2026-11-30T09:01:08Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727100694",
+          "ended": "2026-11-30T09:04:30Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727101101",
+          "ended": "2026-11-30T09:04:21Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727100509",
+          "ended": "2026-11-30T08:59:52Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727101003",
+          "ended": "2026-11-30T09:05:54Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727101134",
+          "ended": "2026-11-30T08:56:01Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-capability-atoms-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141733809854",
+          "ended": "2026-11-30T08:51:37Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-cmdline-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141733809804",
+          "ended": "2026-11-30T08:51:27Z",
+          "test_step_s": null
+        },
+        {
+          "name": "filter",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141726956732",
+          "ended": "2026-11-30T08:36:53Z",
+          "test_step_s": null
+        },
+        {
+          "name": "sanitizer-linux-clang-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727100618",
+          "ended": "2026-11-30T09:11:58Z",
+          "test_step_s": 1571.0
+        },
+        {
+          "name": "static-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727100675",
+          "ended": "2026-11-30T08:40:07Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727100601",
+          "ended": "2026-11-30T08:40:14Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727100637",
+          "ended": "2026-11-30T08:42:50Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727100835",
+          "ended": "2026-11-30T08:42:52Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727100481",
+          "ended": "2026-11-30T08:48:35Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727100720",
+          "ended": "2026-11-30T08:48:25Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-benchmark",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141736110594",
+          "ended": "2026-11-30T09:00:01Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-compile-regression",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141736110398",
+          "ended": "2026-11-30T09:07:16Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-falcor-perf",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141736110530",
+          "ended": "2026-11-30T08:57:06Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141729037319",
+          "ended": "2026-11-30T08:44:59Z",
+          "test_step_s": 179.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141734205594",
+          "ended": "2026-11-30T08:56:25Z",
+          "test_step_s": 181.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141734205697",
+          "ended": "2026-11-30T09:07:29Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141734205657",
+          "ended": "2026-11-30T09:16:46Z",
+          "test_step_s": 835.0
+        },
+        {
+          "name": "test-linux-release-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141728987005",
+          "ended": "2026-11-30T08:44:34Z",
+          "test_step_s": 163.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141733810058",
+          "ended": "2026-11-30T08:55:52Z",
+          "test_step_s": 231.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141733810035",
+          "ended": "2026-11-30T08:56:59Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141733810112",
+          "ended": "2026-11-30T09:10:10Z",
+          "test_step_s": 852.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141738593323",
+          "ended": "2026-11-30T09:08:04Z",
+          "test_step_s": 386.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141738593288",
+          "ended": "2026-11-30T09:07:29Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141740262349",
+          "ended": "2026-11-30T09:11:46Z",
+          "test_step_s": 401.0
+        },
+        {
+          "name": "test-macos-release-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141740262301",
+          "ended": "2026-11-30T09:11:07Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-materialx-windows-release",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141736110347",
+          "ended": "2026-11-30T09:03:17Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141740191524",
+          "ended": "2026-11-30T09:45:22Z",
+          "test_step_s": 2367.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141737949202",
+          "ended": "2026-11-30T09:22:43Z",
+          "test_step_s": 1336.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141737949315",
+          "ended": "2026-11-30T09:36:44Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141737949080",
+          "ended": "2026-11-30T09:41:03Z",
+          "test_step_s": 2096.0
+        },
+        {
+          "name": "test-windows-release-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141740972503",
+          "ended": "2026-11-30T09:10:54Z",
+          "test_step_s": 233.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141736110504",
+          "ended": "2026-11-30T09:00:50Z",
+          "test_step_s": 248.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141736110592",
+          "ended": "2026-11-30T09:10:01Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141736110576",
+          "ended": "2026-11-30T09:12:43Z",
+          "test_step_s": 643.0
+        },
+        {
+          "name": "wait-for-human-priority",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46383187732/job/141727042172",
+          "ended": "2026-11-30T08:37:00Z",
+          "test_step_s": null
+        }
+      ]
+    },
+    {
+      "id": 46296973224,
+      "sha": "8ccdd272480875469f900148e5d8f549173e78e7",
+      "event": "merge_group",
+      "created": "2026-11-29T18:44:55Z",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46296973224",
+      "last_dependency": "test-windows-debug-cl-aarch64-cpu",
+      "last_job_url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141460618312",
+      "gate_url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141472608793",
+      "windows_debug_test_s": 5733.0,
+      "ordinary_test_s": 11585.0,
+      "savings_at_20pct_s": {
+        "x64_debug_cpu": 0.0,
+        "windows_debug": 465.0,
+        "sanitizer": 0.0,
+        "windows_debug_and_sanitizer": 465.0
+      },
+      "direct": [
+        {
+          "name": "build-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453152946",
+          "ended": "2026-11-29T18:49:20Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-debug-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453153004",
+          "ended": "2026-11-29T18:55:06Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453153066",
+          "ended": "2026-11-29T18:48:56Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-wasm",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453152994",
+          "ended": "2026-11-29T19:00:10Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453152890",
+          "ended": "2026-11-29T18:54:18Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-27-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453152979",
+          "ended": "2026-11-29T19:35:21Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453152940",
+          "ended": "2026-11-29T19:10:39Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453152928",
+          "ended": "2026-11-29T19:09:06Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453153214",
+          "ended": "2026-11-29T19:10:40Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453153247",
+          "ended": "2026-11-29T19:06:50Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453153240",
+          "ended": "2026-11-29T19:12:10Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453153039",
+          "ended": "2026-11-29T18:59:56Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-capability-atoms-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141455763252",
+          "ended": "2026-11-29T18:54:41Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-cmdline-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141455763292",
+          "ended": "2026-11-29T18:54:38Z",
+          "test_step_s": null
+        },
+        {
+          "name": "filter",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453060877",
+          "ended": "2026-11-29T18:45:07Z",
+          "test_step_s": null
+        },
+        {
+          "name": "sanitizer-linux-clang-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453152907",
+          "ended": "2026-11-29T19:24:59Z",
+          "test_step_s": 1611.0
+        },
+        {
+          "name": "static-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453153051",
+          "ended": "2026-11-29T18:48:31Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453153080",
+          "ended": "2026-11-29T18:48:32Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453153054",
+          "ended": "2026-11-29T18:50:59Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453153197",
+          "ended": "2026-11-29T18:49:38Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453153227",
+          "ended": "2026-11-29T18:57:18Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453153246",
+          "ended": "2026-11-29T18:57:45Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-benchmark",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141457344214",
+          "ended": "2026-11-29T19:01:09Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-compile-regression",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141457344138",
+          "ended": "2026-11-29T19:27:16Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-falcor-perf",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141457344123",
+          "ended": "2026-11-29T19:00:54Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141454327855",
+          "ended": "2026-11-29T18:52:49Z",
+          "test_step_s": 166.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141455988594",
+          "ended": "2026-11-29T18:59:57Z",
+          "test_step_s": 239.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141455988538",
+          "ended": "2026-11-29T19:04:19Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141455988645",
+          "ended": "2026-11-29T19:13:35Z",
+          "test_step_s": 860.0
+        },
+        {
+          "name": "test-linux-release-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141454218702",
+          "ended": "2026-11-29T18:52:14Z",
+          "test_step_s": 154.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141455763515",
+          "ended": "2026-11-29T18:58:41Z",
+          "test_step_s": 181.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141455763413",
+          "ended": "2026-11-29T19:00:13Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141455763449",
+          "ended": "2026-11-29T19:10:16Z",
+          "test_step_s": 818.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141460610768",
+          "ended": "2026-11-29T19:23:13Z",
+          "test_step_s": 701.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141460610789",
+          "ended": "2026-11-29T19:16:06Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141460137681",
+          "ended": "2026-11-29T19:20:14Z",
+          "test_step_s": 622.0
+        },
+        {
+          "name": "test-macos-release-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141460137611",
+          "ended": "2026-11-29T19:12:07Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-materialx-windows-release",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141457344128",
+          "ended": "2026-11-29T19:06:33Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141460618312",
+          "ended": "2026-11-29T19:51:24Z",
+          "test_step_s": 2363.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141459446037",
+          "ended": "2026-11-29T19:30:14Z",
+          "test_step_s": 1360.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141459446063",
+          "ended": "2026-11-29T19:43:39Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141459446095",
+          "ended": "2026-11-29T19:47:11Z",
+          "test_step_s": 2010.0
+        },
+        {
+          "name": "test-windows-release-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141461071932",
+          "ended": "2026-11-29T19:17:03Z",
+          "test_step_s": 221.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141457344093",
+          "ended": "2026-11-29T19:05:52Z",
+          "test_step_s": 321.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141457344122",
+          "ended": "2026-11-29T19:18:24Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141457344207",
+          "ended": "2026-11-29T19:20:13Z",
+          "test_step_s": 655.0
+        },
+        {
+          "name": "wait-for-human-priority",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46296973224/job/141453119890",
+          "ended": "2026-11-29T18:45:14Z",
+          "test_step_s": null
+        }
+      ]
+    },
+    {
+      "id": 46059756531,
+      "sha": "9d760db7663d46c090812c2b4b5e9cff8bff104c",
+      "event": "pull_request",
+      "created": "2026-11-27T19:52:49Z",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46059756531",
+      "last_dependency": "test-windows-debug-cl-aarch64-cpu",
+      "last_job_url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140721123046",
+      "gate_url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140736073949",
+      "windows_debug_test_s": 7202.0,
+      "ordinary_test_s": 13413.0,
+      "savings_at_20pct_s": {
+        "x64_debug_cpu": 0.0,
+        "windows_debug": 79.0,
+        "sanitizer": 0.0,
+        "windows_debug_and_sanitizer": 324.6
+      },
+      "direct": [
+        {
+          "name": "build-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711007012",
+          "ended": "2026-11-27T20:02:12Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-debug-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711007022",
+          "ended": "2026-11-27T20:19:08Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711007165",
+          "ended": "2026-11-27T20:03:19Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-wasm",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711007115",
+          "ended": "2026-11-27T20:10:51Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711007001",
+          "ended": "2026-11-27T20:26:43Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-27-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711007172",
+          "ended": "2026-11-27T20:32:17Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711006917",
+          "ended": "2026-11-27T20:28:04Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711006893",
+          "ended": "2026-11-27T20:33:16Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711007090",
+          "ended": "2026-11-27T20:19:49Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711007306",
+          "ended": "2026-11-27T20:11:02Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711007116",
+          "ended": "2026-11-27T20:21:57Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711007114",
+          "ended": "2026-11-27T20:05:10Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-capability-atoms-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140723738562",
+          "ended": "2026-11-27T20:27:00Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-cmdline-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140723738586",
+          "ended": "2026-11-27T20:27:05Z",
+          "test_step_s": null
+        },
+        {
+          "name": "filter",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140710882193",
+          "ended": "2026-11-27T19:53:00Z",
+          "test_step_s": null
+        },
+        {
+          "name": "sanitizer-linux-clang-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711006971",
+          "ended": "2026-11-27T20:59:28Z",
+          "test_step_s": 1228.0
+        },
+        {
+          "name": "static-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711007064",
+          "ended": "2026-11-27T20:00:52Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711007325",
+          "ended": "2026-11-27T20:02:19Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711007190",
+          "ended": "2026-11-27T20:00:39Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711007243",
+          "ended": "2026-11-27T20:05:10Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711007810",
+          "ended": "2026-11-27T20:07:03Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140711007241",
+          "ended": "2026-11-27T20:08:02Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-benchmark",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140715504156",
+          "ended": "2026-11-27T20:06:23Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-compile-regression",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140715504098",
+          "ended": "2026-11-27T20:16:16Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-falcor-perf",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140715504095",
+          "ended": "2026-11-27T20:08:31Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140714356673",
+          "ended": "2026-11-27T20:05:54Z",
+          "test_step_s": 171.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140720873902",
+          "ended": "2026-11-27T20:23:24Z",
+          "test_step_s": 222.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140720873901",
+          "ended": "2026-11-27T20:28:18Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140720873841",
+          "ended": "2026-11-27T20:38:07Z",
+          "test_step_s": 867.0
+        },
+        {
+          "name": "test-linux-release-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140714788766",
+          "ended": "2026-11-27T20:06:33Z",
+          "test_step_s": 153.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140723738706",
+          "ended": "2026-11-27T20:31:22Z",
+          "test_step_s": 232.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140723738898",
+          "ended": "2026-11-27T20:42:04Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140723738785",
+          "ended": "2026-11-27T20:44:21Z",
+          "test_step_s": 819.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140724229136",
+          "ended": "2026-11-27T20:41:00Z",
+          "test_step_s": 705.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140724229195",
+          "ended": "2026-11-27T20:33:48Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140726162176",
+          "ended": "2026-11-27T20:46:12Z",
+          "test_step_s": 705.0
+        },
+        {
+          "name": "test-macos-release-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140726162280",
+          "ended": "2026-11-27T20:39:19Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-materialx-windows-release",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140715504226",
+          "ended": "2026-11-27T20:14:29Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140721123046",
+          "ended": "2026-11-27T21:00:47Z",
+          "test_step_s": 2384.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140717763331",
+          "ended": "2026-11-27T20:57:06Z",
+          "test_step_s": 2722.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140717763141",
+          "ended": "2026-11-27T20:48:46Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140717763144",
+          "ended": "2026-11-27T20:52:19Z",
+          "test_step_s": 2096.0
+        },
+        {
+          "name": "test-windows-release-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140721940196",
+          "ended": "2026-11-27T20:26:25Z",
+          "test_step_s": 205.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140715504142",
+          "ended": "2026-11-27T20:15:11Z",
+          "test_step_s": 519.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140715504163",
+          "ended": "2026-11-27T20:21:10Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140715504194",
+          "ended": "2026-11-27T20:25:41Z",
+          "test_step_s": 657.0
+        },
+        {
+          "name": "wait-for-human-priority",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46059756531/job/140710947261",
+          "ended": "2026-11-27T19:53:09Z",
+          "test_step_s": null
+        }
+      ]
+    },
+    {
+      "id": 46045064335,
+      "sha": "247ed12a05ac61ed1ca8e8406abb452a73f3fd4b",
+      "event": "merge_group",
+      "created": "2026-11-27T17:51:29Z",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46045064335",
+      "last_dependency": "test-windows-debug-cl-x86_64-t4",
+      "last_job_url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140671618671",
+      "gate_url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140692329930",
+      "windows_debug_test_s": 7202.0,
+      "ordinary_test_s": 13051.0,
+      "savings_at_20pct_s": {
+        "x64_debug_cpu": 0.0,
+        "windows_debug": 426.6,
+        "sanitizer": 0.0,
+        "windows_debug_and_sanitizer": 426.6
+      },
+      "direct": [
+        {
+          "name": "build-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662276049",
+          "ended": "2026-11-27T18:02:50Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-debug-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662275755",
+          "ended": "2026-11-27T18:03:42Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662275757",
+          "ended": "2026-11-27T18:05:22Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-wasm",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662275769",
+          "ended": "2026-11-27T18:03:18Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662276007",
+          "ended": "2026-11-27T18:10:20Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-27-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662276095",
+          "ended": "2026-11-27T18:36:20Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662275799",
+          "ended": "2026-11-27T18:33:50Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662275897",
+          "ended": "2026-11-27T18:17:08Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662276035",
+          "ended": "2026-11-27T18:19:30Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662275936",
+          "ended": "2026-11-27T18:13:59Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662276094",
+          "ended": "2026-11-27T18:17:48Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662276024",
+          "ended": "2026-11-27T18:10:01Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-capability-atoms-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140670056083",
+          "ended": "2026-11-27T18:10:37Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-cmdline-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140670056147",
+          "ended": "2026-11-27T18:10:42Z",
+          "test_step_s": null
+        },
+        {
+          "name": "filter",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662144339",
+          "ended": "2026-11-27T17:51:39Z",
+          "test_step_s": null
+        },
+        {
+          "name": "sanitizer-linux-clang-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662275791",
+          "ended": "2026-11-27T18:38:03Z",
+          "test_step_s": 1593.0
+        },
+        {
+          "name": "static-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662275966",
+          "ended": "2026-11-27T18:01:34Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662276204",
+          "ended": "2026-11-27T18:03:58Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662275942",
+          "ended": "2026-11-27T18:03:16Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662276096",
+          "ended": "2026-11-27T18:05:51Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662276119",
+          "ended": "2026-11-27T18:04:46Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662276197",
+          "ended": "2026-11-27T18:07:05Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-benchmark",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140669914866",
+          "ended": "2026-11-27T18:11:14Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-compile-regression",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140669914865",
+          "ended": "2026-11-27T18:37:18Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-falcor-perf",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140669914681",
+          "ended": "2026-11-27T18:11:02Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140666863481",
+          "ended": "2026-11-27T18:06:32Z",
+          "test_step_s": 177.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140667241198",
+          "ended": "2026-11-27T18:07:15Z",
+          "test_step_s": 181.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140667241077",
+          "ended": "2026-11-27T18:10:20Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140667241132",
+          "ended": "2026-11-27T18:23:44Z",
+          "test_step_s": 832.0
+        },
+        {
+          "name": "test-linux-release-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140667948277",
+          "ended": "2026-11-27T18:08:39Z",
+          "test_step_s": 153.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140670056292",
+          "ended": "2026-11-27T18:14:57Z",
+          "test_step_s": 182.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140670056316",
+          "ended": "2026-11-27T18:19:23Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140670056412",
+          "ended": "2026-11-27T18:29:08Z",
+          "test_step_s": 828.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140679999930",
+          "ended": "2026-11-27T18:45:57Z",
+          "test_step_s": 675.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140679999967",
+          "ended": "2026-11-27T18:39:22Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140672973163",
+          "ended": "2026-11-27T18:30:19Z",
+          "test_step_s": 720.0
+        },
+        {
+          "name": "test-macos-release-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140672973251",
+          "ended": "2026-11-27T18:23:05Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-materialx-windows-release",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140669914709",
+          "ended": "2026-11-27T18:19:01Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140673977810",
+          "ended": "2026-11-27T19:00:01Z",
+          "test_step_s": 2344.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140671618736",
+          "ended": "2026-11-27T19:00:25Z",
+          "test_step_s": 2725.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140671618691",
+          "ended": "2026-11-27T18:47:45Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140671618671",
+          "ended": "2026-11-27T19:04:51Z",
+          "test_step_s": 2133.0
+        },
+        {
+          "name": "test-windows-release-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140673257808",
+          "ended": "2026-11-27T18:22:36Z",
+          "test_step_s": 217.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140669914784",
+          "ended": "2026-11-27T18:16:08Z",
+          "test_step_s": 309.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140669914899",
+          "ended": "2026-11-27T18:39:49Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140669914748",
+          "ended": "2026-11-27T18:40:34Z",
+          "test_step_s": 647.0
+        },
+        {
+          "name": "wait-for-human-priority",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46045064335/job/140662210550",
+          "ended": "2026-11-27T17:51:49Z",
+          "test_step_s": null
+        }
+      ]
+    },
+    {
+      "id": 46032497906,
+      "sha": "5f55ffe2da61765fa6e9399287b423fa6ddb4a47",
+      "event": "pull_request",
+      "created": "2026-11-27T16:18:34Z",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46032497906",
+      "last_dependency": "test-windows-debug-cl-aarch64-cpu",
+      "last_job_url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140632390892",
+      "gate_url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140651785721",
+      "windows_debug_test_s": 7187.0,
+      "ordinary_test_s": 13287.0,
+      "savings_at_20pct_s": {
+        "x64_debug_cpu": 0.0,
+        "windows_debug": 478.6,
+        "sanitizer": 0.0,
+        "windows_debug_and_sanitizer": 478.6
+      },
+      "direct": [
+        {
+          "name": "build-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620033707",
+          "ended": "2026-11-27T16:30:28Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-debug-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620033414",
+          "ended": "2026-11-27T16:45:41Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620034513",
+          "ended": "2026-11-27T16:32:28Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-wasm",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620033242",
+          "ended": "2026-11-27T16:36:38Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-linux-release-gcc-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620033314",
+          "ended": "2026-11-27T16:51:22Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-27-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620033772",
+          "ended": "2026-11-27T17:01:52Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620034223",
+          "ended": "2026-11-27T16:31:13Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620033961",
+          "ended": "2026-11-27T16:51:38Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620034313",
+          "ended": "2026-11-27T16:45:29Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620033790",
+          "ended": "2026-11-27T16:38:46Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620034237",
+          "ended": "2026-11-27T16:46:50Z",
+          "test_step_s": null
+        },
+        {
+          "name": "build-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620034475",
+          "ended": "2026-11-27T16:35:30Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-capability-atoms-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140635132393",
+          "ended": "2026-11-27T16:51:41Z",
+          "test_step_s": null
+        },
+        {
+          "name": "check-cmdline-ref",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140635132318",
+          "ended": "2026-11-27T16:51:42Z",
+          "test_step_s": null
+        },
+        {
+          "name": "filter",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140619870540",
+          "ended": "2026-11-27T16:19:23Z",
+          "test_step_s": null
+        },
+        {
+          "name": "sanitizer-linux-clang-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620033624",
+          "ended": "2026-11-27T17:12:37Z",
+          "test_step_s": 1233.0
+        },
+        {
+          "name": "static-linux-debug-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620034551",
+          "ended": "2026-11-27T16:29:26Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-linux-release-gcc-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620033970",
+          "ended": "2026-11-27T16:32:48Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620034405",
+          "ended": "2026-11-27T16:39:01Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620033701",
+          "ended": "2026-11-27T16:25:26Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-debug-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620033742",
+          "ended": "2026-11-27T16:33:46Z",
+          "test_step_s": null
+        },
+        {
+          "name": "static-windows-release-cl-x86_64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140620034107",
+          "ended": "2026-11-27T16:36:07Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-benchmark",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140627724154",
+          "ended": "2026-11-27T16:36:47Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-compile-regression",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140627724118",
+          "ended": "2026-11-27T17:02:33Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-falcor-perf",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140627724023",
+          "ended": "2026-11-27T16:36:37Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140625319066",
+          "ended": "2026-11-27T16:34:12Z",
+          "test_step_s": 180.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140632478240",
+          "ended": "2026-11-27T16:49:28Z",
+          "test_step_s": 187.0
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140632478406",
+          "ended": "2026-11-27T16:56:35Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-debug-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140632478266",
+          "ended": "2026-11-27T17:04:10Z",
+          "test_step_s": 870.0
+        },
+        {
+          "name": "test-linux-release-gcc-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140626279729",
+          "ended": "2026-11-27T16:35:55Z",
+          "test_step_s": 158.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140635132662",
+          "ended": "2026-11-27T16:56:37Z",
+          "test_step_s": 263.0
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140635132594",
+          "ended": "2026-11-27T16:57:19Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-linux-release-gcc-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140635132563",
+          "ended": "2026-11-27T17:07:22Z",
+          "test_step_s": 837.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140625677589",
+          "ended": "2026-11-27T16:43:58Z",
+          "test_step_s": 689.0
+        },
+        {
+          "name": "test-macos-debug-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140625678806",
+          "ended": "2026-11-27T16:36:46Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-macos-release-clang-aarch64",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140635246297",
+          "ended": "2026-11-27T17:04:41Z",
+          "test_step_s": 712.0
+        },
+        {
+          "name": "test-macos-release-clang-aarch64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140635246223",
+          "ended": "2026-11-27T16:58:16Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-materialx-windows-release",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140627723955",
+          "ended": "2026-11-27T16:45:35Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140632390892",
+          "ended": "2026-11-27T17:27:37Z",
+          "test_step_s": 2393.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140629249183",
+          "ended": "2026-11-27T17:25:35Z",
+          "test_step_s": 2746.0
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140629249118",
+          "ended": "2026-11-27T17:10:18Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-debug-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140629249150",
+          "ended": "2026-11-27T17:25:19Z",
+          "test_step_s": 2048.0
+        },
+        {
+          "name": "test-windows-release-cl-aarch64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140633016450",
+          "ended": "2026-11-27T16:51:37Z",
+          "test_step_s": 213.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-cpu",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140627724199",
+          "ended": "2026-11-27T16:41:31Z",
+          "test_step_s": 324.0
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-rhi",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140627723926",
+          "ended": "2026-11-27T16:56:58Z",
+          "test_step_s": null
+        },
+        {
+          "name": "test-windows-release-cl-x86_64-t4",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140627724150",
+          "ended": "2026-11-27T17:02:14Z",
+          "test_step_s": 673.0
+        },
+        {
+          "name": "wait-for-human-priority",
+          "url": "https://github.com/shader-slang/slang/actions/runs/46032497906/job/140619946917",
+          "ended": "2026-11-27T16:19:33Z",
+          "test_step_s": null
+        }
+      ]
+    }
+  ]
+}
