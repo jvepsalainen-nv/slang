@@ -22,7 +22,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("source", "harness", "bin", "out"):
         parser.add_argument("--" + name, type=lambda s: Path(s).resolve(), required=True)
-    parser.add_argument("--workers", type=int, choices=(1, 4, 8, 16), default=8)
+    parser.add_argument("--workers", type=int, choices=(1, 2, 4, 8, 16), default=8)
     parser.add_argument("--physical-cores", type=int, choices=(1, 8, 16), default=8)
     parser.add_argument("--suite", choices=("default", "generated", "mixed", "compiler"), default="default")
     parser.add_argument("--runner", type=Path)
@@ -54,7 +54,7 @@ def main(argv=None):
         cpus = list(chosen.values())[:args.physical_cores]
     if len(cpus) != args.physical_cores:
         raise ValueError(f"Unable to allocate {args.physical_cores} distinct physical cores")
-    deadline_s = 7200 if args.physical_cores==1 else 2400
+    deadline_s = 7200 if args.physical_cores==1 or args.workers==1 else 2400
     mask = sum(1 << cpu for cpu in cpus)
     cli = [str(runner), "-use-test-server", "-server-count", str(args.workers)]
     if args.suite == "generated":

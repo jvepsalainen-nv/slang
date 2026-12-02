@@ -39,6 +39,37 @@ namespace TestServer
 using namespace Slang;
 
 #if defined(_WIN32)
+// Only the server's indefinitely waiting stdin path may block. The ordinary
+// packet update still examines buffered frames before asking for more bytes.
+class ServerPipeBuffer : public BufferedReadStream
+{
+public:
+    ServerPipeBuffer(Stream* stream, HANDLE input)
+        : BufferedReadStream(stream), m_input(input)
+    {
+    }
+
+    SlangResult waitForInput()
+    {
+        Byte bytes[4096];
+        DWORD count = 0;
+        if (!::ReadFile(m_input, bytes, sizeof(bytes), &count, nullptr))
+        {
+            const auto error = GetLastError();
+            if (error != ERROR_BROKEN_PIPE && error != ERROR_PIPE_NOT_CONNECTED &&
+                error != ERROR_HANDLE_EOF)
+                return SLANG_FAIL;
+            m_stream->close();
+        }
+        else
+            m_buffer.addRange(bytes, count);
+        return SLANG_OK;
+    }
+
+private:
+    HANDLE m_input;
+};
+
 static const UINT kParentMonitorFailedExitCode = 1;
 
 // This monitor is Windows-only because issue #10109 is specifically about orphaned test-server
@@ -204,6 +235,9 @@ protected:
     String m_exePath;      ///< Path to executable (including exe name)
     String m_exeDirectory; ///< The directory that holds the exe
 
+#if defined(_WIN32)
+    RefPtr<ServerPipeBuffer> m_pipeInput;
+#endif
     RefPtr<JSONRPCConnection> m_connection; ///< RPC connection, recieves calls to execute and
                                             ///< returns results via JSON-RPC
 };
@@ -320,6 +354,21 @@ SlangResult TestServer::init(int argc, const char* const* argv)
     }
 
     m_connection = new JSONRPCConnection;
+#if defined(_WIN32)
+    const HANDLE pipe = GetStdHandle(STD_INPUT_HANDLE);
+    for (int i = 1; i < argc; ++i)
+    {
+        if (strcmp(argv[i], "-blocking-stdin") == 0 && GetFileType(pipe) == FILE_TYPE_PIPE)
+        {
+            RefPtr<Stream> input, output;
+            SLANG_RETURN_ON_FAIL(Process::getStdStream(StdStreamType::In, input));
+            SLANG_RETURN_ON_FAIL(Process::getStdStream(StdStreamType::Out, output));
+            m_pipeInput = new ServerPipeBuffer(input, pipe);
+            RefPtr<HTTPPacketConnection> packets = new HTTPPacketConnection(m_pipeInput, output);
+            return m_connection->init(packets);
+        }
+    }
+#endif
     SLANG_RETURN_ON_FAIL(m_connection->initWithStdStreams());
     return SLANG_OK;
 }
@@ -454,6 +503,18 @@ TestServer::InnerMainFunc TestServer::getToolFunction(const String& name, Diagno
 
 SlangResult TestServer::_executeSingle()
 {
+#if defined(_WIN32)
+    if (m_pipeInput)
+    {
+        auto* packets = m_connection->getUnderlyingConnection();
+        while (packets->isActive() && !packets->hasContent())
+        {
+            if (SLANG_FAILED(packets->update()) || !packets->isActive() || packets->hasContent())
+                break;
+            SLANG_RETURN_ON_FAIL(m_pipeInput->waitForInput());
+        }
+    }
+#endif
     // Block waiting for content (or error/closed)
     SLANG_RETURN_ON_FAIL(m_connection->waitForResult());
 

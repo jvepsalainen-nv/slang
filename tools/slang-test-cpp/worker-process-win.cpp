@@ -194,6 +194,8 @@ bool WorkerProcess::start(const std::string& executable, std::string& diagnostic
         command += L" \"" + scriptPath + L"\"";
     }
     command += L" -parent-pid " + std::to_wstring(GetCurrentProcessId());
+    if (!std::getenv("SLANG_CPP_WORKER") && !std::getenv("SLANG_CPP_WORKER_SCRIPT"))
+        command += L" -blocking-stdin";
     PROCESS_INFORMATION process{};
     bool ok = UpdateProcThreadAttribute(
                   attrs,

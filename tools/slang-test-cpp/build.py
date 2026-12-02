@@ -38,9 +38,10 @@ def main():
         runtime = clone_layout(args.bin, args.out)
         # A cloned SDK can already contain a hard-linked candidate. Replace only
         # this layout's directory entry when installing the newly built program.
-        part = runtime / "slang-test-cpp.exe.part"
-        shutil.copyfile(args.out / "obj/slang-test-cpp.exe", part)
-        part.replace(runtime / "slang-test-cpp.exe")
+        for name in ("slang-test-cpp.exe", "test-server.exe"):
+            part = runtime / (name + ".part")
+            shutil.copyfile(args.out / "obj" / name, part)
+            part.replace(runtime / name)
 
 
 if __name__ == "__main__":

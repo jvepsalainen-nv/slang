@@ -8,10 +8,10 @@ from reportlab.lib.colors import HexColor
 import pypdfium2 as pdfium
 
 
-def plot(root, suite, output, reference="stock"):
+def plot(root, suite, output, reference="stock", slots_to_plot=(4, 8, 16)):
     from profile_run import read, cpu_bins
     data = {}
-    for slots in (4, 8, 16):
+    for slots in slots_to_plot:
         for arm, name in (("A", reference), ("B", "prototype")):
             directory = root / f"{suite}-{slots}-r1-{name}"
             protocol = read(directory / "protocol.json")
@@ -50,7 +50,7 @@ def plot(root, suite, output, reference="stock"):
     for column,(limit,keys) in enumerate(panels):
         if not keys:continue
         x=57+column*500
-        label(x,611,f"{limit} worker slots",17,True)
+        label(x,611,f"{limit} worker slot" + ("s" if limit != 1 else ""),17,True)
         for index,key in enumerate(keys):
             arm=data[key]["arm"]
             name=names[arm]
@@ -60,7 +60,7 @@ def plot(root, suite, output, reference="stock"):
             label(x,bottom+129,title,11,True)
             vals=[[(b["t"],b[field]) for b in data[k]["bins"]] for k in keys]
             maxval=max(y for series in vals for _,y in series)
-            ystep=4 if not fixed and limit==16 else 2
+            ystep=1 if not fixed and limit<=2 else 4 if not fixed and limit==16 else 2
             ymax=max(fixed or limit,ystep*math.ceil(maxval/ystep))
             chart=LinePlot();chart.x=x;chart.y=bottom;chart.width=406;chart.height=110;chart.data=vals
             chart.xValueAxis.valueMin=0;chart.xValueAxis.valueMax=xmax;chart.xValueAxis.valueStep=xtick
@@ -89,5 +89,6 @@ if __name__ == "__main__":
     parser.add_argument("suite", choices=["default","generated"])
     parser.add_argument("output", type=Path)
     parser.add_argument("--reference", choices=["stock", "serial"], default="stock")
+    parser.add_argument("--slots",type=int,nargs="+",choices=(1,2,4,8,16),default=(4,8,16))
     a = parser.parse_args()
-    plot(a.root, a.suite, a.output, a.reference)
+    plot(a.root, a.suite, a.output, a.reference, a.slots)

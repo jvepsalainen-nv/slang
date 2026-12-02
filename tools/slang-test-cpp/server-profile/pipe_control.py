@@ -37,12 +37,12 @@ def read(stream):
     return json.loads(body)
 
 
-def run(exe,mode,path):
+def run(exe,mode,path,server_args=()):
     path.mkdir(parents=True)
     env=dict(os.environ,SLANG_TEST_SERVER_WAKE_INPUT="1" if mode=="wake" else "0")
     env.pop("SLANG_TEST_SERVER_TRACE_DIR",None)
     samples=[]
-    with (path/"stderr.log").open("wb") as error, subprocess.Popen([str(exe),"-parent-pid",str(os.getpid())],
+    with (path/"stderr.log").open("wb") as error, subprocess.Popen([str(exe),"-parent-pid",str(os.getpid()),*server_args],
             cwd=path,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=error) as proc:
         timer=threading.Timer(30,proc.kill)
         timer.start()
@@ -90,10 +90,10 @@ def run(exe,mode,path):
             if proc.poll() is None:proc.kill()
 
 
-def truncated(exe, mode, root):
+def truncated(exe, mode, root, server_args=()):
     env=dict(os.environ,SLANG_TEST_SERVER_WAKE_INPUT="1" if mode=="wake" else "0")
     env.pop("SLANG_TEST_SERVER_TRACE_DIR",None)
-    p=subprocess.run([exe,"-parent-pid",str(os.getpid())],cwd=root,env=env,
+    p=subprocess.run([exe,"-parent-pid",str(os.getpid()),*server_args],cwd=root,env=env,
                      input=b"Content-Length: 250\r\n\r\n{",capture_output=True,timeout=5)
     return dict(exit=p.returncode,stdout_bytes=len(p.stdout),stderr=p.stderr.decode(errors="replace"))
 
@@ -102,6 +102,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("stock","instrumented","out","harness"):
         p.add_argument(name,type=lambda s:Path(s).resolve())
+    p.add_argument("--blocking-stdin",action="store_true",help="Exercise the prototype launch option")
     args=p.parse_args()
     args.out.mkdir(parents=True,exist_ok=False)
     sys.path.append(str(args.harness))
@@ -120,8 +121,9 @@ if __name__=="__main__":
             for mode in modes[rep:]+modes[:rep]:
                 exe=args.stock if mode=="stock" else args.instrumented
                 dest=args.out/f"{rep}-{mode}"
-                row=run(exe,mode,dest)
-                row["truncated"]=truncated(exe,mode,dest)
+                server_args = ["-blocking-stdin"] if args.blocking_stdin and mode=="wake" else []
+                row=run(exe,mode,dest,server_args)
+                row["truncated"]=truncated(exe,mode,dest,server_args)
                 assert not row["truncated"]["stdout_bytes"] and "read state is Error" in row["truncated"]["stderr"]
                 rows.append(row)
                 (args.out/"observations.json").write_text(json.dumps(rows,indent=2))

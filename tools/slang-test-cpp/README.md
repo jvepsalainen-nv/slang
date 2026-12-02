@@ -4,6 +4,8 @@ The trial executable drives the same native test servers, compiler DLLs, unit re
 
 The local trial report links the baseline, worker supervision results, native-server investigations and retained-output comparisons. [Trial report](review/comparison.md)
 
+On Windows, install the coordinator and its matching `test-server.exe` together. The prototype requests blocking stdin reads when it launches a native worker. Stock uses its existing input policy. The framing parser handles buffered messages, split frames and EOF in both modes.
+
 ## Build and reproduce locally
 
 With an initialized Slang source build on Windows or Linux, explicitly build the `slang-test-cpp` target. The measured Windows executable was linked against the archived Release SDK. The following PowerShell builds that configuration and runs the fixed matrix in a new directory. It assumes the workstation checkout names and saved Release distribution recorded in the [stock protocol](review/baseline/default/protocol.json). Run from the C++ review checkout.

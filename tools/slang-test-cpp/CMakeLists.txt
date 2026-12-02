@@ -36,3 +36,15 @@ target_compile_options(slang-test-cpp PRIVATE /bigobj /Zc:__cplusplus /utf-8)
 target_link_directories(slang-test-cpp PRIVATE "${DIST}/../lib")
 target_link_libraries(slang-test-cpp PRIVATE compiler-core core slang mimalloc-static
     advapi32 user32 psapi dbghelp ws2_32 ole32 oleaut32 shlwapi shell32 bcrypt version)
+
+add_executable(test-server
+    "${SOURCE}/tools/test-server/test-server-main.cpp"
+    "${SOURCE}/tools/test-server/test-server-diagnostics.cpp"
+    "${SOURCE}/cmake/slang-app.manifest")
+target_include_directories(test-server PRIVATE $<TARGET_PROPERTY:slang-test-cpp,INCLUDE_DIRECTORIES>)
+target_compile_definitions(test-server PRIVATE SLANG_ENABLE_MIMALLOC=1 NOMINMAX WIN32_LEAN_AND_MEAN
+    _CRT_SECURE_NO_WARNINGS)
+target_compile_options(test-server PRIVATE /bigobj /Zc:__cplusplus /utf-8)
+target_link_directories(test-server PRIVATE "${DIST}/../lib")
+target_link_libraries(test-server PRIVATE $<TARGET_PROPERTY:slang-test-cpp,LINK_LIBRARIES>)
+add_dependencies(slang-test-cpp test-server)
