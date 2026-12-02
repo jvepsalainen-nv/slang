@@ -1,6 +1,6 @@
 # Independent C++ Slang test coordinator trial
 
-Stock `slang-test` remains the production gate. The independent coordinator runs both complete suites through the original Release compiler, native test servers, unit registries, FileCheck and render tools. Its Windows executable for the final comparison has SHA-256 `322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9`. All five default-suite pairs are complete. The generated-suite repetitions are in progress. [Executables](executables/README.md) · [Local reproduction](../README.md) · [Trial plan](../PLAN.md)
+Stock `slang-test` remains the production gate. The independent coordinator runs both complete suites through the original Release compiler, native test servers, unit registries, FileCheck and render tools. Its Windows executable for the final comparison has SHA-256 `322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9`. All five primary pairs are complete for each suite. Median wall time fell 15.1% on default and 11.7% on generated. [Executables](executables/README.md) · [Local reproduction](../README.md) · [Trial plan](../PLAN.md)
 
 ## What stock establishes
 
@@ -21,6 +21,20 @@ Median elapsed time fell from **423.94 to 359.84 seconds** (15.1%). The median p
 | 5 | 421.89 | 359.84 | 41.90 | 34.00 | Prototype retried the file-lock unit. All finals matched. |
 
 The prototype spent 65–75 seconds per run at or above 7.6 cores, measured in five-second bins. Each run lasted more than 358 seconds. All ten processes exited 1 for suite failures and all ten trees were empty after cleanup. The fifth prototype run's extra attempt followed a native `lockCounter == 0` assertion. [File-lock test](https://github.com/shader-slang/slang/blob/783706505ad5635cde24d2f59e6f393bc52d4e95/tools/slang-unit-test/unit-test-lock-file.cpp#L13-L139) · [Denied-write evidence for pair three](outputs/denied-write/README.md)
+
+## Five generated-suite pairs on eight physical cores
+
+Median elapsed time fell from **79.33 to 70.01 seconds** (11.7%). The slowest prototype run still finished before the fastest stock run. The largest paired peak memory increase was 6.4%, within the 10% ceiling. All 6,880 final verdicts matched in every pair. In the first pair the prototype retried `lockFileSync` and passed. The other four pairs had identical first and final verdicts. [Per-pair resource measurements, outcomes and discrepancies](arms/generated-five-pairs.json)
+
+| Pair | Stock s | Prototype s | Stock peak GiB | Prototype peak GiB |
+|---:|---:|---:|---:|---:|
+| 1 | 78.92 | 72.95 | 13.67 | 13.59 |
+| 2 | 79.73 | 67.59 | 13.45 | 12.55 |
+| 3 | 79.02 | 70.01 | 13.42 | 13.00 |
+| 4 | 79.33 | 67.79 | 13.57 | 13.05 |
+| 5 | 79.75 | 72.64 | 12.65 | 13.46 |
+
+The prototype reached 7.6 cores for one five-second interval in pair three. No other generated prototype run and no generated stock run reached that threshold with eight workers. All ten trees were empty after cleanup.
 
 ## First primary pair on eight cores with eight servers
 

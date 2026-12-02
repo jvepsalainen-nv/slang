@@ -1,0 +1,220 @@
+{
+  "pairs": [
+    {
+      "stock": {
+        "arm": "generated-8-r1-stock",
+        "parent_s": 78.92169460002333,
+        "peak_tree_commit_bytes": 14675103744,
+        "mean_cores": 4.54742674772589,
+        "seconds_at_7_6_cores": 0,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "exit": 1,
+        "survivors_at_grace": 1,
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "arm": "generated-8-r1-prototype",
+        "parent_s": 72.95493300003,
+        "peak_tree_commit_bytes": 14595801088,
+        "mean_cores": 4.551825508493901,
+        "seconds_at_7_6_cores": 0,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "exit": 1,
+        "survivors_at_grace": 0,
+        "remaining_after_cleanup": 0
+      },
+      "verdict_differences": [
+        {
+          "case": "slang-unit-test-tool/lockFileSync.internal",
+          "stock": {
+            "case": "slang-unit-test-tool/lockFileSync.internal",
+            "first": "pass",
+            "final": "pass",
+            "reports": [
+              "pass"
+            ],
+            "final_reports": 1
+          },
+          "prototype": {
+            "case": "slang-unit-test-tool/lockFileSync.internal",
+            "first": "fail",
+            "final": "pass",
+            "reports": [
+              "pending-failure",
+              "pass"
+            ],
+            "final_reports": 1
+          },
+          "reasons": [
+            "first"
+          ]
+        }
+      ],
+      "paired_time_ratio": 0.9243964333225104,
+      "paired_peak_memory_ratio": 0.9945961093438659
+    },
+    {
+      "stock": {
+        "arm": "generated-8-r2-stock",
+        "parent_s": 79.72914469998796,
+        "peak_tree_commit_bytes": 14441693184,
+        "mean_cores": 4.728901224498611,
+        "seconds_at_7_6_cores": 0,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "exit": 1,
+        "survivors_at_grace": 2,
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "arm": "generated-8-r2-prototype",
+        "parent_s": 67.59286019997671,
+        "peak_tree_commit_bytes": 13471076352,
+        "mean_cores": 5.202796182312184,
+        "seconds_at_7_6_cores": 0,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "exit": 1,
+        "survivors_at_grace": 0,
+        "remaining_after_cleanup": 0
+      },
+      "verdict_differences": [],
+      "paired_time_ratio": 0.8477810774757618,
+      "paired_peak_memory_ratio": 0.9327906486009999
+    },
+    {
+      "stock": {
+        "arm": "generated-8-r3-stock",
+        "parent_s": 79.02380650001578,
+        "peak_tree_commit_bytes": 14406127616,
+        "mean_cores": 4.728598779912296,
+        "seconds_at_7_6_cores": 0,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "exit": 1,
+        "survivors_at_grace": 1,
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "arm": "generated-8-r3-prototype",
+        "parent_s": 70.01335500000278,
+        "peak_tree_commit_bytes": 13957447680,
+        "mean_cores": 5.043234251522242,
+        "seconds_at_7_6_cores": 5.0,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "exit": 1,
+        "survivors_at_grace": 0,
+        "remaining_after_cleanup": 0
+      },
+      "verdict_differences": [],
+      "paired_time_ratio": 0.885978012208116,
+      "paired_peak_memory_ratio": 0.9688549242405934
+    },
+    {
+      "stock": {
+        "arm": "generated-8-r4-stock",
+        "parent_s": 79.32509700005176,
+        "peak_tree_commit_bytes": 14567784448,
+        "mean_cores": 4.744715282223411,
+        "seconds_at_7_6_cores": 0,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "exit": 1,
+        "survivors_at_grace": 1,
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "arm": "generated-8-r4-prototype",
+        "parent_s": 67.78550350002479,
+        "peak_tree_commit_bytes": 14013902848,
+        "mean_cores": 5.12369875662092,
+        "seconds_at_7_6_cores": 0,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "exit": 1,
+        "survivors_at_grace": 0,
+        "remaining_after_cleanup": 0
+      },
+      "verdict_differences": [],
+      "paired_time_ratio": 0.8545278362531414,
+      "paired_peak_memory_ratio": 0.9619790090952339
+    },
+    {
+      "stock": {
+        "arm": "generated-8-r5-stock",
+        "parent_s": 79.74551259999862,
+        "peak_tree_commit_bytes": 13584826368,
+        "mean_cores": 4.7099045169346185,
+        "seconds_at_7_6_cores": 0,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "exit": 1,
+        "survivors_at_grace": 1,
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "arm": "generated-8-r5-prototype",
+        "parent_s": 72.64123439998366,
+        "peak_tree_commit_bytes": 14450032640,
+        "mean_cores": 4.81260750712241,
+        "seconds_at_7_6_cores": 0,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "exit": 1,
+        "survivors_at_grace": 0,
+        "remaining_after_cleanup": 0
+      },
+      "verdict_differences": [],
+      "paired_time_ratio": 0.910913128922378,
+      "paired_peak_memory_ratio": 1.0636891667631507
+    }
+  ],
+  "median_stock_s": 79.32509700005176,
+  "median_prototype_s": 70.01335500000278,
+  "ratio_of_medians": 0.8826129137914208,
+  "median_paired_ratio": 0.885978012208116,
+  "worst_paired_peak_ratio": 1.0636891667631507
+}
