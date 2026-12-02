@@ -1,0 +1,36 @@
+[
+  {
+    "suite": "generated",
+    "stock_arm": "generated-8-r1-stock",
+    "signals": {
+      "stock_ids": 6880,
+      "candidate_ids": 6880,
+      "differences": {}
+    },
+    "exe_sha256": "2d2f59ce05413d5b3874b2ecc551bf18e7fa875ab9176bd1f573567212fcf1cc",
+    "conflicting_real_replies": [],
+    "exit": 1,
+    "parent_s": 72.93548310000915,
+    "peak_commit_bytes": 13736329216,
+    "survivors": 0
+  },
+  {
+    "suite": "default",
+    "stock_arm": "default-8-r1-stock",
+    "signals": {
+      "stock_ids": 21892,
+      "candidate_ids": 21892,
+      "differences": {
+        "first": 1,
+        "reports": 1,
+        "cases": 1
+      }
+    },
+    "exe_sha256": "2d2f59ce05413d5b3874b2ecc551bf18e7fa875ab9176bd1f573567212fcf1cc",
+    "conflicting_real_replies": [],
+    "exit": 1,
+    "parent_s": 363.42066189995967,
+    "peak_commit_bytes": 35857207296,
+    "survivors": 0
+  }
+]

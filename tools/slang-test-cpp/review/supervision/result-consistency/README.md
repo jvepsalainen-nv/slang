@@ -19,3 +19,7 @@ To reproduce the three injections, provide the installed coordinator and a fresh
 ```powershell
 python -B tools/slang-test-cpp/faults.py $exe $out --modes contradictory-pass contradictory-skip contradictory-once
 ```
+
+## Windows full-suite validation
+
+The supplemental Windows build ran both complete suites with the production native workers on eight physical cores. The coordinator observed zero conflicting native replies. All 21,892 default and 6,880 generated final verdicts matched the first scored stock run for each suite. Generated also matched every first attempt and retry. On default, stock retried `SlangcSeparateDebugInfoOutput` and passed, while this coordinator passed it on its first attempt. Both suite processes exited 1 for the native test failures and left zero descendants after cleanup. These supplemental runs are outside the five-pair timing experiment. [Per-suite counts, executable identity and cleanup](full-summary.json)
