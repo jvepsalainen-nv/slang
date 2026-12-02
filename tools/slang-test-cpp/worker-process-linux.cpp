@@ -173,22 +173,27 @@ struct WorkerProcess::State
     pid_t guardian = -1, worker = -1;
     int status = 0;
     bool reaped = false;
-    std::string tail;
-    void drain()
+    WorkerProcess& owner;
+    explicit State(WorkerProcess& owner)
+        : owner(owner)
+    {}
+    bool drain()
     {
         char buf[4096];
-        ssize_t used = ::read(error, buf, sizeof(buf));
+        ssize_t used;
+        do
+            used = ::read(error, buf, sizeof(buf));
+        while (used < 0 && errno == EINTR);
         if (used > 0)
         {
-            tail.append(buf, size_t(used));
-            if (tail.size() > sizeof(buf))
-                tail.erase(0, tail.size() - sizeof(buf));
+            owner.appendStderr(buf, size_t(used));
         }
         else if (!used)
         {
             close(error);
             error = -1;
         }
+        return used > 0;
     }
     IoStatus ready(int fd, short events, Deadline deadline)
     {
@@ -221,7 +226,7 @@ struct WorkerProcess::State
     }
 };
 WorkerProcess::WorkerProcess()
-    : m_state(new State)
+    : m_state(new State(*this))
 {
 }
 WorkerProcess::~WorkerProcess()
@@ -318,10 +323,6 @@ IoStatus WorkerProcess::read(char* data, size_t size, size_t& count, Deadline de
     }
 }
 
-std::string WorkerProcess::stderrTail()
-{
-    return m_state->tail;
-}
 unsigned long WorkerProcess::pid() const
 {
     return m_state->worker > 0 ? m_state->worker : 0;
@@ -352,6 +353,8 @@ bool WorkerProcess::finish(Deadline deadline)
     auto& s = *m_state;
     do
     {
+        if (s.error >= 0)
+            s.drain();
         s.reap();
         if (s.reaped)
             return true;
@@ -381,6 +384,19 @@ void WorkerProcess::stop()
             std::terminate();
         }
     }
+    // The guardian has reaped the tree. Empty the remaining kernel buffer before
+    // closing it, including bytes written after the final RPC acknowledgement.
+    auto drainDeadline = std::chrono::steady_clock::now() + std::chrono::seconds(1);
+    while (s.error >= 0 && std::chrono::steady_clock::now() < drainDeadline)
+    {
+        pollfd pipe{s.error, POLLIN, 0};
+        int ready = poll(&pipe, 1, 0);
+        if (ready < 0 && errno == EINTR)
+            continue;
+        if (ready <= 0 || !s.drain())
+            break;
+    }
+    reportStderr();
     for (int* fd : {&s.input, &s.output, &s.error})
         if (*fd >= 0)
         {

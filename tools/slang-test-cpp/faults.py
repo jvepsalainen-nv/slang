@@ -17,6 +17,7 @@ MODES = ("loss", "repeat-loss", "death", "orphan", "write", "hang", "noise", "tr
          "oversize", "wrong-id", "malformed", "expected", "skip", "cancel", "after-ack",
          "spawn", "stderr", "isolated", "late-noise", "bad-shutdown", "shutdown-hang", "bulk-late-noise", "slow-shutdown")
 RESULT_PAIR_MODES = ("contradictory-pass", "contradictory-skip", "contradictory-once")
+DIRECT_STDERR_MODES = ("stderr-sequence", "stderr-failed", "stderr-burst-late")
 
 def alive(pid):
     if os.name == "nt":
@@ -47,7 +48,7 @@ def run(exe, out, mode, seed):
     fixture.mkdir()
     chosen = CASES.copy()
     random.Random(seed).shuffle(chosen)
-    single = mode not in ("loss", "orphan", "cancel", "after-ack", "isolated")
+    single = mode not in ("loss", "orphan", "cancel", "after-ack", "isolated", "stderr-sequence")
     chosen = chosen[:1] if single else chosen
     cli = [str(exe), "-use-fully-isolated-test-server" if mode == "isolated" else "-use-test-server",
            "-server-count", "1", "-skip-api-detection", "--cpp-events", str(events),
@@ -103,7 +104,7 @@ def run(exe, out, mode, seed):
     finals = [r for r in records if r["event"] in ("disposition", "cancelled")]
     ids = Counter(r["case"] for r in finals)
     recovered = mode in ("loss", "orphan", "after-ack", "expected", "skip", "stderr", "isolated", "slow-shutdown",
-                         "contradictory-once")
+                         "contradictory-once", "stderr-sequence", "stderr-burst-late")
     errors = []
     if (rc == 0) != recovered:
         errors.append("unexpected process exit")
@@ -166,6 +167,25 @@ def run(exe, out, mode, seed):
                 or acks != expected_acks
                 or [r["result"] for r in finals] != [3 if persistent else 1]):
             errors.append("wrong fault, acknowledgement or final verdict for contradictory reply")
+    if mode in DIRECT_STDERR_MODES:
+        log = (dest / "runner.log").read_text(encoding="utf-8", errors="replace")
+        prefix = "test-server stderr "
+        chunks = [json.loads(line[len(prefix):]) for line in log.splitlines() if line.startswith(prefix)]
+        text = "".join(chunk["text"] for chunk in chunks)
+        requests = [r["request"] for r in records if r["event"] == "ack"]
+        expected = "".join(f"direct native request {rid}\n" for rid in requests)
+        if mode == "stderr-sequence":
+            expected += "native quit diagnostic\n"
+        elif mode == "stderr-burst-late":
+            expected = "!" * 262144 + "native quit diagnostic\n"
+        omitted = sum(chunk["omitted_bytes"] for chunk in chunks)
+        if (faults or shutdown_faults or len(requests) != len(chosen)
+                or any(r["result"] != (3 if mode == "stderr-failed" else 1) for r in finals)
+                or not chunks or any(chunk["pid"] not in pids for chunk in chunks)
+                or any(len(chunk["text"].encode()) > 4096 for chunk in chunks)
+                or (omitted != 0 and mode != "stderr-burst-late")
+                or expected[omitted:] != text or len(text) + omitted != len(expected)):
+            errors.append("lost, duplicated or misattributed native stderr, or changed case outcome")
     return dict(seed=seed, mode=mode, exit=rc, observed_pids=pids,
                 survivors=[pid for pid in pids if alive(pid)], final_ids=dict(ids),
                 shutdown_faults=shutdown_faults, faults=[{k: r.get(k) for k in ("fault", "stage", "pid", "request", "ordinal", "generation",
@@ -176,7 +196,7 @@ def main():
     parser.add_argument("executable", type=lambda p: Path(p).resolve())
     parser.add_argument("out", type=lambda p: Path(p).resolve())
     parser.add_argument("--seeds", nargs="+", type=int, default=[17,17,31])
-    parser.add_argument("--modes", nargs="+", choices=MODES + RESULT_PAIR_MODES, default=MODES)
+    parser.add_argument("--modes", nargs="+", choices=MODES + RESULT_PAIR_MODES + DIRECT_STDERR_MODES, default=MODES)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     rows = []

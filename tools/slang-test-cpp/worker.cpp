@@ -23,6 +23,39 @@ extern thread_local int slangTestThreadIndex;
 
 namespace SlangTrial
 {
+void WorkerProcess::appendStderr(const char* data, size_t count)
+{
+    std::lock_guard lock(m_stderrMutex);
+    m_stderrTail.append(data, count);
+    if (m_stderrTail.size() > 4096)
+        m_stderrTail.erase(0, m_stderrTail.size() - 4096);
+    m_unreportedBytes += count;
+}
+
+std::string WorkerProcess::stderrTail()
+{
+    std::lock_guard lock(m_stderrMutex);
+    return m_stderrTail;
+}
+
+// Direct native stderr is independent of RPC framing. Identify the worker, since a
+// late write from an earlier request can arrive while a different case is running.
+void WorkerProcess::reportStderr()
+{
+    Json message;
+    {
+        std::lock_guard lock(m_stderrMutex);
+        if (!m_unreportedBytes)
+            return;
+        size_t retained = size_t(std::min<uint64_t>(m_unreportedBytes, m_stderrTail.size()));
+        message = {{"pid", pid()}, {"omitted_bytes", m_unreportedBytes - retained},
+                   {"text", m_stderrTail.substr(m_stderrTail.size() - retained)}};
+        m_unreportedBytes = 0;
+    }
+    auto line = message.dump(-1, ' ', false, Json::error_handler_t::replace);
+    std::fprintf(stderr, "test-server stderr %s\n", line.c_str());
+}
+
 namespace
 {
 constexpr size_t kMaxFrame = 64 * 1024 * 1024;
@@ -462,6 +495,7 @@ SlangResult execute(
                 std::string packet =
                     "Content-Length: " + std::to_string(body.size()) + "\r\n\r\n" + body;
                 fault = exchange(*slot.worker, deadline, packet, id, output, stage, detail, timing);
+                slot.worker->reportStderr();
                 event.update(timing.fields());
             }
             else

@@ -27,6 +27,11 @@ while True:
         sys.exit(12)
     call = json.loads(stream.read(length))
     if call["method"] == "quit":
+        if mode in ("stderr-sequence", "stderr-burst-late"):
+            if mode == "stderr-burst-late":
+                sys.stderr.buffer.write(b"!" * 262144)
+            sys.stderr.buffer.write(b"native quit diagnostic\n")
+            sys.stderr.buffer.flush()
         if mode == "bulk-late-noise":
             sys.stdout.buffer.write(b"!" * 262144)
             sys.stdout.buffer.flush()
@@ -66,7 +71,10 @@ while True:
     if mode == "stderr":
         sys.stderr.buffer.write(b"bounded-diagnostic " * 16384)
         sys.stderr.buffer.flush()
-    code = 1 if mode in ("expected", "cancel") and rid == 1 else 4 if mode == "skip" else 0
+    if mode in ("stderr-sequence", "stderr-failed"):
+        sys.stderr.buffer.write(f"direct native request {rid}\n".encode())
+        sys.stderr.buffer.flush()
+    code = 1 if mode in ("expected", "cancel", "stderr-failed") and rid == 1 else 4 if mode == "skip" else 0
     # Match the native unit reporter's SLANG_OK, SLANG_FAIL and SLANG_E_NOT_AVAILABLE.
     native_result = {0: 0, 1: 0x80004005 - 2**32, 4: 0x82000007 - 2**32}[code]
     if mode in ("contradictory-pass", "contradictory-skip") or (mode == "contradictory-once" and rid == 1):

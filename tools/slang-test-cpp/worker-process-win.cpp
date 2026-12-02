@@ -6,7 +6,6 @@
 #include <array>
 #include <atomic>
 #include <filesystem>
-#include <mutex>
 #include <thread>
 #include <vector>
 #include <windows.h>
@@ -100,12 +99,13 @@ IoStatus transfer(
                 std::terminate();
             // A grandchild can retain stdout after the native peer dies. Watch the
             // process as well as the pipe. A completed I/O event takes priority.
+            // A stderr read can also complete between its periodic timeout and
+            // CancelIoEx. Preserve those bytes before starting another read.
+            if ((wait == WAIT_OBJECT_0 + 1 || (!peer && wait == WAIT_TIMEOUT)) &&
+                GetOverlappedResult(pipe, &operation, &done, FALSE) && done)
+                return IoStatus::Ok;
             if (wait == WAIT_OBJECT_0 + 1)
-            {
-                if (GetOverlappedResult(pipe, &operation, &done, FALSE) && done)
-                    return IoStatus::Ok;
                 return IoStatus::Closed;
-            }
             if (cancellationRequested())
                 return IoStatus::Cancelled;
             return wait == WAIT_TIMEOUT ? IoStatus::TimedOut : IoStatus::Error;
@@ -125,8 +125,6 @@ struct WorkerProcess::State
 {
     Handle job, process, input, output, error, event, errorEvent;
     DWORD id = 0;
-    std::string tail;
-    std::mutex mutex;
     std::atomic_bool stopping{false};
     std::thread drain;
 };
@@ -233,11 +231,22 @@ bool WorkerProcess::start(const std::string& executable, std::string& diagnostic
     CloseHandle(process.hThread);
     s.id = process.dwProcessId;
     s.drain = std::thread(
-        [&s]
+        [this, &s]
         {
             std::array<char, 4096> buf;
-            while (!s.stopping.load())
+            Deadline drainDeadline = Deadline::max();
+            for (;;)
             {
+                if (s.stopping.load())
+                {
+                    if (drainDeadline == Deadline::max())
+                        drainDeadline = std::chrono::steady_clock::now() + std::chrono::seconds(1);
+                    DWORD available = 0;
+                    if (std::chrono::steady_clock::now() >= drainDeadline ||
+                        !PeekNamedPipe(s.error.value, nullptr, 0, nullptr, &available, nullptr) ||
+                        available == 0)
+                        break;
+                }
                 DWORD read = 0;
                 auto status = transfer(
                     s.error.value,
@@ -251,10 +260,7 @@ bool WorkerProcess::start(const std::string& executable, std::string& diagnostic
                     continue;
                 if (status != IoStatus::Ok)
                     break;
-                std::lock_guard lock(s.mutex);
-                s.tail.append(buf.data(), read);
-                if (s.tail.size() > 4096)
-                    s.tail.erase(0, s.tail.size() - 4096);
+                appendStderr(buf.data(), read);
             }
         });
     return true;
@@ -300,12 +306,6 @@ IoStatus WorkerProcess::read(char* data, size_t capacity, size_t& count, Deadlin
     return status;
 }
 
-std::string WorkerProcess::stderrTail()
-{
-    std::lock_guard lock(m_state->mutex);
-    return m_state->tail;
-}
-
 unsigned long WorkerProcess::pid() const
 {
     return m_state->id;
@@ -338,13 +338,14 @@ bool WorkerProcess::finish(Deadline deadline)
 void WorkerProcess::stop()
 {
     auto& s = *m_state;
-    s.stopping = true;
     s.input.reset();
     s.job.reset();
     if (s.process.value && WaitForSingleObject(s.process.value, 5000) != WAIT_OBJECT_0)
         std::terminate();
+    s.stopping = true;
     if (s.drain.joinable())
         s.drain.join();
+    reportStderr();
     s.process.reset();
 }
 } // namespace SlangTrial

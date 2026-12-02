@@ -1,7 +1,9 @@
 #pragma once
 
 #include <chrono>
+#include <cstdint>
 #include <memory>
+#include <mutex>
 #include <string>
 
 namespace SlangTrial
@@ -26,6 +28,7 @@ public:
     IoStatus write(const char* data, size_t size, Deadline deadline);
     IoStatus read(char* data, size_t capacity, size_t& count, Deadline deadline);
     std::string stderrTail();
+    void reportStderr();
     std::string exitStatus();
     unsigned long pid() const;
     void closeInput();
@@ -33,6 +36,10 @@ public:
     void stop();
 
 private:
+    void appendStderr(const char* data, size_t count);
+    std::mutex m_stderrMutex;
+    std::string m_stderrTail;
+    uint64_t m_unreportedBytes = 0;
     struct State;
     std::unique_ptr<State> m_state;
 };
