@@ -1,0 +1,62 @@
+{
+  "rust_event_counts": {
+    "manifest": 6880,
+    "backend_probe": 1,
+    "api_probe": 7,
+    "worker_start": 25,
+    "dispatch": 6880,
+    "rpc": 6880,
+    "attempt": 6885,
+    "final": 6880,
+    "worker_stop": 25,
+    "retry_limit": 1
+  },
+  "rust_final_statuses": {
+    "passed": 6603,
+    "expected-failure": 67,
+    "ignored": 18,
+    "failed": 192
+  },
+  "raw_bundle": {
+    "bundle": "generated-8-reference-rust.zip",
+    "files": 8,
+    "bytes": 663418,
+    "sha256": "a2aea95d7a217693ce450295277215abf86d4be4283a7e3e951dcba8b00a25cb"
+  },
+  "suite": "generated",
+  "counts": {
+    "stock": 6880,
+    "prototype": 6880,
+    "rust": 6880
+  },
+  "issues": {
+    "stock": {},
+    "prototype": {
+      "first": 1
+    }
+  },
+  "final_transitions": {
+    "stock": [],
+    "prototype": []
+  },
+  "parent_seconds": {
+    "stock": 78.92169460002333,
+    "prototype": 72.95493300003,
+    "rust": 83.49425649998011
+  },
+  "exit_codes": {
+    "stock": 1,
+    "prototype": 1,
+    "rust": 1
+  },
+  "executable_sha256": {
+    "stock": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+    "prototype": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+    "rust": "c58a9d1582faf320cdce8d8a7b969c38e63fcf2a5929b73c287ae455f22f0f88"
+  },
+  "rpc_workload": {
+    "prototype_dispatches": 6881,
+    "rust_dispatches": 6880,
+    "differing_dispatch_sequence_cases": 1
+  }
+}
