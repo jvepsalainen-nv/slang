@@ -77,7 +77,7 @@ def report(root, out):
              "Eligible idle slot-seconds | Seconds with CPU work queued and all slots assigned | Differing cases |",
              "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for r in rows:
-        lines.append(f"| {r['suite']} | {r['policy']} | {r['wall_s']:.2f} | {r['seconds_saved_from_compatible']:.2f} | "
+        lines.append(f"| {r['suite']} | [{r['policy']}]({r['arm']}.zip) | {r['wall_s']:.2f} | {r['seconds_saved_from_compatible']:.2f} | "
                      f"{r['first_dispatch_s']:.2f} | {r['half_slots_in_rpc_s']:.2f} | "
                      f"{r['first_native_ack_s']:.2f} | {r['first_disposition_s']:.2f} | "
                      f"{r['phase_discovery_complete_s'][0]:.2f} | {r['eligible_idle_slot_s']:.3f} | "
@@ -128,6 +128,12 @@ def report(root, out):
                      f"{'yes' if same else 'no'} | {cohort['issues'].get('first', 0)} | "
                      f"{cohort['issues'].get('final', 0)} | {r['pre_neural_initial_groups_done_from_launch_s']:.2f} | "
                      f"{r['pre_neural_last_group_done_from_launch_s']:.2f} |")
+    lines += ["", "## Reproducing the comparison", "",
+              "Each row's policy links to its queue, phase and fixed-cohort analysis. "
+              "The matching run archive contains the coordinator event stream and process-tree samples. "
+              "[Reproduction commands](../../README.md) · "
+              "[Analysis archive hashes](index.json) · [Per-case differences](policy-differences.jsonl.gz) · "
+              "[All policy metrics](policies.json)"]
     (out/"README.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
 
 
