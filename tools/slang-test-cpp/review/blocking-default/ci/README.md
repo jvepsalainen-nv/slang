@@ -20,6 +20,75 @@ Several Windows jobs often finished close together. Shortening one job let a sec
 
 Release had a different optimum. Stock took 273.37 s at four servers and 230.21 s at eight. The prototype took 197.81 s at four and 195.79 s at eight, with a 3.31 GiB lower peak at four. Within each build configuration all four sorted case ledgers were byte-identical, including first attempts, retries and final signals. Every local CPU selection had 40 final failures. Debug used the official CI artifact and the same 11,684 case IDs as the hosted job. Of these, 91 final outcomes differed between hosted and local stock. Release used an earlier fixture and selected 11,697 cases locally against 11,699 on the hosted run. These controls support local A/B comparisons. Hosted wall times require the hosted SDK, dependencies and machine. [Hosted and workstation case coverage](hosted-local-coverage.json)
 
+The x64 Debug caller currently inherits the reusable workflow’s default of eight. A scoped hosted comparison requires only `server-count: 4` under `test-windows-debug-cl-x86_64-cpu.with` for one arm. Both four and eight retain `-use-test-server`. A value of one drops that flag in this workflow and also changes process isolation. Use the same build artifact and lists, alternate the order across comparable jobs, and record both the test step and the finish time of `check-ci`. Keep allocation changes separate from the coordinator switch so each effect is measurable. [Windows x64 CPU callers](https://github.com/shader-slang/slang/blob/58de4a3cc2d5f35ef8c10436842c7df93a3740fd/.github/workflows/ci.yml#L745-L771) · [Server-count handling](https://github.com/shader-slang/slang/blob/58de4a3cc2d5f35ef8c10436842c7df93a3740fd/.github/workflows/ci-slang-test.yml#L198-L204)
+
+### Why eight servers slowed down Debug
+
+The four- and eight-server prototypes issued matching native requests by case, attempt, replay and method. The median of the eight-to-four duration ratios for **10,215 matched Debug file requests was 1.72**. Their aggregate time outstanding rose from 2,298 to 4,861 overlapping worker-seconds. The first native unit entered the queue at 742.6 s with four servers and 809.6 s with eight. The Slang unit phase then grew from 101.3 to 132.0 s. These two changes account for almost the entire 97.9 s wall-time increase. Most additional tree CPU was in kernel mode. The measurements locate the slowdown inside already dispatched work. Resolving the kernel cost to individual operations would require a stack trace. Release issued the same number of file requests and had a median ratio of 1.12. Its kernel CPU was essentially unchanged at 372 s with either cap. [Per-phase boundaries and paired request timings](cap-effect.json)
+
+The generated suite illustrates where the prototype gains more. In a separate same-order comparison at eight servers on eight cores, bounded source read-ahead cut the earlier prototype from 67.98 to 59.66 s. All 4,248 initial file groups entered the queue in the same order, and all 6,880 case histories matched. In the remaining late-file dip, eight polling workers spent 52.8% of in-flight request time asleep after the coordinator had already written their requests. A blocking read removes that source of delay while preserving framing and worker isolation. These controls identify two real mechanisms, with different dominance across suites. Their percentages cannot be added to predict a CI speedup. [Read-ahead control](../../source-reads/README.md) · [Worker waits joined to requests](../../worker-waits/README.md)
+
+### A stock optimization to test on Windows
+
+The Visual Studio downstream backend constructs a command shell that runs `vcvarsall.bat` before invoking `cl`. A separate observation of the Release x64 CPU selection on four cores and eight stock servers found **33 distinct command shells whose command lines contained `vcvarsall.bat`**. Up to eight were alive simultaneously. At least one was present across about 141 s of the 237 s diagnostic run. A shell can stay alive through compilation and linking, and sampling misses short-lived processes. The observation establishes that this code path is active and overlaps across workers. All 11,697 final verdicts matched the uninstrumented control. The observed run retried one replay-context unit that the control passed immediately. [Backend command construction](https://github.com/shader-slang/slang/blob/783706505ad5635cde24d2f59e6f393bc52d4e95/source/compiler-core/windows/slang-win-visual-studio-util.cpp#L565-L615) · [Job-member samples and image counts](msvc-profile.json) · [Case and observation reconciliation](msvc-profile-review.json) · [Diagnostic console, ledger and job samples](msvc-diagnostic.zip)
+
+Six rotated warm pairs compiled the same trivial C++ source in the same x86-hosted x64-target environment. Repeating setup took a median **3.332 s** versus **0.106 s** when executing from the prepared environment. The initial setup took 3.646 s. All fourteen objects, including the warm-up pair, were byte-identical and all launches selected the identical compiler binary. Cache the child environment for the exact selected VS installation, toolset version, host architecture, target architecture and Windows SDK. Pass that environment only to the same absolute compiler executable, preserve the current discovery fallback and verify native DLL loading on ARM64. The hosted ARM64 job selects a specific toolset and native host/target. A direct stock-suite A/B with equal case signals and outputs would establish the CI saving. Multiplying the per-launch saving by the number of overlapping shells would overstate wall time. [Warm pairs, tool identity and object digests](msvc-setup.json) · [Hosted toolchain observations](ci-machine.json)
+
+## Local comparisons using the Windows CI selections
+
+The two values in each cell are stock and prototype, in that order. Each configuration has one local pair. CPU is the mean number of cores used by the entire process tree. Peak memory is the maximum committed by the Windows Job Object.
+
+| Configuration | Physical cores | Servers | Seconds | Time saved | Mean CPU cores | Peak memory, GiB |
+|---|---:|---:|---:|---:|---:|---:|
+| Debug CPU | 4 | 4 | 914.95 / 845.83 | +7.6% | 3.28 / 3.84 | 8.53 / 8.87 |
+| Debug CPU | 4 | 8 | 936.69 / 943.77 | -0.8% | 3.66 / 3.88 | 12.00 / 11.77 |
+| Release CPU | 4 | 4 | 273.37 / 197.81 | +27.6% | 2.45 / 3.45 | 8.86 / 7.89 |
+| Release CPU | 4 | 8 | 230.21 / 195.79 | +15.0% | 3.18 / 3.51 | 12.13 / 11.20 |
+| Release T4 selection, both invocations | 8 | 8 | 213.73 / 193.64 | +9.4% | 4.20 / 4.82 | 36.39 / 39.57 |
+
+The Release T4 selection used a local RTX 4090. The number of allowed cores matched the logical CPU count reported by the sampled Windows T4 runner. The workstation and hosted runners have different CPUs, memory and drivers. The measurements retain the main invocation and the separate required one-case pass. [Commands, case comparisons, retries and resource counters](local-results.json) · [Serialized launch and cleanup intervals](local-intervals.json)
+
+![Debug CPU selection on four physical cores with four and eight servers](debug-cpu-utilization.png)
+
+![Release CPU selection on four physical cores with four and eight servers](release-cpu-utilization.png)
+
+### How much time can file-group ordering recover?
+
+| Prototype file phase | Servers | Elapsed span, s | Mean occupied slots | Largest group, s | Upper bound on saving from reordering, s |
+|---|---:|---:|---:|---:|---:|
+| Debug CPU | 4 | 734.7 | 3.97 | 100.6 | 6.1 |
+| Debug CPU | 8 | 806.5 | 7.56 | 215.5 | 44.8 |
+| Release CPU | 4 | 142.8 | 3.94 | 24.5 | 2.1 |
+| Release CPU | 8 | 139.7 | 6.89 | 37.7 | 19.4 |
+| Release T4 selection | 8 | 169.0 | 7.76 | 25.2 | 5.1 |
+
+The bound holds each group's measured service time fixed. Even with perfect foresight, its phase takes at least the longest group's time and at least total group-seconds divided by the server count. Dependencies, resource reservations and late arrivals can raise that minimum. An occupied slot includes the worker's waits. Changes that reduce time inside groups can save more than reordering alone. [Group durations, processor use, GPU samples and schedule audits](local-results.json)
+
+### What the x64 CPU change could save on its own
+
+| Local Windows x64 Debug choice versus stock at eight | Local time saved | Median hosted step saving if the fraction transfers | Gates earlier / later | Largest gate change, seconds saved |
+|---|---:|---:|---:|---:|
+| Stock at four | +2.3% | +55 s | 1 / 0 | +70 s |
+| Prototype at four | +9.7% | +228 s | 1 / 0 | +247 s |
+| Prototype at eight | -0.8% | -18 s | 0 / 1 | -23 s |
+
+These projections apply the single local x64 Debug pair to the same x64 Debug CPU step only. Each other job keeps its observed finish time. A hosted run with the pinned SDK and unchanged selection is needed to validate the fraction. [All direct job finish times](gate-cohort.json)
+
+
+### GPU selection and transfer to the hosted T4
+
+On the RTX 4090, the main Release GPU invocation took **203.30 / 183.55 s** and the required follow-up took **10.43 / 10.08 s**, stock / prototype. Both follow-ups passed their single test with process exit 0. The main invocations reached median whole-adapter activity of 27 / 35% and peak device memory use of 22.21 / 22.94 GiB. Of 95 / 85 adapter samples, 22 / 57 exceeded the sampled CI T4’s entire 15 GiB capacity. Shared device samples include other users of the adapter. Differences in memory pressure, scheduling and drivers preclude predicting T4 elapsed time from these RTX measurements. [Separate passes and telemetry](local-results.json) · [Real T4 capacity](ci-machine.json)
+
+For the T4 Debug job, capture adapter memory use and budget alongside CPU, process-tree commit and GPU busy time. With the prototype, hold eight servers fixed and compare four versus eight parallel device groups using `--cpp-device-permits`. This changes GPU admission independently of CPU concurrency. Keep the two CI invocations, their case lists and their verdicts in the comparison. The earlier unfiltered default control with a narrower device limit produced a new numeric failure, so include first attempts and final dispositions when evaluating that choice. [Device control and numeric-failure evidence](../README.md)
+
+### What the local checks establish
+
+All nine comparisons matched every reported attempt and final outcome, including the separate T4-only test. Every selected case had exactly one final report. All emitted program differences passed the recorded equivalence checks. The prototype stayed inside its configured scheduling caps and left no descendants at the grace check. Each stock invocation still had one process at that check. All twelve trees were empty after cleanup. The prototype reported nine shutdown faults for unsolicited stdout on the five already-failing main invocations. Together with the isolated green-unit reproducer, these faults keep the stock coordinator authoritative. [Audit for every arm](local-audit.json) · [Isolated green-unit exit controls](../passing-stdout.json)
+
+The local Debug comparison used the upstream Windows Debug SDK from workflow 46740706653, the same source revision, and a native candidate linked with that SDK’s Debug ABI. Both runners loaded the identical official compiler DLL. Release used the separately frozen compiler with the replay-directory fix. Retained Debug recording inventories must be checked separately from console outcomes because the official artifact predates that fix. The replay comparison includes stream, index and member hashes normalized for the staged root and known SDK paths. [Debug SDK provenance](debug-inputs.json) · [Native Debug build and compiler identities](debug-candidate.json) · [Per-pair recording, program, schedule and case audit](local-audit.json)
+
+The Release CPU pairs matched all 142 recordings at both server counts. On the official Debug DLL, stock and prototype produced **139 and 133 recordings** at four servers, with 125 matching by root and normalized payload. At eight they produced **135 each**, with 127 matches. No recorded Debug stream or index failed the structural checks or matched a previously identified corrupt payload. Those checks cannot detect a recording wholly replaced by another structurally valid stream. Treat the Debug numbers as timing and case-signal evidence. Retained replay parity on the Debug SDK remains open. [Full normalized inventories and comparisons](local-results.json) · [Reproduced original recorder race and native fix](../../replay-isolation/README.md)
+
 ## What CI runs
 
 | CI configuration | Current test servers | Observed median test-step time | Implication |

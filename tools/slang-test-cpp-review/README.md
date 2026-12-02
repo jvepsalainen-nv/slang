@@ -7,6 +7,8 @@ This directory contains the external benchmark harness, fixture and fault contro
 | Build the native Windows candidate against the pinned Release SDK | [build.py](build.py) |
 | Run both full suites on the fixed eight-core allocation at 1, 2, 4, 8 and 16 servers | [blocking_matrix.py](blocking_matrix.py) |
 | Pair each server count with the same number of physical cores | [matched_core_sweep.py](matched_core_sweep.py) |
+| Run the Windows CI CPU and T4 selections locally with fixed SDKs | [ci_config_trial.py](ci_config_trial.py) |
+| Audit CI selections, case sequences, outputs, phase occupancy and process lifetimes | [ci_config_review.py](ci_config_review.py) |
 | Compare case ledgers, fixture changes, native outputs and replay files | [blocking_review.py](blocking_review.py) |
 | Exercise worker loss, malformed replies, timeouts and descendant cleanup | [faults.py](faults.py) |
 | Verify published archive hashes without running the native suite | [verify_archives.py](verify_archives.py) |
@@ -58,6 +60,28 @@ foreach ($suite in 'default','generated') {
 ```
 
 To verify a downloaded review checkout, run `python -B tools/slang-test-cpp-review/verify_archives.py`. This checks the whole-file SHA-256 of every published ZIP, then reads each contained file and compares its size and digest with the archive manifest. The five single-executable archives use their separate executable manifest. The check works offline with Python 3.11 or later. [Archive inventory](../slang-test-cpp/review/verification/all-archives.json)
+
+### Windows CI configurations
+
+The CPU-tier experiment uses the exact x64 CI flags, the CPU/LLVM selection and the checked-in expected-failure lists. It runs both four and eight servers on four performance cores. The T4 experiment uses the main GPU selection and its separate one-case follow-up on eight performance cores. GPU measurements in the published workstation trial used an RTX 4090. Each arm gets a fresh source fixture and its own SDK product files. [CI decisions and measurements](../slang-test-cpp/review/blocking-default/ci/README.md)
+
+Run the Release controls after preparing the frozen fixed-eight SDKs and measured history. For the Debug controls, extract the provenance scripts from the CI reproducer into the new evidence directory. Run from the C++ checkout, with the original fixture and Rust review harness checked out alongside it. The Debug input script fetches the pinned public Actions artifact and verifies its checksum. Reproduction requires that artifact to remain available. The build script links a native Debug coordinator and worker against its SDK. [Evidence, build overlay and workflow snapshots](../slang-test-cpp/review/blocking-default/ci/reproduction.zip)
+
+```powershell
+$trial = 'tools/slang-test-cpp-review'
+$ciOut = '../output/cpp-runner/ci-reproduction'
+$fixed = '../output/cpp-runner/blocking-default'
+$history = '../output/cpp-runner/production-trial/v3/resources-default-8/history.json'
+$harness = '../slang-rust-trial/tools/slang-test-rs/trial'
+Expand-Archive "$trial/../slang-test-cpp/review/blocking-default/ci/reproduction.zip" "$ciOut/recorded"
+Copy-Item -LiteralPath "$ciOut/recorded/debug_inputs.py","$ciOut/recorded/debug_prototype.py" -Destination $ciOut
+$controls = @('--fixed', $fixed, '--source', '../slang', '--harness', $harness, '--history', $history, '--out', $ciOut, '--debug-inputs', "$ciOut/debug-inputs.json")
+python -B "$trial/ci_config_trial.py" @controls --config release
+python -B "$ciOut/debug_inputs.py"
+python -B "$ciOut/debug_prototype.py"
+python -B "$trial/ci_config_trial.py" @controls --config debug
+python -B "$trial/ci_config_trial.py" @controls --config debug-prototype --debug-prototype "$ciOut/debug-candidate.json"
+```
 
 Run `rust_signal.py MATRIX OUTPUT` to compare the saved Rust executable with both C++ runners. The report checks selected IDs, first and final outcomes and final-report counts. For the two prototypes it also compares each case's ordered sequence of native RPC methods, including transport replays. A method difference establishes different native workloads. Equal method sequences alone cannot establish equal tool arguments or equal work inside each request.
 

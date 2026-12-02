@@ -1,0 +1,132 @@
+{
+  "source": "extern \"C\" int add(int left, int right) { return left + right; }\n",
+  "compiler_args": "where cl.exe > tool.txt\nif errorlevel 1 exit /b 1\ncl.exe /nologo /Brepro /c /Foprobe.obj probe.cpp\nexit /b %errorlevel%\n",
+  "environment_script": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Auxiliary\\Build\\vcvarsall.bat",
+  "first_environment_setup_s": 3.645817199954763,
+  "selected_logical": [
+    0,
+    1,
+    10,
+    11
+  ],
+  "warmup_iteration": 0,
+  "warm_pairs": 6,
+  "medians": {
+    "repeated": 3.3316457999753766,
+    "prepared": 0.10573624999960884
+  },
+  "exchanges": [
+    {
+      "iteration": 0,
+      "mode": "repeated",
+      "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx86\\x64\\cl.exe",
+      "seconds": 3.3696961000096053,
+      "compiler_sha256": "93701317cec4898e985a4f720411e4f2235831c23faed0977d225d95d8ffec2e",
+      "object_sha256": "c8e0b0f9645b72b426d70868524a75a7e2fc3ed2b3b148ed8a711a0ee097f18e"
+    },
+    {
+      "iteration": 0,
+      "mode": "prepared",
+      "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx86\\x64\\cl.exe",
+      "seconds": 0.12023589998716488,
+      "compiler_sha256": "93701317cec4898e985a4f720411e4f2235831c23faed0977d225d95d8ffec2e",
+      "object_sha256": "c8e0b0f9645b72b426d70868524a75a7e2fc3ed2b3b148ed8a711a0ee097f18e"
+    },
+    {
+      "iteration": 1,
+      "mode": "prepared",
+      "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx86\\x64\\cl.exe",
+      "seconds": 0.10518409998621792,
+      "compiler_sha256": "93701317cec4898e985a4f720411e4f2235831c23faed0977d225d95d8ffec2e",
+      "object_sha256": "c8e0b0f9645b72b426d70868524a75a7e2fc3ed2b3b148ed8a711a0ee097f18e"
+    },
+    {
+      "iteration": 1,
+      "mode": "repeated",
+      "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx86\\x64\\cl.exe",
+      "seconds": 3.346931600011885,
+      "compiler_sha256": "93701317cec4898e985a4f720411e4f2235831c23faed0977d225d95d8ffec2e",
+      "object_sha256": "c8e0b0f9645b72b426d70868524a75a7e2fc3ed2b3b148ed8a711a0ee097f18e"
+    },
+    {
+      "iteration": 2,
+      "mode": "repeated",
+      "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx86\\x64\\cl.exe",
+      "seconds": 3.328325699956622,
+      "compiler_sha256": "93701317cec4898e985a4f720411e4f2235831c23faed0977d225d95d8ffec2e",
+      "object_sha256": "c8e0b0f9645b72b426d70868524a75a7e2fc3ed2b3b148ed8a711a0ee097f18e"
+    },
+    {
+      "iteration": 2,
+      "mode": "prepared",
+      "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx86\\x64\\cl.exe",
+      "seconds": 0.10628840001299977,
+      "compiler_sha256": "93701317cec4898e985a4f720411e4f2235831c23faed0977d225d95d8ffec2e",
+      "object_sha256": "c8e0b0f9645b72b426d70868524a75a7e2fc3ed2b3b148ed8a711a0ee097f18e"
+    },
+    {
+      "iteration": 3,
+      "mode": "prepared",
+      "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx86\\x64\\cl.exe",
+      "seconds": 0.1043865000247024,
+      "compiler_sha256": "93701317cec4898e985a4f720411e4f2235831c23faed0977d225d95d8ffec2e",
+      "object_sha256": "c8e0b0f9645b72b426d70868524a75a7e2fc3ed2b3b148ed8a711a0ee097f18e"
+    },
+    {
+      "iteration": 3,
+      "mode": "repeated",
+      "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx86\\x64\\cl.exe",
+      "seconds": 3.3206869999994524,
+      "compiler_sha256": "93701317cec4898e985a4f720411e4f2235831c23faed0977d225d95d8ffec2e",
+      "object_sha256": "c8e0b0f9645b72b426d70868524a75a7e2fc3ed2b3b148ed8a711a0ee097f18e"
+    },
+    {
+      "iteration": 4,
+      "mode": "repeated",
+      "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx86\\x64\\cl.exe",
+      "seconds": 3.354310600028839,
+      "compiler_sha256": "93701317cec4898e985a4f720411e4f2235831c23faed0977d225d95d8ffec2e",
+      "object_sha256": "c8e0b0f9645b72b426d70868524a75a7e2fc3ed2b3b148ed8a711a0ee097f18e"
+    },
+    {
+      "iteration": 4,
+      "mode": "prepared",
+      "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx86\\x64\\cl.exe",
+      "seconds": 0.1177968000411056,
+      "compiler_sha256": "93701317cec4898e985a4f720411e4f2235831c23faed0977d225d95d8ffec2e",
+      "object_sha256": "c8e0b0f9645b72b426d70868524a75a7e2fc3ed2b3b148ed8a711a0ee097f18e"
+    },
+    {
+      "iteration": 5,
+      "mode": "prepared",
+      "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx86\\x64\\cl.exe",
+      "seconds": 0.10419340000953525,
+      "compiler_sha256": "93701317cec4898e985a4f720411e4f2235831c23faed0977d225d95d8ffec2e",
+      "object_sha256": "c8e0b0f9645b72b426d70868524a75a7e2fc3ed2b3b148ed8a711a0ee097f18e"
+    },
+    {
+      "iteration": 5,
+      "mode": "repeated",
+      "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx86\\x64\\cl.exe",
+      "seconds": 3.334965899994131,
+      "compiler_sha256": "93701317cec4898e985a4f720411e4f2235831c23faed0977d225d95d8ffec2e",
+      "object_sha256": "c8e0b0f9645b72b426d70868524a75a7e2fc3ed2b3b148ed8a711a0ee097f18e"
+    },
+    {
+      "iteration": 6,
+      "mode": "repeated",
+      "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx86\\x64\\cl.exe",
+      "seconds": 3.319816000002902,
+      "compiler_sha256": "93701317cec4898e985a4f720411e4f2235831c23faed0977d225d95d8ffec2e",
+      "object_sha256": "c8e0b0f9645b72b426d70868524a75a7e2fc3ed2b3b148ed8a711a0ee097f18e"
+    },
+    {
+      "iteration": 6,
+      "mode": "prepared",
+      "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx86\\x64\\cl.exe",
+      "seconds": 0.10723960003815591,
+      "compiler_sha256": "93701317cec4898e985a4f720411e4f2235831c23faed0977d225d95d8ffec2e",
+      "object_sha256": "c8e0b0f9645b72b426d70868524a75a7e2fc3ed2b3b148ed8a711a0ee097f18e"
+    }
+  ]
+}

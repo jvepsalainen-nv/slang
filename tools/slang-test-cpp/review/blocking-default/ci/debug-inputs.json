@@ -1,0 +1,9 @@
+{
+  "commit": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+  "source": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\ci-configurations\\debug-fixture",
+  "sdk": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\ci-configurations\\debug-sdk\\Debug\\bin",
+  "artifact_id": "15540525073",
+  "artifact_sha256": "77e1f812072c697d416f483ce9ad9f8ff3436df17a96f6e1322ea86db319bfdc",
+  "shared_externals_tree": "2d9b83ce5bded8516c3276a4b15d3e79d5abc1e1",
+  "run_url": "https://github.com/shader-slang/slang/actions/runs/46740706653"
+}

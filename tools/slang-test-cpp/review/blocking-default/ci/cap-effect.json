@@ -1,0 +1,254 @@
+{
+  "debug": {
+    "jobs": [
+      {
+        "seconds": 845.8311997000128,
+        "user_s": 2527.4375,
+        "kernel_s": 719.859375,
+        "phase_starts_s": {
+          "files": 6.621098,
+          "slang-unit-test-tool": 742.5604149999999,
+          "gfx-unit-test-tool": 843.8668899999999
+        }
+      },
+      {
+        "seconds": 943.7733016000129,
+        "user_s": 2593.875,
+        "kernel_s": 1071.59375,
+        "phase_starts_s": {
+          "files": 1.4023576,
+          "slang-unit-test-tool": 809.5527836,
+          "gfx-unit-test-tool": 941.5617845999999
+        }
+      }
+    ],
+    "comparable": {
+      "gfx-unit-test-tool": {
+        "count": 7,
+        "four_slot_seconds": 0.009294000000068081,
+        "eight_slot_seconds": 0.015933999999788284,
+        "median_paired_eight_over_four": 1.2899408291626409,
+        "largest_increases": [
+          [
+            "gfx-unit-test-tool/deviceCacheReusesDebugBridgeAcrossInvocations.internal",
+            0.001025000000026921,
+            0.005482000000029075
+          ],
+          [
+            "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal",
+            0.003367000000025655,
+            0.004573999999934131
+          ],
+          [
+            "gfx-unit-test-tool/scopedCoreDebugCallbackClearsBridgeOnExit.internal",
+            0.00022200000000793807,
+            0.0011849999999640204
+          ],
+          [
+            "gfx-unit-test-tool/coreDebugCallbackGetStringReturnsIndependentStorage.internal",
+            0.001380000000040127,
+            0.0016399999999521242
+          ],
+          [
+            "gfx-unit-test-tool/scopedCoreDebugCallbackDoesNotLeakAcrossScopes.internal",
+            0.00016899999991437653,
+            0.0002180000000180371
+          ]
+        ]
+      },
+      "slang-unit-test-tool": {
+        "count": 719,
+        "four_slot_seconds": 403.4653740000001,
+        "eight_slot_seconds": 1042.5108029999994,
+        "median_paired_eight_over_four": 1.1402393477387474,
+        "largest_increases": [
+          [
+            "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+            14.747720999999956,
+            129.42938300000003
+          ],
+          [
+            "slang-unit-test-tool/coverageCpuRuntimeDispatch.internal",
+            18.196804999999927,
+            131.91487300000006
+          ],
+          [
+            "slang-unit-test-tool/comHostCallable.internal",
+            9.890660000000025,
+            62.80439200000001
+          ],
+          [
+            "slang-unit-test-tool/parallelGenericEntryPointCompile.internal",
+            10.98191799999995,
+            29.789529000000016
+          ],
+          [
+            "slang-unit-test-tool/libraryUnloadReleasesMemory.internal",
+            37.52301799999998,
+            53.19214899999997
+          ]
+        ]
+      },
+      "files": {
+        "count": 10215,
+        "four_slot_seconds": 2298.331057000001,
+        "eight_slot_seconds": 4861.128601000006,
+        "median_paired_eight_over_four": 1.722332691232081,
+        "largest_increases": [
+          [
+            "tests/diagnostics/syntax-error-intrinsic.slang.3",
+            33.882284999999996,
+            205.673529
+          ],
+          [
+            "tests/diagnostics/local-line.slang.3",
+            72.89265699999999,
+            166.760022
+          ],
+          [
+            "tests/diagnostics/syntax-error-op-line-2.slang.3",
+            6.338449999999995,
+            65.51704899999999
+          ],
+          [
+            "tests/diagnostics/syntax-error-op-line-3.slang.3",
+            7.125727000000012,
+            66.26917399999999
+          ],
+          [
+            "tests/downstream-validation/valid-output.slang.7",
+            6.514051999999992,
+            65.63152600000001
+          ]
+        ]
+      }
+    },
+    "unmatched": []
+  },
+  "release": {
+    "jobs": [
+      {
+        "seconds": 197.80598930001725,
+        "user_s": 309.515625,
+        "kernel_s": 372.125,
+        "phase_starts_s": {
+          "files": 0.6237094,
+          "slang-unit-test-tool": 143.84689640000002,
+          "gfx-unit-test-tool": 196.5486684
+        }
+      },
+      {
+        "seconds": 195.78570930002024,
+        "user_s": 314.859375,
+        "kernel_s": 372.1875,
+        "phase_starts_s": {
+          "files": 0.95591,
+          "slang-unit-test-tool": 140.97643200000002,
+          "gfx-unit-test-tool": 194.45060700000002
+        }
+      }
+    ],
+    "comparable": {
+      "gfx-unit-test-tool": {
+        "count": 7,
+        "four_slot_seconds": 0.0048149999999793636,
+        "eight_slot_seconds": 0.011744000000021515,
+        "median_paired_eight_over_four": 1.748680042241976,
+        "largest_increases": [
+          [
+            "gfx-unit-test-tool/deviceCacheReusesDebugBridgeAcrossInvocations.internal",
+            0.00016700000000469117,
+            0.0016130000000202926
+          ],
+          [
+            "gfx-unit-test-tool/scopedCoreDebugCallbackDoesNotLeakAcrossScopes.internal",
+            3.8999999986799594e-05,
+            0.0014840000000049258
+          ],
+          [
+            "gfx-unit-test-tool/scopedCoreDebugCallbackClearsBridgeOnExit.internal",
+            5.29999999798747e-05,
+            0.0013769999999908578
+          ],
+          [
+            "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal",
+            0.0017909999999972115,
+            0.0025440000000003238
+          ],
+          [
+            "gfx-unit-test-tool/coreDebugCallbackGetStringReturnsIndependentStorage.internal",
+            0.0009469999999964784,
+            0.0016559999999969932
+          ]
+        ]
+      },
+      "slang-unit-test-tool": {
+        "count": 731,
+        "four_slot_seconds": 207.23765299999917,
+        "eight_slot_seconds": 406.9336989999998,
+        "median_paired_eight_over_four": 1.2851281386324738,
+        "largest_increases": [
+          [
+            "slang-unit-test-tool/coverageCpuRuntimeDispatch.internal",
+            12.310900000000004,
+            51.00807400000002
+          ],
+          [
+            "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+            22.33409900000001,
+            53.47170600000001
+          ],
+          [
+            "slang-unit-test-tool/testServerProtocolErrorPersistentGarbleFailsTheRun.internal",
+            23.471422999999987,
+            37.428495
+          ],
+          [
+            "slang-unit-test-tool/testServerProtocolErrorInnocentTestIsNotBlamed.internal",
+            22.373621999999983,
+            36.258532
+          ],
+          [
+            "slang-unit-test-tool/testServerLossPersistentKillerFailsTheRun.internal",
+            10.317228,
+            23.939310000000006
+          ]
+        ]
+      },
+      "files": {
+        "count": 10215,
+        "four_slot_seconds": 282.1240979999991,
+        "eight_slot_seconds": 511.63731399999944,
+        "median_paired_eight_over_four": 1.1228005865073556,
+        "largest_increases": [
+          [
+            "tests/cpp-compiler/simple-c-compile.c",
+            5.522916000000002,
+            18.191779999999994
+          ],
+          [
+            "tests/cpp-compiler/c-compile-pass-through-shared-library.c (cpu)",
+            7.240786999999997,
+            19.232024000000003
+          ],
+          [
+            "tests/diagnostics/syntax-error-op-line-3.slang.3",
+            6.249836999999999,
+            17.29068699999999
+          ],
+          [
+            "tests/downstream-validation/valid-output.slang.7",
+            6.394036999999997,
+            17.266257999999993
+          ],
+          [
+            "tests/diagnostics/syntax-error-op-line-2.slang.3",
+            6.492606000000009,
+            16.111727000000002
+          ]
+        ]
+      }
+    },
+    "unmatched": []
+  }
+}

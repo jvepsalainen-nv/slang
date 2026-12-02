@@ -1,0 +1,1416 @@
+[
+  {
+    "suite": "generated",
+    "cores": 1,
+    "servers": 1,
+    "readings": [
+      {
+        "arm": "generated-1-r1-stock",
+        "seconds": 505.1226174000185,
+        "mean_cores": 0.5836454156764298,
+        "utilization": 0.5836454156764298,
+        "peak_tree_gib": 3.0173683166503906,
+        "at_95pct_s": 60.0,
+        "at_95pct_fraction": 0.11878303986630752,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 1,
+          "sampled": [
+            {
+              "pid": 40036,
+              "name": "mspdbsrv.exe",
+              "private_bytes": 14041088
+            }
+          ]
+        },
+        "worker_faults": {},
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 244,
+          "gpu_busy_median_percent": 0.0,
+          "gpu_busy_peak_percent": 26
+        }
+      },
+      {
+        "arm": "generated-1-r1-prototype",
+        "seconds": 325.9237548999954,
+        "mean_cores": 0.8669588999019108,
+        "utilization": 0.8669588999019108,
+        "peak_tree_gib": 2.8585853576660156,
+        "at_95pct_s": 155.0,
+        "at_95pct_fraction": 0.4755713496475865,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "worker_faults": {
+          "worker_fault": 4,
+          "shutdown_fault": 1
+        },
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 156,
+          "gpu_busy_median_percent": 0.0,
+          "gpu_busy_peak_percent": 25,
+          "schedule": {
+            "admitted_groups": 5070,
+            "max_queued": 64,
+            "max_active_groups": 1,
+            "max_device_groups": 1,
+            "distinct_reserved_paths": 14,
+            "paths_reserved_by_multiple_groups": 2,
+            "verified_module_inputs": 8,
+            "selected": 6880,
+            "final": 6880,
+            "errors": {},
+            "examples": []
+          }
+        }
+      }
+    ],
+    "ratio": 0.6452369061943799,
+    "cases": {
+      "stock_ids": 6880,
+      "candidate_ids": 6880,
+      "differences": {}
+    },
+    "matched_replays": 142,
+    "replay_counts": [
+      142,
+      142
+    ],
+    "extra_replays": [],
+    "original_output_triage": {},
+    "program_counts": [
+      0,
+      0
+    ],
+    "program_metadata": {},
+    "classified_outputs": {}
+  },
+  {
+    "suite": "generated",
+    "cores": 2,
+    "servers": 2,
+    "readings": [
+      {
+        "arm": "generated-2-r1-stock",
+        "seconds": 280.309049100033,
+        "mean_cores": 1.2086547904455793,
+        "utilization": 0.6043273952227897,
+        "peak_tree_gib": 5.332939147949219,
+        "at_95pct_s": 45.0,
+        "at_95pct_fraction": 0.16053709341342381,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 1,
+          "sampled": [
+            {
+              "pid": 15276,
+              "name": "mspdbsrv.exe",
+              "private_bytes": 15863808
+            }
+          ]
+        },
+        "worker_faults": {},
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 135,
+          "gpu_busy_median_percent": 0,
+          "gpu_busy_peak_percent": 26
+        }
+      },
+      {
+        "arm": "generated-2-r1-prototype",
+        "seconds": 178.9402063000016,
+        "mean_cores": 1.8127563765974999,
+        "utilization": 0.9063781882987499,
+        "peak_tree_gib": 4.821689605712891,
+        "at_95pct_s": 100.0,
+        "at_95pct_fraction": 0.5588458964462427,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "worker_faults": {
+          "worker_fault": 4,
+          "shutdown_fault": 2
+        },
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 86,
+          "gpu_busy_median_percent": 0.0,
+          "gpu_busy_peak_percent": 42,
+          "schedule": {
+            "admitted_groups": 5070,
+            "max_queued": 64,
+            "max_active_groups": 2,
+            "max_device_groups": 2,
+            "distinct_reserved_paths": 14,
+            "paths_reserved_by_multiple_groups": 2,
+            "verified_module_inputs": 8,
+            "selected": 6880,
+            "final": 6880,
+            "errors": {},
+            "examples": []
+          }
+        }
+      }
+    ],
+    "ratio": 0.6383675692044596,
+    "cases": {
+      "stock_ids": 6880,
+      "candidate_ids": 6880,
+      "differences": {}
+    },
+    "matched_replays": 142,
+    "replay_counts": [
+      142,
+      142
+    ],
+    "extra_replays": [],
+    "original_output_triage": {},
+    "program_counts": [
+      0,
+      0
+    ],
+    "program_metadata": {},
+    "classified_outputs": {}
+  },
+  {
+    "suite": "generated",
+    "cores": 4,
+    "servers": 4,
+    "readings": [
+      {
+        "arm": "generated-4-r1-stock",
+        "seconds": 157.9441741000046,
+        "mean_cores": 2.4418240001420144,
+        "utilization": 0.6104560000355036,
+        "peak_tree_gib": 7.786933898925781,
+        "at_95pct_s": 35.0,
+        "at_95pct_fraction": 0.22159728397350859,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 1,
+          "sampled": [
+            {
+              "pid": 41452,
+              "name": "mspdbsrv.exe",
+              "private_bytes": 16031744
+            }
+          ]
+        },
+        "worker_faults": {},
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 75,
+          "gpu_busy_median_percent": 0,
+          "gpu_busy_peak_percent": 54
+        }
+      },
+      {
+        "arm": "generated-4-r1-prototype",
+        "seconds": 108.55091960000573,
+        "mean_cores": 3.6290572337074813,
+        "utilization": 0.9072643084268703,
+        "peak_tree_gib": 7.279151916503906,
+        "at_95pct_s": 70.0,
+        "at_95pct_fraction": 0.6448586548869394,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "worker_faults": {
+          "worker_fault": 4,
+          "shutdown_fault": 2
+        },
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 51,
+          "gpu_busy_median_percent": 1,
+          "gpu_busy_peak_percent": 37,
+          "schedule": {
+            "admitted_groups": 5070,
+            "max_queued": 64,
+            "max_active_groups": 4,
+            "max_device_groups": 4,
+            "distinct_reserved_paths": 14,
+            "paths_reserved_by_multiple_groups": 2,
+            "verified_module_inputs": 8,
+            "selected": 6880,
+            "final": 6880,
+            "errors": {},
+            "examples": []
+          }
+        }
+      }
+    ],
+    "ratio": 0.6872739701767991,
+    "cases": {
+      "stock_ids": 6880,
+      "candidate_ids": 6880,
+      "differences": {
+        "first": 1,
+        "reports": 1,
+        "cases": 1
+      }
+    },
+    "matched_replays": 142,
+    "replay_counts": [
+      142,
+      142
+    ],
+    "extra_replays": [],
+    "original_output_triage": {},
+    "program_counts": [
+      0,
+      0
+    ],
+    "program_metadata": {},
+    "classified_outputs": {}
+  },
+  {
+    "suite": "generated",
+    "cores": 8,
+    "servers": 8,
+    "readings": [
+      {
+        "arm": "generated-8-r1-stock",
+        "seconds": 79.54976460000034,
+        "mean_cores": 4.395047575037054,
+        "utilization": 0.5493809468796318,
+        "peak_tree_gib": 13.521339416503906,
+        "at_95pct_s": 0,
+        "at_95pct_fraction": 0.0,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 1,
+          "sampled": [
+            {
+              "pid": 36292,
+              "name": "mspdbsrv.exe",
+              "private_bytes": 16044032
+            }
+          ]
+        },
+        "worker_faults": {},
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 37,
+          "gpu_busy_median_percent": 1,
+          "gpu_busy_peak_percent": 73
+        }
+      },
+      {
+        "arm": "generated-8-r1-prototype",
+        "seconds": 54.53434160002507,
+        "mean_cores": 6.4271427822617895,
+        "utilization": 0.8033928477827237,
+        "peak_tree_gib": 12.869747161865234,
+        "at_95pct_s": 10.0,
+        "at_95pct_fraction": 0.1833706927892094,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "worker_faults": {
+          "worker_fault": 4,
+          "shutdown_fault": 1
+        },
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 25,
+          "gpu_busy_median_percent": 1,
+          "gpu_busy_peak_percent": 75,
+          "schedule": {
+            "admitted_groups": 5070,
+            "max_queued": 64,
+            "max_active_groups": 8,
+            "max_device_groups": 8,
+            "distinct_reserved_paths": 14,
+            "paths_reserved_by_multiple_groups": 2,
+            "verified_module_inputs": 8,
+            "selected": 6880,
+            "final": 6880,
+            "errors": {},
+            "examples": []
+          }
+        }
+      }
+    ],
+    "ratio": 0.6855374352675939,
+    "cases": {
+      "stock_ids": 6880,
+      "candidate_ids": 6880,
+      "differences": {}
+    },
+    "matched_replays": 142,
+    "replay_counts": [
+      142,
+      142
+    ],
+    "extra_replays": [],
+    "original_output_triage": {},
+    "program_counts": [
+      0,
+      0
+    ],
+    "program_metadata": {},
+    "classified_outputs": {}
+  },
+  {
+    "suite": "generated",
+    "cores": 16,
+    "servers": 16,
+    "readings": [
+      {
+        "arm": "generated-16-r1-stock",
+        "seconds": 55.52883629995631,
+        "mean_cores": 8.38584564395718,
+        "utilization": 0.5241153527473238,
+        "peak_tree_gib": 22.610328674316406,
+        "at_95pct_s": 0,
+        "at_95pct_fraction": 0.0,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 1,
+          "sampled": [
+            {
+              "pid": 39296,
+              "name": "mspdbsrv.exe",
+              "private_bytes": 15990784
+            }
+          ]
+        },
+        "worker_faults": {},
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 26,
+          "gpu_busy_median_percent": 4.0,
+          "gpu_busy_peak_percent": 73
+        }
+      },
+      {
+        "arm": "generated-16-r1-prototype",
+        "seconds": 44.940970700001344,
+        "mean_cores": 11.352739316776367,
+        "utilization": 0.7095462072985229,
+        "peak_tree_gib": 20.479576110839844,
+        "at_95pct_s": 15.0,
+        "at_95pct_fraction": 0.33377116173415344,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "worker_faults": {
+          "worker_fault": 4,
+          "shutdown_fault": 2
+        },
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 21,
+          "gpu_busy_median_percent": 2,
+          "gpu_busy_peak_percent": 77,
+          "schedule": {
+            "admitted_groups": 5070,
+            "max_queued": 128,
+            "max_active_groups": 16,
+            "max_device_groups": 16,
+            "distinct_reserved_paths": 14,
+            "paths_reserved_by_multiple_groups": 2,
+            "verified_module_inputs": 8,
+            "selected": 6880,
+            "final": 6880,
+            "errors": {},
+            "examples": []
+          }
+        }
+      }
+    ],
+    "ratio": 0.8093267155327853,
+    "cases": {
+      "stock_ids": 6880,
+      "candidate_ids": 6880,
+      "differences": {
+        "first": 1,
+        "reports": 1,
+        "cases": 1
+      }
+    },
+    "matched_replays": 142,
+    "replay_counts": [
+      143,
+      142
+    ],
+    "extra_replays": [
+      {
+        "side": "stock",
+        "extra": 1,
+        "root": ".slang-replays-test",
+        "copies": 2,
+        "directories": [
+          "2026-12-02_14-54-43-297-00000001",
+          "2026-12-02_14-55-02-234"
+        ],
+        "members": {
+          "index.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stream.bin": "363071e2a96abbdb6fb87af77b0d8542868923086e226c2d20f956f094a61f32"
+        },
+        "stream_hex": "037b00000009c3f54840"
+      }
+    ],
+    "original_output_triage": {},
+    "program_counts": [
+      0,
+      0
+    ],
+    "program_metadata": {},
+    "classified_outputs": {}
+  },
+  {
+    "suite": "default",
+    "cores": 1,
+    "servers": 1,
+    "readings": [
+      {
+        "arm": "default-1-r1-stock",
+        "seconds": 2513.4221014999785,
+        "mean_cores": 0.7701340231888689,
+        "utilization": 0.7701340231888689,
+        "peak_tree_gib": 12.658809661865234,
+        "at_95pct_s": 575.0,
+        "at_95pct_fraction": 0.22877176088204496,
+        "cases": {
+          "unique": 21892,
+          "final_counts": {
+            "pass": 20647,
+            "ignored": 1012,
+            "fail": 233
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 2,
+          "sampled": [
+            {
+              "pid": 18896,
+              "name": "mspdbsrv.exe",
+              "private_bytes": 15151104
+            },
+            {
+              "pid": 41552,
+              "name": "vctip.exe",
+              "private_bytes": 27938816
+            }
+          ]
+        },
+        "worker_faults": {},
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 1177,
+          "gpu_busy_median_percent": 0,
+          "gpu_busy_peak_percent": 74
+        }
+      },
+      {
+        "arm": "default-1-r1-prototype",
+        "seconds": 2131.336354799976,
+        "mean_cores": 0.9050146499194983,
+        "utilization": 0.9050146499194983,
+        "peak_tree_gib": 12.147674560546875,
+        "at_95pct_s": 755.0,
+        "at_95pct_fraction": 0.35423784626939187,
+        "cases": {
+          "unique": 21892,
+          "final_counts": {
+            "pass": 20647,
+            "ignored": 1012,
+            "fail": 233
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "worker_faults": {
+          "shutdown_fault": 1
+        },
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 1001,
+          "gpu_busy_median_percent": 0,
+          "gpu_busy_peak_percent": 59,
+          "schedule": {
+            "admitted_groups": 6351,
+            "max_queued": 64,
+            "max_active_groups": 1,
+            "max_device_groups": 1,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 103,
+            "selected": 21892,
+            "final": 21892,
+            "errors": {},
+            "examples": []
+          }
+        }
+      }
+    ],
+    "ratio": 0.8479818624687121,
+    "cases": {
+      "stock_ids": 21892,
+      "candidate_ids": 21892,
+      "differences": {}
+    },
+    "matched_replays": 142,
+    "replay_counts": [
+      142,
+      142
+    ],
+    "extra_replays": [],
+    "original_output_triage": {
+      "matches independent stock bytes": 1,
+      "unresolved": 17,
+      "identical decoded DLL after PE metadata normalization": 1,
+      "identical SPIR-V after debug-path substitution": 31,
+      "equivalent native module dump": 14,
+      "identical decoded module after fixture path substitution": 1
+    },
+    "program_counts": [
+      13,
+      13
+    ],
+    "program_metadata": {
+      "class-com.exe": {
+        "layouts": [
+          {
+            "normalized_sha256": "4263bdfed82af6b176cbe57ac1ede78f0816f3e0ef42e08500e5fe1760b463cf",
+            "module": "slaFDB0.tmp.exe",
+            "symbol": "createFoo",
+            "ordinal": 1,
+            "export_rva": 150608,
+            "export_size": 76
+          },
+          {
+            "normalized_sha256": "4263bdfed82af6b176cbe57ac1ede78f0816f3e0ef42e08500e5fe1760b463cf",
+            "module": "sla303.tmp.exe",
+            "symbol": "createFoo",
+            "ordinal": 1,
+            "export_rva": 150608,
+            "export_size": 76
+          }
+        ],
+        "equivalent": true
+      }
+    },
+    "classified_outputs": {
+      "two shader float values differ": 1,
+      "only unchecked array elements differ": 2,
+      "two high-level declaration pointers in target IR": 1,
+      "both match controlled stock library products": 1,
+      "identical module after verified SDK-relative source paths": 8,
+      "module bytes agree after exact fixture-path substitution": 2,
+      "matching shader and debug pair after paths and linked build identifier": 2
+    }
+  },
+  {
+    "suite": "default",
+    "cores": 2,
+    "servers": 2,
+    "readings": [
+      {
+        "arm": "default-2-r1-stock",
+        "seconds": 1315.0306241000071,
+        "mean_cores": 1.522992098659818,
+        "utilization": 0.761496049329909,
+        "peak_tree_gib": 16.22452163696289,
+        "at_95pct_s": 350.0,
+        "at_95pct_fraction": 0.26615349755792667,
+        "cases": {
+          "unique": 21892,
+          "final_counts": {
+            "pass": 20647,
+            "ignored": 1012,
+            "fail": 233
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 1,
+          "sampled": [
+            {
+              "pid": 37520,
+              "name": "mspdbsrv.exe",
+              "private_bytes": 14733312
+            }
+          ]
+        },
+        "worker_faults": {},
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 615,
+          "gpu_busy_median_percent": 2,
+          "gpu_busy_peak_percent": 33
+        }
+      },
+      {
+        "arm": "default-2-r1-prototype",
+        "seconds": 1266.542592999991,
+        "mean_cores": 1.7853105671275407,
+        "utilization": 0.8926552835637703,
+        "peak_tree_gib": 15.983478546142578,
+        "at_95pct_s": 565.0,
+        "at_95pct_fraction": 0.44609632800561017,
+        "cases": {
+          "unique": 21892,
+          "final_counts": {
+            "pass": 20647,
+            "ignored": 1012,
+            "fail": 233
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "worker_faults": {
+          "shutdown_fault": 2
+        },
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 592,
+          "gpu_busy_median_percent": 2.0,
+          "gpu_busy_peak_percent": 33,
+          "schedule": {
+            "admitted_groups": 6351,
+            "max_queued": 64,
+            "max_active_groups": 2,
+            "max_device_groups": 2,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 103,
+            "selected": 21892,
+            "final": 21892,
+            "errors": {},
+            "examples": []
+          }
+        }
+      }
+    ],
+    "ratio": 0.9631278312372377,
+    "cases": {
+      "stock_ids": 21892,
+      "candidate_ids": 21892,
+      "differences": {}
+    },
+    "matched_replays": 142,
+    "replay_counts": [
+      142,
+      142
+    ],
+    "extra_replays": [],
+    "original_output_triage": {
+      "unresolved": 17,
+      "matches independent stock bytes": 2,
+      "identical decoded DLL after PE metadata normalization": 1,
+      "identical SPIR-V after debug-path substitution": 31,
+      "equivalent native module dump": 14,
+      "identical decoded module after fixture path substitution": 1
+    },
+    "program_counts": [
+      13,
+      13
+    ],
+    "program_metadata": {},
+    "classified_outputs": {
+      "two shader float values differ": 2,
+      "only unchecked array elements differ": 1,
+      "two high-level declaration pointers in target IR": 1,
+      "both match controlled stock library products": 1,
+      "identical module after verified SDK-relative source paths": 8,
+      "module bytes agree after exact fixture-path substitution": 2,
+      "matching shader and debug pair after paths and linked build identifier": 2
+    }
+  },
+  {
+    "suite": "default",
+    "cores": 4,
+    "servers": 4,
+    "readings": [
+      {
+        "arm": "default-4-r1-stock",
+        "seconds": 721.2214662999613,
+        "mean_cores": 2.983848547992276,
+        "utilization": 0.745962136998069,
+        "peak_tree_gib": 22.677871704101562,
+        "at_95pct_s": 190.0,
+        "at_95pct_fraction": 0.2634419646086596,
+        "cases": {
+          "unique": 21892,
+          "final_counts": {
+            "pass": 20647,
+            "ignored": 1012,
+            "fail": 233
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 1,
+          "sampled": [
+            {
+              "pid": 42808,
+              "name": "mspdbsrv.exe",
+              "private_bytes": 24559616
+            }
+          ]
+        },
+        "worker_faults": {},
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 337,
+          "gpu_busy_median_percent": 2,
+          "gpu_busy_peak_percent": 56
+        }
+      },
+      {
+        "arm": "default-4-r1-prototype",
+        "seconds": 719.88102109998,
+        "mean_cores": 3.554602149519109,
+        "utilization": 0.8886505373797773,
+        "peak_tree_gib": 23.4266357421875,
+        "at_95pct_s": 355.0,
+        "at_95pct_fraction": 0.4931370456989672,
+        "cases": {
+          "unique": 21892,
+          "final_counts": {
+            "pass": 20647,
+            "ignored": 1012,
+            "fail": 233
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "worker_faults": {
+          "shutdown_fault": 1
+        },
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 337,
+          "gpu_busy_median_percent": 2,
+          "gpu_busy_peak_percent": 51,
+          "schedule": {
+            "admitted_groups": 6351,
+            "max_queued": 64,
+            "max_active_groups": 4,
+            "max_device_groups": 4,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 103,
+            "selected": 21892,
+            "final": 21892,
+            "errors": {},
+            "examples": []
+          }
+        }
+      }
+    ],
+    "ratio": 0.9981414235950877,
+    "cases": {
+      "stock_ids": 21892,
+      "candidate_ids": 21892,
+      "differences": {}
+    },
+    "matched_replays": 142,
+    "replay_counts": [
+      142,
+      142
+    ],
+    "extra_replays": [],
+    "original_output_triage": {
+      "matches independent stock bytes": 1,
+      "unresolved": 17,
+      "identical decoded DLL after PE metadata normalization": 1,
+      "identical SPIR-V after debug-path substitution": 31,
+      "equivalent native module dump": 14,
+      "identical decoded module after fixture path substitution": 1
+    },
+    "program_counts": [
+      13,
+      13
+    ],
+    "program_metadata": {},
+    "classified_outputs": {
+      "two shader float values differ": 2,
+      "only unchecked array elements differ": 1,
+      "two high-level declaration pointers in target IR": 1,
+      "both match controlled stock library products": 1,
+      "identical module after verified SDK-relative source paths": 8,
+      "module bytes agree after exact fixture-path substitution": 2,
+      "matching shader and debug pair after paths and linked build identifier": 2
+    }
+  },
+  {
+    "suite": "default",
+    "cores": 8,
+    "servers": 8,
+    "readings": [
+      {
+        "arm": "default-8-r1-stock",
+        "seconds": 443.8879559999914,
+        "mean_cores": 5.0726131325807895,
+        "utilization": 0.6340766415725987,
+        "peak_tree_gib": 41.62135696411133,
+        "at_95pct_s": 35.0,
+        "at_95pct_fraction": 0.07884872641149263,
+        "cases": {
+          "unique": 21892,
+          "final_counts": {
+            "pass": 20647,
+            "ignored": 1012,
+            "fail": 233
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 1,
+          "sampled": [
+            {
+              "pid": 35812,
+              "name": "mspdbsrv.exe",
+              "private_bytes": 24842240
+            }
+          ]
+        },
+        "worker_faults": {},
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 207,
+          "gpu_busy_median_percent": 7,
+          "gpu_busy_peak_percent": 69
+        }
+      },
+      {
+        "arm": "default-8-r1-prototype",
+        "seconds": 344.3916533999727,
+        "mean_cores": 6.4082200547319506,
+        "utilization": 0.8010275068414938,
+        "peak_tree_gib": 37.854366302490234,
+        "at_95pct_s": 70.0,
+        "at_95pct_fraction": 0.20325695849168204,
+        "cases": {
+          "unique": 21892,
+          "final_counts": {
+            "pass": 20647,
+            "ignored": 1012,
+            "fail": 233
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "worker_faults": {
+          "shutdown_fault": 2
+        },
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 161,
+          "gpu_busy_median_percent": 16,
+          "gpu_busy_peak_percent": 73,
+          "schedule": {
+            "admitted_groups": 6351,
+            "max_queued": 64,
+            "max_active_groups": 8,
+            "max_device_groups": 8,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 103,
+            "selected": 21892,
+            "final": 21892,
+            "errors": {},
+            "examples": []
+          }
+        }
+      }
+    ],
+    "ratio": 0.7758526644953155,
+    "cases": {
+      "stock_ids": 21892,
+      "candidate_ids": 21892,
+      "differences": {
+        "first": 1,
+        "reports": 1,
+        "cases": 1
+      }
+    },
+    "matched_replays": 142,
+    "replay_counts": [
+      143,
+      142
+    ],
+    "extra_replays": [
+      {
+        "side": "stock",
+        "extra": 1,
+        "root": ".slang-replays-test",
+        "copies": 2,
+        "directories": [
+          "2026-12-02_10-15-55-679",
+          "2026-12-02_10-16-15-697"
+        ],
+        "members": {
+          "index.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stream.bin": "363071e2a96abbdb6fb87af77b0d8542868923086e226c2d20f956f094a61f32"
+        },
+        "stream_hex": "037b00000009c3f54840"
+      }
+    ],
+    "original_output_triage": {
+      "unresolved": 18,
+      "identical decoded DLL after PE metadata normalization": 1,
+      "identical SPIR-V after debug-path substitution": 31,
+      "equivalent native module dump": 14,
+      "identical decoded module after fixture path substitution": 1
+    },
+    "program_counts": [
+      13,
+      13
+    ],
+    "program_metadata": {
+      "class-com.exe": {
+        "layouts": [
+          {
+            "normalized_sha256": "4263bdfed82af6b176cbe57ac1ede78f0816f3e0ef42e08500e5fe1760b463cf",
+            "module": "sla4CA3.tmp.exe",
+            "symbol": "createFoo",
+            "ordinal": 1,
+            "export_rva": 150608,
+            "export_size": 76
+          },
+          {
+            "normalized_sha256": "4263bdfed82af6b176cbe57ac1ede78f0816f3e0ef42e08500e5fe1760b463cf",
+            "module": "sla7D8.tmp.exe",
+            "symbol": "createFoo",
+            "ordinal": 1,
+            "export_rva": 150608,
+            "export_size": 76
+          }
+        ],
+        "equivalent": true
+      }
+    },
+    "classified_outputs": {
+      "two shader float values differ": 3,
+      "only unchecked array elements differ": 1,
+      "two high-level declaration pointers in target IR": 1,
+      "both match controlled stock library products": 1,
+      "identical module after verified SDK-relative source paths": 8,
+      "module bytes agree after exact fixture-path substitution": 2,
+      "matching shader and debug pair after paths and linked build identifier": 2
+    }
+  },
+  {
+    "suite": "default",
+    "cores": 16,
+    "servers": 16,
+    "readings": [
+      {
+        "arm": "default-16-r1-stock",
+        "seconds": 390.86322629998904,
+        "mean_cores": 7.799763241631118,
+        "utilization": 0.4874852026019449,
+        "peak_tree_gib": 65.20991134643555,
+        "at_95pct_s": 0,
+        "at_95pct_fraction": 0.0,
+        "cases": {
+          "unique": 21892,
+          "final_counts": {
+            "pass": 20647,
+            "ignored": 1012,
+            "fail": 233
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 1,
+          "sampled": [
+            {
+              "pid": 38060,
+              "name": "mspdbsrv.exe",
+              "private_bytes": 29446144
+            }
+          ]
+        },
+        "worker_faults": {},
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 183,
+          "gpu_busy_median_percent": 14,
+          "gpu_busy_peak_percent": 82
+        }
+      },
+      {
+        "arm": "default-16-r1-prototype",
+        "seconds": 284.76119420002215,
+        "mean_cores": 10.47604777533191,
+        "utilization": 0.6547529859582444,
+        "peak_tree_gib": 49.663291931152344,
+        "at_95pct_s": 45.0,
+        "at_95pct_fraction": 0.15802715017549432,
+        "cases": {
+          "unique": 21892,
+          "final_counts": {
+            "pass": 20647,
+            "ignored": 1012,
+            "fail": 233
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "exit": 1,
+        "remaining": 0,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "worker_faults": {
+          "shutdown_fault": 2
+        },
+        "replay_damage": 0,
+        "replay_structure_issues": 0,
+        "resources": {
+          "gpu_busy_samples": 133,
+          "gpu_busy_median_percent": 20,
+          "gpu_busy_peak_percent": 89,
+          "schedule": {
+            "admitted_groups": 6351,
+            "max_queued": 128,
+            "max_active_groups": 16,
+            "max_device_groups": 16,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 103,
+            "selected": 21892,
+            "final": 21892,
+            "errors": {},
+            "examples": []
+          }
+        }
+      }
+    ],
+    "ratio": 0.7285443475858402,
+    "cases": {
+      "stock_ids": 21892,
+      "candidate_ids": 21892,
+      "differences": {
+        "first": 1,
+        "reports": 1,
+        "cases": 1
+      }
+    },
+    "matched_replays": 139,
+    "replay_counts": [
+      143,
+      142
+    ],
+    "extra_replays": [
+      {
+        "side": "stock",
+        "extra": 1,
+        "root": ".slang-replays-test",
+        "copies": 2,
+        "directories": [
+          "2026-12-02_15-08-40-488",
+          "2026-12-02_15-09-00-210"
+        ],
+        "members": {
+          "index.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stream.bin": "363071e2a96abbdb6fb87af77b0d8542868923086e226c2d20f956f094a61f32"
+        },
+        "stream_hex": "037b00000009c3f54840"
+      },
+      {
+        "side": "stock",
+        "extra": 1,
+        "root": ".slang-replays-test",
+        "copies": 1,
+        "directories": [
+          "2026-12-02_15-08-40-501"
+        ],
+        "members": {
+          "index.bin": "0873040955ddca3dca67c6a93b73159e0116239157a4a0c7c88106f17e0c330d",
+          "stream.bin": "58f3e1c79c7661f2a1aa75d7e4747e205079881b447eae88b86351eddbd4ef21",
+          "files/9e2e77ecc53a6c67de5c5bb952272132fd605082": "63120efc455f4f67415b53c1cb2228019ccc35758d8e05383b0b3a0d36fb0e6d"
+        }
+      },
+      {
+        "side": "stock",
+        "extra": 1,
+        "root": ".slang-replays-test",
+        "copies": 1,
+        "directories": [
+          "2026-12-02_15-08-40-834"
+        ],
+        "members": {
+          "index.bin": "d50d1082e84015fd7fb0e3e56943af3fe801c7697ee974d73a933e9ff20bb476",
+          "stream.bin": "9ae322b418156a455ab287c80d2fbb9c78b5027a8c09ec6c2f0d630a32c8e1cb"
+        }
+      },
+      {
+        "side": "stock",
+        "extra": 1,
+        "root": ".slang-replays-test",
+        "copies": 1,
+        "directories": [
+          "2026-12-02_15-08-40-980"
+        ],
+        "members": {
+          "index.bin": "58d818cb0036bc4ba83c3ddf067c1d34ac7e1d94fcc16da4a29315009ad6955d",
+          "stream.bin": "665fd632494e3f0406674ea35b8e69f1a9a9fab10bd78e3fec7a76a1b1cfe164"
+        }
+      },
+      {
+        "side": "prototype",
+        "extra": 1,
+        "root": ".slang-replays",
+        "copies": 1,
+        "directories": [
+          "2026-12-02_15-14-20-105"
+        ],
+        "members": {
+          "index.bin": "d50d1082e84015fd7fb0e3e56943af3fe801c7697ee974d73a933e9ff20bb476",
+          "stream.bin": "9ae322b418156a455ab287c80d2fbb9c78b5027a8c09ec6c2f0d630a32c8e1cb"
+        }
+      },
+      {
+        "side": "prototype",
+        "extra": 1,
+        "root": ".slang-replays",
+        "copies": 1,
+        "directories": [
+          "2026-12-02_15-14-20-240"
+        ],
+        "members": {
+          "index.bin": "58d818cb0036bc4ba83c3ddf067c1d34ac7e1d94fcc16da4a29315009ad6955d",
+          "stream.bin": "665fd632494e3f0406674ea35b8e69f1a9a9fab10bd78e3fec7a76a1b1cfe164"
+        }
+      },
+      {
+        "side": "prototype",
+        "extra": 1,
+        "root": ".slang-replays",
+        "copies": 2,
+        "directories": [
+          "2026-12-02_15-14-21-483",
+          "2026-12-02_15-14-25-135"
+        ],
+        "members": {
+          "index.bin": "0873040955ddca3dca67c6a93b73159e0116239157a4a0c7c88106f17e0c330d",
+          "stream.bin": "58f3e1c79c7661f2a1aa75d7e4747e205079881b447eae88b86351eddbd4ef21",
+          "files/9e2e77ecc53a6c67de5c5bb952272132fd605082": "63120efc455f4f67415b53c1cb2228019ccc35758d8e05383b0b3a0d36fb0e6d"
+        }
+      }
+    ],
+    "original_output_triage": {
+      "matches independent stock bytes": 1,
+      "unresolved": 18,
+      "identical decoded DLL after PE metadata normalization": 1,
+      "identical SPIR-V after debug-path substitution": 31,
+      "equivalent native module dump": 13,
+      "identical decoded module after fixture path substitution": 1
+    },
+    "program_counts": [
+      13,
+      13
+    ],
+    "program_metadata": {},
+    "classified_outputs": {
+      "two shader float values differ": 1,
+      "only unchecked array elements differ": 1,
+      "two high-level declaration pointers in target IR": 1,
+      "both match controlled stock library products": 2,
+      "both match isolated stock producers": 1,
+      "identical module after verified SDK-relative source paths": 8,
+      "module bytes agree after exact fixture-path substitution": 2,
+      "matching shader and debug pair after paths and linked build identifier": 2
+    }
+  }
+]

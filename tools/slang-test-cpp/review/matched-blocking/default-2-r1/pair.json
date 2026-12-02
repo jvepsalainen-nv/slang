@@ -1,0 +1,194 @@
+{
+  "arms": [
+    {
+      "arm": "default-2-r1-stock",
+      "wall_s": 1315.0306241000071,
+      "mean_cores": 1.522992098659818,
+      "seconds_at_7_6_cores": 0,
+      "peak_tree_gib": 16.22452163696289,
+      "exit": 1,
+      "survivors_at_grace": {
+        "processes": 1,
+        "sampled": [
+          {
+            "pid": 37520,
+            "name": "mspdbsrv.exe",
+            "private_bytes": 14733312
+          }
+        ]
+      },
+      "remaining_after_cleanup": 0,
+      "supervisor_intervention": null,
+      "cases": {
+        "unique": 21892,
+        "final_counts": {
+          "pass": 20647,
+          "ignored": 1012,
+          "fail": 233
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+      "recording_roots": {
+        ".slang-replays": 137,
+        ".slang-replays-test": 4,
+        ".slang-replays-fs-test": 1
+      },
+      "suffixed_recordings": 11,
+      "structural_findings": [],
+      "known_corruption": [],
+      "isolated_signatures_found": {},
+      "event_kinds": {},
+      "faults": [],
+      "event_console_mismatch": null,
+      "archive": {
+        "bundle": "default-2-r1-stock.zip",
+        "files": 10,
+        "bytes": 545428,
+        "sha256": "d91a3e684ef9d366fe62e95fd593278e81eaf2776919aa84ab1ee092d7264ab3"
+      }
+    },
+    {
+      "arm": "default-2-r1-prototype",
+      "wall_s": 1266.542592999991,
+      "mean_cores": 1.7853105671275407,
+      "seconds_at_7_6_cores": 0,
+      "peak_tree_gib": 15.983478546142578,
+      "exit": 1,
+      "survivors_at_grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining_after_cleanup": 0,
+      "supervisor_intervention": null,
+      "cases": {
+        "unique": 21892,
+        "final_counts": {
+          "pass": 20647,
+          "ignored": 1012,
+          "fail": 233
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "executable_sha256": "6d1eb442bef6d80a1bddc34577cdd74df792a6f00127b02e2475460e1e882373",
+      "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+      "recording_roots": {
+        ".slang-replays": 137,
+        ".slang-replays-test": 4,
+        ".slang-replays-fs-test": 1
+      },
+      "suffixed_recordings": 18,
+      "structural_findings": [],
+      "known_corruption": [],
+      "isolated_signatures_found": {},
+      "event_kinds": {
+        "start": 1,
+        "manifest": 21897,
+        "queued": 6351,
+        "admitted": 6351,
+        "dispatch": 21278,
+        "ack": 21278,
+        "disposition": 21892,
+        "group_done": 6351,
+        "pending_retry": 233,
+        "module_produced": 49,
+        "module_input_verified": 103,
+        "discovery_complete": 5,
+        "shutdown_fault": 2,
+        "worker_stop": 2,
+        "accounted": 1
+      },
+      "faults": [
+        {
+          "event": "shutdown_fault",
+          "exit": "0",
+          "exited_before_deadline": true,
+          "fault": "unsolicited stdout during shutdown",
+          "generation": 1,
+          "last_acknowledged_case": "slang-unit-test-tool/spirvValidationAcceptingValidatorReportsNothing.internal",
+          "ordinal": 10606,
+          "pid": 39076,
+          "run": 1796223634636258600,
+          "shutdown_elapsed_us": 821961,
+          "shutdown_grace_ms": 30000,
+          "stderr": "eMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/load-store-arbitrary-array.slang:33:6\r\n   |\r\n33 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=00000578513160E0, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=00000578513160E0, handle=0]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=00000578639A3DC0, handle=0]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=00000578649D3B00, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=0000057871707840, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=0000057871707840, handle=256]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=000005787D65BB40, handle=258]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=00000578A6171780, handle=259]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=00000578B3F62CC0, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=00000578B3F62CC0, handle=0]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=00000578B2963DC0, handle=0]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=0000057869CE5E80, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=0000057860E29420, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=0000057860E29420, handle=256]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=00000578880E1AC0, handle=258]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=0000057888742400, handle=259]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=0000057868143B40, handle=0]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::getSessionDescDigest [this=0000057862AC6100, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPath [this=000001C4B25917E0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPath [this=000001C4B25917E0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::calcCombinedPath [this=000001C4B25917E0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::calcCombinedPath [this=000001C4B25917E0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::saveFileBlob [this=000001C4B25919E0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::saveFileBlob [this=000001C4B25919E0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000001C4B2591F20, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000001C4B2591F20, handle=0]\r\n[REPLAY] MutableFileSystemProxy::remove [this=000001C4B25919E0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::remove [this=000001C4B25919E0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPathType [this=000001C4B25912A0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPathType [this=000001C4B25912A0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::saveFile [this=000001C4B2591F60, handle=0]\r\n[REPLAY] MutableFileSystemProxy::saveFile [this=000001C4B2591F60, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000001C4B25918A0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000001C4B25918A0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::clearCache [this=000001C4B25918A0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::clearCache [this=000001C4B25918A0, handle=0]\r\n",
+          "stdout_bytes": 138,
+          "stdout_excerpt": "  Stripped SPIR-V size: 3877 bytes\r\n  Debug SPIR-V size: 15471 bytes\r\n  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c\r\n",
+          "us": 1265348583
+        },
+        {
+          "event": "shutdown_fault",
+          "exit": "0",
+          "exited_before_deadline": true,
+          "fault": "unsolicited stdout during shutdown",
+          "generation": 2,
+          "last_acknowledged_case": "slang-unit-test-tool/spirvValidationRejectionStillDiagnosesValidationFailure.internal",
+          "ordinal": 10672,
+          "pid": 33952,
+          "run": 1796223634636258600,
+          "shutdown_elapsed_us": 865685,
+          "shutdown_grace_ms": 30000,
+          "stderr": "\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/fp8.slang:32:6\r\n   |\r\n32 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'glsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/coherent-load-store-pointer.slang:26:6\r\n   |\r\n26 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'coopMatLoadCoherent'\r\n  --> tests/cooperative-matrix/coherent-load-store-pointer.slang:32:15\r\n   |\r\n32 | let mat = coopMatLoadCoherent<int32_t, MemoryScope.Subgroup, 16, 16, CoopMatMatrixUse.MatrixAccumulator, CoopMatMatrixLayout.RowMajor>(ptrIn, 0, stride, MemoryScope::Device);\r\n   |           ^^^^^^^^^^^^^^^^^^^\r\n---'\r\nnote: see definition of 'coopMatLoadCoherent'\r\n--> hlsl.meta.slang:32103:24\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:32102:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/coherent-load-store-pointer.slang:26:6\r\n   |\r\n26 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'coopMatLoadCoherent'\r\n  --> tests/cooperative-matrix/coherent-load-store-pointer.slang:32:15\r\n   |\r\n32 | let mat = coopMatLoadCoherent<int32_t, MemoryScope.Subgroup, 16, 16, CoopMatMatrixUse.MatrixAccumulator, CoopMatMatrixLayout.RowMajor>(ptrIn, 0, stride, MemoryScope::Device);\r\n   |           ^^^^^^^^^^^^^^^^^^^\r\n---'\r\nnote: see definition of 'coopMatLoadCoherent'\r\n--> hlsl.meta.slang:32103:24\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:32102:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/coherent-load-store-pointer.slang:26:6\r\n   |\r\n26 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'coopMatLoadCoherent'\r\n  --> tests/cooperative-matrix/coherent-load-store-pointer.slang:32:15\r\n   |\r\n32 | let mat = coopMatLoadCoherent<int32_t, MemoryScope.Subgroup, 16, 16, CoopMatMatrixUse.MatrixAccumulator, CoopMatMatrixLayout.RowMajor>(ptrIn, 0, stride, MemoryScope::Device);\r\n   |           ^^^^^^^^^^^^^^^^^^^\r\n---'\r\nnote: see definition of 'coopMatLoadCoherent'\r\n--> hlsl.meta.slang:32103:24\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:32102:2\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nskipped metal: the downstream tool is not available\r\nerror: line 36: Expected input to be int scalar or vector: ConvertSToF\r\n  %r = OpConvertSToF %float %float_1\r\n\r\ngetEntryPointCode failed:\r\nnvrtc 13.0: : error : Failed to locate OptiX headers (optix.h) required for OptiX ray tracing support. Please install OptiX SDK.\r\n\r\ngetEntryPointCode failed:\r\nnvrtc 13.0: : error : Failed to locate OptiX headers (optix.h) required for OptiX ray tracing support. Please install OptiX SDK.\r\n\r\n",
+          "stdout_bytes": 2571,
+          "stdout_excerpt": "; SPIR-V\r\n; Version: 1.5\r\n; Generator: Khronos Slang Compiler; 0\r\n; Bound: 24\r\n; Schema: 0\r\n               OpCapability Shader\r\n               OpExtension \"SPV_KHR_storage_buffer_storage_class\"\r\n               OpMemoryModel Logical GLSL450\r\n               ",
+          "us": 1265392398
+        }
+      ],
+      "event_console_mismatch": [],
+      "archive": {
+        "bundle": "default-2-r1-prototype.zip",
+        "files": 11,
+        "bytes": 2388262,
+        "sha256": "797390fadff453b1c3410bb8e8616448af22361082e41d956c82b9f53da88e5b"
+      }
+    }
+  ],
+  "case_comparison": {
+    "stock_ids": 21892,
+    "candidate_ids": 21892,
+    "differences": {}
+  },
+  "tracked": 14069,
+  "retained_counts": {
+    "identical": 13807,
+    "different": 66
+  },
+  "output_triage": {
+    "unresolved": 17,
+    "matches independent stock bytes": 2,
+    "identical decoded DLL after PE metadata normalization": 1,
+    "identical SPIR-V after debug-path substitution": 31,
+    "equivalent native module dump": 14,
+    "identical decoded module after fixture path substitution": 1
+  },
+  "emitted_program_counts": [
+    13,
+    13
+  ],
+  "differing_programs": [],
+  "sdk_differences": [
+    "class-com.exe",
+    "class-new-single-arg.exe",
+    "class.exe",
+    "cpu-hello-world-test.exe",
+    "gfx-smoke.exe",
+    "gh-7499.exe",
+    "interface-lvalue.exe",
+    "pointer-basics.exe",
+    "pointer-deref.exe",
+    "ptr-extension.exe",
+    "raw-string-literal.exe",
+    "slang-test-cpp.exe",
+    "string-passing.exe",
+    "test-server.exe",
+    "type-prelude.exe"
+  ],
+  "replay_counts": [
+    142,
+    142
+  ],
+  "matched_replays": 142
+}

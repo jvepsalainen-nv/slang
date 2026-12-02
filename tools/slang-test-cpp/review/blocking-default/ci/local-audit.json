@@ -1,0 +1,311 @@
+{
+  "pairs": [
+    {
+      "pair": [
+        "release-nogpu-4c-4s-stock",
+        "release-nogpu-4c-4s-prototype"
+      ],
+      "case_changes": {},
+      "unresolved_programs": [],
+      "recordings": [
+        142,
+        142
+      ],
+      "matched_recordings": 142
+    },
+    {
+      "pair": [
+        "release-nogpu-4c-8s-stock",
+        "release-nogpu-4c-8s-prototype"
+      ],
+      "case_changes": {},
+      "unresolved_programs": [],
+      "recordings": [
+        142,
+        142
+      ],
+      "matched_recordings": 142
+    },
+    {
+      "pair": [
+        "release-nogpu-4c-8s-stock",
+        "release-nogpu-4c-4s-stock"
+      ],
+      "case_changes": {},
+      "unresolved_programs": [],
+      "recordings": [
+        142,
+        142
+      ],
+      "matched_recordings": 142
+    },
+    {
+      "pair": [
+        "release-nogpu-4c-8s-prototype",
+        "release-nogpu-4c-4s-prototype"
+      ],
+      "case_changes": {},
+      "unresolved_programs": [],
+      "recordings": [
+        142,
+        142
+      ],
+      "matched_recordings": 142
+    },
+    {
+      "pair": [
+        "debug-nogpu-4c-4s-stock",
+        "debug-nogpu-4c-4s-prototype"
+      ],
+      "case_changes": {},
+      "unresolved_programs": [],
+      "recordings": [
+        139,
+        133
+      ],
+      "matched_recordings": 125
+    },
+    {
+      "pair": [
+        "debug-nogpu-4c-8s-stock",
+        "debug-nogpu-4c-8s-prototype"
+      ],
+      "case_changes": {},
+      "unresolved_programs": [],
+      "recordings": [
+        135,
+        135
+      ],
+      "matched_recordings": 127
+    },
+    {
+      "pair": [
+        "debug-nogpu-4c-8s-stock",
+        "debug-nogpu-4c-4s-stock"
+      ],
+      "case_changes": {},
+      "unresolved_programs": [],
+      "recordings": [
+        135,
+        139
+      ],
+      "matched_recordings": 131
+    },
+    {
+      "pair": [
+        "debug-nogpu-4c-8s-prototype",
+        "debug-nogpu-4c-4s-prototype"
+      ],
+      "case_changes": {},
+      "unresolved_programs": [],
+      "recordings": [
+        135,
+        133
+      ],
+      "matched_recordings": 125
+    },
+    {
+      "pair": [
+        "release-t4-8c-8s-stock",
+        "release-t4-8c-8s-prototype"
+      ],
+      "case_changes": {},
+      "unresolved_programs": [],
+      "recordings": [
+        0,
+        0
+      ],
+      "matched_recordings": 0
+    }
+  ],
+  "arms": {
+    "debug-nogpu-4c-4s-prototype": {
+      "recording_issues": [],
+      "passes": {
+        "primary": {
+          "schedule_errors": {},
+          "missing_final": 0,
+          "duplicate_final": 0,
+          "intervention": null,
+          "remaining": 0,
+          "faults": [
+            {
+              "kind": "shutdown_fault",
+              "fault": "unsolicited stdout during shutdown",
+              "count": 2
+            }
+          ],
+          "exit": 1
+        }
+      }
+    },
+    "debug-nogpu-4c-4s-stock": {
+      "recording_issues": [],
+      "passes": {
+        "primary": {
+          "schedule_errors": null,
+          "missing_final": 0,
+          "duplicate_final": 0,
+          "intervention": null,
+          "remaining": 0,
+          "faults": [],
+          "exit": 1
+        }
+      }
+    },
+    "debug-nogpu-4c-8s-prototype": {
+      "recording_issues": [],
+      "passes": {
+        "primary": {
+          "schedule_errors": {},
+          "missing_final": 0,
+          "duplicate_final": 0,
+          "intervention": null,
+          "remaining": 0,
+          "faults": [
+            {
+              "kind": "shutdown_fault",
+              "fault": "unsolicited stdout during shutdown",
+              "count": 2
+            }
+          ],
+          "exit": 1
+        }
+      }
+    },
+    "debug-nogpu-4c-8s-stock": {
+      "recording_issues": [],
+      "passes": {
+        "primary": {
+          "schedule_errors": null,
+          "missing_final": 0,
+          "duplicate_final": 0,
+          "intervention": null,
+          "remaining": 0,
+          "faults": [],
+          "exit": 1
+        }
+      }
+    },
+    "release-nogpu-4c-4s-prototype": {
+      "recording_issues": [],
+      "passes": {
+        "primary": {
+          "schedule_errors": {},
+          "missing_final": 0,
+          "duplicate_final": 0,
+          "intervention": null,
+          "remaining": 0,
+          "faults": [
+            {
+              "kind": "shutdown_fault",
+              "fault": "unsolicited stdout during shutdown",
+              "count": 2
+            }
+          ],
+          "exit": 1
+        }
+      }
+    },
+    "release-nogpu-4c-4s-stock": {
+      "recording_issues": [],
+      "passes": {
+        "primary": {
+          "schedule_errors": null,
+          "missing_final": 0,
+          "duplicate_final": 0,
+          "intervention": null,
+          "remaining": 0,
+          "faults": [],
+          "exit": 1
+        }
+      }
+    },
+    "release-nogpu-4c-8s-prototype": {
+      "recording_issues": [],
+      "passes": {
+        "primary": {
+          "schedule_errors": {},
+          "missing_final": 0,
+          "duplicate_final": 0,
+          "intervention": null,
+          "remaining": 0,
+          "faults": [
+            {
+              "kind": "shutdown_fault",
+              "fault": "unsolicited stdout during shutdown",
+              "count": 2
+            }
+          ],
+          "exit": 1
+        }
+      }
+    },
+    "release-nogpu-4c-8s-stock": {
+      "recording_issues": [],
+      "passes": {
+        "primary": {
+          "schedule_errors": null,
+          "missing_final": 0,
+          "duplicate_final": 0,
+          "intervention": null,
+          "remaining": 0,
+          "faults": [],
+          "exit": 1
+        }
+      }
+    },
+    "release-t4-8c-8s-prototype": {
+      "recording_issues": [],
+      "passes": {
+        "primary": {
+          "schedule_errors": {},
+          "missing_final": 0,
+          "duplicate_final": 0,
+          "intervention": null,
+          "remaining": 0,
+          "faults": [
+            {
+              "kind": "shutdown_fault",
+              "fault": "unsolicited stdout during shutdown",
+              "count": 1
+            }
+          ],
+          "exit": 1
+        },
+        "t4-only": {
+          "schedule_errors": {},
+          "missing_final": 0,
+          "duplicate_final": 0,
+          "intervention": null,
+          "remaining": 0,
+          "faults": [],
+          "exit": 0
+        }
+      }
+    },
+    "release-t4-8c-8s-stock": {
+      "recording_issues": [],
+      "passes": {
+        "primary": {
+          "schedule_errors": null,
+          "missing_final": 0,
+          "duplicate_final": 0,
+          "intervention": null,
+          "remaining": 0,
+          "faults": [],
+          "exit": 1
+        },
+        "t4-only": {
+          "schedule_errors": null,
+          "missing_final": 0,
+          "duplicate_final": 0,
+          "intervention": null,
+          "remaining": 0,
+          "faults": [],
+          "exit": 0
+        }
+      }
+    }
+  }
+}

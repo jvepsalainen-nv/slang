@@ -1,0 +1,12 @@
+{
+  "sdk": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\ci-configurations\\debug-candidate\\Debug\\bin",
+  "coordinator_revision": "5740d025f5706365cd798fd2fedcab9bdaa05eb1",
+  "driver_revision": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+  "coordinator_sha256": "230edc82ae0c99b3a5dd541cc759fb71124e25f042968e21df8e41b7b774fa77",
+  "worker_sha256": "a23e21ed29d6f548e482018d44e2691af2a95904b51968fd37df77f3da07b6a5",
+  "compiler_sha256": "9501175b8cc78351ae8e02efa92f7ba4d75bdc8a660b67db4e5c36c9d145fef3",
+  "overlay_sha256": "e92543ca0c249b9e210730272f5dca67b20b4e3853ef21bf57ab1072d6ec30aa",
+  "original_compiler_sha256": "9501175b8cc78351ae8e02efa92f7ba4d75bdc8a660b67db4e5c36c9d145fef3",
+  "runtime": "MTd_StaticDebug",
+  "iterator_debug_level": "2"
+}

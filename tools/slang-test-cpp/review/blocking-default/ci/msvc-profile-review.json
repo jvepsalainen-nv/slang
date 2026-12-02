@@ -1,0 +1,32 @@
+{
+  "observed_cases": 11697,
+  "control_cases": 11697,
+  "changes": [
+    {
+      "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+      "control": {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "observed": {
+        "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+        "first": "fail",
+        "final": "pass",
+        "reports": [
+          "pending-failure",
+          "pass"
+        ],
+        "final_reports": 1
+      }
+    }
+  ],
+  "any_setup_shell_sampled_s": 140.58800000000002,
+  "setup_shell_process_seconds": 454.557,
+  "max_simultaneous_setup_shells": 8,
+  "note": "A matching cmd.exe can remain alive through cl and link. A positive sample cannot assign all of its lifetime to environment setup."
+}

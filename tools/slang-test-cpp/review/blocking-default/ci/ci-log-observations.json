@@ -1,0 +1,332 @@
+[
+  {
+    "name": "test-windows-release-cl-x86_64-cpu",
+    "id": 142985209492,
+    "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142985209492",
+    "step_s": 249.0,
+    "counts": {
+      "passed test:": 10794,
+      "ignored test:": 905
+    },
+    "commands": [
+      "+ /d/a/slang/slang/github_artifact/Release/bin/slang-test -expected-failure-list tests/expected-failure-github.txt -skip-reference-image-generation -show-adapter-info -enable-debug-layers true -compile-test true -exclude-list tests/tests-require-t4.txt -api cpu+llvm -use-test-server -server-count 8 -expected-failure-list tests/expected-failure-nogpu.txt"
+    ],
+    "console_progress": [
+      {
+        "fraction": 0,
+        "seconds": 1.9,
+        "case": "tests/autodiff-dstdlib/dstdlib-detach.slang (llvm)"
+      },
+      {
+        "fraction": 0.25,
+        "seconds": 87.1,
+        "case": "tests/cuda/optix-terminate-nested.slang.2"
+      },
+      {
+        "fraction": 0.5,
+        "seconds": 128.9,
+        "case": "tests/language-feature/coverage/coverage-counter-width-default-uint64-hlsl.slang"
+      },
+      {
+        "fraction": 0.75,
+        "seconds": 184.8,
+        "case": "tests/optimization/thread-switch-on-constant-phi-negative.slang.4"
+      },
+      {
+        "fraction": 0.9,
+        "seconds": 199.2,
+        "case": "tests/vkray/empty-root-array-payload.slang.7"
+      },
+      {
+        "fraction": 0.99,
+        "seconds": 232.0,
+        "case": "slang-unit-test-tool/SlangcReadFromStdin.internal"
+      },
+      {
+        "fraction": 1,
+        "seconds": 247.9,
+        "case": "gfx-unit-test-tool/scopedCoreDebugCallbackClearsBridgeOnExit.internal"
+      }
+    ],
+    "longest_report_gaps": [
+      [
+        8.362720966339111,
+        36.1,
+        "tests/bugs/gh-7748-switch-continue-bug.slang (cpu)",
+        "tests/bugs/gh-8121.slang (llvm)"
+      ],
+      [
+        6.395454168319702,
+        241.4,
+        "slang-unit-test-tool/testServerProtocolErrorInnocentTestIsNotBlamed.internal",
+        "slang-unit-test-tool/testServerProtocolErrorPersistentGarbleFailsTheRun.internal"
+      ],
+      [
+        5.34230899810791,
+        224.6,
+        "slang-unit-test-tool/testServerLossHealthyRunIsUnaffected.internal",
+        "slang-unit-test-tool/SlangcCoverageManifestOutput.internal"
+      ],
+      [
+        5.239822864532471,
+        232.6,
+        "slang-unit-test-tool/vtableIByteCodeRunner.internal",
+        "slang-unit-test-tool/coverageCpuRuntimeExpressionBranches.internal"
+      ],
+      [
+        3.3385610580444336,
+        221.3,
+        "slang-unit-test-tool/targetProfileStageIgnoreCapabilities.internal",
+        "slang-unit-test-tool/testServerLossHealthyRunIsUnaffected.internal"
+      ]
+    ]
+  },
+  {
+    "name": "test-windows-debug-cl-x86_64-t4",
+    "id": 142989890568,
+    "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142989890568",
+    "step_s": 2294.0,
+    "counts": {
+      "passed test:": 9512,
+      "ignored test:": 8529,
+      "failed(pending retry)": 1
+    },
+    "commands": [
+      "+ /c/actions-runner/_work/slang/slang/github_artifact/Debug/bin/slang-test -expected-failure-list tests/expected-failure-github.txt -skip-reference-image-generation -show-adapter-info -enable-debug-layers false -compile-test false -exclude-list tests/tests-require-sm80.txt -api all-cpu-llvm -use-test-server -server-count 8 -skip-list tests/skip-list-debug.txt",
+      "+ /c/actions-runner/_work/slang/slang/github_artifact/Debug/bin/slang-test -expected-failure-list tests/expected-failure-github.txt -skip-reference-image-generation -show-adapter-info -enable-debug-layers false -use-test-server -server-count 8 -skip-list tests/skip-list-debug.txt -include-list tests/tests-require-t4.txt"
+    ],
+    "console_progress": [
+      {
+        "fraction": 0,
+        "seconds": 16.5,
+        "case": "tests/autodiff-dstdlib/dstdlib-detach.slang (wgpu)"
+      },
+      {
+        "fraction": 0.25,
+        "seconds": 937.3,
+        "case": "tests/compute/generics-syntax.slang (dx12)"
+      },
+      {
+        "fraction": 0.5,
+        "seconds": 1335.9,
+        "case": "tests/initializer-list/struct-inherit.slang (cuda)"
+      },
+      {
+        "fraction": 0.75,
+        "seconds": 1788.4,
+        "case": "tests/language-feature/types/conditional-entrypoint.slang.6"
+      },
+      {
+        "fraction": 0.9,
+        "seconds": 2128.5,
+        "case": "tests/spirv/resource-selection-independent-simple.slang.8"
+      },
+      {
+        "fraction": 0.99,
+        "seconds": 2203.9,
+        "case": "slang-unit-test-tool/specializeTypeSuccessPath.internal"
+      },
+      {
+        "fraction": 1,
+        "seconds": 2293.5,
+        "case": "tests/cpu-program/gfx-smoke.slang (cpu)"
+      }
+    ],
+    "longest_report_gaps": [
+      [
+        39.354327917099,
+        2254.1,
+        "tests/autodiff/was/warped-sampling-1d.slang (glsl)",
+        "tests/cpu-program/gfx-smoke.slang (cpu)"
+      ],
+      [
+        16.275535106658936,
+        2209.7,
+        "slang-unit-test-tool/coverageCudaRuntimeDispatch.internal",
+        "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal"
+      ],
+      [
+        9.185158967971802,
+        2244.9,
+        "gfx-unit-test-tool/neuralTensorViewAddressCUDA.internal",
+        "tests/autodiff/was/warped-sampling-1d.slang (glsl)"
+      ],
+      [
+        8.178662061691284,
+        1922.2,
+        "tests/numerics/dot-product.slang (cuda)",
+        "tests/numerics/general-ordering.slang (cuda)"
+      ],
+      [
+        7.837809085845947,
+        1941.6,
+        "tests/numerics/general-ordering.slang (dx11)",
+        "tests/numerics/custom-floating-point.slang.7 (dx12)"
+      ]
+    ]
+  },
+  {
+    "name": "test-windows-debug-cl-x86_64-cpu",
+    "id": 142989890654,
+    "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142989890654",
+    "step_s": 1865.0,
+    "counts": {
+      "passed test:": 10780,
+      "ignored test:": 904
+    },
+    "commands": [
+      "+ /d/a/slang/slang/github_artifact/Debug/bin/slang-test -expected-failure-list tests/expected-failure-github.txt -skip-reference-image-generation -show-adapter-info -enable-debug-layers false -compile-test true -exclude-list tests/tests-require-t4.txt -api cpu+llvm -use-test-server -server-count 8 -expected-failure-list tests/expected-failure-nogpu.txt -skip-list tests/skip-list-debug.txt"
+    ],
+    "console_progress": [
+      {
+        "fraction": 0,
+        "seconds": 8.6,
+        "case": "tests/autodiff-dstdlib/dstdlib-detach.slang (llvm)"
+      },
+      {
+        "fraction": 0.25,
+        "seconds": 482.4,
+        "case": "tests/cuda/report-hit-portable-diagnostic.slang.1"
+      },
+      {
+        "fraction": 0.5,
+        "seconds": 878.1,
+        "case": "tests/language-feature/coverage/coverage-counter-width-default-uint64-cuda.slang"
+      },
+      {
+        "fraction": 0.75,
+        "seconds": 1425.8,
+        "case": "tests/optix/optix-payload-registers.slang"
+      },
+      {
+        "fraction": 0.9,
+        "seconds": 1622.0,
+        "case": "tests/vkray/empty-root-array-payload.slang.6"
+      },
+      {
+        "fraction": 0.99,
+        "seconds": 1849.9,
+        "case": "slang-unit-test-tool/targetProfileStageIgnoreCapabilities.internal"
+      },
+      {
+        "fraction": 1,
+        "seconds": 1859.4,
+        "case": "gfx-unit-test-tool/coreDebugCallbackGetStringReturnsIndependentStorage.internal"
+      }
+    ],
+    "longest_report_gaps": [
+      [
+        14.917062044143677,
+        309.8,
+        "tests/bugs/gh-775.slang (cpu)",
+        "tests/bugs/gh-7925.slang"
+      ],
+      [
+        12.338247060775757,
+        1255.0,
+        "tests/metal/math-vector.slang.4",
+        "tests/numerics/custom-floating-point.slang.3"
+      ],
+      [
+        9.601503133773804,
+        1307.4,
+        "tests/numerics/custom-floating-point.slang.4 (llvm)",
+        "tests/numerics/differentiable-from-scalar.slang (cpu)"
+      ],
+      [
+        8.224363088607788,
+        1355.8,
+        "tests/numerics/dot-product.slang (llvm)",
+        "tests/numerics/general-ordering.slang.1"
+      ],
+      [
+        8.069798946380615,
+        1243.4,
+        "tests/metal/texture.slang.3",
+        "tests/numerics/codegen.slang.1"
+      ]
+    ]
+  },
+  {
+    "name": "test-windows-debug-cl-aarch64-cpu",
+    "id": 142993496283,
+    "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142993496283",
+    "step_s": 2374.0,
+    "counts": {
+      "passed test:": 10736,
+      "ignored test:": 947
+    },
+    "commands": [
+      "+ /d/a/slang/slang/github_artifact/Debug/bin/slang-test -expected-failure-list tests/expected-failure-github.txt -skip-reference-image-generation -show-adapter-info -enable-debug-layers false -compile-test true -exclude-list tests/tests-require-t4.txt -api cpu+llvm -use-test-server -server-count 8 -expected-failure-list tests/expected-failure-nogpu.txt -skip-list tests/skip-list-debug.txt"
+    ],
+    "console_progress": [
+      {
+        "fraction": 0,
+        "seconds": 12.3,
+        "case": "tests/autodiff-dstdlib/dstdlib-detach.slang (llvm)"
+      },
+      {
+        "fraction": 0.25,
+        "seconds": 609.0,
+        "case": "tests/cuda/raygeneration.slang.1"
+      },
+      {
+        "fraction": 0.5,
+        "seconds": 1118.0,
+        "case": "tests/language-feature/coverage/coverage-counter-width-default-uint64-cuda.slang"
+      },
+      {
+        "fraction": 0.75,
+        "seconds": 1794.2,
+        "case": "tests/optix/optix-payload-registers.slang"
+      },
+      {
+        "fraction": 0.9,
+        "seconds": 2027.7,
+        "case": "tests/vkray/nonstruct-hit-attributes-roles.slang.1"
+      },
+      {
+        "fraction": 0.99,
+        "seconds": 2331.2,
+        "case": "slang-unit-test-tool/spirvValidationAcceptingValidatorReportsNothing.internal"
+      },
+      {
+        "fraction": 1,
+        "seconds": 2365.4,
+        "case": "gfx-unit-test-tool/coreDebugCallbackGetStringReturnsIndependentStorage.internal"
+      }
+    ],
+    "longest_report_gaps": [
+      [
+        25.909209966659546,
+        2077.7,
+        "tests/numerics/interfaces-builtins.slang.1",
+        "tests/numerics/interfaces-builtins.slang.2"
+      ],
+      [
+        20.24406599998474,
+        2345.1,
+        "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+        "slang-unit-test-tool/libraryUnloadReleasesMemory.internal"
+      ],
+      [
+        16.368619918823242,
+        391.5,
+        "tests/bugs/gh-7156-ifloat-scale.slang (cpu)",
+        "tests/bugs/gh-7925.slang"
+      ],
+      [
+        15.53327202796936,
+        1581.9,
+        "tests/metal/math-vector.slang.4",
+        "tests/numerics/custom-floating-point.slang.3"
+      ],
+      [
+        13.53190803527832,
+        1636.5,
+        "tests/numerics/differentiable-from-scalar.slang (llvm)",
+        "tests/numerics/custom-floating-point.slang.4 (llvm)"
+      ]
+    ]
+  }
+]

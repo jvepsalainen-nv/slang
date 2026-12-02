@@ -1,0 +1,389 @@
+{
+  "min_gap_s": 0.1233941,
+  "runs": [
+    {
+      "source": "fixed",
+      "arm": "generated-8-r1-prototype",
+      "launch_ns": 1796198493329105000,
+      "empty_ns": 1796198547863483100
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-8-r1-stock",
+      "launch_ns": 1796198556380273100,
+      "empty_ns": 1796198650968681100
+    },
+    {
+      "source": "fixed",
+      "arm": "default-8-r1-stock",
+      "launch_ns": 1796198936493903500,
+      "empty_ns": 1796199395429687500
+    },
+    {
+      "source": "fixed",
+      "arm": "default-8-r1-prototype",
+      "launch_ns": 1796199411942800600,
+      "empty_ns": 1796199756334467900
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-1-r1-stock",
+      "launch_ns": 1796199929104032400,
+      "empty_ns": 1796200458518723700
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-1-r1-prototype",
+      "launch_ns": 1796200469050791100,
+      "empty_ns": 1796200778046018800
+    },
+    {
+      "source": "fixed",
+      "arm": "default-1-r1-prototype",
+      "launch_ns": 1796200957972096300,
+      "empty_ns": 1796202891100050100
+    },
+    {
+      "source": "fixed",
+      "arm": "default-1-r1-stock",
+      "launch_ns": 1796202901376538700,
+      "empty_ns": 1796205249335976700
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-2-r1-prototype",
+      "launch_ns": 1796205519805492500,
+      "empty_ns": 1796205680186823000
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-2-r1-stock",
+      "launch_ns": 1796205688244403800,
+      "empty_ns": 1796205966967515700
+    },
+    {
+      "source": "fixed",
+      "arm": "default-2-r1-stock",
+      "launch_ns": 1796206103955459500,
+      "empty_ns": 1796207369547482800
+    },
+    {
+      "source": "fixed",
+      "arm": "default-2-r1-prototype",
+      "launch_ns": 1796207377332774000,
+      "empty_ns": 1796208416727595700
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-4-r1-stock",
+      "launch_ns": 1796208633469498300,
+      "empty_ns": 1796208791379165800
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-4-r1-prototype",
+      "launch_ns": 1796208799004763400,
+      "empty_ns": 1796208886382640600
+    },
+    {
+      "source": "fixed",
+      "arm": "default-4-r1-prototype",
+      "launch_ns": 1796209217267815000,
+      "empty_ns": 1796209793636866200
+    },
+    {
+      "source": "fixed",
+      "arm": "default-4-r1-stock",
+      "launch_ns": 1796209813797412200,
+      "empty_ns": 1796210525991814300
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-16-r1-stock",
+      "launch_ns": 1796211149791728800,
+      "empty_ns": 1796211227710648900
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-16-r1-prototype",
+      "launch_ns": 1796211237287021800,
+      "empty_ns": 1796211293019388100
+    },
+    {
+      "source": "fixed",
+      "arm": "default-16-r1-prototype",
+      "launch_ns": 1796211492318416600,
+      "empty_ns": 1796211940459444700
+    },
+    {
+      "source": "fixed",
+      "arm": "default-16-r1-stock",
+      "launch_ns": 1796211952807693600,
+      "empty_ns": 1796212405432110000
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-8-r2-stock",
+      "launch_ns": 1796212668236297400,
+      "empty_ns": 1796212760880484500
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-8-r2-prototype",
+      "launch_ns": 1796212773363239600,
+      "empty_ns": 1796212827731376500
+    },
+    {
+      "source": "fixed",
+      "arm": "default-8-r2-prototype",
+      "launch_ns": 1796212981726368900,
+      "empty_ns": 1796213331590889300
+    },
+    {
+      "source": "fixed",
+      "arm": "default-8-r2-stock",
+      "launch_ns": 1796213360586744000,
+      "empty_ns": 1796213797122027500
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-8-r3-prototype",
+      "launch_ns": 1796213935655579000,
+      "empty_ns": 1796213989091478200
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-8-r3-stock",
+      "launch_ns": 1796213998781870700,
+      "empty_ns": 1796214092430103000
+    },
+    {
+      "source": "fixed",
+      "arm": "default-8-r3-stock",
+      "launch_ns": 1796214304018187700,
+      "empty_ns": 1796214749617281100
+    },
+    {
+      "arm": "generated-16-r1-prototype",
+      "source": "matched",
+      "launch_ns": 1796215617881712700,
+      "empty_ns": 1796215662822720000
+    },
+    {
+      "source": "fixed",
+      "arm": "default-8-r3-prototype",
+      "launch_ns": 1796215670203592700,
+      "empty_ns": 1796216017646742800
+    },
+    {
+      "arm": "generated-16-r1-stock",
+      "source": "matched",
+      "launch_ns": 1796216048692153300,
+      "empty_ns": 1796216119270651200
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-8-r4-stock",
+      "launch_ns": 1796216458330532400,
+      "empty_ns": 1796216550679053000
+    },
+    {
+      "arm": "default-16-r1-stock",
+      "source": "matched",
+      "launch_ns": 1796216558766353800,
+      "empty_ns": 1796216964677445200
+    },
+    {
+      "arm": "default-16-r1-prototype",
+      "source": "matched",
+      "launch_ns": 1796216994331452500,
+      "empty_ns": 1796217279092692400
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-8-r4-prototype",
+      "launch_ns": 1796217286895752200,
+      "empty_ns": 1796217340829658400
+    },
+    {
+      "arm": "generated-4-r1-stock",
+      "source": "matched",
+      "launch_ns": 1796217646908619900,
+      "empty_ns": 1796217819858203600
+    },
+    {
+      "source": "fixed",
+      "arm": "default-8-r4-prototype",
+      "launch_ns": 1796217849865787500,
+      "empty_ns": 1796218196925355500
+    },
+    {
+      "arm": "generated-4-r1-prototype",
+      "source": "matched",
+      "launch_ns": 1796218204689901300,
+      "empty_ns": 1796218313240878400
+    },
+    {
+      "source": "fixed",
+      "arm": "default-8-r4-stock",
+      "launch_ns": 1796218442771367000,
+      "empty_ns": 1796218882015943200
+    },
+    {
+      "arm": "default-4-r1-prototype",
+      "source": "matched",
+      "launch_ns": 1796218890252761600,
+      "empty_ns": 1796219610133827600
+    },
+    {
+      "arm": "default-4-r1-stock",
+      "source": "matched",
+      "launch_ns": 1796219752350635300,
+      "empty_ns": 1796220488585200900
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-8-r5-prototype",
+      "launch_ns": 1796220509773873300,
+      "empty_ns": 1796220564217027300
+    },
+    {
+      "arm": "generated-2-r1-prototype",
+      "source": "matched",
+      "launch_ns": 1796220728337520500,
+      "empty_ns": 1796220907277773100
+    },
+    {
+      "source": "fixed",
+      "arm": "generated-8-r5-stock",
+      "launch_ns": 1796220942447741800,
+      "empty_ns": 1796221034770740100
+    },
+    {
+      "arm": "generated-2-r1-stock",
+      "source": "matched",
+      "launch_ns": 1796221044323607700,
+      "empty_ns": 1796221339640821500
+    },
+    {
+      "source": "fixed",
+      "arm": "default-8-r5-stock",
+      "launch_ns": 1796221750944120400,
+      "empty_ns": 1796222198193937500
+    },
+    {
+      "arm": "default-2-r1-stock",
+      "source": "matched",
+      "launch_ns": 1796222205896097900,
+      "empty_ns": 1796223535930005200
+    },
+    {
+      "arm": "default-2-r1-prototype",
+      "source": "matched",
+      "launch_ns": 1796223634596853700,
+      "empty_ns": 1796224901139483900
+    },
+    {
+      "arm": "release-nogpu-4c-8s-stock/primary",
+      "source": "ci",
+      "launch_ns": 1796224912547400200,
+      "empty_ns": 1796225157781277200
+    },
+    {
+      "source": "fixed",
+      "arm": "default-8-r5-prototype",
+      "launch_ns": 1796225216185542200,
+      "empty_ns": 1796225563537717800
+    },
+    {
+      "arm": "release-nogpu-4c-8s-prototype/primary",
+      "source": "ci",
+      "launch_ns": 1796225787190274200,
+      "empty_ns": 1796225982976018200
+    },
+    {
+      "arm": "debug-nogpu-4c-8s-stock/primary",
+      "source": "ci",
+      "launch_ns": 1796225995945032100,
+      "empty_ns": 1796226947652771800
+    },
+    {
+      "arm": "generated-1-r1-stock",
+      "source": "matched",
+      "launch_ns": 1796227135024713100,
+      "empty_ns": 1796227655162403300
+    },
+    {
+      "arm": "release-nogpu-4c-4s-prototype/primary",
+      "source": "ci",
+      "launch_ns": 1796227665148777200,
+      "empty_ns": 1796227862954818400
+    },
+    {
+      "arm": "debug-nogpu-4c-4s-stock/primary",
+      "source": "ci",
+      "launch_ns": 1796227875856095400,
+      "empty_ns": 1796228805828295300
+    },
+    {
+      "arm": "debug-nogpu-4c-4s-prototype/primary",
+      "source": "ci",
+      "launch_ns": 1796228819231297500,
+      "empty_ns": 1796229665062542700
+    },
+    {
+      "arm": "generated-1-r1-prototype",
+      "source": "matched",
+      "launch_ns": 1796229716715728000,
+      "empty_ns": 1796230042690058900
+    },
+    {
+      "arm": "release-nogpu-4c-4s-stock/primary",
+      "source": "ci",
+      "launch_ns": 1796230054808080100,
+      "empty_ns": 1796230343202192800
+    },
+    {
+      "arm": "debug-nogpu-4c-8s-prototype/primary",
+      "source": "ci",
+      "launch_ns": 1796230381342102200,
+      "empty_ns": 1796231325115439500
+    },
+    {
+      "arm": "release-t4-8c-8s-prototype/primary",
+      "source": "ci",
+      "launch_ns": 1796231533133512300,
+      "empty_ns": 1796231716686239800
+    },
+    {
+      "arm": "release-t4-8c-8s-prototype/t4-only",
+      "source": "ci",
+      "launch_ns": 1796231716810764700,
+      "empty_ns": 1796231726894940700
+    },
+    {
+      "arm": "default-1-r1-prototype",
+      "source": "matched",
+      "launch_ns": 1796232026509039900,
+      "empty_ns": 1796234157896238000
+    },
+    {
+      "arm": "release-t4-8c-8s-stock/primary",
+      "source": "ci",
+      "launch_ns": 1796234169836259600,
+      "empty_ns": 1796234388162673600
+    },
+    {
+      "arm": "release-t4-8c-8s-stock/t4-only",
+      "source": "ci",
+      "launch_ns": 1796234388286067700,
+      "empty_ns": 1796234413737988300
+    },
+    {
+      "arm": "default-1-r1-stock",
+      "source": "matched",
+      "launch_ns": 1796234446241848900,
+      "empty_ns": 1796236974683971400
+    }
+  ]
+}

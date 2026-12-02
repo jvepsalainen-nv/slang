@@ -1,0 +1,184 @@
+{
+  "arms": [
+    {
+      "arm": "default-1-r1-stock",
+      "wall_s": 2513.4221014999785,
+      "mean_cores": 0.7701340231888689,
+      "seconds_at_7_6_cores": 0,
+      "peak_tree_gib": 12.658809661865234,
+      "exit": 1,
+      "survivors_at_grace": {
+        "processes": 2,
+        "sampled": [
+          {
+            "pid": 18896,
+            "name": "mspdbsrv.exe",
+            "private_bytes": 15151104
+          },
+          {
+            "pid": 41552,
+            "name": "vctip.exe",
+            "private_bytes": 27938816
+          }
+        ]
+      },
+      "remaining_after_cleanup": 0,
+      "supervisor_intervention": null,
+      "cases": {
+        "unique": 21892,
+        "final_counts": {
+          "pass": 20647,
+          "ignored": 1012,
+          "fail": 233
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+      "recording_roots": {
+        ".slang-replays": 137,
+        ".slang-replays-test": 4,
+        ".slang-replays-fs-test": 1
+      },
+      "suffixed_recordings": 7,
+      "structural_findings": [],
+      "known_corruption": [],
+      "isolated_signatures_found": {},
+      "event_kinds": {},
+      "faults": [],
+      "event_console_mismatch": null,
+      "archive": {
+        "bundle": "default-1-r1-stock.zip",
+        "files": 10,
+        "bytes": 617516,
+        "sha256": "b622d2c004f11d6e8e59caecdf6ca546271810411d531575b3b2c1d939bf63e4"
+      }
+    },
+    {
+      "arm": "default-1-r1-prototype",
+      "wall_s": 2131.336354799976,
+      "mean_cores": 0.9050146499194983,
+      "seconds_at_7_6_cores": 0,
+      "peak_tree_gib": 12.147674560546875,
+      "exit": 1,
+      "survivors_at_grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining_after_cleanup": 0,
+      "supervisor_intervention": null,
+      "cases": {
+        "unique": 21892,
+        "final_counts": {
+          "pass": 20647,
+          "ignored": 1012,
+          "fail": 233
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "executable_sha256": "6d1eb442bef6d80a1bddc34577cdd74df792a6f00127b02e2475460e1e882373",
+      "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+      "recording_roots": {
+        ".slang-replays": 137,
+        ".slang-replays-test": 4,
+        ".slang-replays-fs-test": 1
+      },
+      "suffixed_recordings": 11,
+      "structural_findings": [],
+      "known_corruption": [],
+      "isolated_signatures_found": {},
+      "event_kinds": {
+        "start": 1,
+        "manifest": 21897,
+        "queued": 6351,
+        "admitted": 6351,
+        "dispatch": 21278,
+        "ack": 21278,
+        "disposition": 21892,
+        "group_done": 6351,
+        "pending_retry": 233,
+        "module_produced": 49,
+        "module_input_verified": 103,
+        "discovery_complete": 5,
+        "shutdown_fault": 1,
+        "worker_stop": 1,
+        "accounted": 1
+      },
+      "faults": [
+        {
+          "event": "shutdown_fault",
+          "exit": "0",
+          "exited_before_deadline": true,
+          "fault": "unsolicited stdout during shutdown",
+          "generation": 1,
+          "last_acknowledged_case": "slang-unit-test-tool/spirvValidationAcceptingValidatorReportsNothing.internal",
+          "ordinal": 21278,
+          "pid": 42664,
+          "run": 1796232026559615200,
+          "shutdown_elapsed_us": 823341,
+          "shutdown_grace_ms": 30000,
+          "stderr": "equentialID [this=000004F19A4DA580, handle=0]\r\n[REPLAY] SessionProxy::getTypeConformanceWitnessSequentialID [this=000004F19A4DA580, handle=0]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::getDownstreamCompilerPath [this=000004F191960DE0, handle=0]\r\n[REPLAY] GlobalSessionProxy::getDownstreamCompilerPath [this=000004F191960DE0, handle=0]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000004F1A85DF7C0, handle=0]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::getSessionDescDigest [this=000004F18E928F80, handle=0]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000004F197271780, handle=0]\r\ngetEntryPointCode failed:\r\nnvrtc 13.0: : error : Failed to locate OptiX headers (optix.h) required for OptiX ray tracing support. Please install OptiX SDK.\r\n\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000002545A916F30, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000002545A916F30, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000002545A9167F0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000002545A9167F0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getFileUniqueIdentity [this=000002545A916CF0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getFileUniqueIdentity [this=000002545A916CF0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPath [this=000002545A916F70, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPath [this=000002545A916F70, handle=0]\r\n[REPLAY] MutableFileSystemProxy::calcCombinedPath [this=000002545A9161F0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::calcCombinedPath [this=000002545A9161F0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::enumeratePathContents [this=000002545A9161F0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::enumeratePathContents [this=000002545A9161F0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::saveFileBlob [this=000002545A916AB0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::saveFileBlob [this=000002545A916AB0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000002545A916AB0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000002545A916AB0, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=00000254D75E0DA0, handle=256]\r\n[REPLAY] MutableFileSystemProxy::remove [this=000002545A9167F0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::remove [this=000002545A9167F0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPathType [this=000002545A916CF0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPathType [this=000002545A916CF0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::createDirectory [this=000002545A916CF0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::createDirectory [this=000002545A916CF0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::saveFile [this=00000254E1D9F590, handle=0]\r\n[REPLAY] MutableFileSystemProxy::saveFile [this=00000254E1D9F590, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=00000254E1D9F390, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=00000254E1D9F390, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=00000254D75E0A80, handle=0]\r\n[REPLAY] TestCalculatorProxy::setOffset [this=00000254D75E0A80, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=00000254D75E0A80, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=00000254D75E0CE0, handle=256]\r\n[REPLAY] TestCalculatorProxy::setOffset [this=00000254D75E0CE0, handle=256]\r\n[REPLAY] TestCalculatorProxy::add [this=00000254D75E0CE0, handle=256]\r\n[REPLAY] MutableFileSystemProxy::getOSPathKind [this=00000254E1D9FB50, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getOSPathKind [this=00000254E1D9FB50, handle=0]\r\n[REPLAY] `anonymous-namespace'::recordStaticCallLocksMutex [static]\r\n[REPLAY] MutableFileSystemProxy::clearCache [this=00000254E1D9EE90, handle=0]\r\n[REPLAY] MutableFileSystemProxy::clearCache [this=00000254E1D9EE90, handle=0]\r\ngetEntryPointCode failed:\r\nnvrtc 13.0: : error : Failed to locate OptiX headers (optix.h) required for OptiX ray tracing support. Please install OptiX SDK.\r\n\r\n",
+          "stdout_bytes": 2709,
+          "stdout_excerpt": "  Stripped SPIR-V size: 3877 bytes\r\n  Debug SPIR-V size: 15471 bytes\r\n  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c\r\n; SPIR-V\r\n; Version: 1.5\r\n; Generator: Khronos Slang Compiler; 0\r\n; Bound: 24\r\n; Schema: 0\r\n               OpCapabilit",
+          "us": 2130169307
+        }
+      ],
+      "event_console_mismatch": [],
+      "archive": {
+        "bundle": "default-1-r1-prototype.zip",
+        "files": 11,
+        "bytes": 2399841,
+        "sha256": "55daa57619b6a1d506014f2713de5d30ee34aaaff871e973dbc3839e3799a4aa"
+      }
+    }
+  ],
+  "case_comparison": {
+    "stock_ids": 21892,
+    "candidate_ids": 21892,
+    "differences": {}
+  },
+  "tracked": 14069,
+  "retained_counts": {
+    "identical": 13808,
+    "different": 65
+  },
+  "output_triage": {
+    "matches independent stock bytes": 1,
+    "unresolved": 17,
+    "identical decoded DLL after PE metadata normalization": 1,
+    "identical SPIR-V after debug-path substitution": 31,
+    "equivalent native module dump": 14,
+    "identical decoded module after fixture path substitution": 1
+  },
+  "emitted_program_counts": [
+    13,
+    13
+  ],
+  "differing_programs": [
+    "class-com.exe"
+  ],
+  "sdk_differences": [
+    "class-com.exe",
+    "class-new-single-arg.exe",
+    "class.exe",
+    "cpu-hello-world-test.exe",
+    "gfx-smoke.exe",
+    "gh-7499.exe",
+    "interface-lvalue.exe",
+    "pointer-basics.exe",
+    "pointer-deref.exe",
+    "ptr-extension.exe",
+    "raw-string-literal.exe",
+    "slang-test-cpp.exe",
+    "string-passing.exe",
+    "test-server.exe",
+    "type-prelude.exe"
+  ],
+  "replay_counts": [
+    142,
+    142
+  ],
+  "matched_replays": 142
+}

@@ -12,15 +12,17 @@ def plot(root, suite, output, reference="stock", slots_to_plot=(4, 8, 16), match
          shared_eight=None):
     from profile_run import read, cpu_bins
     data = {}
+    ci_cpu = suite in ("ci-debug", "ci-release")
     for slots in slots_to_plot:
         for arm, name in (("A", reference), ("B", "prototype")):
             arm_root = shared_eight if slots == 8 and shared_eight else root
-            directory = arm_root / f"{suite}-{slots}-r1-{name}"
+            directory = (arm_root / f"{suite.removeprefix('ci-')}-nogpu-4c-{slots}s-{name}" / "primary"
+                         if ci_cpu else arm_root / f"{suite}-{slots}-r1-{name}")
             protocol = read(directory / "protocol.json")
             metric = read(directory / "run.json")
-            allocated = slots if matched_cores else 8
-            if (protocol["worker_ceiling"] != slots or protocol["physical_cores"] != allocated
-                    or len(protocol["selected_logical"]) != allocated):
+            allocated = 4 if ci_cpu else slots if matched_cores else 8
+            if (protocol["server_limit" if ci_cpu else "worker_ceiling"] != slots or protocol["physical_cores"] != allocated
+                    or len(protocol["logical" if ci_cpu else "selected_logical"]) != allocated):
                 raise ValueError(f"Unmatched caps in {directory}")
             if metric["job_affinity_mask"] != protocol["mask"] or metric["remaining_after_cleanup"]:
                 raise ValueError(f"Unverified affinity or tree cleanup in {directory}")
@@ -34,7 +36,9 @@ def plot(root, suite, output, reference="stock", slots_to_plot=(4, 8, 16), match
         drawing.add(String(x,y,s,fontName="Helvetica-Bold" if bold else "Helvetica",fontSize=size,fillColor=HexColor(color)))
     label(45,698,"CPU utilization during the Slang test suite",25,True)
     allocation = "one physical core per server" if matched_cores else "eight physical cores"
-    label(45,675,f"{suite.capitalize()} Windows suite and native units  /  {allocation}  /  normal retries  /  five-second averages  /  paired repetition 1",12)
+    subtitle = (f"Windows {suite.removeprefix('ci-').capitalize()} CI CPU selection  /  four physical cores  /  five-second averages  /  one local pair per cap"
+                if ci_cpu else f"{suite.capitalize()} Windows suite and native units  /  {allocation}  /  normal retries  /  five-second averages  /  paired repetition 1")
+    label(45,675,subtitle,12)
     colors={"A":"#326498","B":"#be572b"}
     names = {"A": "Stock" if reference == "stock" else "Serial reads",
              "B": "Prototype" if reference == "stock" else "Parallel reads"}
@@ -43,7 +47,7 @@ def plot(root, suite, output, reference="stock", slots_to_plot=(4, 8, 16), match
     for i,(arm,s) in enumerate(zip(("A","B"), legends)):
         x=45+i*190;drawing.add(Line(x,648,x+24,648,strokeColor=HexColor(colors[arm]),strokeWidth=2.4))
         label(x+30,644,s.replace("’","'"),11)
-    rows=[("cores","CPU core-equivalents used",8),
+    rows=[("cores","CPU core-equivalents used",4 if ci_cpu else 8),
           ("worker_running","Native worker groups on CPU",None),
           ("worker_cpu_active_interval","Native worker groups receiving CPU in each interval",None)]
     panels=[(limit,sorted(key for key,r in data.items() if r["workers"]==limit and r["arm"] in colors))
@@ -52,6 +56,10 @@ def plot(root, suite, output, reference="stock", slots_to_plot=(4, 8, 16), match
     step=10**math.floor(math.log10(longest/7))
     xtick=min((n*step for n in (1,2,5,10)),key=lambda tick:abs(longest/tick-7))
     xmax=xtick*math.ceil(longest/xtick)
+    if ci_cpu:
+        # Both server caps share the same four-core allocation. Keep the CPU axes
+        # identical and retain tiny excursions from Windows accounting granularity.
+        ci_core_max = max(4.0, max(b["cores"] for run in data.values() for b in run["bins"]))
     for column,(limit,keys) in enumerate(panels):
         if not keys:continue
         x=57+column*500
@@ -79,6 +87,10 @@ def plot(root, suite, output, reference="stock", slots_to_plot=(4, 8, 16), match
                 elif limit == 16:
                     ystep = 4
             ymax=max(fixed or limit,ystep*math.ceil(maxval/ystep))
+            if ci_cpu and field == "cores":
+                ymax=ci_core_max
+            elif matched_cores and field == "cores":
+                ymax=max(limit,maxval)
             chart=LinePlot();chart.x=x;chart.y=bottom;chart.width=406;chart.height=110;chart.data=vals
             chart.xValueAxis.valueMin=0;chart.xValueAxis.valueMax=xmax;chart.xValueAxis.valueStep=xtick
             chart.yValueAxis.valueMin=0;chart.yValueAxis.valueMax=ymax;chart.yValueAxis.valueStep=ystep
@@ -103,7 +115,7 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    parser.add_argument("suite", choices=["default","generated"])
+    parser.add_argument("suite", choices=["default","generated","ci-debug","ci-release"])
     parser.add_argument("output", type=Path)
     parser.add_argument("--reference", choices=["stock", "serial"], default="stock")
     parser.add_argument("--slots",type=int,nargs="+",choices=(1,2,4,8,16),default=(4,8,16))

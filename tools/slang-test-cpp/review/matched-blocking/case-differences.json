@@ -1,0 +1,118 @@
+[
+  {
+    "pair": "generated-4-r1",
+    "stock_arm": "generated-4-r1-stock",
+    "candidate_arm": "generated-4-r1-prototype",
+    "case": "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal",
+    "reasons": [
+      "first",
+      "reports"
+    ],
+    "stock": {
+      "case": "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal",
+      "first": "fail",
+      "final": "pass",
+      "reports": [
+        "pending-failure",
+        "pass"
+      ],
+      "final_reports": 1
+    },
+    "candidate": {
+      "case": "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal",
+      "first": "pass",
+      "final": "pass",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1
+    }
+  },
+  {
+    "pair": "generated-16-r1",
+    "stock_arm": "generated-16-r1-stock",
+    "candidate_arm": "generated-16-r1-prototype",
+    "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+    "reasons": [
+      "first",
+      "reports"
+    ],
+    "stock": {
+      "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+      "first": "fail",
+      "final": "pass",
+      "reports": [
+        "pending-failure",
+        "pass"
+      ],
+      "final_reports": 1
+    },
+    "candidate": {
+      "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+      "first": "pass",
+      "final": "pass",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1
+    }
+  },
+  {
+    "pair": "default-8-r1",
+    "stock_arm": "default-8-r1-stock",
+    "candidate_arm": "default-8-r1-prototype",
+    "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+    "reasons": [
+      "first",
+      "reports"
+    ],
+    "stock": {
+      "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+      "first": "fail",
+      "final": "pass",
+      "reports": [
+        "pending-failure",
+        "pass"
+      ],
+      "final_reports": 1
+    },
+    "candidate": {
+      "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+      "first": "pass",
+      "final": "pass",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1
+    }
+  },
+  {
+    "pair": "default-16-r1",
+    "stock_arm": "default-16-r1-stock",
+    "candidate_arm": "default-16-r1-prototype",
+    "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+    "reasons": [
+      "first",
+      "reports"
+    ],
+    "stock": {
+      "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+      "first": "fail",
+      "final": "pass",
+      "reports": [
+        "pending-failure",
+        "pass"
+      ],
+      "final_reports": 1
+    },
+    "candidate": {
+      "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+      "first": "pass",
+      "final": "pass",
+      "reports": [
+        "pass"
+      ],
+      "final_reports": 1
+    }
+  }
+]

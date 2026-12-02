@@ -23,9 +23,10 @@ def save(path, data):
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
-def inspect_native(fixture, examples, references):
+def inspect_native(fixture, examples, references,
+                   roots=(".slang-replays", ".slang-replays-test", ".slang-replays-fs-test")):
     rows = []
-    for root in (".slang-replays", ".slang-replays-test", ".slang-replays-fs-test"):
+    for root in roots:
         for folder in sorted((fixture/root).iterdir()):
             if not folder.is_dir():
                 continue
