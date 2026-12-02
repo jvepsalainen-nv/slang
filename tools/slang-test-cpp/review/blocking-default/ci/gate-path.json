@@ -1,0 +1,164 @@
+[
+  {
+    "run": 46740706653,
+    "gate": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/143025488199",
+    "gate_start": "2026-12-01T21:56:00Z",
+    "observed_last_direct_dependencies": [
+      {
+        "name": "test-linux-release-gcc-x86_64-t4",
+        "end": "2026-12-01T21:42:11Z",
+        "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/143004988215"
+      },
+      {
+        "name": "test-linux-debug-gcc-x86_64-t4",
+        "end": "2026-12-01T21:42:45Z",
+        "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/143005238069"
+      },
+      {
+        "name": "test-windows-debug-cl-x86_64-t4",
+        "end": "2026-12-01T21:48:02Z",
+        "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142989890568"
+      },
+      {
+        "name": "test-windows-debug-cl-aarch64-cpu",
+        "end": "2026-12-01T21:48:14Z",
+        "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142993496283"
+      },
+      {
+        "name": "sanitizer-linux-clang-x86_64",
+        "end": "2026-12-01T21:55:57Z",
+        "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950323"
+      }
+    ],
+    "models": {
+      "x64_debug_cpu": {
+        "if_20pct_less_test_step_s": 0.0,
+        "ceiling_if_step_free_s": 0.0
+      },
+      "windows_debug": {
+        "if_20pct_less_test_step_s": 0.0,
+        "ceiling_if_step_free_s": 0.0
+      },
+      "ordinary_test_slang_steps": {
+        "if_20pct_less_test_step_s": 0.0,
+        "ceiling_if_step_free_s": 0.0
+      },
+      "sanitizer_test_step": {
+        "if_20pct_less_test_step_s": 324.8,
+        "ceiling_if_step_free_s": 463.0
+      },
+      "windows_debug_and_sanitizer_test": {
+        "if_20pct_less_test_step_s": 324.8,
+        "ceiling_if_step_free_s": 792.0
+      }
+    }
+  },
+  {
+    "run": 46720410041,
+    "gate": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142950394387",
+    "gate_start": "2026-12-01T20:03:28Z",
+    "observed_last_direct_dependencies": [
+      {
+        "name": "build-macos-27-release-clang-aarch64",
+        "end": "2026-12-01T19:43:56Z",
+        "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142904387046"
+      },
+      {
+        "name": "test-windows-debug-cl-x86_64-rhi",
+        "end": "2026-12-01T19:51:28Z",
+        "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142915861885"
+      },
+      {
+        "name": "test-windows-debug-cl-x86_64-t4",
+        "end": "2026-12-01T19:53:36Z",
+        "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142915861947"
+      },
+      {
+        "name": "test-windows-debug-cl-x86_64-cpu",
+        "end": "2026-12-01T19:59:16Z",
+        "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142915862000"
+      },
+      {
+        "name": "test-windows-debug-cl-aarch64-cpu",
+        "end": "2026-12-01T20:03:26Z",
+        "url": "https://github.com/shader-slang/slang/actions/runs/46720410041/job/142922592201"
+      }
+    ],
+    "models": {
+      "x64_debug_cpu": {
+        "if_20pct_less_test_step_s": 0.0,
+        "ceiling_if_step_free_s": 0.0
+      },
+      "windows_debug": {
+        "if_20pct_less_test_step_s": 475.2,
+        "ceiling_if_step_free_s": 718.0
+      },
+      "ordinary_test_slang_steps": {
+        "if_20pct_less_test_step_s": 475.2,
+        "ceiling_if_step_free_s": 718.0
+      },
+      "sanitizer_test_step": {
+        "if_20pct_less_test_step_s": 0.0,
+        "ceiling_if_step_free_s": 0.0
+      },
+      "windows_debug_and_sanitizer_test": {
+        "if_20pct_less_test_step_s": 475.2,
+        "ceiling_if_step_free_s": 718.0
+      }
+    }
+  },
+  {
+    "run": 46471740928,
+    "gate": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142088242516",
+    "gate_start": "2026-11-30T18:39:50Z",
+    "observed_last_direct_dependencies": [
+      {
+        "name": "test-windows-debug-cl-x86_64-cpu",
+        "end": "2026-11-30T18:14:48Z",
+        "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142046356762"
+      },
+      {
+        "name": "test-windows-debug-cl-x86_64-rhi",
+        "end": "2026-11-30T18:16:21Z",
+        "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142046356573"
+      },
+      {
+        "name": "test-windows-debug-cl-x86_64-t4",
+        "end": "2026-11-30T18:24:59Z",
+        "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142046356847"
+      },
+      {
+        "name": "test-windows-debug-cl-aarch64-cpu",
+        "end": "2026-11-30T18:28:06Z",
+        "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142054343822"
+      },
+      {
+        "name": "sanitizer-linux-clang-x86_64",
+        "end": "2026-11-30T18:39:47Z",
+        "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035382860"
+      }
+    ],
+    "models": {
+      "x64_debug_cpu": {
+        "if_20pct_less_test_step_s": 0.0,
+        "ceiling_if_step_free_s": 0.0
+      },
+      "windows_debug": {
+        "if_20pct_less_test_step_s": 0.0,
+        "ceiling_if_step_free_s": 0.0
+      },
+      "ordinary_test_slang_steps": {
+        "if_20pct_less_test_step_s": 0.0,
+        "ceiling_if_step_free_s": 0.0
+      },
+      "sanitizer_test_step": {
+        "if_20pct_less_test_step_s": 255.0,
+        "ceiling_if_step_free_s": 701.0
+      },
+      "windows_debug_and_sanitizer_test": {
+        "if_20pct_less_test_step_s": 255.0,
+        "ceiling_if_step_free_s": 1275.0
+      }
+    }
+  }
+]

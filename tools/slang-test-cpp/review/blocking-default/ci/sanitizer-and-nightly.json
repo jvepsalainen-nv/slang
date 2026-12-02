@@ -1,0 +1,536 @@
+{
+  "sanitizer": [
+    {
+      "name": "sanitizer-linux-clang-x86_64 / sanitizer",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142976950323",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 2.0
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success",
+          "seconds": 25.0
+        },
+        {
+          "name": "Configure Git safe directory",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+          "conclusion": "success",
+          "seconds": 15.0
+        },
+        {
+          "name": "Update submodules",
+          "conclusion": "success",
+          "seconds": 66.0
+        },
+        {
+          "name": "Compute PR changed files",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Authenticate to Google Cloud",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Setup sccache",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Restore sccache cache",
+          "conclusion": "success",
+          "seconds": 8.0
+        },
+        {
+          "name": "Setup LLVM from GCS",
+          "conclusion": "success",
+          "seconds": 6.0
+        },
+        {
+          "name": "Setup",
+          "conclusion": "success",
+          "seconds": 10.0
+        },
+        {
+          "name": "Create sanitizer log directory",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Build Slang with Sanitizers",
+          "conclusion": "success",
+          "seconds": 362.0
+        },
+        {
+          "name": "Verify sanitizer runtime is active",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Run Tests with Sanitizers",
+          "conclusion": "success",
+          "seconds": 1624.0
+        },
+        {
+          "name": "Sanitizer Summary",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Upload Sanitizer Logs",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Post Setup",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Post Authenticate to Google Cloud",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "name": "sanitizer-linux-clang-x86_64 / sanitizer",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46471740928/job/142035382860",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success",
+          "seconds": 21.0
+        },
+        {
+          "name": "Configure Git safe directory",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+          "conclusion": "success",
+          "seconds": 22.0
+        },
+        {
+          "name": "Update submodules",
+          "conclusion": "success",
+          "seconds": 80.0
+        },
+        {
+          "name": "Compute PR changed files",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Setup sccache",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Restore sccache cache",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Setup LLVM from GCS",
+          "conclusion": "success",
+          "seconds": 9.0
+        },
+        {
+          "name": "Setup",
+          "conclusion": "success",
+          "seconds": 11.0
+        },
+        {
+          "name": "Create sanitizer log directory",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Build Slang with Sanitizers",
+          "conclusion": "success",
+          "seconds": 3453.0
+        },
+        {
+          "name": "Verify sanitizer runtime is active",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Run Tests with Sanitizers",
+          "conclusion": "success",
+          "seconds": 1275.0
+        },
+        {
+          "name": "Sanitizer Summary",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Upload Sanitizer Logs",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Post Setup",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Post Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ]
+    }
+  ],
+  "nightly": [
+    {
+      "name": "agentic-tests",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46808113417/job/143211159323",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success",
+          "seconds": 20.0
+        },
+        {
+          "name": "Configure Git safe directory",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+          "conclusion": "success",
+          "seconds": 29.0
+        },
+        {
+          "name": "Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Authenticate to Google Cloud",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Setup sccache",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Setup LLVM from GCS",
+          "conclusion": "success",
+          "seconds": 10.0
+        },
+        {
+          "name": "Setup",
+          "conclusion": "success",
+          "seconds": 10.0
+        },
+        {
+          "name": "Build slang-test, slangi, slangc, test-server",
+          "conclusion": "success",
+          "seconds": 2528.0
+        },
+        {
+          "name": "Lint the agentic-tests bundles",
+          "conclusion": "success",
+          "seconds": 15.0
+        },
+        {
+          "name": "Run agentic test suite",
+          "conclusion": "failure",
+          "seconds": 260.0
+        },
+        {
+          "name": "Upload slang-test output",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Post Setup",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Post Authenticate to Google Cloud",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Post Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "name": "agentic-tests",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46573956532/job/142391672036",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success",
+          "seconds": 24.0
+        },
+        {
+          "name": "Configure Git safe directory",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+          "conclusion": "success",
+          "seconds": 29.0
+        },
+        {
+          "name": "Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+          "conclusion": "success",
+          "seconds": 2.0
+        },
+        {
+          "name": "Authenticate to Google Cloud",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Setup sccache",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Setup LLVM from GCS",
+          "conclusion": "success",
+          "seconds": 9.0
+        },
+        {
+          "name": "Setup",
+          "conclusion": "success",
+          "seconds": 9.0
+        },
+        {
+          "name": "Build slang-test, slangi, slangc, test-server",
+          "conclusion": "success",
+          "seconds": 2005.0
+        },
+        {
+          "name": "Lint the agentic-tests bundles",
+          "conclusion": "success",
+          "seconds": 11.0
+        },
+        {
+          "name": "Run agentic test suite",
+          "conclusion": "failure",
+          "seconds": 242.0
+        },
+        {
+          "name": "Upload slang-test output",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Post Setup",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Post Authenticate to Google Cloud",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ]
+    },
+    {
+      "name": "agentic-tests",
+      "url": "https://github.com/shader-slang/slang/actions/runs/46351443170/job/141625682273",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Initialize containers",
+          "conclusion": "success",
+          "seconds": 24.0
+        },
+        {
+          "name": "Configure Git safe directory",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+          "conclusion": "success",
+          "seconds": 31.0
+        },
+        {
+          "name": "Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Authenticate to Google Cloud",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Setup sccache",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Setup LLVM from GCS",
+          "conclusion": "success",
+          "seconds": 9.0
+        },
+        {
+          "name": "Setup",
+          "conclusion": "success",
+          "seconds": 13.0
+        },
+        {
+          "name": "Build slang-test, slangi, slangc, test-server",
+          "conclusion": "success",
+          "seconds": 2033.0
+        },
+        {
+          "name": "Lint the agentic-tests bundles",
+          "conclusion": "success",
+          "seconds": 11.0
+        },
+        {
+          "name": "Run agentic test suite",
+          "conclusion": "failure",
+          "seconds": 241.0
+        },
+        {
+          "name": "Upload slang-test output",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Post Setup",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Post Authenticate to Google Cloud",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+          "conclusion": "success",
+          "seconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Stop containers",
+          "conclusion": "success",
+          "seconds": 1.0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "seconds": 0.0
+        }
+      ]
+    }
+  ]
+}
