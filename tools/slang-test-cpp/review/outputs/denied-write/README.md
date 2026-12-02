@@ -22,3 +22,5 @@ To repeat the six controls on the trial workstation, use the two sixteen-core ar
 $runs = '../output/cpp-runner/production-trial/v3/physical-scaling'
 python -B tools/slang-test-cpp/denied_output_control.py ../slang "$runs/default-16-stock" "$runs/default-16-prototype" ../output/cpp-runner/reproduction/denied-write ../slang-rust-trial/tools/slang-test-rs/trial
 ```
+
+The supplemental Windows coordinator preserved the renderer's errno and LLVM output path with both kinds of locked file. The writable and locked runs reproduced stock's verdicts and file contents across the same three backends. [Corrected native controls](../../supervision/native-stderr/README.md#native-renderer-on-windows)

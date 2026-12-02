@@ -1,0 +1,157 @@
+{
+  "runs": [
+    {
+      "runner": "stock",
+      "mode": "writable",
+      "cases": {
+        "tests/bugs/gh-7522.slang (cpu)": "pass",
+        "tests/bugs/gh-7522.slang (cuda)": "pass",
+        "tests/bugs/gh-7522.slang (llvm)": "pass"
+      },
+      "exit": 0,
+      "remaining_after_cleanup": 0,
+      "command": [
+        "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+        "-use-test-server",
+        "-server-count",
+        "16",
+        "-disable-retries",
+        "tests/bugs/gh-7522.slang"
+      ],
+      "runner_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "source_sha256": "64024f5c47581b147ac07c8b63b224037422d4e0e178555778292b749f317fdc",
+      "final_bytes_hex": "310a310a",
+      "output_open_diagnostic": []
+    },
+    {
+      "runner": "stock",
+      "mode": "locked-empty",
+      "cases": {
+        "tests/bugs/gh-7522.slang (cpu)": "pass",
+        "tests/bugs/gh-7522.slang (cuda)": "pass",
+        "tests/bugs/gh-7522.slang (llvm)": "fail"
+      },
+      "exit": 1,
+      "remaining_after_cleanup": 0,
+      "command": [
+        "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+        "-use-test-server",
+        "-server-count",
+        "16",
+        "-disable-retries",
+        "tests/bugs/gh-7522.slang"
+      ],
+      "runner_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "source_sha256": "64024f5c47581b147ac07c8b63b224037422d4e0e178555778292b749f317fdc",
+      "final_bytes_hex": "",
+      "output_open_diagnostic": [
+        "error: failed to open output file 'tests/bugs/gh-7522.slang.llvm.actual.txt' for writing: Permission denied (errno 13)"
+      ]
+    },
+    {
+      "runner": "stock",
+      "mode": "locked-passing",
+      "cases": {
+        "tests/bugs/gh-7522.slang (cpu)": "pass",
+        "tests/bugs/gh-7522.slang (cuda)": "pass",
+        "tests/bugs/gh-7522.slang (llvm)": "fail"
+      },
+      "exit": 1,
+      "remaining_after_cleanup": 0,
+      "command": [
+        "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-suite-study-febf6319fcac45ccb72a8a02ee24d532\\ci\\Release\\bin\\slang-test.exe",
+        "-use-test-server",
+        "-server-count",
+        "16",
+        "-disable-retries",
+        "tests/bugs/gh-7522.slang"
+      ],
+      "runner_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "source_sha256": "64024f5c47581b147ac07c8b63b224037422d4e0e178555778292b749f317fdc",
+      "final_bytes_hex": "310a310a",
+      "output_open_diagnostic": [
+        "error: failed to open output file 'tests/bugs/gh-7522.slang.llvm.actual.txt' for writing: Permission denied (errno 13)"
+      ]
+    },
+    {
+      "runner": "prototype",
+      "mode": "writable",
+      "cases": {
+        "tests/bugs/gh-7522.slang (cpu)": "pass",
+        "tests/bugs/gh-7522.slang (cuda)": "pass",
+        "tests/bugs/gh-7522.slang (llvm)": "pass"
+      },
+      "exit": 0,
+      "remaining_after_cleanup": 0,
+      "command": [
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\native-stderr\\build\\Release\\bin\\slang-test-cpp.exe",
+        "-use-test-server",
+        "-server-count",
+        "16",
+        "-disable-retries",
+        "tests/bugs/gh-7522.slang",
+        "--cpp-events",
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\native-stderr\\denied-write\\prototype-writable\\events.jsonl"
+      ],
+      "runner_sha256": "fefbfaa18902d4bc973c2570f9a6dec91b1ceb2dc3191fec8877b9f96443d16e",
+      "source_sha256": "64024f5c47581b147ac07c8b63b224037422d4e0e178555778292b749f317fdc",
+      "final_bytes_hex": "310a310a",
+      "output_open_diagnostic": []
+    },
+    {
+      "runner": "prototype",
+      "mode": "locked-empty",
+      "cases": {
+        "tests/bugs/gh-7522.slang (cpu)": "pass",
+        "tests/bugs/gh-7522.slang (cuda)": "pass",
+        "tests/bugs/gh-7522.slang (llvm)": "fail"
+      },
+      "exit": 1,
+      "remaining_after_cleanup": 0,
+      "command": [
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\native-stderr\\build\\Release\\bin\\slang-test-cpp.exe",
+        "-use-test-server",
+        "-server-count",
+        "16",
+        "-disable-retries",
+        "tests/bugs/gh-7522.slang",
+        "--cpp-events",
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\native-stderr\\denied-write\\prototype-locked-empty\\events.jsonl"
+      ],
+      "runner_sha256": "fefbfaa18902d4bc973c2570f9a6dec91b1ceb2dc3191fec8877b9f96443d16e",
+      "source_sha256": "64024f5c47581b147ac07c8b63b224037422d4e0e178555778292b749f317fdc",
+      "final_bytes_hex": "",
+      "output_open_diagnostic": [
+        "test-server stderr {\"omitted_bytes\":0,\"pid\":44948,\"text\":\"error: failed to open output file 'tests/bugs/gh-7522.slang.llvm.actual.txt' for writing: Permission denied (errno 13)\\r\\n\"}"
+      ]
+    },
+    {
+      "runner": "prototype",
+      "mode": "locked-passing",
+      "cases": {
+        "tests/bugs/gh-7522.slang (cpu)": "pass",
+        "tests/bugs/gh-7522.slang (cuda)": "pass",
+        "tests/bugs/gh-7522.slang (llvm)": "fail"
+      },
+      "exit": 1,
+      "remaining_after_cleanup": 0,
+      "command": [
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\native-stderr\\build\\Release\\bin\\slang-test-cpp.exe",
+        "-use-test-server",
+        "-server-count",
+        "16",
+        "-disable-retries",
+        "tests/bugs/gh-7522.slang",
+        "--cpp-events",
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\native-stderr\\denied-write\\prototype-locked-passing\\events.jsonl"
+      ],
+      "runner_sha256": "fefbfaa18902d4bc973c2570f9a6dec91b1ceb2dc3191fec8877b9f96443d16e",
+      "source_sha256": "64024f5c47581b147ac07c8b63b224037422d4e0e178555778292b749f317fdc",
+      "final_bytes_hex": "310a310a",
+      "output_open_diagnostic": [
+        "test-server stderr {\"omitted_bytes\":0,\"pid\":44688,\"text\":\"error: failed to open output file 'tests/bugs/gh-7522.slang.llvm.actual.txt' for writing: Permission denied (errno 13)\\r\\n\"}"
+      ]
+    }
+  ],
+  "errors": []
+}
