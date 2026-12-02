@@ -4,6 +4,8 @@ The trial executable drives the same native test servers, compiler DLLs, unit re
 
 The local trial report links the baseline, worker supervision results, native-server investigations and retained-output comparisons. [Trial report](review/comparison.md)
 
+The design explains the measured costs of preparing work, waking workers and choosing execution order, along with isolation guarantees and the crash-recovery policy. [Coordinator design](DESIGN.md)
+
 On Windows, install the coordinator and its matching `test-server.exe` together. The prototype requests blocking stdin reads when it launches a native worker. Stock uses its existing input policy. The framing parser handles buffered messages, split frames and EOF in both modes.
 
 ## Build and reproduce locally

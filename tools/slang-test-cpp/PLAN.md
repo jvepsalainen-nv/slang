@@ -2,6 +2,8 @@
 
 ## Goal and scope
 
+The implemented design records where the prototype saves time, which isolation boundaries it preserves, and how the supervisor handles a worker crash before or after acknowledgement. [Coordinator design and controlled measurements](DESIGN.md)
+
 Implement a separate `slang-test-cpp` coordinator. It must preserve the failure signal of stock `slang-test`, recover predictably from worker failures, and finish the same suites sooner under the same resource limits. The primary experiment uses eight workers on eight physical CPU cores. Run locally. Keep stock C++ as the production gate. The paused Rust prototype is a measured reference.
 
 Start at Slang `783706505ad5635cde24d2f59e6f393bc52d4e95`. Build both C++ coordinators against the same Release compiler, native test servers, unit plugins, FileCheck and render tools. A separate executable owns discovery, work admission, worker supervision, phase transitions and result accounting. Reuse directive parsing, comparison policies and native tool interfaces behind explicit APIs where practical. Inventory those boundaries. A prototype that launches stock `slang-test` on shards is only a batching control.

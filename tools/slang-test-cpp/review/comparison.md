@@ -1,5 +1,7 @@
 # Independent C++ Slang test coordinator trial
 
+For code review, the design traces a file group from source read through result acknowledgement. It shows which optimizations have controlled measurements and what happens to outputs, descendants and the verdict when a worker dies. [Coordinator design](../DESIGN.md)
+
 Stock `slang-test` remains the production gate. The independent coordinator runs both complete suites through the original Release compiler, native test servers, unit registries, FileCheck and render tools. Its Windows executable for the final comparison has SHA-256 `322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9`. All five primary pairs are complete for each suite. Median wall time fell 15.1% on default and 11.7% on generated. [Executables](executables/README.md) · [Local reproduction](../README.md) · [Trial plan](../PLAN.md)
 
 The follow-up trial pairs both runners with the same corrected native replay library. It includes a collision regression, fresh full-suite runs, a phase diagnosis of the generated-suite utilization dip and a source-size comparison. [Corrected-runtime trial](replay-isolation/README.md) · [Runner source size](replay-isolation/code-size.md)
