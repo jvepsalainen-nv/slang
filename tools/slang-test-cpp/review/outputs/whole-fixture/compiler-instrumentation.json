@@ -1,0 +1,311 @@
+{
+  "stock-1": {
+    "runs": {
+      "off": {
+        "arm": "compiler-8-overhead1-off-stock",
+        "path_ledger_sha256": "7bb69609aa073df1bcaf47d6429b2729debe37caafa34e5f16ccf07dccf497ff",
+        "changed_paths": 197,
+        "parent_s": 33.75458189996425,
+        "tree_cpu_s": 107.015625
+      },
+      "on": {
+        "arm": "compiler-8-overhead1-on-stock",
+        "path_ledger_sha256": "3e1c8facd01bf23dd99940e063699c34c1e26a55d6b78c2e6feba77d7cb794ae",
+        "changed_paths": 197,
+        "parent_s": 34.03904850000981,
+        "tree_cpu_s": 107.171875
+      }
+    },
+    "only_off": [],
+    "only_on": [],
+    "identical_changes": 178,
+    "different_content": [
+      "tests/diagnostics/module-format-not-finalized/emit-source-map.zip",
+      "tests/glsl-intrinsic/atomic/atomic-counter-separate-compilation-module.slang-module",
+      "tests/glsl-intrinsic/raytracing/ray-location-separate-compilation-module.slang-module",
+      "tests/ir/dump-module.slang-module",
+      "tests/library/export-library-generics-test.slang-module",
+      "tests/library/export-library-generics.slang-module",
+      "tests/modules/multi-target-module.slang-module",
+      "tests/serialization/obfuscated-loc-module.slang-module",
+      "tests/serialization/obfuscated-loc-module.zip",
+      "tests/spirv/debug-function-scope-separate-compilation-module.slang-module",
+      "tests/spirv/debug-info-artificial-generics.slang-module",
+      "tests/spirv/debug-info-artificial-witness.slang-module",
+      "tests/spirv/debug-info-opaque-types.dbg.spv",
+      "tests/spirv/debug-lexical-scope-module.slang-module",
+      "tests/spirv/debug-lexical-scope-restore.dbg.spv",
+      "tests/spirv/debug-lexical-scope-serialized-minimal.slang-module",
+      "tests/spirv/debug-scope-restore-module.slang-module",
+      "tests/spirv/debug-source-separate-compilation-module.slang-module",
+      "tests/spirv/separate-debug.dbg.spv"
+    ]
+  },
+  "stock-2": {
+    "runs": {
+      "off": {
+        "arm": "compiler-8-overhead2-off-stock",
+        "path_ledger_sha256": "ae9923fe81a018ad82780c79de2ff85e53cc04bd00e6299baf63a0bd6c3b068b",
+        "changed_paths": 197,
+        "parent_s": 34.030132099986076,
+        "tree_cpu_s": 106.796875
+      },
+      "on": {
+        "arm": "compiler-8-overhead2-on-stock",
+        "path_ledger_sha256": "1ec64331061d91987fa6fac4fc26a1f216fffbcb1adf7e58975a0899324b6261",
+        "changed_paths": 197,
+        "parent_s": 33.82430529996054,
+        "tree_cpu_s": 106.328125
+      }
+    },
+    "only_off": [],
+    "only_on": [],
+    "identical_changes": 177,
+    "different_content": [
+      "tests/diagnostics/module-format-not-finalized/emit-source-map.zip",
+      "tests/glsl-intrinsic/atomic/atomic-counter-separate-compilation-module.slang-module",
+      "tests/glsl-intrinsic/raytracing/ray-location-separate-compilation-module.slang-module",
+      "tests/ir/dump-module.slang-module",
+      "tests/library/export-library-generics-test.slang-module",
+      "tests/library/export-library-generics.slang-module",
+      "tests/library/linked.dxil",
+      "tests/modules/multi-target-module.slang-module",
+      "tests/serialization/obfuscated-loc-module.slang-module",
+      "tests/serialization/obfuscated-loc-module.zip",
+      "tests/spirv/debug-function-scope-separate-compilation-module.slang-module",
+      "tests/spirv/debug-info-artificial-generics.slang-module",
+      "tests/spirv/debug-info-artificial-witness.slang-module",
+      "tests/spirv/debug-info-opaque-types.dbg.spv",
+      "tests/spirv/debug-lexical-scope-module.slang-module",
+      "tests/spirv/debug-lexical-scope-restore.dbg.spv",
+      "tests/spirv/debug-lexical-scope-serialized-minimal.slang-module",
+      "tests/spirv/debug-scope-restore-module.slang-module",
+      "tests/spirv/debug-source-separate-compilation-module.slang-module",
+      "tests/spirv/separate-debug.dbg.spv"
+    ]
+  },
+  "stock-3": {
+    "runs": {
+      "off": {
+        "arm": "compiler-8-overhead3-off-stock",
+        "path_ledger_sha256": "b822f523bb7515766896f4bf297d5ea93e5cc8667251a964125e45093b85dd35",
+        "changed_paths": 197,
+        "parent_s": 33.832013899984304,
+        "tree_cpu_s": 104.546875
+      },
+      "on": {
+        "arm": "compiler-8-overhead3-on-stock",
+        "path_ledger_sha256": "413d3fcbc4a4c16d714552bfea69528874b285cdd60bfee0fc0fef81b7b2b1f1",
+        "changed_paths": 197,
+        "parent_s": 34.31657229998382,
+        "tree_cpu_s": 108.125
+      }
+    },
+    "only_off": [],
+    "only_on": [],
+    "identical_changes": 177,
+    "different_content": [
+      "tests/diagnostics/module-format-not-finalized/emit-source-map.zip",
+      "tests/glsl-intrinsic/atomic/atomic-counter-separate-compilation-module.slang-module",
+      "tests/glsl-intrinsic/raytracing/ray-location-separate-compilation-module.slang-module",
+      "tests/ir/dump-module.slang-module",
+      "tests/library/export-library-generics-test.slang-module",
+      "tests/library/export-library-generics.slang-module",
+      "tests/library/linked.dxil",
+      "tests/modules/multi-target-module.slang-module",
+      "tests/serialization/obfuscated-loc-module.slang-module",
+      "tests/serialization/obfuscated-loc-module.zip",
+      "tests/spirv/debug-function-scope-separate-compilation-module.slang-module",
+      "tests/spirv/debug-info-artificial-generics.slang-module",
+      "tests/spirv/debug-info-artificial-witness.slang-module",
+      "tests/spirv/debug-info-opaque-types.dbg.spv",
+      "tests/spirv/debug-lexical-scope-module.slang-module",
+      "tests/spirv/debug-lexical-scope-restore.dbg.spv",
+      "tests/spirv/debug-lexical-scope-serialized-minimal.slang-module",
+      "tests/spirv/debug-scope-restore-module.slang-module",
+      "tests/spirv/debug-source-separate-compilation-module.slang-module",
+      "tests/spirv/separate-debug.dbg.spv"
+    ]
+  },
+  "prototype-1": {
+    "runs": {
+      "off": {
+        "arm": "compiler-8-overhead1-off-prototype",
+        "path_ledger_sha256": "cb6416977d2f425c2ecf155b7ab173381330898f4c73b25c8509b9b4f3ee6df3",
+        "changed_paths": 197,
+        "parent_s": 21.429837200033944,
+        "tree_cpu_s": 101.125
+      },
+      "on": {
+        "arm": "compiler-8-overhead1-on-prototype",
+        "path_ledger_sha256": "747949236b667622fcfff3dd0f39951ff202b656320709b11ecf9c99dc9292b6",
+        "changed_paths": 197,
+        "parent_s": 21.260166799998842,
+        "tree_cpu_s": 102.359375,
+        "events_from_coordinator_clock": {
+          "manifest": {
+            "first_us": 603304,
+            "last_us": 19370627
+          },
+          "dispatch": {
+            "first_us": 619147,
+            "last_us": 19672999
+          },
+          "ack": {
+            "first_us": 797914,
+            "last_us": 19687699
+          },
+          "accounted": {
+            "first_us": 21146516,
+            "last_us": 21146516
+          }
+        }
+      }
+    },
+    "only_off": [],
+    "only_on": [],
+    "identical_changes": 178,
+    "different_content": [
+      "tests/diagnostics/module-format-not-finalized/emit-source-map.zip",
+      "tests/glsl-intrinsic/atomic/atomic-counter-separate-compilation-module.slang-module",
+      "tests/glsl-intrinsic/raytracing/ray-location-separate-compilation-module.slang-module",
+      "tests/ir/dump-module.slang-module",
+      "tests/library/export-library-generics-test.slang-module",
+      "tests/library/export-library-generics.slang-module",
+      "tests/modules/multi-target-module.slang-module",
+      "tests/serialization/obfuscated-loc-module.slang-module",
+      "tests/serialization/obfuscated-loc-module.zip",
+      "tests/spirv/debug-function-scope-separate-compilation-module.slang-module",
+      "tests/spirv/debug-info-artificial-generics.slang-module",
+      "tests/spirv/debug-info-artificial-witness.slang-module",
+      "tests/spirv/debug-info-opaque-types.dbg.spv",
+      "tests/spirv/debug-lexical-scope-module.slang-module",
+      "tests/spirv/debug-lexical-scope-restore.dbg.spv",
+      "tests/spirv/debug-lexical-scope-serialized-minimal.slang-module",
+      "tests/spirv/debug-scope-restore-module.slang-module",
+      "tests/spirv/debug-source-separate-compilation-module.slang-module",
+      "tests/spirv/separate-debug.dbg.spv"
+    ]
+  },
+  "prototype-2": {
+    "runs": {
+      "off": {
+        "arm": "compiler-8-overhead2-off-prototype",
+        "path_ledger_sha256": "49dd90a34cca528c2f0c563debdc9ff88b8a01d2ab281afc034bb76579a6a3f9",
+        "changed_paths": 197,
+        "parent_s": 21.424156399967615,
+        "tree_cpu_s": 103.3125
+      },
+      "on": {
+        "arm": "compiler-8-overhead2-on-prototype",
+        "path_ledger_sha256": "e52bf05257ff75775ba59d3e03c48ac096e2c0050fc2a3d063001c376f190153",
+        "changed_paths": 197,
+        "parent_s": 26.09579620003933,
+        "tree_cpu_s": 103.90625,
+        "events_from_coordinator_clock": {
+          "manifest": {
+            "first_us": 608425,
+            "last_us": 23181664
+          },
+          "dispatch": {
+            "first_us": 619440,
+            "last_us": 23321132
+          },
+          "ack": {
+            "first_us": 798640,
+            "last_us": 23334909
+          },
+          "accounted": {
+            "first_us": 25983326,
+            "last_us": 25983326
+          }
+        }
+      }
+    },
+    "only_off": [],
+    "only_on": [],
+    "identical_changes": 177,
+    "different_content": [
+      "tests/diagnostics/module-format-not-finalized/emit-source-map.zip",
+      "tests/glsl-intrinsic/atomic/atomic-counter-separate-compilation-module.slang-module",
+      "tests/glsl-intrinsic/raytracing/ray-location-separate-compilation-module.slang-module",
+      "tests/ir/dump-module.slang-module",
+      "tests/library/export-library-generics-test.slang-module",
+      "tests/library/export-library-generics.slang-module",
+      "tests/library/linked.spirv",
+      "tests/modules/multi-target-module.slang-module",
+      "tests/serialization/obfuscated-loc-module.slang-module",
+      "tests/serialization/obfuscated-loc-module.zip",
+      "tests/spirv/debug-function-scope-separate-compilation-module.slang-module",
+      "tests/spirv/debug-info-artificial-generics.slang-module",
+      "tests/spirv/debug-info-artificial-witness.slang-module",
+      "tests/spirv/debug-info-opaque-types.dbg.spv",
+      "tests/spirv/debug-lexical-scope-module.slang-module",
+      "tests/spirv/debug-lexical-scope-restore.dbg.spv",
+      "tests/spirv/debug-lexical-scope-serialized-minimal.slang-module",
+      "tests/spirv/debug-scope-restore-module.slang-module",
+      "tests/spirv/debug-source-separate-compilation-module.slang-module",
+      "tests/spirv/separate-debug.dbg.spv"
+    ]
+  },
+  "prototype-3": {
+    "runs": {
+      "off": {
+        "arm": "compiler-8-overhead3-off-prototype",
+        "path_ledger_sha256": "8f5f14bba95d1b4f0835eab5156e97de6c4cb9f38b16428cc424fabaa375574c",
+        "changed_paths": 197,
+        "parent_s": 21.40970069996547,
+        "tree_cpu_s": 102.625
+      },
+      "on": {
+        "arm": "compiler-8-overhead3-on-prototype",
+        "path_ledger_sha256": "7db5a2785f15dd4eeea0117f61c389000c07943807391dbd3a5c1a138a09d902",
+        "changed_paths": 197,
+        "parent_s": 21.2963635000051,
+        "tree_cpu_s": 103.125,
+        "events_from_coordinator_clock": {
+          "manifest": {
+            "first_us": 606281,
+            "last_us": 19515426
+          },
+          "dispatch": {
+            "first_us": 617065,
+            "last_us": 19717010
+          },
+          "ack": {
+            "first_us": 798501,
+            "last_us": 19732726
+          },
+          "accounted": {
+            "first_us": 21184648,
+            "last_us": 21184648
+          }
+        }
+      }
+    },
+    "only_off": [],
+    "only_on": [],
+    "identical_changes": 178,
+    "different_content": [
+      "tests/diagnostics/module-format-not-finalized/emit-source-map.zip",
+      "tests/glsl-intrinsic/atomic/atomic-counter-separate-compilation-module.slang-module",
+      "tests/glsl-intrinsic/raytracing/ray-location-separate-compilation-module.slang-module",
+      "tests/ir/dump-module.slang-module",
+      "tests/library/export-library-generics-test.slang-module",
+      "tests/library/export-library-generics.slang-module",
+      "tests/modules/multi-target-module.slang-module",
+      "tests/serialization/obfuscated-loc-module.slang-module",
+      "tests/serialization/obfuscated-loc-module.zip",
+      "tests/spirv/debug-function-scope-separate-compilation-module.slang-module",
+      "tests/spirv/debug-info-artificial-generics.slang-module",
+      "tests/spirv/debug-info-artificial-witness.slang-module",
+      "tests/spirv/debug-info-opaque-types.dbg.spv",
+      "tests/spirv/debug-lexical-scope-module.slang-module",
+      "tests/spirv/debug-lexical-scope-restore.dbg.spv",
+      "tests/spirv/debug-lexical-scope-serialized-minimal.slang-module",
+      "tests/spirv/debug-scope-restore-module.slang-module",
+      "tests/spirv/debug-source-separate-compilation-module.slang-module",
+      "tests/spirv/separate-debug.dbg.spv"
+    ]
+  }
+}
