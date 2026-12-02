@@ -1,12 +1,26 @@
 # Independent C++ Slang test coordinator trial
 
-Stock `slang-test` remains the production gate. The independent coordinator runs both complete suites through the original Release compiler, native test servers, unit registries, FileCheck and render tools. Its Windows executable for the final comparison has SHA-256 `322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9`. The five paired repetitions per primary suite are in progress. [Executables](executables/README.md) · [Local reproduction](../README.md) · [Trial plan](../PLAN.md)
+Stock `slang-test` remains the production gate. The independent coordinator runs both complete suites through the original Release compiler, native test servers, unit registries, FileCheck and render tools. Its Windows executable for the final comparison has SHA-256 `322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9`. All five default-suite pairs are complete. The generated-suite repetitions are in progress. [Executables](executables/README.md) · [Local reproduction](../README.md) · [Trial plan](../PLAN.md)
 
 ## What stock establishes
 
 The initial stock baseline selected 21,892 IDs in the default suite and 6,880 in the generated suite. It reported one final verdict per ID. The default had 233 failures. The generated suite had 192 failures and 67 expected failures. Both processes exited 1. Parity therefore requires reproducing the selected cases, first attempts, retries and final failure signal. A lower failure count on its own cannot establish an improvement. [Case ledgers, time series and commands](baseline/README.md)
 
 Every primary run uses eight physical performance cores on the same Windows workstation. Four, eight and sixteen server slots test the effect of worker concurrency at fixed CPU capacity. Separate one-core and sixteen-core observations change both the hardware allocation and the worker cap. The sixteen-core allocation includes eight efficiency cores. Windows Job Object peak commit measures the maximum committed memory across the process tree. [Stock topology and affinity](baseline/default/protocol.json) · [Early scaling controls](shutdown-stress/README.md)
+
+## Five default-suite pairs on eight physical cores
+
+Median elapsed time fell from **423.94 to 359.84 seconds** (15.1%). The median paired time ratio was 0.853, with individual ratios from 0.846 to 0.868. The largest prototype-to-stock peak memory ratio was 0.901. All five pairs met the default timing and memory targets individually. [Timings, peak commit, case-ledger hashes and discrepancies](arms/default-five-pairs.json)
+
+| Pair | Stock s | Prototype s | Stock peak GiB | Prototype peak GiB | Case outcomes |
+|---:|---:|---:|---:|---:|---|
+| 1 | 424.40 | 359.07 | 42.09 | 36.17 | Stock retried the debug-info unit. All finals matched. |
+| 2 | 423.94 | 358.68 | 42.26 | 35.81 | Every reported attempt matched. |
+| 3 | 424.44 | 368.21 | 42.73 | 38.18 | Stock failed the LLVM output write. One final differed. |
+| 4 | 420.11 | 360.38 | 41.70 | 37.57 | Every reported attempt matched. |
+| 5 | 421.89 | 359.84 | 41.90 | 34.00 | Prototype retried the file-lock unit. All finals matched. |
+
+The prototype spent 65–75 seconds per run at or above 7.6 cores, measured in five-second bins. Each run lasted more than 358 seconds. All ten processes exited 1 for suite failures and all ten trees were empty after cleanup. The fifth prototype run's extra attempt followed a native `lockCounter == 0` assertion. [File-lock test](https://github.com/shader-slang/slang/blob/783706505ad5635cde24d2f59e6f393bc52d4e95/tools/slang-unit-test/unit-test-lock-file.cpp#L13-L139) · [Denied-write evidence for pair three](outputs/denied-write/README.md)
 
 ## First primary pair on eight cores with eight servers
 

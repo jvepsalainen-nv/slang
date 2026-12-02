@@ -1,0 +1,273 @@
+{
+  "pairs": [
+    {
+      "stock": {
+        "arm": "default-8-r1-stock",
+        "parent_s": 424.404902499984,
+        "peak_tree_commit_bytes": 45192097792,
+        "mean_cores": 5.223011944354445,
+        "seconds_at_7_6_cores": 70.0,
+        "case_ledger_sha256": "6480b55d314c6b2addfe1cd1a709998664496477c375abfddd36ac539008e704",
+        "final_counts": {
+          "pass": 20647,
+          "ignored": 1012,
+          "fail": 233
+        },
+        "exit": 1,
+        "survivors_at_grace": 1,
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "arm": "default-8-r1-prototype",
+        "parent_s": 359.07369500002824,
+        "peak_tree_commit_bytes": 38837473280,
+        "mean_cores": 6.091759589907659,
+        "seconds_at_7_6_cores": 65.0,
+        "case_ledger_sha256": "6e515c54a42d7f21314eec0ee00fef8f9e387981eb2d247a9dc1d256489f19d5",
+        "final_counts": {
+          "pass": 20647,
+          "ignored": 1012,
+          "fail": 233
+        },
+        "exit": 1,
+        "survivors_at_grace": 0,
+        "remaining_after_cleanup": 0
+      },
+      "verdict_differences": [
+        {
+          "case": "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+          "stock": {
+            "case": "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+            "first": "fail",
+            "final": "pass",
+            "reports": [
+              "pending-failure",
+              "pass"
+            ],
+            "final_reports": 1
+          },
+          "prototype": {
+            "case": "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+            "first": "pass",
+            "final": "pass",
+            "reports": [
+              "pass"
+            ],
+            "final_reports": 1
+          },
+          "reasons": [
+            "first"
+          ]
+        }
+      ],
+      "paired_time_ratio": 0.8460639660024704,
+      "paired_peak_memory_ratio": 0.8593863789805104
+    },
+    {
+      "stock": {
+        "arm": "default-8-r2-stock",
+        "parent_s": 423.9356611999683,
+        "peak_tree_commit_bytes": 45373411328,
+        "mean_cores": 5.24567364468787,
+        "seconds_at_7_6_cores": 80.0,
+        "case_ledger_sha256": "6e515c54a42d7f21314eec0ee00fef8f9e387981eb2d247a9dc1d256489f19d5",
+        "final_counts": {
+          "pass": 20647,
+          "ignored": 1012,
+          "fail": 233
+        },
+        "exit": 1,
+        "survivors_at_grace": 1,
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "arm": "default-8-r2-prototype",
+        "parent_s": 358.68324560002657,
+        "peak_tree_commit_bytes": 38454435840,
+        "mean_cores": 6.084233168876619,
+        "seconds_at_7_6_cores": 75.0,
+        "case_ledger_sha256": "6e515c54a42d7f21314eec0ee00fef8f9e387981eb2d247a9dc1d256489f19d5",
+        "final_counts": {
+          "pass": 20647,
+          "ignored": 1012,
+          "fail": 233
+        },
+        "exit": 1,
+        "survivors_at_grace": 0,
+        "remaining_after_cleanup": 0
+      },
+      "verdict_differences": [],
+      "paired_time_ratio": 0.8460794371125988,
+      "paired_peak_memory_ratio": 0.8475103527485867
+    },
+    {
+      "stock": {
+        "arm": "default-8-r3-stock",
+        "parent_s": 424.43863439996494,
+        "peak_tree_commit_bytes": 45875908608,
+        "mean_cores": 5.251200808217906,
+        "seconds_at_7_6_cores": 65.0,
+        "case_ledger_sha256": "f632075f8bb607c7e1725683fb64d58ccff951157bb0dd87140eb3ada89a619d",
+        "final_counts": {
+          "pass": 20646,
+          "ignored": 1012,
+          "fail": 234
+        },
+        "exit": 1,
+        "survivors_at_grace": 2,
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "arm": "default-8-r3-prototype",
+        "parent_s": 368.20978989999276,
+        "peak_tree_commit_bytes": 40993103872,
+        "mean_cores": 5.966452577474077,
+        "seconds_at_7_6_cores": 70.0,
+        "case_ledger_sha256": "6e515c54a42d7f21314eec0ee00fef8f9e387981eb2d247a9dc1d256489f19d5",
+        "final_counts": {
+          "pass": 20647,
+          "ignored": 1012,
+          "fail": 233
+        },
+        "exit": 1,
+        "survivors_at_grace": 0,
+        "remaining_after_cleanup": 0
+      },
+      "verdict_differences": [
+        {
+          "case": "tests/bugs/inlining/global-const-inline.slang (llvm)",
+          "stock": {
+            "case": "tests/bugs/inlining/global-const-inline.slang (llvm)",
+            "first": "fail",
+            "final": "fail",
+            "reports": [
+              "pending-failure",
+              "fail"
+            ],
+            "final_reports": 1
+          },
+          "prototype": {
+            "case": "tests/bugs/inlining/global-const-inline.slang (llvm)",
+            "first": "pass",
+            "final": "pass",
+            "reports": [
+              "pass"
+            ],
+            "final_reports": 1
+          },
+          "reasons": [
+            "first",
+            "final"
+          ]
+        }
+      ],
+      "paired_time_ratio": 0.8675218513520483,
+      "paired_peak_memory_ratio": 0.8935649476128628
+    },
+    {
+      "stock": {
+        "arm": "default-8-r4-stock",
+        "parent_s": 420.1081140000024,
+        "peak_tree_commit_bytes": 44772265984,
+        "mean_cores": 5.306892858536856,
+        "seconds_at_7_6_cores": 70.0,
+        "case_ledger_sha256": "6e515c54a42d7f21314eec0ee00fef8f9e387981eb2d247a9dc1d256489f19d5",
+        "final_counts": {
+          "pass": 20647,
+          "ignored": 1012,
+          "fail": 233
+        },
+        "exit": 1,
+        "survivors_at_grace": 1,
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "arm": "default-8-r4-prototype",
+        "parent_s": 360.37965739995707,
+        "peak_tree_commit_bytes": 40340721664,
+        "mean_cores": 6.082734430171144,
+        "seconds_at_7_6_cores": 70.0,
+        "case_ledger_sha256": "6e515c54a42d7f21314eec0ee00fef8f9e387981eb2d247a9dc1d256489f19d5",
+        "final_counts": {
+          "pass": 20647,
+          "ignored": 1012,
+          "fail": 233
+        },
+        "exit": 1,
+        "survivors_at_grace": 0,
+        "remaining_after_cleanup": 0
+      },
+      "verdict_differences": [],
+      "paired_time_ratio": 0.8578259866696005,
+      "paired_peak_memory_ratio": 0.9010203253598181
+    },
+    {
+      "stock": {
+        "arm": "default-8-r5-stock",
+        "parent_s": 421.88969909999287,
+        "peak_tree_commit_bytes": 44989173760,
+        "mean_cores": 5.287926867518149,
+        "seconds_at_7_6_cores": 80.0,
+        "case_ledger_sha256": "6e515c54a42d7f21314eec0ee00fef8f9e387981eb2d247a9dc1d256489f19d5",
+        "final_counts": {
+          "pass": 20647,
+          "ignored": 1012,
+          "fail": 233
+        },
+        "exit": 1,
+        "survivors_at_grace": 1,
+        "remaining_after_cleanup": 0
+      },
+      "prototype": {
+        "arm": "default-8-r5-prototype",
+        "parent_s": 359.84403530001873,
+        "peak_tree_commit_bytes": 36503138304,
+        "mean_cores": 6.096347750132864,
+        "seconds_at_7_6_cores": 75.0,
+        "case_ledger_sha256": "3da44b4101684c832d84f4091b19dd24c4d11bd16dfeab2b4c70fe8772f151c6",
+        "final_counts": {
+          "pass": 20647,
+          "ignored": 1012,
+          "fail": 233
+        },
+        "exit": 1,
+        "survivors_at_grace": 0,
+        "remaining_after_cleanup": 0
+      },
+      "verdict_differences": [
+        {
+          "case": "slang-unit-test-tool/lockFileSync.internal",
+          "stock": {
+            "case": "slang-unit-test-tool/lockFileSync.internal",
+            "first": "pass",
+            "final": "pass",
+            "reports": [
+              "pass"
+            ],
+            "final_reports": 1
+          },
+          "prototype": {
+            "case": "slang-unit-test-tool/lockFileSync.internal",
+            "first": "fail",
+            "final": "pass",
+            "reports": [
+              "pending-failure",
+              "pass"
+            ],
+            "final_reports": 1
+          },
+          "reasons": [
+            "first"
+          ]
+        }
+      ],
+      "paired_time_ratio": 0.8529339210406544,
+      "paired_peak_memory_ratio": 0.8113760545754908
+    }
+  ],
+  "median_stock_s": 423.9356611999683,
+  "median_prototype_s": 359.84403530001873,
+  "ratio_of_medians": 0.8488175641592985,
+  "median_paired_ratio": 0.8529339210406544,
+  "worst_paired_peak_ratio": 0.9010203253598181
+}
