@@ -1,0 +1,311 @@
+{
+  "default": {
+    "resources": [
+      {
+        "slots": 16,
+        "physical_cores": 8,
+        "elapsed": 448.1409835999948,
+        "user_cpu_s": 2252.515625,
+        "kernel_cpu_s": 711.953125,
+        "file_phase_s": 420.4297768,
+        "slang_unit_phase_s": 20.138856000000033,
+        "gfx_and_drain_s": 7.5723507999947515,
+        "peak_tree_gib": 64.01895523071289,
+        "host_available_min_gib": 35.84318161010742,
+        "peak_device_used_gib": 23.025341033935547,
+        "samples_above_90pct_vram": 75,
+        "device_samples": 207,
+        "median_gpu_busy": 15
+      },
+      {
+        "slots": 16,
+        "physical_cores": 16,
+        "elapsed": 284.76119420002215,
+        "user_cpu_s": 2200.03125,
+        "kernel_cpu_s": 783.140625,
+        "file_phase_s": 260.7379127,
+        "slang_unit_phase_s": 16.579180000000008,
+        "gfx_and_drain_s": 7.444101500022157,
+        "peak_tree_gib": 49.663291931152344,
+        "host_available_min_gib": 53.038612365722656,
+        "peak_device_used_gib": 22.688838958740234,
+        "samples_above_90pct_vram": 7,
+        "device_samples": 133,
+        "median_gpu_busy": 20
+      }
+    ],
+    "matched_request_categories": {
+      "gfx-unit-test-tool": {
+        "requests": 74,
+        "slot_seconds_8": 53.50106000000005,
+        "slot_seconds_16": 53.29989600000005,
+        "median_paired_request_ratio": 1.0547117190203865,
+        "largest_increases": [
+          [
+            "gfx-unit-test-tool/existingDeviceHandleD3D12.internal",
+            0.8639519999999834,
+            1.193618000000015
+          ],
+          [
+            "gfx-unit-test-tool/getCmdBufferHandleVulkan.internal",
+            0.6594200000000114,
+            0.902512999999999
+          ],
+          [
+            "gfx-unit-test-tool/pointerInParamBlockRoundtripVulkan.internal",
+            0.8966839999999934,
+            1.1222720000000095
+          ],
+          [
+            "gfx-unit-test-tool/linkTimeTypeD3D12.internal",
+            0.460015999999996,
+            0.6456850000000145
+          ],
+          [
+            "gfx-unit-test-tool/linkTimeTypeGenericVulkan.internal",
+            0.7910679999999957,
+            0.9758919999999875
+          ]
+        ]
+      },
+      "slang-unit-test-tool": {
+        "requests": 743,
+        "slot_seconds_8": 267.236793000001,
+        "slot_seconds_16": 197.46893100000062,
+        "median_paired_request_ratio": 1.125748657579365,
+        "largest_increases": [
+          [
+            "slang-unit-test-tool/persistentCacheStress.internal",
+            6.689889999999991,
+            7.6690040000000295
+          ],
+          [
+            "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+            8.269407000000001,
+            9.128642000000013
+          ],
+          [
+            "slang-unit-test-tool/HTTPPacketConnectionReflect.internal",
+            0.15698800000001256,
+            0.7362019999999916
+          ],
+          [
+            "slang-unit-test-tool/compileBenchmark.internal",
+            1.5569039999999745,
+            1.7228429999999548
+          ],
+          [
+            "slang-unit-test-tool/nvrtcDownstreamArgsComposeAcrossLevels.internal",
+            0.5737170000000447,
+            0.6901619999999866
+          ]
+        ]
+      },
+      "other files": {
+        "requests": 20191,
+        "slot_seconds_8": 4352.017225,
+        "slot_seconds_16": 2574.9541249999966,
+        "median_paired_request_ratio": 1.0005955039451206,
+        "largest_increases": [
+          [
+            "tests/autodiff/was/warped-sampling-1d.slang (dx12)",
+            13.533131000000004,
+            18.783161
+          ],
+          [
+            "tests/numerics/differentiable-select.slang (dx11)",
+            18.616898000000006,
+            23.420704
+          ],
+          [
+            "tests/diagnostics/force-unroll-nested-in-plain-loop.slang",
+            5.174690999999996,
+            9.031597000000005
+          ],
+          [
+            "tests/cooperative-matrix/fill.slang.1 (dx12)",
+            0.027202999999985877,
+            2.216987000000003
+          ],
+          [
+            "tests/diagnostics/syntax-error-intrinsic.slang.3",
+            5.339441999999991,
+            7.038897000000006
+          ]
+        ]
+      },
+      "neural files": {
+        "requests": 270,
+        "slot_seconds_8": 1102.088252,
+        "slot_seconds_16": 1014.476935,
+        "median_paired_request_ratio": 0.893209913178687,
+        "largest_increases": [
+          [
+            "tests/neural/mma-tiled-layout-test-multi-warps.slang.11 (cuda)",
+            18.070211,
+            22.969188000000003
+          ],
+          [
+            "tests/neural/mma-tiled-layout-test-single-warp.slang.11 (cuda)",
+            18.195892,
+            23.064609000000004
+          ],
+          [
+            "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.11 (cuda)",
+            18.687636999999995,
+            21.926047999999994
+          ],
+          [
+            "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.11 (cuda)",
+            18.445642000000007,
+            21.601456999999996
+          ],
+          [
+            "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.9 (cuda)",
+            17.401663,
+            20.286052000000005
+          ]
+        ]
+      }
+    },
+    "different_dispatches": []
+  },
+  "generated": {
+    "resources": [
+      {
+        "slots": 16,
+        "physical_cores": 8,
+        "elapsed": 55.73232220002683,
+        "user_cpu_s": 254.96875,
+        "kernel_cpu_s": 107.796875,
+        "file_phase_s": 31.3488118,
+        "slang_unit_phase_s": 20.567237,
+        "gfx_and_drain_s": 3.81627340002683,
+        "peak_tree_gib": 25.305816650390625,
+        "host_available_min_gib": 59.385833740234375,
+        "peak_device_used_gib": 8.200424194335938,
+        "samples_above_90pct_vram": 0,
+        "device_samples": 26,
+        "median_gpu_busy": 0.0
+      },
+      {
+        "slots": 16,
+        "physical_cores": 16,
+        "elapsed": 44.940970700001344,
+        "user_cpu_s": 347.640625,
+        "kernel_cpu_s": 162.5625,
+        "file_phase_s": 25.0327081,
+        "slang_unit_phase_s": 16.437249,
+        "gfx_and_drain_s": 3.471013600001342,
+        "peak_tree_gib": 20.479576110839844,
+        "host_available_min_gib": 68.63920974731445,
+        "peak_device_used_gib": 10.909629821777344,
+        "samples_above_90pct_vram": 0,
+        "device_samples": 21,
+        "median_gpu_busy": 2
+      }
+    ],
+    "matched_request_categories": {
+      "other files": {
+        "requests": 6063,
+        "slot_seconds_8": 431.20588600000013,
+        "slot_seconds_16": 339.6160740000001,
+        "median_paired_request_ratio": 1.0734463276821038,
+        "largest_increases": [
+          [
+            "docs/generated/tests/conformance/types-vector-and-matrix/matrix-elem-access.slang.8 (cuda)",
+            0.821475,
+            1.1222570000000003
+          ],
+          [
+            "docs/generated/tests/conformance/types-vector-and-matrix/vector-binary-elementwise.slang.8 (cuda)",
+            0.8761079999999999,
+            1.1068740000000004
+          ],
+          [
+            "docs/generated/tests/conformance/types-interface/interface-conform-emission-glsl.slang (cpu)",
+            0.03916300000000028,
+            0.26622999999999974
+          ],
+          [
+            "docs/generated/tests/conformance/types-struct/struct-basic-fields-functional.slang (cpu)",
+            0.04081600000000041,
+            0.2577640000000003
+          ],
+          [
+            "docs/generated/tests/conformance/types-struct/struct-basic-fields-functional.slang.7 (cuda)",
+            0.7676449999999999,
+            0.9651430000000003
+          ]
+        ]
+      },
+      "gfx-unit-test-tool": {
+        "requests": 74,
+        "slot_seconds_8": 50.64415500000005,
+        "slot_seconds_16": 45.342441999999984,
+        "median_paired_request_ratio": 0.9429623000252598,
+        "largest_increases": [
+          [
+            "gfx-unit-test-tool/linkTimeConstantVulkan.internal",
+            0.5078650000000025,
+            0.7529970000000006
+          ],
+          [
+            "gfx-unit-test-tool/linkTimeConstantD3D12.internal",
+            0.7850329999999985,
+            0.9783900000000045
+          ],
+          [
+            "gfx-unit-test-tool/precompiledModuleCacheVulkan.internal",
+            0.5319009999999977,
+            0.6924390000000002
+          ],
+          [
+            "gfx-unit-test-tool/nestedParameterBlockTestVulkan.internal",
+            0.5538500000000042,
+            0.7102429999999984
+          ],
+          [
+            "gfx-unit-test-tool/linkTimeDefaultVulkan.internal",
+            0.6096690000000038,
+            0.7583290000000034
+          ]
+        ]
+      },
+      "slang-unit-test-tool": {
+        "requests": 743,
+        "slot_seconds_8": 258.7687,
+        "slot_seconds_16": 191.089366,
+        "median_paired_request_ratio": 1.1060606061209597,
+        "largest_increases": [
+          [
+            "slang-unit-test-tool/persistentCacheStress.internal",
+            6.772680000000001,
+            7.306506000000002
+          ],
+          [
+            "slang-unit-test-tool/nvrtcDownstreamArgsComposeAcrossLevels.internal",
+            0.5596930000000029,
+            0.7389069999999975
+          ],
+          [
+            "slang-unit-test-tool/bindlessSpaceMetadataNativeHandleCasts.internal",
+            0.39997999999999934,
+            0.5379630000000013
+          ],
+          [
+            "slang-unit-test-tool/reflectionOverloadUsesSessionLanguageVersion.internal",
+            0.4000290000000035,
+            0.5204509999999978
+          ],
+          [
+            "slang-unit-test-tool/moduleFormatNotFinalizedCliGate.internal",
+            0.36795000000000044,
+            0.4494399999999992
+          ]
+        ]
+      }
+    },
+    "different_dispatches": []
+  }
+}

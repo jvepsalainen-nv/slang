@@ -1,0 +1,97 @@
+{
+  "generated": {
+    "common_payloads": 142,
+    "sessions": [
+      143,
+      142
+    ],
+    "different_destinations_or_multiplicity": [
+      {
+        "members": {
+          "index.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stream.bin": "363071e2a96abbdb6fb87af77b0d8542868923086e226c2d20f956f094a61f32"
+        },
+        "stock": {
+          ".slang-replays-test": 2
+        },
+        "prototype": {
+          ".slang-replays-test": 1
+        },
+        "fixed_stock_two_worker_reference": {
+          ".slang-replays-test": 1
+        }
+      }
+    ]
+  },
+  "default": {
+    "common_payloads": 142,
+    "sessions": [
+      143,
+      142
+    ],
+    "different_destinations_or_multiplicity": [
+      {
+        "members": {
+          "index.bin": "d50d1082e84015fd7fb0e3e56943af3fe801c7697ee974d73a933e9ff20bb476",
+          "stream.bin": "9ae322b418156a455ab287c80d2fbb9c78b5027a8c09ec6c2f0d630a32c8e1cb"
+        },
+        "stock": {
+          ".slang-replays-test": 1
+        },
+        "prototype": {
+          ".slang-replays": 1
+        },
+        "fixed_stock_two_worker_reference": {
+          ".slang-replays": 1
+        }
+      },
+      {
+        "members": {
+          "index.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stream.bin": "363071e2a96abbdb6fb87af77b0d8542868923086e226c2d20f956f094a61f32"
+        },
+        "stock": {
+          ".slang-replays-test": 2
+        },
+        "prototype": {
+          ".slang-replays-test": 1
+        },
+        "fixed_stock_two_worker_reference": {
+          ".slang-replays-test": 1
+        }
+      },
+      {
+        "members": {
+          "index.bin": "58d818cb0036bc4ba83c3ddf067c1d34ac7e1d94fcc16da4a29315009ad6955d",
+          "stream.bin": "665fd632494e3f0406674ea35b8e69f1a9a9fab10bd78e3fec7a76a1b1cfe164"
+        },
+        "stock": {
+          ".slang-replays-test": 1
+        },
+        "prototype": {
+          ".slang-replays": 1
+        },
+        "fixed_stock_two_worker_reference": {
+          ".slang-replays": 1
+        }
+      },
+      {
+        "members": {
+          "files/9e2e77ecc53a6c67de5c5bb952272132fd605082": "63120efc455f4f67415b53c1cb2228019ccc35758d8e05383b0b3a0d36fb0e6d",
+          "index.bin": "0873040955ddca3dca67c6a93b73159e0116239157a4a0c7c88106f17e0c330d",
+          "stream.bin": "58f3e1c79c7661f2a1aa75d7e4747e205079881b447eae88b86351eddbd4ef21"
+        },
+        "stock": {
+          ".slang-replays": 1,
+          ".slang-replays-test": 1
+        },
+        "prototype": {
+          ".slang-replays": 2
+        },
+        "fixed_stock_two_worker_reference": {
+          ".slang-replays": 2
+        }
+      }
+    ]
+  }
+}
