@@ -51,6 +51,10 @@ Every selected ID received one matching final verdict. On default, stock failed 
 
 The `lockFileSync` diagnostic also reported a failed blocking lock and unlock. The native unit creates a lock file named for its process ID and starts 32 threads against that file. A thread increments the counter even when its lock call fails. The counter alone therefore cannot show that another test acquired the lock. The test log did not record the underlying Windows error code. [Lock test and assertions](https://github.com/shader-slang/slang/blob/783706505ad5635cde24d2f59e6f393bc52d4e95/tools/slang-unit-test/unit-test-lock-file.cpp#L13-L139)
 
+## Saved Rust executable on the default suite
+
+On the same eight performance cores with eight worker slots, stock took 424.40 seconds, the C++ prototype took 359.07 seconds and the saved Rust executable took 358.31 seconds. The C++ times are the preselected first pair. The two C++ runners produced 21,892 final verdicts. Rust produced 21,844, including 144 reported implementation gaps. It omitted 73 IDs present in stock, reported 25 additional IDs and differed on 151 final verdicts among shared IDs. The 0.76-second difference between the two prototypes includes those workload and outcome differences. It cannot establish a relative efficiency advantage. [Stock versus Rust case reconciliation](rust/default-stock-parity.json) · [First C++ pair](#first-primary-pair-on-eight-cores-with-eight-servers)
+
 ## Worker count on eight physical cores
 
 In the second default-suite pair with eight servers, every reported attempt and final verdict matched across all 21,892 IDs. Stock took 423.94 seconds, peaked at 42.26 GiB, and spent 80 seconds at or above 7.6 cores. The prototype took 358.68 seconds, peaked at 35.81 GiB, and spent 75 seconds at that threshold. [Second-pair outcomes and resource measurements](arms/default-8-r2-summary.json)

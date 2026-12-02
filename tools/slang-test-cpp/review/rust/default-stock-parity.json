@@ -1,0 +1,73 @@
+{
+  "native_final_ids": 21892,
+  "rust_manifest_ids": 21844,
+  "rust_final_ids": 21844,
+  "union": 21917,
+  "native": {
+    "passed": 20647,
+    "ignored": 1012,
+    "failed": 233
+  },
+  "rust": {
+    "passed": 20467,
+    "ignored": 987,
+    "gap": 144,
+    "failed": 246
+  },
+  "issues": {
+    "first-verdict": 251,
+    "missing-rust-manifest": 73,
+    "missing-rust-final": 73,
+    "final-verdict": 151,
+    "missing-native-final": 25
+  },
+  "native_pending_reports": 234,
+  "rust_attempts": 21850,
+  "transport_faults": [
+    {
+      "case": "tests/bugs/gh-11858-malformed-utf8.slang",
+      "error": "malformed JSON: lone leading surrogate in hex escape at line 6 column 420, sample \"{\\n    \\\"jsonrpc\\\" : \\\"2.0\\\", \\n    \\\"result\\\" : \\n    {\\n        \\\"stdOut\\\" : \\\"\\\", \\n        \\\"stdError\\\" : \\\"tests\\\\/bugs\\\\/gh-11858-malformed-ut\"",
+      "event": "rpc",
+      "method": "tool",
+      "ordinal": 426,
+      "params": {
+        "args": [
+          "-O0",
+          "tests/bugs/gh-11858-malformed-utf8.slang",
+          "-target",
+          "spirv",
+          "-no-codegen"
+        ],
+        "toolName": "slangc"
+      },
+      "pid": 32560,
+      "previous": "tests/bugs/gh-11829-include-path.slang.2",
+      "return_code": null,
+      "transport": 1,
+      "worker_exit": null
+    },
+    {
+      "case": "tests/bugs/gh-11858-malformed-utf8.slang",
+      "error": "malformed JSON: lone leading surrogate in hex escape at line 6 column 420, sample \"{\\n    \\\"jsonrpc\\\" : \\\"2.0\\\", \\n    \\\"result\\\" : \\n    {\\n        \\\"stdOut\\\" : \\\"\\\", \\n        \\\"stdError\\\" : \\\"tests\\\\/bugs\\\\/gh-11858-malformed-ut\"",
+      "event": "rpc",
+      "method": "tool",
+      "ordinal": 1,
+      "params": {
+        "args": [
+          "-O0",
+          "tests/bugs/gh-11858-malformed-utf8.slang",
+          "-target",
+          "spirv",
+          "-no-codegen"
+        ],
+        "toolName": "slangc"
+      },
+      "pid": 32508,
+      "previous": "",
+      "return_code": null,
+      "transport": 2,
+      "worker_exit": null
+    }
+  ],
+  "discovery_errors": []
+}
