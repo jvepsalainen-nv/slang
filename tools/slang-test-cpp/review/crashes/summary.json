@@ -1,0 +1,2277 @@
+[
+  {
+    "arm": "generated-16-r1-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 16,
+      "measured_retirements": 16,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 0.2424185,
+      "p95_nearest_rank_s": 0.268446,
+      "max_s": 0.268446,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 5070,
+      "max_queued": 128,
+      "max_active_groups": 16,
+      "max_device_groups": 16,
+      "distinct_reserved_paths": 13,
+      "paths_reserved_by_multiple_groups": 1,
+      "verified_module_inputs": 8,
+      "selected": 6880,
+      "final": 6880,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 20,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 2,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      },
+      {
+        "event": "worker_fault",
+        "fault": "worker or connection exited",
+        "count": 4
+      }
+    ],
+    "host_memory_samples": 32,
+    "min_host_available_GiB": 73.96664810180664,
+    "max_host_available_GiB": 80.04498291015625,
+    "gpu_samples": 32,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 48.06567156204201,
+    "max_device_used_GiB": 11.530128479003906
+  },
+  {
+    "arm": "generated-16-r1-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 1,
+      "sampled": [
+        {
+          "pid": 17976,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 16404480
+        }
+      ]
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 2
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 30,
+    "min_host_available_GiB": 72.37461471557617,
+    "max_host_available_GiB": 80.94973373413086,
+    "gpu_samples": 30,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 38.921986952450744,
+    "max_device_used_GiB": 9.336715698242188
+  },
+  {
+    "arm": "default-16-r1-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 1,
+      "sampled": [
+        {
+          "pid": 26972,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 28217344
+        }
+      ]
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 0
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 209,
+    "min_host_available_GiB": 43.993614196777344,
+    "max_host_available_GiB": 79.39545059204102,
+    "gpu_samples": 209,
+    "gpu_samples_at_90pct_vram": 59,
+    "max_device_vram_percent": 98.70446842940889,
+    "max_device_used_GiB": 23.677505493164062
+  },
+  {
+    "arm": "default-16-r1-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 16,
+      "measured_retirements": 16,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 16,
+      "median_s": 2.5571055,
+      "p95_nearest_rank_s": 2.739523,
+      "max_s": 2.739523,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 6351,
+      "max_queued": 128,
+      "max_active_groups": 16,
+      "max_device_groups": 16,
+      "distinct_reserved_paths": 164,
+      "paths_reserved_by_multiple_groups": 6,
+      "verified_module_inputs": 103,
+      "selected": 21892,
+      "final": 21892,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 16,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 0,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      }
+    ],
+    "host_memory_samples": 190,
+    "min_host_available_GiB": 49.883026123046875,
+    "max_host_available_GiB": 83.66771697998047,
+    "gpu_samples": 190,
+    "gpu_samples_at_90pct_vram": 40,
+    "max_device_vram_percent": 95.20164481049504,
+    "max_device_used_GiB": 22.837238311767578
+  },
+  {
+    "arm": "generated-8-r1-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 0.1609395,
+      "p95_nearest_rank_s": 0.187053,
+      "max_s": 0.187053,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 5071,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 13,
+      "paths_reserved_by_multiple_groups": 1,
+      "verified_module_inputs": 8,
+      "selected": 6880,
+      "final": 6880,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 12,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 2,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      },
+      {
+        "event": "worker_fault",
+        "fault": "worker or connection exited",
+        "count": 4
+      }
+    ],
+    "host_memory_samples": 34,
+    "min_host_available_GiB": 78.3707504272461,
+    "max_host_available_GiB": 81.05562210083008,
+    "gpu_samples": 34,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 26.851206923750205,
+    "max_device_used_GiB": 6.441143035888672
+  },
+  {
+    "arm": "generated-8-r1-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 1,
+      "sampled": [
+        {
+          "pid": 36036,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 15966208
+        }
+      ]
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 2
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 37,
+    "min_host_available_GiB": 77.16714477539062,
+    "max_host_available_GiB": 82.39103317260742,
+    "gpu_samples": 37,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 22.956422508549096,
+    "max_device_used_GiB": 5.5068511962890625
+  },
+  {
+    "arm": "default-8-r1-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 1,
+      "sampled": [
+        {
+          "pid": 22332,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 19558400
+        }
+      ]
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 0
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 198,
+    "min_host_available_GiB": 55.827674865722656,
+    "max_host_available_GiB": 81.48788452148438,
+    "gpu_samples": 198,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 79.28062281183847,
+    "max_device_used_GiB": 19.01805877685547
+  },
+  {
+    "arm": "default-8-r1-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 1.2879369999999999,
+      "p95_nearest_rank_s": 1.367658,
+      "max_s": 1.367658,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 6351,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 164,
+      "paths_reserved_by_multiple_groups": 6,
+      "verified_module_inputs": 103,
+      "selected": 21892,
+      "final": 21892,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 8,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 0,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      }
+    ],
+    "host_memory_samples": 167,
+    "min_host_available_GiB": 64.75102233886719,
+    "max_host_available_GiB": 78.94233703613281,
+    "gpu_samples": 167,
+    "gpu_samples_at_90pct_vram": 1,
+    "max_device_vram_percent": 91.67429978830809,
+    "max_device_used_GiB": 21.9910888671875
+  },
+  {
+    "arm": "generated-4-r1-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 1,
+      "sampled": [
+        {
+          "pid": 29096,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 14999552
+        }
+      ]
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 2
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 67,
+    "min_host_available_GiB": 75.47395706176758,
+    "max_host_available_GiB": 78.42891693115234,
+    "gpu_samples": 67,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 18.33844752483309,
+    "max_device_used_GiB": 4.399078369140625
+  },
+  {
+    "arm": "generated-4-r1-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 4,
+      "measured_retirements": 4,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 0.129393,
+      "p95_nearest_rank_s": 0.156636,
+      "max_s": 0.156636,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 5070,
+      "max_queued": 64,
+      "max_active_groups": 4,
+      "max_device_groups": 4,
+      "distinct_reserved_paths": 13,
+      "paths_reserved_by_multiple_groups": 1,
+      "verified_module_inputs": 8,
+      "selected": 6880,
+      "final": 6880,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 8,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 2,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      },
+      {
+        "event": "worker_fault",
+        "fault": "worker or connection exited",
+        "count": 4
+      }
+    ],
+    "host_memory_samples": 50,
+    "min_host_available_GiB": 76.51258087158203,
+    "max_host_available_GiB": 77.93921279907227,
+    "gpu_samples": 50,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 19.66544981985833,
+    "max_device_used_GiB": 4.717403411865234
+  },
+  {
+    "arm": "default-4-r1-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 4,
+      "measured_retirements": 4,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 0.927943,
+      "p95_nearest_rank_s": 0.981145,
+      "max_s": 0.981145,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 6351,
+      "max_queued": 64,
+      "max_active_groups": 4,
+      "max_device_groups": 4,
+      "distinct_reserved_paths": 164,
+      "paths_reserved_by_multiple_groups": 6,
+      "verified_module_inputs": 103,
+      "selected": 21892,
+      "final": 21892,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 4,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 0,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      }
+    ],
+    "host_memory_samples": 278,
+    "min_host_available_GiB": 69.96086502075195,
+    "max_host_available_GiB": 77.38286209106445,
+    "gpu_samples": 278,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 59.703574081989906,
+    "max_device_used_GiB": 14.321861267089844
+  },
+  {
+    "arm": "default-4-r1-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 1,
+      "sampled": [
+        {
+          "pid": 25768,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 24809472
+        }
+      ]
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 0
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 327,
+    "min_host_available_GiB": 71.51238632202148,
+    "max_host_available_GiB": 82.01153182983398,
+    "gpu_samples": 327,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 55.79264879498454,
+    "max_device_used_GiB": 13.383697509765625
+  },
+  {
+    "arm": "default-8-r2-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 1.28888,
+      "p95_nearest_rank_s": 1.43285,
+      "max_s": 1.43285,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 6351,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 164,
+      "paths_reserved_by_multiple_groups": 6,
+      "verified_module_inputs": 103,
+      "selected": 21892,
+      "final": 21892,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 8,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 0,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 1
+      }
+    ],
+    "host_memory_samples": 167,
+    "min_host_available_GiB": 65.4609375,
+    "max_host_available_GiB": 84.53520584106445,
+    "gpu_samples": 167,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 84.10310184619769,
+    "max_device_used_GiB": 20.174888610839844
+  },
+  {
+    "arm": "default-8-r2-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 1,
+      "sampled": [
+        {
+          "pid": 31352,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 20545536
+        }
+      ]
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 0
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 198,
+    "min_host_available_GiB": 60.60847854614258,
+    "max_host_available_GiB": 83.1235466003418,
+    "gpu_samples": 198,
+    "gpu_samples_at_90pct_vram": 1,
+    "max_device_vram_percent": 92.29423648428595,
+    "max_device_used_GiB": 22.139801025390625
+  },
+  {
+    "arm": "generated-8-r2-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 2,
+      "sampled": [
+        {
+          "pid": 3064,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 16035840
+        },
+        {
+          "pid": 22944,
+          "name": "vctip.exe",
+          "private_bytes": 28893184
+        }
+      ]
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 2
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 37,
+    "min_host_available_GiB": 77.6587142944336,
+    "max_host_available_GiB": 82.74804306030273,
+    "gpu_samples": 37,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 32.66195257795961,
+    "max_device_used_GiB": 7.835041046142578
+  },
+  {
+    "arm": "generated-8-r2-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 0.163696,
+      "p95_nearest_rank_s": 0.213026,
+      "max_s": 0.213026,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 5070,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 13,
+      "paths_reserved_by_multiple_groups": 1,
+      "verified_module_inputs": 8,
+      "selected": 6880,
+      "final": 6880,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 12,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 2,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      },
+      {
+        "event": "worker_fault",
+        "fault": "worker or connection exited",
+        "count": 4
+      }
+    ],
+    "host_memory_samples": 31,
+    "min_host_available_GiB": 78.95487594604492,
+    "max_host_available_GiB": 81.6358413696289,
+    "gpu_samples": 31,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 27.190530985385113,
+    "max_device_used_GiB": 6.522541046142578
+  },
+  {
+    "arm": "default-8-r3-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 2,
+      "sampled": [
+        {
+          "pid": 41664,
+          "name": "vctip.exe",
+          "private_bytes": 29319168
+        },
+        {
+          "pid": 41688,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 29413376
+        }
+      ]
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 0
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 198,
+    "min_host_available_GiB": 59.6342658996582,
+    "max_host_available_GiB": 79.98703384399414,
+    "gpu_samples": 198,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 80.28208837119362,
+    "max_device_used_GiB": 19.25829315185547
+  },
+  {
+    "arm": "default-8-r3-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 1.2553185,
+      "p95_nearest_rank_s": 1.418807,
+      "max_s": 1.418807,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 6351,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 164,
+      "paths_reserved_by_multiple_groups": 6,
+      "verified_module_inputs": 103,
+      "selected": 21892,
+      "final": 21892,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 8,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 0,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      }
+    ],
+    "host_memory_samples": 171,
+    "min_host_available_GiB": 68.72089004516602,
+    "max_host_available_GiB": 83.30146408081055,
+    "gpu_samples": 171,
+    "gpu_samples_at_90pct_vram": 3,
+    "max_device_vram_percent": 95.72298701860447,
+    "max_device_used_GiB": 22.962299346923828
+  },
+  {
+    "arm": "generated-8-r3-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 0.1650415,
+      "p95_nearest_rank_s": 0.242607,
+      "max_s": 0.242607,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 5070,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 13,
+      "paths_reserved_by_multiple_groups": 1,
+      "verified_module_inputs": 8,
+      "selected": 6880,
+      "final": 6880,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 12,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 2,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      },
+      {
+        "event": "worker_fault",
+        "fault": "worker or connection exited",
+        "count": 4
+      }
+    ],
+    "host_memory_samples": 32,
+    "min_host_available_GiB": 78.23735046386719,
+    "max_host_available_GiB": 80.84172439575195,
+    "gpu_samples": 32,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 28.23932189891711,
+    "max_device_used_GiB": 6.774127960205078
+  },
+  {
+    "arm": "generated-8-r3-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 1,
+      "sampled": [
+        {
+          "pid": 38168,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 16031744
+        }
+      ]
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 2
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 36,
+    "min_host_available_GiB": 77.27328109741211,
+    "max_host_available_GiB": 81.6122932434082,
+    "gpu_samples": 36,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 26.594924864639307,
+    "max_device_used_GiB": 6.379665374755859
+  },
+  {
+    "arm": "default-8-r4-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 1.2324920000000001,
+      "p95_nearest_rank_s": 1.28645,
+      "max_s": 1.28645,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 6351,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 164,
+      "paths_reserved_by_multiple_groups": 6,
+      "verified_module_inputs": 103,
+      "selected": 21892,
+      "final": 21892,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 8,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 0,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      }
+    ],
+    "host_memory_samples": 167,
+    "min_host_available_GiB": 68.38419723510742,
+    "max_host_available_GiB": 80.58164978027344,
+    "gpu_samples": 167,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 86.79942255434783,
+    "max_device_used_GiB": 20.82168960571289
+  },
+  {
+    "arm": "default-8-r4-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 1,
+      "sampled": [
+        {
+          "pid": 38496,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 27217920
+        }
+      ]
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 0
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 196,
+    "min_host_available_GiB": 58.69249725341797,
+    "max_host_available_GiB": 81.12221908569336,
+    "gpu_samples": 196,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 85.89868239598599,
+    "max_device_used_GiB": 20.60561752319336
+  },
+  {
+    "arm": "generated-8-r4-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 1,
+      "sampled": [
+        {
+          "pid": 34224,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 16302080
+        }
+      ]
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 2
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 37,
+    "min_host_available_GiB": 76.2643051147461,
+    "max_host_available_GiB": 81.70690536499023,
+    "gpu_samples": 37,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 24.58935395802801,
+    "max_device_used_GiB": 5.898563385009766
+  },
+  {
+    "arm": "generated-8-r4-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 0.1723035,
+      "p95_nearest_rank_s": 0.219235,
+      "max_s": 0.219235,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 5070,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 13,
+      "paths_reserved_by_multiple_groups": 1,
+      "verified_module_inputs": 8,
+      "selected": 6880,
+      "final": 6880,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 12,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 2,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      },
+      {
+        "event": "worker_fault",
+        "fault": "worker or connection exited",
+        "count": 4
+      }
+    ],
+    "host_memory_samples": 31,
+    "min_host_available_GiB": 77.27825927734375,
+    "max_host_available_GiB": 79.66103744506836,
+    "gpu_samples": 31,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 27.112800363336593,
+    "max_device_used_GiB": 6.503894805908203
+  },
+  {
+    "arm": "default-8-r5-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 1,
+      "sampled": [
+        {
+          "pid": 14400,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 24842240
+        }
+      ]
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 0
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 197,
+    "min_host_available_GiB": 57.97515106201172,
+    "max_host_available_GiB": 80.32282257080078,
+    "gpu_samples": 197,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 87.30403550419312,
+    "max_device_used_GiB": 20.942737579345703
+  },
+  {
+    "arm": "default-8-r5-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 1.183108,
+      "p95_nearest_rank_s": 1.346086,
+      "max_s": 1.346086,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 6352,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 164,
+      "paths_reserved_by_multiple_groups": 6,
+      "verified_module_inputs": 103,
+      "selected": 21892,
+      "final": 21892,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 8,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 0,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      }
+    ],
+    "host_memory_samples": 167,
+    "min_host_available_GiB": 66.83857345581055,
+    "max_host_available_GiB": 79.01883697509766,
+    "gpu_samples": 167,
+    "gpu_samples_at_90pct_vram": 1,
+    "max_device_vram_percent": 90.15969762660805,
+    "max_device_used_GiB": 21.627761840820312
+  },
+  {
+    "arm": "generated-8-r5-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 0.17410599999999998,
+      "p95_nearest_rank_s": 0.197588,
+      "max_s": 0.197588,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 5070,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 13,
+      "paths_reserved_by_multiple_groups": 1,
+      "verified_module_inputs": 8,
+      "selected": 6880,
+      "final": 6880,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 12,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 2,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      },
+      {
+        "event": "worker_fault",
+        "fault": "worker or connection exited",
+        "count": 4
+      }
+    ],
+    "host_memory_samples": 34,
+    "min_host_available_GiB": 76.01934051513672,
+    "max_host_available_GiB": 81.00351333618164,
+    "gpu_samples": 34,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 25.921158758752643,
+    "max_device_used_GiB": 6.218040466308594
+  },
+  {
+    "arm": "generated-8-r5-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 1,
+      "sampled": [
+        {
+          "pid": 36064,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 14974976
+        }
+      ]
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 2
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 38,
+    "min_host_available_GiB": 74.4772720336914,
+    "max_host_available_GiB": 79.10600280761719,
+    "gpu_samples": 38,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 27.76124994911252,
+    "max_device_used_GiB": 6.659446716308594
+  },
+  {
+    "arm": "default-8-reference-rust",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "Rust events",
+      "generations_serving_requests": null,
+      "worker_start_events": 24,
+      "transport_replay_dispatches": 1,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "rpc",
+        "fault": "RPC error",
+        "count": 2
+      }
+    ],
+    "host_memory_samples": 166,
+    "min_host_available_GiB": 57.45445251464844,
+    "max_host_available_GiB": 81.21664428710938,
+    "gpu_samples": 166,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 87.88478884241165,
+    "max_device_used_GiB": 21.082050323486328
+  },
+  {
+    "arm": "default-8-cold-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 1,
+      "sampled": [
+        {
+          "pid": 43908,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 20660224
+        }
+      ]
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 0
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 199,
+    "min_host_available_GiB": 57.042259216308594,
+    "max_host_available_GiB": 78.94076156616211,
+    "gpu_samples": 199,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 81.23120343795799,
+    "max_device_used_GiB": 19.48596954345703
+  },
+  {
+    "arm": "default-8-cold-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 1.2980295000000002,
+      "p95_nearest_rank_s": 1.418585,
+      "max_s": 1.418585,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 6351,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 164,
+      "paths_reserved_by_multiple_groups": 6,
+      "verified_module_inputs": 103,
+      "selected": 21892,
+      "final": 21892,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 8,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 0,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      }
+    ],
+    "host_memory_samples": 171,
+    "min_host_available_GiB": 65.4236831665039,
+    "max_host_available_GiB": 79.5477180480957,
+    "gpu_samples": 171,
+    "gpu_samples_at_90pct_vram": 1,
+    "max_device_vram_percent": 95.42861886297021,
+    "max_device_used_GiB": 22.891685485839844
+  },
+  {
+    "arm": "default-8-compatible-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 1.306057,
+      "p95_nearest_rank_s": 1.406385,
+      "max_s": 1.406385,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 6351,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 164,
+      "paths_reserved_by_multiple_groups": 6,
+      "verified_module_inputs": 103,
+      "selected": 21892,
+      "final": 21892,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 8,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 0,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      }
+    ],
+    "host_memory_samples": 180,
+    "min_host_available_GiB": 56.180702209472656,
+    "max_host_available_GiB": 78.94550323486328,
+    "gpu_samples": 180,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 89.79597938039407,
+    "max_device_used_GiB": 21.540512084960938
+  },
+  {
+    "arm": "default-8-resources-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 1.270596,
+      "p95_nearest_rank_s": 1.41973,
+      "max_s": 1.41973,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 6351,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 164,
+      "paths_reserved_by_multiple_groups": 6,
+      "verified_module_inputs": 103,
+      "selected": 21892,
+      "final": 21892,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 8,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 0,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      }
+    ],
+    "host_memory_samples": 180,
+    "min_host_available_GiB": 56.32862854003906,
+    "max_host_available_GiB": 79.44574737548828,
+    "gpu_samples": 180,
+    "gpu_samples_at_90pct_vram": 1,
+    "max_device_vram_percent": 91.06328430324866,
+    "max_device_used_GiB": 21.84451675415039
+  },
+  {
+    "arm": "generated-8-reference-rust",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "Rust events",
+      "generations_serving_requests": null,
+      "worker_start_events": 25,
+      "transport_replay_dispatches": 2,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "rpc",
+        "fault": "RPC error",
+        "count": 4
+      }
+    ],
+    "host_memory_samples": 40,
+    "min_host_available_GiB": 74.51593017578125,
+    "max_host_available_GiB": 80.18319320678711,
+    "gpu_samples": 40,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 25.33620720363133,
+    "max_device_used_GiB": 6.077720642089844
+  },
+  {
+    "arm": "generated-8-cold-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 1,
+      "sampled": [
+        {
+          "pid": 26356,
+          "name": "mspdbsrv.exe",
+          "private_bytes": 16084992
+        }
+      ]
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 2
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 37,
+    "min_host_available_GiB": 73.3415756225586,
+    "max_host_available_GiB": 78.01956176757812,
+    "gpu_samples": 37,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 27.933790302882265,
+    "max_device_used_GiB": 6.700836181640625
+  },
+  {
+    "arm": "generated-8-cold-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 0.18311,
+      "p95_nearest_rank_s": 0.199269,
+      "max_s": 0.199269,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 5070,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 13,
+      "paths_reserved_by_multiple_groups": 1,
+      "verified_module_inputs": 8,
+      "selected": 6880,
+      "final": 6880,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 12,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 2,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      },
+      {
+        "event": "worker_fault",
+        "fault": "worker or connection exited",
+        "count": 4
+      }
+    ],
+    "host_memory_samples": 32,
+    "min_host_available_GiB": 74.69465255737305,
+    "max_host_available_GiB": 77.3857421875,
+    "gpu_samples": 32,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 29.0328166982169,
+    "max_device_used_GiB": 6.964473724365234
+  },
+  {
+    "arm": "generated-8-compatible-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 0.1596325,
+      "p95_nearest_rank_s": 0.187008,
+      "max_s": 0.187008,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 5070,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 13,
+      "paths_reserved_by_multiple_groups": 1,
+      "verified_module_inputs": 8,
+      "selected": 6880,
+      "final": 6880,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 12,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 2,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      },
+      {
+        "event": "worker_fault",
+        "fault": "worker or connection exited",
+        "count": 4
+      }
+    ],
+    "host_memory_samples": 31,
+    "min_host_available_GiB": 73.10894393920898,
+    "max_host_available_GiB": 77.20923233032227,
+    "gpu_samples": 31,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 25.995852034481352,
+    "max_device_used_GiB": 6.235958099365234
+  },
+  {
+    "arm": "generated-8-resources-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 0.179469,
+      "p95_nearest_rank_s": 0.200702,
+      "max_s": 0.200702,
+      "stdout_bytes": 2709
+    },
+    "schedule_audit": {
+      "admitted_groups": 5070,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 13,
+      "paths_reserved_by_multiple_groups": 1,
+      "verified_module_inputs": 8,
+      "selected": 6880,
+      "final": 6880,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 12,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 2,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "count": 2
+      },
+      {
+        "event": "worker_fault",
+        "fault": "worker or connection exited",
+        "count": 4
+      }
+    ],
+    "host_memory_samples": 32,
+    "min_host_available_GiB": 73.02815628051758,
+    "max_host_available_GiB": 77.6615219116211,
+    "gpu_samples": 32,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 20.882678284277805,
+    "max_device_used_GiB": 5.009395599365234
+  },
+  {
+    "arm": "compiler-8-control-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 0
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 15,
+    "min_host_available_GiB": 75.91606903076172,
+    "max_host_available_GiB": 77.53187561035156,
+    "gpu_samples": 15,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 6.308949962343266,
+    "max_device_used_GiB": 1.5134086608886719
+  },
+  {
+    "arm": "compiler-8-control-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 0.1493,
+      "p95_nearest_rank_s": 0.156014,
+      "max_s": 0.156014,
+      "stdout_bytes": 0
+    },
+    "schedule_audit": {
+      "admitted_groups": 3119,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 0,
+      "distinct_reserved_paths": 116,
+      "paths_reserved_by_multiple_groups": 5,
+      "verified_module_inputs": 53,
+      "selected": 6133,
+      "final": 6133,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 8,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 0,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 10,
+    "min_host_available_GiB": 76.22491455078125,
+    "max_host_available_GiB": 77.25765228271484,
+    "gpu_samples": 10,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 6.308949962343266,
+    "max_device_used_GiB": 1.5134086608886719
+  },
+  {
+    "arm": "compiler-8-control-rust",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "Rust events",
+      "generations_serving_requests": null,
+      "worker_start_events": 10,
+      "transport_replay_dispatches": 1,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [
+      {
+        "event": "rpc",
+        "fault": "RPC error",
+        "count": 2
+      }
+    ],
+    "host_memory_samples": 15,
+    "min_host_available_GiB": 76.22058486938477,
+    "max_host_available_GiB": 79.21450424194336,
+    "gpu_samples": 15,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 6.308949962343266,
+    "max_device_used_GiB": 1.5134086608886719
+  },
+  {
+    "arm": "mixed-8-control-stock",
+    "exit": 0,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 0
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 4,
+    "min_host_available_GiB": 71.50880432128906,
+    "max_host_available_GiB": 76.94030380249023,
+    "gpu_samples": 4,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 37.436740504396674,
+    "max_device_used_GiB": 8.980430603027344
+  },
+  {
+    "arm": "mixed-8-control-prototype",
+    "exit": 0,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 0.7409764999999999,
+      "p95_nearest_rank_s": 0.755738,
+      "max_s": 0.755738,
+      "stdout_bytes": 0
+    },
+    "schedule_audit": {
+      "admitted_groups": 21,
+      "max_queued": 13,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 0,
+      "paths_reserved_by_multiple_groups": 0,
+      "verified_module_inputs": 0,
+      "selected": 168,
+      "final": 168,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 8,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 0,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 3,
+    "min_host_available_GiB": 72.59429550170898,
+    "max_host_available_GiB": 76.89239883422852,
+    "gpu_samples": 3,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 25.590883126730173,
+    "max_device_used_GiB": 6.138813018798828
+  },
+  {
+    "arm": "mixed-8-control-rust",
+    "exit": 0,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "Rust events",
+      "generations_serving_requests": null,
+      "worker_start_events": 8,
+      "transport_replay_dispatches": 0,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 3,
+    "min_host_available_GiB": 72.66799545288086,
+    "max_host_available_GiB": 77.53404998779297,
+    "gpu_samples": 3,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 23.549913618506757,
+    "max_device_used_GiB": 5.649219512939453
+  },
+  {
+    "arm": "compiler-8-overhead1-on-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 0
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 16,
+    "min_host_available_GiB": 74.96306228637695,
+    "max_host_available_GiB": 76.54011535644531,
+    "gpu_samples": 16,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 6.301825715477935,
+    "max_device_used_GiB": 1.5116996765136719
+  },
+  {
+    "arm": "compiler-8-overhead1-on-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 0.1099895,
+      "p95_nearest_rank_s": 0.120319,
+      "max_s": 0.120319,
+      "stdout_bytes": 0
+    },
+    "schedule_audit": {
+      "admitted_groups": 3119,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 0,
+      "distinct_reserved_paths": 116,
+      "paths_reserved_by_multiple_groups": 5,
+      "verified_module_inputs": 53,
+      "selected": 6133,
+      "final": 6133,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 8,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 0,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 10,
+    "min_host_available_GiB": 75.12968063354492,
+    "max_host_available_GiB": 76.56397247314453,
+    "gpu_samples": 10,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 6.301825715477935,
+    "max_device_used_GiB": 1.5116996765136719
+  },
+  {
+    "arm": "compiler-8-overhead1-off-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 0
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 0,
+    "min_host_available_GiB": null,
+    "max_host_available_GiB": null,
+    "gpu_samples": 0,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": null,
+    "max_device_used_GiB": null
+  },
+  {
+    "arm": "compiler-8-overhead1-off-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "unavailable",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 0,
+    "min_host_available_GiB": null,
+    "max_host_available_GiB": null,
+    "gpu_samples": 0,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": null,
+    "max_device_used_GiB": null
+  },
+  {
+    "arm": "compiler-8-overhead2-off-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 0
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 0,
+    "min_host_available_GiB": null,
+    "max_host_available_GiB": null,
+    "gpu_samples": 0,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": null,
+    "max_device_used_GiB": null
+  },
+  {
+    "arm": "compiler-8-overhead2-off-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "unavailable",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 0,
+    "min_host_available_GiB": null,
+    "max_host_available_GiB": null,
+    "gpu_samples": 0,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": null,
+    "max_device_used_GiB": null
+  },
+  {
+    "arm": "compiler-8-overhead2-on-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 0
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 15,
+    "min_host_available_GiB": 74.18070220947266,
+    "max_host_available_GiB": 75.83005905151367,
+    "gpu_samples": 15,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 6.301825715477935,
+    "max_device_used_GiB": 1.5116996765136719
+  },
+  {
+    "arm": "compiler-8-overhead2-on-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 0.11590349999999999,
+      "p95_nearest_rank_s": 0.120034,
+      "max_s": 0.120034,
+      "stdout_bytes": 0
+    },
+    "schedule_audit": {
+      "admitted_groups": 3119,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 0,
+      "distinct_reserved_paths": 116,
+      "paths_reserved_by_multiple_groups": 5,
+      "verified_module_inputs": 53,
+      "selected": 6133,
+      "final": 6133,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 8,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 0,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 12,
+    "min_host_available_GiB": 74.35274887084961,
+    "max_host_available_GiB": 75.56200790405273,
+    "gpu_samples": 12,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 6.301825715477935,
+    "max_device_used_GiB": 1.5116996765136719
+  },
+  {
+    "arm": "compiler-8-overhead3-on-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 0
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 16,
+    "min_host_available_GiB": 74.20439147949219,
+    "max_host_available_GiB": 75.55597305297852,
+    "gpu_samples": 16,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 6.301825715477935,
+    "max_device_used_GiB": 1.5116996765136719
+  },
+  {
+    "arm": "compiler-8-overhead3-on-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": {
+      "retirements": 8,
+      "measured_retirements": 8,
+      "exceeded_deadline": 0,
+      "above_two_seconds": 0,
+      "median_s": 0.12726300000000001,
+      "p95_nearest_rank_s": 0.13867,
+      "max_s": 0.13867,
+      "stdout_bytes": 0
+    },
+    "schedule_audit": {
+      "admitted_groups": 3119,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 0,
+      "distinct_reserved_paths": 116,
+      "paths_reserved_by_multiple_groups": 5,
+      "verified_module_inputs": 53,
+      "selected": 6133,
+      "final": 6133,
+      "errors": {},
+      "examples": []
+    },
+    "worker_recovery": {
+      "source": "C++ events",
+      "generations_serving_requests": 8,
+      "worker_start_events": null,
+      "transport_replay_dispatches": 0,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 9,
+    "min_host_available_GiB": 74.0222396850586,
+    "max_host_available_GiB": 75.43939590454102,
+    "gpu_samples": 9,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": 6.301825715477935,
+    "max_device_used_GiB": 1.5116996765136719
+  },
+  {
+    "arm": "compiler-8-overhead3-off-stock",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "stock console",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": 0
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 0,
+    "min_host_available_GiB": null,
+    "max_host_available_GiB": null,
+    "gpu_samples": 0,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": null,
+    "max_device_used_GiB": null
+  },
+  {
+    "arm": "compiler-8-overhead3-off-prototype",
+    "exit": 1,
+    "natural_survivors": {
+      "processes": 0,
+      "sampled": []
+    },
+    "worker_shutdown": null,
+    "schedule_audit": null,
+    "worker_recovery": {
+      "source": "unavailable",
+      "generations_serving_requests": null,
+      "worker_start_events": null,
+      "transport_replay_dispatches": null,
+      "stock_replay_announcements": null
+    },
+    "remaining_after_cleanup": 0,
+    "worker_fault_counts": [],
+    "host_memory_samples": 0,
+    "min_host_available_GiB": null,
+    "max_host_available_GiB": null,
+    "gpu_samples": 0,
+    "gpu_samples_at_90pct_vram": 0,
+    "max_device_vram_percent": null,
+    "max_device_used_GiB": null
+  }
+]

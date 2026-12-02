@@ -1,0 +1,392 @@
+{
+  "generated-16-r1-prototype": {
+    "stock_ids": 6880,
+    "candidate_ids": 6880,
+    "differences": {},
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "generated-16-r1-stock"
+  },
+  "default-16-r1-prototype": {
+    "stock_ids": 21892,
+    "candidate_ids": 21892,
+    "differences": {
+      "first": 1,
+      "reports": 1,
+      "cases": 1
+    },
+    "fixed_cohort": {
+      "expected": 17879,
+      "stock_present": 17879,
+      "candidate_present": 17879,
+      "differences": {}
+    },
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "default-16-r1-stock"
+  },
+  "generated-8-r1-prototype": {
+    "stock_ids": 6880,
+    "candidate_ids": 6880,
+    "differences": {
+      "first": 1,
+      "reports": 1,
+      "cases": 1
+    },
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "generated-8-r1-stock"
+  },
+  "default-8-r1-prototype": {
+    "stock_ids": 21892,
+    "candidate_ids": 21892,
+    "differences": {
+      "first": 1,
+      "reports": 1,
+      "cases": 1
+    },
+    "fixed_cohort": {
+      "expected": 17879,
+      "stock_present": 17879,
+      "candidate_present": 17879,
+      "differences": {}
+    },
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "default-8-r1-stock"
+  },
+  "generated-4-r1-prototype": {
+    "stock_ids": 6880,
+    "candidate_ids": 6880,
+    "differences": {
+      "first": 1,
+      "reports": 1,
+      "cases": 1
+    },
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "generated-4-r1-stock"
+  },
+  "default-4-r1-prototype": {
+    "stock_ids": 21892,
+    "candidate_ids": 21892,
+    "differences": {},
+    "fixed_cohort": {
+      "expected": 17879,
+      "stock_present": 17879,
+      "candidate_present": 17879,
+      "differences": {}
+    },
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "default-4-r1-stock"
+  },
+  "default-8-r2-prototype": {
+    "stock_ids": 21892,
+    "candidate_ids": 21892,
+    "differences": {},
+    "fixed_cohort": {
+      "expected": 17879,
+      "stock_present": 17879,
+      "candidate_present": 17879,
+      "differences": {}
+    },
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "default-8-r2-stock"
+  },
+  "generated-8-r2-prototype": {
+    "stock_ids": 6880,
+    "candidate_ids": 6880,
+    "differences": {},
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "generated-8-r2-stock"
+  },
+  "default-8-r3-prototype": {
+    "stock_ids": 21892,
+    "candidate_ids": 21892,
+    "differences": {
+      "first": 1,
+      "final": 1,
+      "reports": 1,
+      "cases": 1
+    },
+    "fixed_cohort": {
+      "expected": 17879,
+      "stock_present": 17879,
+      "candidate_present": 17879,
+      "differences": {
+        "first": 1,
+        "final": 1,
+        "reports": 1,
+        "cases": 1
+      }
+    },
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "default-8-r3-stock"
+  },
+  "generated-8-r3-prototype": {
+    "stock_ids": 6880,
+    "candidate_ids": 6880,
+    "differences": {},
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "generated-8-r3-stock"
+  },
+  "default-8-r4-prototype": {
+    "stock_ids": 21892,
+    "candidate_ids": 21892,
+    "differences": {},
+    "fixed_cohort": {
+      "expected": 17879,
+      "stock_present": 17879,
+      "candidate_present": 17879,
+      "differences": {}
+    },
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "default-8-r4-stock"
+  },
+  "generated-8-r4-prototype": {
+    "stock_ids": 6880,
+    "candidate_ids": 6880,
+    "differences": {},
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "generated-8-r4-stock"
+  },
+  "default-8-r5-prototype": {
+    "stock_ids": 21892,
+    "candidate_ids": 21892,
+    "differences": {
+      "first": 1,
+      "reports": 1,
+      "cases": 1
+    },
+    "fixed_cohort": {
+      "expected": 17879,
+      "stock_present": 17879,
+      "candidate_present": 17879,
+      "differences": {}
+    },
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "default-8-r5-stock"
+  },
+  "generated-8-r5-prototype": {
+    "stock_ids": 6880,
+    "candidate_ids": 6880,
+    "differences": {},
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "generated-8-r5-stock"
+  },
+  "default-8-cold-prototype": {
+    "stock_ids": 21892,
+    "candidate_ids": 21892,
+    "differences": {
+      "first": 1,
+      "reports": 1,
+      "cases": 1
+    },
+    "fixed_cohort": {
+      "expected": 17879,
+      "stock_present": 17879,
+      "candidate_present": 17879,
+      "differences": {}
+    },
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "default-8-cold-stock"
+  },
+  "default-8-compatible-prototype": {
+    "stock_ids": 21892,
+    "candidate_ids": 21892,
+    "differences": {
+      "first": 1,
+      "reports": 1,
+      "cases": 1
+    },
+    "fixed_cohort": {
+      "expected": 17879,
+      "stock_present": 17879,
+      "candidate_present": 17879,
+      "differences": {}
+    },
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "default-8-r1-stock"
+  },
+  "default-8-resources-prototype": {
+    "stock_ids": 21892,
+    "candidate_ids": 21892,
+    "differences": {
+      "first": 1,
+      "reports": 1,
+      "cases": 1
+    },
+    "fixed_cohort": {
+      "expected": 17879,
+      "stock_present": 17879,
+      "candidate_present": 17879,
+      "differences": {}
+    },
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "default-8-r1-stock"
+  },
+  "generated-8-cold-prototype": {
+    "stock_ids": 6880,
+    "candidate_ids": 6880,
+    "differences": {},
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "generated-8-cold-stock"
+  },
+  "generated-8-compatible-prototype": {
+    "stock_ids": 6880,
+    "candidate_ids": 6880,
+    "differences": {},
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "generated-8-r1-stock"
+  },
+  "generated-8-resources-prototype": {
+    "stock_ids": 6880,
+    "candidate_ids": 6880,
+    "differences": {},
+    "baseline_id_differences": {
+      "stock_missing": [],
+      "stock_extra": [],
+      "candidate_missing": [],
+      "candidate_extra": []
+    },
+    "stock_arm": "generated-8-r1-stock"
+  },
+  "compiler-8-control-prototype": {
+    "stock_ids": 6133,
+    "candidate_ids": 6133,
+    "differences": {},
+    "stock_arm": "compiler-8-control-stock"
+  },
+  "mixed-8-control-prototype": {
+    "stock_ids": 168,
+    "candidate_ids": 168,
+    "differences": {},
+    "stock_arm": "mixed-8-control-stock"
+  },
+  "compiler-8-overhead1-on-prototype": {
+    "stock_ids": 6133,
+    "candidate_ids": 6133,
+    "differences": {},
+    "stock_arm": "compiler-8-overhead1-on-stock"
+  },
+  "compiler-8-overhead1-off-prototype": {
+    "stock_ids": 6133,
+    "candidate_ids": 6133,
+    "differences": {},
+    "stock_arm": "compiler-8-overhead1-off-stock"
+  },
+  "compiler-8-overhead2-off-prototype": {
+    "stock_ids": 6133,
+    "candidate_ids": 6133,
+    "differences": {},
+    "stock_arm": "compiler-8-overhead2-off-stock"
+  },
+  "compiler-8-overhead2-on-prototype": {
+    "stock_ids": 6133,
+    "candidate_ids": 6133,
+    "differences": {},
+    "stock_arm": "compiler-8-overhead2-on-stock"
+  },
+  "compiler-8-overhead3-on-prototype": {
+    "stock_ids": 6133,
+    "candidate_ids": 6133,
+    "differences": {},
+    "stock_arm": "compiler-8-overhead3-on-stock"
+  },
+  "compiler-8-overhead3-off-prototype": {
+    "stock_ids": 6133,
+    "candidate_ids": 6133,
+    "differences": {},
+    "stock_arm": "compiler-8-overhead3-off-stock"
+  }
+}

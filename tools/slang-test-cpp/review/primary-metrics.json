@@ -1,0 +1,48 @@
+{
+  "default": {
+    "median_paired_ratio": 0.8529339210406544,
+    "paired_range": [
+      0.8460639660024704,
+      0.8675218513520483
+    ],
+    "ratio_of_medians": 0.8488175641592985,
+    "median_stock_s": 423.9356611999683,
+    "median_prototype_s": 359.84403530001873,
+    "median_peak_ratio": 0.8593863789805104,
+    "max_pair_peak_ratio": 0.9010203253598181,
+    "max_peak_ratio": 0.8935649476128628,
+    "time_ratio_limit": 0.9,
+    "median_time_within_limit": true,
+    "peak_memory_ratio_limit": 1.1,
+    "all_pairs_within_memory_limit": true,
+    "pre_tuning_stock_case_count": 21892,
+    "matched_console_and_exit_repetitions": [
+      2,
+      4
+    ]
+  },
+  "generated": {
+    "median_paired_ratio": 0.885978012208116,
+    "paired_range": [
+      0.8477810774757618,
+      0.9243964333225104
+    ],
+    "ratio_of_medians": 0.8826129137914208,
+    "median_stock_s": 79.32509700005176,
+    "median_prototype_s": 70.01335500000278,
+    "median_peak_ratio": 0.9688549242405934,
+    "max_pair_peak_ratio": 1.0636891667631507,
+    "max_peak_ratio": 0.9945961093438659,
+    "time_ratio_limit": 1.05,
+    "median_time_within_limit": true,
+    "peak_memory_ratio_limit": 1.1,
+    "all_pairs_within_memory_limit": true,
+    "pre_tuning_stock_case_count": 6880,
+    "matched_console_and_exit_repetitions": [
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+}
