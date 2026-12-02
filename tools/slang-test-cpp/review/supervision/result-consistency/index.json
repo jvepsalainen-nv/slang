@@ -1,0 +1,66 @@
+{
+  "before_sha256": {
+    "windows": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+    "linux": "2694cc60ad29b09cb724ad927184632217d161ec0692c4f26a18e1b3aceb8416"
+  },
+  "corrected_sha256": {
+    "windows": "2d2f59ce05413d5b3874b2ecc551bf18e7fa875ab9176bd1f573567212fcf1cc",
+    "linux": "c5fc2f5fda0e3cb9e5f14d27e10f01ae9b5d9a9a3a96488bbb4c26caf0347bda"
+  },
+  "bundles": [
+    {
+      "bundle": "windows-frozen.zip",
+      "files": 46,
+      "bytes": 16858,
+      "sha256": "b05ca6e275ebebd98f3459791db1040619fff90ba576e967ca4b029b9a8d6f4e"
+    },
+    {
+      "bundle": "windows-corrected.zip",
+      "files": 331,
+      "bytes": 150401,
+      "sha256": "d0409db061e15b8fbaacd82bd6c934604f04ca44790b78d4a45684765d43b9ae"
+    },
+    {
+      "bundle": "windows-executable.zip",
+      "files": 1,
+      "bytes": 942333,
+      "sha256": "c45646b65991b5aa5b2bec45a190ef3137e0465fcfcf648b1fd1637d7070c9a2"
+    },
+    {
+      "bundle": "linux-before.zip",
+      "files": 46,
+      "bytes": 17068,
+      "sha256": "d452cab18c1da41a188f8bc66a1a047045c4c5930cd98aee4cad746bd5fcfc15"
+    },
+    {
+      "bundle": "linux-corrected.zip",
+      "files": 331,
+      "bytes": 152682,
+      "sha256": "16e3ee6671bcb057d75f48a0a05083717f561cb3310d89b3caf220a793586fe2"
+    },
+    {
+      "bundle": "linux-executable.zip",
+      "files": 1,
+      "bytes": 6245863,
+      "sha256": "c2433f2ef973b6b1515dd0edccbf0fb10777603fb45c1e587b8145dddd1f5133"
+    },
+    {
+      "bundle": "linux-detached.zip",
+      "files": 19,
+      "bytes": 5258,
+      "sha256": "318155c5230e3f90ab64809a40435eb568e9422a02ab9c07bf936465a60bc2c8"
+    },
+    {
+      "bundle": "windows-full-generated.zip",
+      "files": 9,
+      "bytes": 1012791,
+      "sha256": "e76b05a026d941a0e4fa4cd4694c7007ee630e09bb668f4cb14a8a3959b6ccd5"
+    },
+    {
+      "bundle": "windows-full-default.zip",
+      "files": 9,
+      "bytes": 2216055,
+      "sha256": "7bd4479f36c8430876d56fe93b9d8d9e4944e5b55a14a087ee2b018de5ea4a34"
+    }
+  ]
+}
