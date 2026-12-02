@@ -36,6 +36,18 @@ Run `rust_signal.py MATRIX OUTPUT` to compare the saved Rust executable with bot
 
 After the matrix completes, generate the paired console, utilization and memory report with `python -B "$trial/results.py" "$out/paired" "$out/review"`. To compare retained outputs across the entire staged fixture, run `python -B "$trial/fixture_outputs.py" "$out/paired" ../slang "$out/whole-fixture" $harness`. This checks the selected test tree and changes elsewhere in each fixture, including the native units’ replay directories. It excludes the external dependency junction installed during staging. Every changed path has its Git blob ID or an explicit absence. Raw differences can include fixture paths, nondeterministic outputs and required test products. The separate output controls examine those causes.
 
+To reproduce the scheduling review once the matrix finishes, analyze the three policy runs for each suite. The `r1` arm uses the measured cost history. The resulting report compares wall time, startup, eligible work, file-phase drain and fixed-cohort outcomes against the first stock repetition.
+
+```powershell
+foreach ($suite in "default", "generated") {
+    foreach ($order in "compatible", "resources", "r1") {
+        $arm = "$suite-8-$order-prototype"
+        python -B "$trial/review_analysis.py" "$out/paired/$arm" ../slang "$out/analysis/$arm" $harness
+    }
+}
+python -B "$trial/scheduling_review.py" $out "$out/review/scheduling"
+```
+
 ## Coordinator and native boundary
 
 | Responsibility | Implementation |
