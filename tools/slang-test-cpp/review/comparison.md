@@ -10,6 +10,8 @@ Every primary run uses eight physical performance cores on the same Windows work
 
 An independent pass over all 20 primary case ledgers compared each run with the pre-tuning stock inventory. Every default run contained precisely the same 21,892 IDs and every generated run the same 6,880. Comparing the complete sequences of console reports within each pair found three default case differences across five pairs and one generated case difference. One of those four differences changed a final verdict. [Default per-pair checks](arms/default-five-pairs.json) · [Generated per-pair checks](arms/generated-five-pairs.json)
 
+The completed trial contains 56 coordinator measurements, 16 physical-core scaling measurements and 32 native-server measurements. The verifier checked the recorded commands, CPU allocations, five workload inputs and executable hashes across 144 local binary paths. The smallest interval from a verified empty tree to the next measured launch was 7.228 seconds. It also checked the SHA-256 digests of 119 evidence archives and their 3,269 listed members. [Commands, allocation, input hashes and measured intervals](verification/measurements.json) · [Verified archive inventory](verification/archives.json) · [Verification command](../README.md#build-and-reproduce-locally)
+
 ## Five default-suite pairs on eight physical cores
 
 Median elapsed time fell from **423.94 to 359.84 seconds** (15.1%). The median paired time ratio was 0.853, with individual ratios from 0.846 to 0.868. The largest prototype-to-stock peak memory ratio was 0.901. All five pairs met the default timing and memory targets individually. [Timings, peak commit, case-ledger hashes and discrepancies](arms/default-five-pairs.json)
