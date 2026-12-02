@@ -1,0 +1,161 @@
+[
+  {
+    "name": "test-windows-release-cl-x86_64-cpu",
+    "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142985209492",
+    "duration_s": 249.0,
+    "commands": [
+      {
+        "command": "+ /d/a/slang/slang/github_artifact/Release/bin/slang-test -expected-failure-list tests/expected-failure-github.txt -skip-reference-image-generation -show-adapter-info -enable-debug-layers true -compile-test true -exclude-list tests/tests-require-t4.txt -api cpu+llvm -use-test-server -server-count 8 -expected-failure-list tests/expected-failure-nogpu.txt",
+        "printed_s": 0.75,
+        "phases": {
+          "files": {
+            "first_s": 1.941,
+            "first": "tests/autodiff-dstdlib/dstdlib-detach.slang (llvm)",
+            "verdict_lines": 10882,
+            "last_s": 201.774,
+            "last": "tests/workgraphs/workgraph-non-hlsl-target-negative.slang.9"
+          },
+          "slang-unit-test-tool": {
+            "first_s": 201.805,
+            "first": "slang-unit-test-tool/defaultAllocator.internal",
+            "verdict_lines": 739,
+            "last_s": 247.79,
+            "last": "slang-unit-test-tool/testServerProtocolErrorPersistentGarbleFailsTheRun.internal"
+          },
+          "gfx-unit-test-tool": {
+            "first_s": 247.793,
+            "first": "gfx-unit-test-tool/bufferBarrierVulkan.internal",
+            "verdict_lines": 78,
+            "last_s": 247.854,
+            "last": "gfx-unit-test-tool/scopedCoreDebugCallbackClearsBridgeOnExit.internal"
+          }
+        },
+        "summary": "100% of tests passed (10794/10794), 905 tests ignored",
+        "summary_s": 249.027
+      }
+    ]
+  },
+  {
+    "name": "test-windows-debug-cl-x86_64-t4",
+    "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142989890568",
+    "duration_s": 2294.0,
+    "commands": [
+      {
+        "command": "+ /c/actions-runner/_work/slang/slang/github_artifact/Debug/bin/slang-test -expected-failure-list tests/expected-failure-github.txt -skip-reference-image-generation -show-adapter-info -enable-debug-layers false -compile-test false -exclude-list tests/tests-require-sm80.txt -api all-cpu-llvm -use-test-server -server-count 8 -skip-list tests/skip-list-debug.txt",
+        "printed_s": 0.73,
+        "phases": {
+          "files": {
+            "first_s": 16.459,
+            "first": "tests/autodiff-dstdlib/dstdlib-detach.slang (wgpu)",
+            "verdict_lines": 17236,
+            "last_s": 2254.114,
+            "last": "tests/autodiff/was/warped-sampling-1d.slang (glsl)"
+          },
+          "slang-unit-test-tool": {
+            "first_s": 2203.798,
+            "first": "slang-unit-test-tool/precompiledModuleWithUserDefinedAttribute.internal",
+            "verdict_lines": 727,
+            "last_s": 2225.958,
+            "last": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal"
+          },
+          "gfx-unit-test-tool": {
+            "first_s": 2226.652,
+            "first": "gfx-unit-test-tool/computeTrivialD3D11.internal",
+            "verdict_lines": 78,
+            "last_s": 2244.928,
+            "last": "gfx-unit-test-tool/neuralTensorViewAddressCUDA.internal"
+          }
+        },
+        "summary": "100% of tests passed (9511/9511), 8529 tests ignored",
+        "summary_s": 2264.434
+      },
+      {
+        "command": "+ /c/actions-runner/_work/slang/slang/github_artifact/Debug/bin/slang-test -expected-failure-list tests/expected-failure-github.txt -skip-reference-image-generation -show-adapter-info -enable-debug-layers false -use-test-server -server-count 8 -skip-list tests/skip-list-debug.txt -include-list tests/tests-require-t4.txt",
+        "printed_s": 2264.529,
+        "phases": {
+          "files": {
+            "first_s": 2293.468,
+            "first": "tests/cpu-program/gfx-smoke.slang (cpu)",
+            "verdict_lines": 1,
+            "last_s": 2293.468,
+            "last": "tests/cpu-program/gfx-smoke.slang (cpu)"
+          }
+        },
+        "summary": "100% of tests passed (1/1)",
+        "summary_s": 2293.956
+      }
+    ]
+  },
+  {
+    "name": "test-windows-debug-cl-x86_64-cpu",
+    "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142989890654",
+    "duration_s": 1865.0,
+    "commands": [
+      {
+        "command": "+ /d/a/slang/slang/github_artifact/Debug/bin/slang-test -expected-failure-list tests/expected-failure-github.txt -skip-reference-image-generation -show-adapter-info -enable-debug-layers false -compile-test true -exclude-list tests/tests-require-t4.txt -api cpu+llvm -use-test-server -server-count 8 -expected-failure-list tests/expected-failure-nogpu.txt -skip-list tests/skip-list-debug.txt",
+        "printed_s": 0.62,
+        "phases": {
+          "files": {
+            "first_s": 8.585,
+            "first": "tests/autodiff-dstdlib/dstdlib-detach.slang (llvm)",
+            "verdict_lines": 10879,
+            "last_s": 1660.245,
+            "last": "tests/numerics/interfaces-builtins.slang.2"
+          },
+          "slang-unit-test-tool": {
+            "first_s": 1660.276,
+            "first": "slang-unit-test-tool/artifactKindHierarchy.internal",
+            "verdict_lines": 727,
+            "last_s": 1859.344,
+            "last": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal"
+          },
+          "gfx-unit-test-tool": {
+            "first_s": 1859.347,
+            "first": "gfx-unit-test-tool/bufferBarrierVulkan.internal",
+            "verdict_lines": 78,
+            "last_s": 1859.406,
+            "last": "gfx-unit-test-tool/coreDebugCallbackGetStringReturnsIndependentStorage.internal"
+          }
+        },
+        "summary": "100% of tests passed (10780/10780), 904 tests ignored",
+        "summary_s": 1865.237
+      }
+    ]
+  },
+  {
+    "name": "test-windows-debug-cl-aarch64-cpu",
+    "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142993496283",
+    "duration_s": 2374.0,
+    "commands": [
+      {
+        "command": "+ /d/a/slang/slang/github_artifact/Debug/bin/slang-test -expected-failure-list tests/expected-failure-github.txt -skip-reference-image-generation -show-adapter-info -enable-debug-layers false -compile-test true -exclude-list tests/tests-require-t4.txt -api cpu+llvm -use-test-server -server-count 8 -expected-failure-list tests/expected-failure-nogpu.txt -skip-list tests/skip-list-debug.txt",
+        "printed_s": 0.336,
+        "phases": {
+          "files": {
+            "first_s": 12.258,
+            "first": "tests/autodiff-dstdlib/dstdlib-detach.slang (llvm)",
+            "verdict_lines": 10879,
+            "last_s": 2103.582,
+            "last": "tests/numerics/interfaces-builtins.slang.2"
+          },
+          "slang-unit-test-tool": {
+            "first_s": 2103.613,
+            "first": "slang-unit-test-tool/artifactPayloadHierarchy.internal",
+            "verdict_lines": 726,
+            "last_s": 2365.385,
+            "last": "slang-unit-test-tool/libraryUnloadReleasesMemory.internal"
+          },
+          "gfx-unit-test-tool": {
+            "first_s": 2365.392,
+            "first": "gfx-unit-test-tool/bufferBarrierVulkan.internal",
+            "verdict_lines": 78,
+            "last_s": 2365.45,
+            "last": "gfx-unit-test-tool/coreDebugCallbackGetStringReturnsIndependentStorage.internal"
+          }
+        },
+        "summary": "100% of tests passed (10736/10736), 947 tests ignored",
+        "summary_s": 2374.501
+      }
+    ]
+  }
+]

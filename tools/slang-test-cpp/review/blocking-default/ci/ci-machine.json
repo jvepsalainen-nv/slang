@@ -1,0 +1,83 @@
+[
+  {
+    "name": "test-windows-release-cl-x86_64-cpu",
+    "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142985209492",
+    "observed": {
+      "NUMBER_OF_PROCESSORS": [
+        "4"
+      ],
+      "PROCESSOR_ARCHITECTURE": [
+        "AMD64"
+      ],
+      "PROCESSOR_IDENTIFIER": [
+        "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD"
+      ],
+      "RUNNER_ARCH": [
+        "X64"
+      ]
+    }
+  },
+  {
+    "name": "test-windows-debug-cl-x86_64-t4",
+    "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142989890568",
+    "observed": {
+      "driver_version": [
+        "581.80"
+      ],
+      "gpu_name": [
+        "Tesla T4"
+      ],
+      "gpu_memory": [
+        "15360 MiB"
+      ],
+      "NUMBER_OF_PROCESSORS": [
+        "8"
+      ],
+      "PROCESSOR_ARCHITECTURE": [
+        "AMD64"
+      ],
+      "PROCESSOR_IDENTIFIER": [
+        "Intel64 Family 6 Model 63 Stepping 0, GenuineIntel"
+      ],
+      "RUNNER_ARCH": [
+        "X64"
+      ]
+    }
+  },
+  {
+    "name": "test-windows-debug-cl-x86_64-cpu",
+    "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142989890654",
+    "observed": {
+      "NUMBER_OF_PROCESSORS": [
+        "4"
+      ],
+      "PROCESSOR_ARCHITECTURE": [
+        "AMD64"
+      ],
+      "PROCESSOR_IDENTIFIER": [
+        "AMD64 Family 25 Model 17 Stepping 1, AuthenticAMD"
+      ],
+      "RUNNER_ARCH": [
+        "X64"
+      ]
+    }
+  },
+  {
+    "name": "test-windows-debug-cl-aarch64-cpu",
+    "url": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142993496283",
+    "observed": {
+      "NUMBER_OF_PROCESSORS": [
+        "4"
+      ],
+      "PROCESSOR_ARCHITECTURE": [
+        "AMD64"
+      ],
+      "PROCESSOR_IDENTIFIER": [
+        "ARMv8 (64-bit) Family 8 Model D49 Revision   0, MICROSOFT CORPORATION"
+      ],
+      "RUNNER_ARCH": [
+        "ARM64"
+      ]
+    }
+  }
+]
