@@ -1,0 +1,202 @@
+[
+  {
+    "name": "debug-nogpu-4c-4s-prototype",
+    "runner": "230edc82ae0c99b3a5dd541cc759fb71124e25f042968e21df8e41b7b774fa77",
+    "worker": "a23e21ed29d6f548e482018d44e2691af2a95904b51968fd37df77f3da07b6a5",
+    "fixture": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+    "cases": {
+      "unique": 11684,
+      "final_counts": {
+        "ignored": 836,
+        "pass": 10808,
+        "fail": 40
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "ledger_sha256": "f56777114694c6a14755abb031c0fbb6fe21ac7ceb36b77e9a00c1b4adee1177",
+    "physical_cores": 4,
+    "server_limit": 4,
+    "wall_s": 845.8311997000128,
+    "tree_user_s": 2527.4375,
+    "tree_kernel_s": 719.859375,
+    "mean_cores": 3.8391784036243926,
+    "peak_job_commit_gib": 8.86709976196289,
+    "remaining": 0
+  },
+  {
+    "name": "debug-nogpu-4c-4s-stock",
+    "runner": "8176839d7bafb7d4f81b0c92bc122320dea8cf805ea58d982facf700cbee1480",
+    "worker": "bfe50737a4ec611cae76fd438e725384309930696cfe45db4cf121bbc16e8b67",
+    "fixture": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+    "cases": {
+      "unique": 11684,
+      "final_counts": {
+        "ignored": 836,
+        "pass": 10808,
+        "fail": 40
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "ledger_sha256": "f56777114694c6a14755abb031c0fbb6fe21ac7ceb36b77e9a00c1b4adee1177",
+    "physical_cores": 4,
+    "server_limit": 4,
+    "wall_s": 914.952848099987,
+    "tree_user_s": 2526.015625,
+    "tree_kernel_s": 475.734375,
+    "mean_cores": 3.280770157974267,
+    "peak_job_commit_gib": 8.527656555175781,
+    "remaining": 0
+  },
+  {
+    "name": "debug-nogpu-4c-8s-prototype",
+    "runner": "230edc82ae0c99b3a5dd541cc759fb71124e25f042968e21df8e41b7b774fa77",
+    "worker": "a23e21ed29d6f548e482018d44e2691af2a95904b51968fd37df77f3da07b6a5",
+    "fixture": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+    "cases": {
+      "unique": 11684,
+      "final_counts": {
+        "ignored": 836,
+        "pass": 10808,
+        "fail": 40
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "ledger_sha256": "f56777114694c6a14755abb031c0fbb6fe21ac7ceb36b77e9a00c1b4adee1177",
+    "physical_cores": 4,
+    "server_limit": 8,
+    "wall_s": 943.7733016000129,
+    "tree_user_s": 2593.875,
+    "tree_kernel_s": 1071.59375,
+    "mean_cores": 3.8838445035325737,
+    "peak_job_commit_gib": 11.767372131347656,
+    "remaining": 0
+  },
+  {
+    "name": "debug-nogpu-4c-8s-stock",
+    "runner": "8176839d7bafb7d4f81b0c92bc122320dea8cf805ea58d982facf700cbee1480",
+    "worker": "bfe50737a4ec611cae76fd438e725384309930696cfe45db4cf121bbc16e8b67",
+    "fixture": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+    "cases": {
+      "unique": 11684,
+      "final_counts": {
+        "ignored": 836,
+        "pass": 10808,
+        "fail": 40
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "ledger_sha256": "f56777114694c6a14755abb031c0fbb6fe21ac7ceb36b77e9a00c1b4adee1177",
+    "physical_cores": 4,
+    "server_limit": 8,
+    "wall_s": 936.6883398999926,
+    "tree_user_s": 2589.71875,
+    "tree_kernel_s": 835.984375,
+    "mean_cores": 3.6572496732112114,
+    "peak_job_commit_gib": 11.999568939208984,
+    "remaining": 0
+  },
+  {
+    "name": "release-nogpu-4c-4s-prototype",
+    "runner": "6d1eb442bef6d80a1bddc34577cdd74df792a6f00127b02e2475460e1e882373",
+    "worker": "8c579a003f6bf7a07f4bebcd724e78fb267825821b1fe5768ec7eb74f4a25d47",
+    "fixture": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+    "cases": {
+      "unique": 11697,
+      "final_counts": {
+        "ignored": 838,
+        "pass": 10819,
+        "fail": 40
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "ledger_sha256": "84f29a09bb42a295b16cedfc8ff0a207141706d90f8750608a7042dc3b3d3b0c",
+    "physical_cores": 4,
+    "server_limit": 4,
+    "wall_s": 197.80598930001725,
+    "tree_user_s": 309.515625,
+    "tree_kernel_s": 372.125,
+    "mean_cores": 3.446005995127573,
+    "peak_job_commit_gib": 7.8874053955078125,
+    "remaining": 0
+  },
+  {
+    "name": "release-nogpu-4c-4s-stock",
+    "runner": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+    "worker": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25",
+    "fixture": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+    "cases": {
+      "unique": 11697,
+      "final_counts": {
+        "ignored": 838,
+        "pass": 10819,
+        "fail": 40
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "ledger_sha256": "84f29a09bb42a295b16cedfc8ff0a207141706d90f8750608a7042dc3b3d3b0c",
+    "physical_cores": 4,
+    "server_limit": 4,
+    "wall_s": 273.37269819999347,
+    "tree_user_s": 313.765625,
+    "tree_kernel_s": 355.0,
+    "mean_cores": 2.4463511879695674,
+    "peak_job_commit_gib": 8.861747741699219,
+    "remaining": 0
+  },
+  {
+    "name": "release-nogpu-4c-8s-prototype",
+    "runner": "6d1eb442bef6d80a1bddc34577cdd74df792a6f00127b02e2475460e1e882373",
+    "worker": "8c579a003f6bf7a07f4bebcd724e78fb267825821b1fe5768ec7eb74f4a25d47",
+    "fixture": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+    "cases": {
+      "unique": 11697,
+      "final_counts": {
+        "ignored": 838,
+        "pass": 10819,
+        "fail": 40
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "ledger_sha256": "84f29a09bb42a295b16cedfc8ff0a207141706d90f8750608a7042dc3b3d3b0c",
+    "physical_cores": 4,
+    "server_limit": 8,
+    "wall_s": 195.78570930002024,
+    "tree_user_s": 314.859375,
+    "tree_kernel_s": 372.1875,
+    "mean_cores": 3.5091778529513387,
+    "peak_job_commit_gib": 11.197208404541016,
+    "remaining": 0
+  },
+  {
+    "name": "release-nogpu-4c-8s-stock",
+    "runner": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+    "worker": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25",
+    "fixture": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+    "cases": {
+      "unique": 11697,
+      "final_counts": {
+        "ignored": 838,
+        "pass": 10819,
+        "fail": 40
+      },
+      "missing_final": 0,
+      "repeated_final": 0
+    },
+    "ledger_sha256": "84f29a09bb42a295b16cedfc8ff0a207141706d90f8750608a7042dc3b3d3b0c",
+    "physical_cores": 4,
+    "server_limit": 8,
+    "wall_s": 230.21132770000258,
+    "tree_user_s": 330.046875,
+    "tree_kernel_s": 401.328125,
+    "mean_cores": 3.1769722511356324,
+    "peak_job_commit_gib": 12.12636947631836,
+    "remaining": 0
+  }
+]

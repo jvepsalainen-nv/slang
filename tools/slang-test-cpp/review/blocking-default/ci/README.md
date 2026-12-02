@@ -14,6 +14,12 @@ Shortening those three steps by 20% would have advanced the last required job in
 
 Several Windows jobs often finished close together. Shortening one job let a second one determine the finish time. Coordinated reductions can therefore save more gate time than the sum of the three single-job projections. The local x64 CPU comparison directly addresses only the x64 configuration. ARM64 and a real T4 need measurements on their own workers.
 
+## Choose Windows CPU server counts by build configuration
+
+**Evaluate four servers on the Windows x64 Debug CPU tier and retain eight for stock Release.** On four workstation performance cores, stock Debug at four servers took 914.95 s, compared with 936.69 s at CI’s eight. The stronger reason to try four on the 16 GB hosted runner is the 3.47 GiB reduction in peak process-tree commit. The prototype at four took 845.83 s, 9.7% less time than today's stock configuration. At eight the prototype took 943.77 s, 0.8% longer than stock. Increasing its cap from four to eight added 352 kernel CPU-seconds, 66 user CPU-seconds and 2.90 GiB of peak commit. Mean CPU use rose slightly from 3.84 to 3.88 cores while elapsed time rose by 98 s. Each configuration has one local measurement. [Eight CPU arms, binary identities and case-ledger hashes](cpu-cap-results.json)
+
+Release had a different optimum. Stock took 273.37 s at four servers and 230.21 s at eight. The prototype took 197.81 s at four and 195.79 s at eight, with a 3.31 GiB lower peak at four. Within each build configuration all four sorted case ledgers were byte-identical, including first attempts, retries and final signals. Every local CPU selection had 40 final failures. Debug used the official CI artifact and the same 11,684 case IDs as the hosted job. Of these, 91 final outcomes differed between hosted and local stock. Release used an earlier fixture and selected 11,697 cases locally against 11,699 on the hosted run. These controls support local A/B comparisons. Hosted wall times require the hosted SDK, dependencies and machine. [Hosted and workstation case coverage](hosted-local-coverage.json)
+
 ## What CI runs
 
 | CI configuration | Current test servers | Observed median test-step time | Implication |

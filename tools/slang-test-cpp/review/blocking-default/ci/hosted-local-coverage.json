@@ -1,0 +1,71 @@
+[
+  {
+    "local": "release-nogpu-4c-8s-stock",
+    "hosted": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142985209492",
+    "hosted_revision": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+    "local_revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+    "hosted_ids": 11699,
+    "local_ids": 11697,
+    "comparison": {
+      "identical_reports": 11605,
+      "hosted_only": 2,
+      "different_final": 92
+    },
+    "changes": [
+      {
+        "hosted": "ignored",
+        "local": "fail",
+        "count": 17
+      },
+      {
+        "hosted": "ignored",
+        "local": "pass",
+        "count": 51
+      },
+      {
+        "hosted": "pass",
+        "local": "absent",
+        "count": 2
+      },
+      {
+        "hosted": "pass",
+        "local": "fail",
+        "count": 23
+      },
+      {
+        "hosted": "pass",
+        "local": "ignored",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "local": "debug-nogpu-4c-8s-stock",
+    "hosted": "https://github.com/shader-slang/slang/actions/runs/46740706653/job/142989890654",
+    "hosted_revision": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+    "local_revision": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+    "hosted_ids": 11684,
+    "local_ids": 11684,
+    "comparison": {
+      "identical_reports": 11593,
+      "different_final": 91
+    },
+    "changes": [
+      {
+        "hosted": "ignored",
+        "local": "fail",
+        "count": 17
+      },
+      {
+        "hosted": "ignored",
+        "local": "pass",
+        "count": 51
+      },
+      {
+        "hosted": "pass",
+        "local": "fail",
+        "count": 23
+      }
+    ]
+  }
+]
