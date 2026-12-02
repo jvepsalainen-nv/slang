@@ -1,0 +1,40 @@
+[
+  {
+    "module": "embed-downstream-ir-spirv.slang-module",
+    "bytes": 9683,
+    "sha256": "d54201a6a6e772d2c88b668ab2ef5c3521fe2406c57ee27f1b5a619239e1774c",
+    "pointer_bytes": "48080533ff040000",
+    "target_ir_offset": 7752,
+    "target_ir_bytes": 1812,
+    "pointer_instruction": 30,
+    "literal_index": 3,
+    "file_offset": 9232,
+    "uses": [
+      {
+        "instruction": 23,
+        "stable_opcode": 361,
+        "operand": 0
+      }
+    ],
+    "sha256_with_pointer_zeroed": "7ec5d40007ad60fbab9f8391a572b2b491330e4e6658691f511d05b18b367690"
+  },
+  {
+    "module": "embed-downstream-ir-spirv.slang-module",
+    "bytes": 9683,
+    "sha256": "a51dc1ff6f34c134ae93633f13d25465d07574a9b71071da47e23608b2aa73a4",
+    "pointer_bytes": "480805fb35020000",
+    "target_ir_offset": 7752,
+    "target_ir_bytes": 1812,
+    "pointer_instruction": 30,
+    "literal_index": 3,
+    "file_offset": 9232,
+    "uses": [
+      {
+        "instruction": 23,
+        "stable_opcode": 361,
+        "operand": 0
+      }
+    ],
+    "sha256_with_pointer_zeroed": "7ec5d40007ad60fbab9f8391a572b2b491330e4e6658691f511d05b18b367690"
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "arm": "matched-generated-8-stock",
+    "launch_utc_ns": 1796192114615642600,
+    "verified_empty_utc_ns": 1796192207513555300
+  },
+  {
+    "arm": "chart-controls/history",
+    "launch_utc_ns": 1796192216033470100,
+    "verified_empty_utc_ns": 1796192284680762400,
+    "seconds_after_previous_verified_empty": 8.5199148
+  },
+  {
+    "arm": "matched-generated-8-prototype",
+    "launch_utc_ns": 1796192292313858800,
+    "verified_empty_utc_ns": 1796192360984859300,
+    "seconds_after_previous_verified_empty": 7.6330964
+  },
+  {
+    "arm": "chart-controls/stock",
+    "launch_utc_ns": 1796192368364085100,
+    "verified_empty_utc_ns": 1796192450158594800,
+    "seconds_after_previous_verified_empty": 7.3792258
+  },
+  {
+    "arm": "matched-default-8-stock",
+    "launch_utc_ns": 1796192467734881300,
+    "verified_empty_utc_ns": 1796192913330449100,
+    "seconds_after_previous_verified_empty": 17.5762865
+  },
+  {
+    "arm": "chart-controls/compatible",
+    "launch_utc_ns": 1796192931979658900,
+    "verified_empty_utc_ns": 1796193002461524400,
+    "seconds_after_previous_verified_empty": 18.6492098
+  },
+  {
+    "arm": "physical-controls/stock",
+    "launch_utc_ns": 1796193014644731400,
+    "verified_empty_utc_ns": 1796193085898214200,
+    "seconds_after_previous_verified_empty": 12.183207
+  },
+  {
+    "arm": "matched-default-8-prototype",
+    "launch_utc_ns": 1796193095454730300,
+    "verified_empty_utc_ns": 1796193458551608100,
+    "seconds_after_previous_verified_empty": 9.5565161
+  },
+  {
+    "arm": "chart-controls/history-no-events",
+    "launch_utc_ns": 1796193483875715400,
+    "verified_empty_utc_ns": 1796193556219980700,
+    "seconds_after_previous_verified_empty": 25.3241073
+  },
+  {
+    "arm": "physical-controls/history",
+    "launch_utc_ns": 1796193639258688100,
+    "verified_empty_utc_ns": 1796193698995067100,
+    "seconds_after_previous_verified_empty": 83.0387074
+  },
+  {
+    "arm": "prep-16",
+    "launch_utc_ns": 1796193837571090100,
+    "verified_empty_utc_ns": 1796193906910977700,
+    "seconds_after_previous_verified_empty": 138.576023
+  }
+]

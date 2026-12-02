@@ -60,7 +60,7 @@ def main():
         runtime=clone_layout(args.runtime,private)
         candidate=runtime/"slang-test-cpp.exe"
         if candidate.exists():
-            raise ValueError("Expected a stock input layout")
+            candidate.unlink()  # Replace only the private layout entry.
         os.link(args.candidate,candidate)
         seeds=private/"original-products"
         seeds.mkdir()

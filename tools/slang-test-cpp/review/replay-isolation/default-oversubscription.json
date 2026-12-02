@@ -1,0 +1,534 @@
+[
+  {
+    "slots": 8,
+    "wall_s": 359.07369500002824,
+    "cpu_s": 2187.390625,
+    "peak_gib": 36.17021560668945,
+    "vram_90pct_samples": 1,
+    "samples": 167,
+    "groups": {
+      "tests/neural": {
+        "requests": 270,
+        "slot_s": 815.8478439999997
+      },
+      "tests/cross-compile": {
+        "requests": 148,
+        "slot_s": 8.643951999999997
+      },
+      "tests/glsl-intrinsic": {
+        "requests": 285,
+        "slot_s": 33.415400999999996
+      },
+      "tests/numerics": {
+        "requests": 197,
+        "slot_s": 70.86501299999993
+      },
+      "tests/autodiff": {
+        "requests": 2519,
+        "slot_s": 263.2564940000002
+      },
+      "tests/serialization": {
+        "requests": 53,
+        "slot_s": 8.084241999999994
+      },
+      "tests/hlsl-intrinsic": {
+        "requests": 1084,
+        "slot_s": 132.950027
+      },
+      "tests/autodiff-dstdlib": {
+        "requests": 168,
+        "slot_s": 20.443006000000004
+      },
+      "tests/downstream-validation": {
+        "requests": 9,
+        "slot_s": 3.5311980000000003
+      },
+      "tests/cpp-compiler": {
+        "requests": 2,
+        "slot_s": 7.1383779999999994
+      },
+      "tests/diagnostics": {
+        "requests": 1133,
+        "slot_s": 35.647678999999954
+      },
+      "tests/bugs": {
+        "requests": 2101,
+        "slot_s": 133.15412599999968
+      },
+      "tests/language-feature": {
+        "requests": 5740,
+        "slot_s": 415.5980699999993
+      },
+      "tests/optimization": {
+        "requests": 76,
+        "slot_s": 6.215864999999997
+      },
+      "tests/metal": {
+        "requests": 357,
+        "slot_s": 18.533830000000016
+      },
+      "tests/compute": {
+        "requests": 1465,
+        "slot_s": 119.27377300000016
+      },
+      "tests/hlsl": {
+        "requests": 152,
+        "slot_s": 9.223019999999995
+      },
+      "tests/initializer-list": {
+        "requests": 108,
+        "slot_s": 7.613806999999998
+      },
+      "tests/ir": {
+        "requests": 149,
+        "slot_s": 9.671446999999999
+      },
+      "tests/library": {
+        "requests": 29,
+        "slot_s": 0.9823440000000001
+      },
+      "tests/spirv": {
+        "requests": 1353,
+        "slot_s": 55.25664300000014
+      },
+      "tests/cooperative-matrix": {
+        "requests": 499,
+        "slot_s": 38.464177000000035
+      },
+      "tests/front-end": {
+        "requests": 102,
+        "slot_s": 6.987295000000001
+      },
+      "tests/legalization": {
+        "requests": 20,
+        "slot_s": 1.5555860000000004
+      },
+      "tests/preprocessor": {
+        "requests": 92,
+        "slot_s": 1.5813439999999996
+      },
+      "tests/cuda": {
+        "requests": 269,
+        "slot_s": 20.642857000000006
+      },
+      "tests/fp-denormal-mode": {
+        "requests": 46,
+        "slot_s": 2.2695139999999987
+      },
+      "tests/wgsl": {
+        "requests": 276,
+        "slot_s": 12.217910999999994
+      },
+      "tests/pipeline": {
+        "requests": 115,
+        "slot_s": 4.814222000000006
+      },
+      "tests/llvm": {
+        "requests": 36,
+        "slot_s": 2.3037500000000004
+      },
+      "tests/downstream": {
+        "requests": 17,
+        "slot_s": 1.102299
+      },
+      "tests/cooperative-vector": {
+        "requests": 366,
+        "slot_s": 33.80199399999995
+      },
+      "tests/functional": {
+        "requests": 20,
+        "slot_s": 1.1625210000000004
+      },
+      "tests/glsl": {
+        "requests": 176,
+        "slot_s": 7.114628000000001
+      },
+      "tests/render": {
+        "requests": 75,
+        "slot_s": 5.869736999999999
+      },
+      "tests/slang-extension": {
+        "requests": 25,
+        "slot_s": 2.592861
+      },
+      "tests/bindings": {
+        "requests": 49,
+        "slot_s": 1.6980219999999997
+      },
+      "tests/generated": {
+        "requests": 127,
+        "slot_s": 3.0132499999999998
+      },
+      "tests/experiments": {
+        "requests": 22,
+        "slot_s": 1.8640860000000001
+      },
+      "tests/obfuscate": {
+        "requests": 11,
+        "slot_s": 0.5898309999999999
+      },
+      "tests/type": {
+        "requests": 4,
+        "slot_s": 0.6046710000000001
+      },
+      "tests/cpu-program": {
+        "requests": 7,
+        "slot_s": 0.529356
+      },
+      "tests/byte-code": {
+        "requests": 21,
+        "slot_s": 2.886005
+      },
+      "tests/ray-tracing-2": {
+        "requests": 264,
+        "slot_s": 2.9012700000000007
+      },
+      "tests/vkray": {
+        "requests": 201,
+        "slot_s": 1.8718169999999992
+      },
+      "tests/parser": {
+        "requests": 7,
+        "slot_s": 0.23006500000000002
+      },
+      "tests/literate": {
+        "requests": 4,
+        "slot_s": 0.410394
+      },
+      "tests/generics": {
+        "requests": 2,
+        "slot_s": 0.27916399999999997
+      },
+      "tests/gpu-feature": {
+        "requests": 8,
+        "slot_s": 0.18548800000000001
+      },
+      "tests/workgraphs": {
+        "requests": 102,
+        "slot_s": 0.8828500000000001
+      },
+      "tests/nv-extensions": {
+        "requests": 2,
+        "slot_s": 0.035801
+      },
+      "tests/reflection": {
+        "requests": 64,
+        "slot_s": 0.8188130000000001
+      },
+      "tests/optix": {
+        "requests": 11,
+        "slot_s": 0.201205
+      },
+      "tests/modules": {
+        "requests": 7,
+        "slot_s": 0.113094
+      },
+      "tests/feature": {
+        "requests": 4,
+        "slot_s": 0.08236299999999999
+      },
+      "tests/headers": {
+        "requests": 3,
+        "slot_s": 0.024860999999999998
+      },
+      "tests/rewriter": {
+        "requests": 2,
+        "slot_s": 0.019944
+      },
+      "tests/current-bugs": {
+        "requests": 1,
+        "slot_s": 0.028953
+      },
+      "tests/optix-payload-register-closesthit.slang": {
+        "requests": 1,
+        "slot_s": 0.034211
+      },
+      "tests/interop": {
+        "requests": 3,
+        "slot_s": 0.013743
+      },
+      "tests/shader-resource-return-type-multi.slang": {
+        "requests": 1,
+        "slot_s": 0.003335
+      },
+      "tests/shader-resource-return-type.slang": {
+        "requests": 1,
+        "slot_s": 0.001701
+      },
+      "slang-unit-test-tool": {
+        "requests": 743,
+        "slot_s": 151.0826620000003
+      },
+      "gfx-unit-test-tool": {
+        "requests": 74,
+        "slot_s": 25.86298099999999
+      }
+    }
+  },
+  {
+    "slots": 16,
+    "wall_s": 408.30958040000405,
+    "cpu_s": 2634.1875,
+    "peak_gib": 55.12366485595703,
+    "vram_90pct_samples": 40,
+    "samples": 190,
+    "groups": {
+      "tests/neural": {
+        "requests": 270,
+        "slot_s": 1040.1187000000004
+      },
+      "tests/numerics": {
+        "requests": 197,
+        "slot_s": 107.061499
+      },
+      "tests/cross-compile": {
+        "requests": 148,
+        "slot_s": 11.82890999999999
+      },
+      "tests/autodiff": {
+        "requests": 2519,
+        "slot_s": 603.6529029999995
+      },
+      "tests/serialization": {
+        "requests": 53,
+        "slot_s": 14.109614000000002
+      },
+      "tests/hlsl-intrinsic": {
+        "requests": 1084,
+        "slot_s": 318.9114729999996
+      },
+      "tests/glsl-intrinsic": {
+        "requests": 285,
+        "slot_s": 54.06383899999992
+      },
+      "tests/downstream-validation": {
+        "requests": 9,
+        "slot_s": 10.222824000000001
+      },
+      "tests/autodiff-dstdlib": {
+        "requests": 168,
+        "slot_s": 73.71293699999995
+      },
+      "tests/diagnostics": {
+        "requests": 1133,
+        "slot_s": 59.18884200000004
+      },
+      "tests/language-feature": {
+        "requests": 5740,
+        "slot_s": 1024.216973
+      },
+      "tests/bugs": {
+        "requests": 2101,
+        "slot_s": 334.8651500000001
+      },
+      "tests/cpp-compiler": {
+        "requests": 2,
+        "slot_s": 20.199334
+      },
+      "tests/optimization": {
+        "requests": 76,
+        "slot_s": 13.297668
+      },
+      "tests/metal": {
+        "requests": 357,
+        "slot_s": 38.70275499999997
+      },
+      "tests/spirv": {
+        "requests": 1353,
+        "slot_s": 144.4948150000004
+      },
+      "tests/compute": {
+        "requests": 1465,
+        "slot_s": 304.53795699999966
+      },
+      "tests/hlsl": {
+        "requests": 152,
+        "slot_s": 21.502481000000007
+      },
+      "tests/initializer-list": {
+        "requests": 108,
+        "slot_s": 19.820146000000005
+      },
+      "tests/ir": {
+        "requests": 149,
+        "slot_s": 21.829317999999994
+      },
+      "tests/library": {
+        "requests": 29,
+        "slot_s": 5.300900000000002
+      },
+      "tests/cooperative-matrix": {
+        "requests": 499,
+        "slot_s": 110.01650400000004
+      },
+      "tests/front-end": {
+        "requests": 102,
+        "slot_s": 15.940172999999993
+      },
+      "tests/legalization": {
+        "requests": 20,
+        "slot_s": 3.4983310000000007
+      },
+      "tests/preprocessor": {
+        "requests": 92,
+        "slot_s": 2.295527000000001
+      },
+      "tests/cuda": {
+        "requests": 269,
+        "slot_s": 54.264079999999986
+      },
+      "tests/fp-denormal-mode": {
+        "requests": 46,
+        "slot_s": 5.091802999999998
+      },
+      "tests/wgsl": {
+        "requests": 276,
+        "slot_s": 35.50281899999998
+      },
+      "tests/pipeline": {
+        "requests": 115,
+        "slot_s": 12.944658000000006
+      },
+      "tests/llvm": {
+        "requests": 36,
+        "slot_s": 6.688180000000002
+      },
+      "tests/downstream": {
+        "requests": 17,
+        "slot_s": 3.44454
+      },
+      "tests/cooperative-vector": {
+        "requests": 366,
+        "slot_s": 84.54232100000003
+      },
+      "tests/functional": {
+        "requests": 20,
+        "slot_s": 2.837712000000001
+      },
+      "tests/glsl": {
+        "requests": 176,
+        "slot_s": 14.60821200000001
+      },
+      "tests/render": {
+        "requests": 75,
+        "slot_s": 11.775088999999998
+      },
+      "tests/slang-extension": {
+        "requests": 25,
+        "slot_s": 5.980503000000001
+      },
+      "tests/bindings": {
+        "requests": 49,
+        "slot_s": 3.781069000000002
+      },
+      "tests/generated": {
+        "requests": 127,
+        "slot_s": 6.1670989999999986
+      },
+      "tests/experiments": {
+        "requests": 22,
+        "slot_s": 2.8906640000000006
+      },
+      "tests/obfuscate": {
+        "requests": 11,
+        "slot_s": 2.6376310000000007
+      },
+      "tests/type": {
+        "requests": 4,
+        "slot_s": 1.161764
+      },
+      "tests/cpu-program": {
+        "requests": 7,
+        "slot_s": 1.614461
+      },
+      "tests/byte-code": {
+        "requests": 21,
+        "slot_s": 3.9298600000000006
+      },
+      "tests/ray-tracing-2": {
+        "requests": 264,
+        "slot_s": 6.461067999999996
+      },
+      "tests/parser": {
+        "requests": 7,
+        "slot_s": 0.251118
+      },
+      "tests/vkray": {
+        "requests": 201,
+        "slot_s": 2.709457
+      },
+      "tests/literate": {
+        "requests": 4,
+        "slot_s": 0.668221
+      },
+      "tests/generics": {
+        "requests": 2,
+        "slot_s": 0.40445
+      },
+      "tests/gpu-feature": {
+        "requests": 8,
+        "slot_s": 0.22855000000000003
+      },
+      "tests/workgraphs": {
+        "requests": 102,
+        "slot_s": 1.0175180000000004
+      },
+      "tests/nv-extensions": {
+        "requests": 2,
+        "slot_s": 0.048202999999999996
+      },
+      "tests/reflection": {
+        "requests": 64,
+        "slot_s": 0.976688
+      },
+      "tests/optix": {
+        "requests": 11,
+        "slot_s": 0.180504
+      },
+      "tests/modules": {
+        "requests": 7,
+        "slot_s": 0.175289
+      },
+      "tests/feature": {
+        "requests": 4,
+        "slot_s": 0.047546000000000005
+      },
+      "tests/headers": {
+        "requests": 3,
+        "slot_s": 0.054363999999999996
+      },
+      "tests/rewriter": {
+        "requests": 2,
+        "slot_s": 0.019420999999999997
+      },
+      "tests/current-bugs": {
+        "requests": 1,
+        "slot_s": 0.009052
+      },
+      "tests/optix-payload-register-closesthit.slang": {
+        "requests": 1,
+        "slot_s": 0.008146
+      },
+      "tests/interop": {
+        "requests": 3,
+        "slot_s": 0.018663
+      },
+      "tests/shader-resource-return-type-multi.slang": {
+        "requests": 1,
+        "slot_s": 0.003971
+      },
+      "tests/shader-resource-return-type.slang": {
+        "requests": 1,
+        "slot_s": 0.002036
+      },
+      "slang-unit-test-tool": {
+        "requests": 743,
+        "slot_s": 272.864826
+      },
+      "gfx-unit-test-tool": {
+        "requests": 74,
+        "slot_s": 50.98244500000003
+      }
+    }
+  }
+]

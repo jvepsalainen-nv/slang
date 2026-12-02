@@ -29,7 +29,7 @@ def target_payload(data):
     return chunk + 8, struct.unpack_from("<I", data, chunk+4)[0]
 
 
-def declaration_pointer(data):
+def declaration_pointers(data):
     base, size = target_payload(data)
     blob = memoryview(data)[base:base+size]
 
@@ -60,22 +60,27 @@ def declaration_pointer(data):
     # word for each bool, integer, float or pointer literal in instruction order.
     literal_ops = [(i, op) for i, (op, _) in enumerate(instructions) if op in (146, 147, 148, 149)]
     assert len(literal_ops) == len(literals)
-    [(ordinal, inst)] = [(k, i) for k, (i, op) in enumerate(literal_ops) if op == 149]
-    uses = []
+    pointers = {inst: (ordinal, []) for ordinal,(inst,op) in enumerate(literal_ops) if op == 149}
     cursor = 0
     for i, (op, count) in enumerate(instructions):
-        # Each instruction stores its result type, then its operands.
         refs = operands[cursor:cursor + count + 1]
-        assert len(refs) == count + 1 and refs[0] != (inst,)
+        assert len(refs) == count + 1 and refs[0][0] not in pointers
         for n, (ref,) in enumerate(refs[1:]):
-            if ref == inst:
-                uses.append(dict(instruction=i, stable_opcode=op, operand=n))
+            if ref in pointers:
+                pointers[ref][1].append(dict(instruction=i, stable_opcode=op, operand=n))
         cursor += count + 1
     assert cursor == len(operands)
-    assert len(uses) == 1 and uses[0]["stable_opcode"] == 361 and uses[0]["operand"] == 0
-    offset = base + start + ordinal * 8
-    return dict(target_ir_offset=base, target_ir_bytes=size, pointer_instruction=inst,
-                literal_index=ordinal, file_offset=offset, uses=uses)
+    result = []
+    for inst, (ordinal, uses) in pointers.items():
+        assert len(uses) == 1 and uses[0]["stable_opcode"] == 361 and uses[0]["operand"] == 0
+        result.append(dict(target_ir_offset=base, target_ir_bytes=size, pointer_instruction=inst,
+                           literal_index=ordinal, file_offset=base+start+ordinal*8, uses=uses))
+    return result
+
+
+def declaration_pointer(data):
+    [pointer] = declaration_pointers(data)
+    return pointer
 
 
 def compare(paths):

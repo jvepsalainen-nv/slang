@@ -1,0 +1,191 @@
+[
+  {
+    "path": "tests/autodiff/was/warped-sampling-1d.slang.cuda.actual.txt",
+    "sha256": [
+      "3b203d65980a4763d6eba19057681a24d85931da7e15bf2199463d0c178ac2d2",
+      "7e223e9ff98a75833fb2a59fe13e2c154f631e8d0ad759159108d989a2fc76b8"
+    ],
+    "first_two_floats": [
+      [
+        "-0.977000",
+        "0.973000"
+      ],
+      [
+        "-0.976000",
+        "0.972000"
+      ]
+    ],
+    "within_native_range": [
+      true,
+      true
+    ],
+    "classification": "two shader float values differ"
+  },
+  {
+    "path": "tests/autodiff/was/warped-sampling-1d.slang.glsl.actual.txt",
+    "sha256": [
+      "b5fe4c7661ec3181b8867890cc7450d294537e8ce79e69e4f5b089600d2b3668",
+      "0718b997bc0a57ccb57685be2477f7451a6315ee249d219f30f09db948ae4736"
+    ],
+    "first_two_floats": [
+      [
+        "-0.969000",
+        "0.971000"
+      ],
+      [
+        "-0.977000",
+        "0.978000"
+      ]
+    ],
+    "within_native_range": [
+      true,
+      true
+    ],
+    "classification": "two shader float values differ"
+  },
+  {
+    "path": "tests/autodiff/was/warped-sampling-1d.slang.vk.actual.txt",
+    "sha256": [
+      "2afca6a91d74f5a068365fd4dc55ca4a224a732b567a8eb48f294f95a699a507",
+      "c72a5e56dce7ce722e338054028036f92f61dfeb7a0c248e13f3387822a0b5b9"
+    ],
+    "first_two_floats": [
+      [
+        "-0.977000",
+        "0.973000"
+      ],
+      [
+        "-0.908000",
+        "0.941000"
+      ]
+    ],
+    "within_native_range": [
+      true,
+      false
+    ],
+    "classification": "two shader float values differ"
+  },
+  {
+    "path": "tests/bugs/legalize-defuse-no-zero-init.slang.5.cpu.actual.txt",
+    "sha256": [
+      "43543943773e3417a725513178997fd875b548d0366b73373148e0d66de9b67e",
+      "2f4601b42c0840816bf86a4b06f0206ff82dff6922629f20f1eb51f17f10ae2d"
+    ],
+    "classification": "only unchecked array elements differ",
+    "buffers": [
+      [
+        "type: float",
+        "0.000000",
+        "1.000000",
+        "2.000000",
+        "3.000000",
+        "0.000000",
+        "-239257469537194614428690656134235684864.000000",
+        "0.000000",
+        "272008302207532160516096.000000"
+      ],
+      [
+        "type: float",
+        "0.000000",
+        "1.000000",
+        "2.000000",
+        "3.000000",
+        "0.000000",
+        "7742008711014680943360117262010810368.000000",
+        "0.000000",
+        "272008302207532160516096.000000"
+      ]
+    ]
+  },
+  {
+    "path": "tests/diagnostics/module-format-not-finalized/emit-source-map.zip",
+    "sha256": [
+      "da2c022e4badf8863e2e196b783aa0ff640b59f63814ac1940b80da2aa4fd82d",
+      "e488431c279e23dacf88f46511ee91755a0651ee7bbee53fb2115465f72ae783"
+    ],
+    "different_archive_member": "children/1/1.slang-module",
+    "serialized_pointers": [
+      {
+        "target_ir_offset": 26784,
+        "target_ir_bytes": 3620,
+        "pointer_instruction": 66,
+        "literal_index": 2,
+        "file_offset": 30032,
+        "uses": [
+          {
+            "instruction": 60,
+            "stable_opcode": 361,
+            "operand": 0
+          }
+        ]
+      },
+      {
+        "target_ir_offset": 26784,
+        "target_ir_bytes": 3620,
+        "pointer_instruction": 72,
+        "literal_index": 8,
+        "file_offset": 30080,
+        "uses": [
+          {
+            "instruction": 38,
+            "stable_opcode": 361,
+            "operand": 0
+          }
+        ]
+      }
+    ],
+    "classification": "two high-level declaration pointers in target IR",
+    "normalized_sha256": "3444c4196e638515685493349b255ebefeaff4ac90b92ef0c64355b4b2fc0146"
+  },
+  {
+    "path": "tests/library/linked.dxil",
+    "sha256": [
+      "0759ad2880ad1b8668302440e906c91d9ea3709fa7a59b1616dff6abb6c494e7",
+      "7718e5a571f068e2345a50daef242974891d540ae8a8ad8ca0aa2fd9d562e4d3"
+    ],
+    "stock_reference_producers": [
+      [
+        "tests/library/precompiled-dxil-generics.slang"
+      ],
+      [
+        "tests/library/precompiled-dxil.slang"
+      ]
+    ],
+    "classification": "both match isolated stock producers"
+  },
+  {
+    "path": "tests/library/linked.spirv",
+    "sha256": [
+      "5ae7a1b2a5ce49873319bf4bc8841695ce2552517320ffa49f6214bcca42bc9e",
+      "fe97dd1c3a78ce00e30b35c12eff8688a39e3fe67edbf8eaf45da45b2bd43231"
+    ],
+    "stock_reference_producers": [
+      [
+        "tests/library/precompiled-spirv-pointer-param.slang"
+      ],
+      [
+        "tests/library/precompiled-spirv-generics.slang"
+      ]
+    ],
+    "classification": "both match isolated stock producers"
+  },
+  {
+    "path": "tests/serialization/obfuscated-loc-module.zip",
+    "sha256": [
+      "66cd1243b2d282d17c691ad66823c0c9445c1755f9378864c58f0b339d5e2594",
+      "b179412199de05ff0c0fa1cd1ae27ec0f13e9a476fe90324c246c75bc42ac1c4"
+    ],
+    "different_archive_member": "obfuscated-loc-module.slang-module",
+    "classification": "module bytes agree after exact fixture-path substitution",
+    "normalized_sha256": "c8b1df08afca3b66f29994b59204878c93dae2e3fb85eb2c25e37c67f64bc6cd"
+  },
+  {
+    "path": "tests/serialization/obfuscated-serialized-module.slang-module",
+    "sha256": [
+      "d5a865c4a11b80c9ba42d034519c21f0dccd914ba3b7b0ec4ef445de36e46a8c",
+      "d620ac17ae8cd72cf6d29da15b26240177f4b9c909b81ee1ec1e9cadb0d802e2"
+    ],
+    "classification": "module bytes agree after exact fixture-path substitution",
+    "normalized_sha256": "7a524d69f230ad51bcdf8b363c7faf056489ce902043d4de3fd833501d56702b"
+  }
+]

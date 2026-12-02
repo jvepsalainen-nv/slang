@@ -1,0 +1,93 @@
+{
+  "base": "783706505",
+  "source_commit": "2517873a83a62e6e2d4f1342dbad3fd85c5a8a19",
+  "stock": {
+    "tools/slang-test/diagnostic-annotation-util.cpp": 867,
+    "tools/slang-test/diagnostic-annotation-util.h": 232,
+    "tools/slang-test/directory-util.cpp": 36,
+    "tools/slang-test/directory-util.h": 59,
+    "tools/slang-test/filecheck.h": 34,
+    "tools/slang-test/options.cpp": 819,
+    "tools/slang-test/options.h": 206,
+    "tools/slang-test/parse-diagnostic-util.cpp": 548,
+    "tools/slang-test/parse-diagnostic-util.h": 130,
+    "tools/slang-test/slang-test-main.cpp": 8475,
+    "tools/slang-test/slang-test-optimization-options.h": 159,
+    "tools/slang-test/slangc-tool.cpp": 79,
+    "tools/slang-test/slangc-tool.h": 19,
+    "tools/slang-test/slangi-tool-impl.h": 234,
+    "tools/slang-test/slangi-tool.cpp": 10,
+    "tools/slang-test/slangi-tool.h": 19,
+    "tools/slang-test/test-context.cpp": 403,
+    "tools/slang-test/test-context.h": 260,
+    "tools/slang-test/test-output-path-util.cpp": 107,
+    "tools/slang-test/test-output-path-util.h": 32,
+    "tools/slang-test/test-reporter.cpp": 1085,
+    "tools/slang-test/test-reporter.h": 309,
+    "tools/slang-test/test-target-util.cpp": 185,
+    "tools/slang-test/test-target-util.h": 114
+  },
+  "adapted": {
+    "tools/slang-test/diagnostic-annotation-util.cpp": 867,
+    "tools/slang-test/diagnostic-annotation-util.h": 232,
+    "tools/slang-test/directory-util.cpp": 36,
+    "tools/slang-test/directory-util.h": 59,
+    "tools/slang-test/filecheck.h": 34,
+    "tools/slang-test/options.cpp": 819,
+    "tools/slang-test/options.h": 206,
+    "tools/slang-test/parse-diagnostic-util.cpp": 548,
+    "tools/slang-test/parse-diagnostic-util.h": 130,
+    "tools/slang-test/slang-test-main.cpp": 8650,
+    "tools/slang-test/slang-test-optimization-options.h": 159,
+    "tools/slang-test/slangc-tool.cpp": 79,
+    "tools/slang-test/slangc-tool.h": 19,
+    "tools/slang-test/slangi-tool-impl.h": 234,
+    "tools/slang-test/slangi-tool.cpp": 10,
+    "tools/slang-test/slangi-tool.h": 19,
+    "tools/slang-test/test-context.cpp": 403,
+    "tools/slang-test/test-context.h": 260,
+    "tools/slang-test/test-output-path-util.cpp": 107,
+    "tools/slang-test/test-output-path-util.h": 32,
+    "tools/slang-test/test-reporter.cpp": 1098,
+    "tools/slang-test/test-reporter.h": 311,
+    "tools/slang-test/test-target-util.cpp": 185,
+    "tools/slang-test/test-target-util.h": 114
+  },
+  "new": {
+    "tools/slang-test-cpp/artifacts.cpp": 114,
+    "tools/slang-test-cpp/artifacts.h": 37,
+    "tools/slang-test-cpp/control.cpp": 112,
+    "tools/slang-test-cpp/control.h": 8,
+    "tools/slang-test-cpp/coordinator.cpp": 451,
+    "tools/slang-test-cpp/native-api.h": 42,
+    "tools/slang-test-cpp/trace.cpp": 122,
+    "tools/slang-test-cpp/trace.h": 15,
+    "tools/slang-test-cpp/worker-process-linux.cpp": 408,
+    "tools/slang-test-cpp/worker-process-win.cpp": 352,
+    "tools/slang-test-cpp/worker-process.h": 47,
+    "tools/slang-test-cpp/worker.cpp": 598,
+    "tools/slang-test-cpp/worker.h": 23
+  },
+  "executable_bytes": {
+    "slang-test.exe": 1860096,
+    "slang-test-cpp.exe": 2042368
+  },
+  "pe_text_section": {
+    "slang-test.exe": {
+      "sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "text_virtual_bytes": 1414511,
+      "text_disk_bytes": 1414656
+    },
+    "slang-test-cpp.exe": {
+      "sha256": "fefbfaa18902d4bc973c2570f9a6dec91b1ceb2dc3191fec8877b9f96443d16e",
+      "text_virtual_bytes": 1569692,
+      "text_disk_bytes": 1569792
+    }
+  },
+  "shared_test_server": {
+    "tools/test-server/test-server-diagnostic-defs.h": 31,
+    "tools/test-server/test-server-diagnostics.cpp": 15,
+    "tools/test-server/test-server-diagnostics.h": 22,
+    "tools/test-server/test-server-main.cpp": 937
+  }
+}

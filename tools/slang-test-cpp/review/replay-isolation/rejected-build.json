@@ -1,0 +1,1097 @@
+{
+  "suite": "generated",
+  "coordinator_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+  "dll_sha256": "cb0c2622edaf9926e7ee14b78756fb41d62a5c45fd1700a3a7d297d83cfde7f3",
+  "sdk_module_directory": "slang-standard-module-2026.23",
+  "rejected_compiler_configured_directory": "slang-standard-module-0.0.0",
+  "rejected": {
+    "stock_ids": 6880,
+    "candidate_ids": 6880,
+    "differences": {
+      "first": 37,
+      "final": 37,
+      "reports": 37,
+      "cases": 37
+    }
+  },
+  "case_differences": [
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/cross-cutting/core-module/standard-module-neural-experimental-gate.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/cross-cutting/core-module/standard-module-neural-experimental-gate.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/cross-cutting/core-module/standard-module-neural-experimental-gate.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/cross-cutting/core-module/standard-module-numerics-differentiable-import-resolves.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/cross-cutting/core-module/standard-module-numerics-differentiable-import-resolves.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/cross-cutting/core-module/standard-module-numerics-differentiable-import-resolves.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/cross-cutting/core-module/standard-module-numerics-experimental-gate.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/cross-cutting/core-module/standard-module-numerics-experimental-gate.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/cross-cutting/core-module/standard-module-numerics-experimental-gate.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/cross-cutting/core-module/standard-module-workgraph-import-resolves.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/cross-cutting/core-module/standard-module-workgraph-import-resolves.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/cross-cutting/core-module/standard-module-workgraph-import-resolves.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/cross-cutting/ir-instructions/decoration-node-launch-ir-and-emit.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/cross-cutting/ir-instructions/decoration-node-launch-ir-and-emit.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/cross-cutting/ir-instructions/decoration-node-launch-ir-and-emit.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/cross-cutting/ir-instructions/decoration-node-launch-ir-and-emit.slang.1",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/cross-cutting/ir-instructions/decoration-node-launch-ir-and-emit.slang.1",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/cross-cutting/ir-instructions/decoration-node-launch-ir-and-emit.slang.1",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/cross-cutting/ir-instructions/type-workgraph-record-ir.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/cross-cutting/ir-instructions/type-workgraph-record-ir.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/cross-cutting/ir-instructions/type-workgraph-record-ir.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/ir-reference/decorations/node-dispatch-grid-decoration.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/ir-reference/decorations/node-dispatch-grid-decoration.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/ir-reference/decorations/node-dispatch-grid-decoration.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/ir-reference/decorations/node-id-decoration.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/ir-reference/decorations/node-id-decoration.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/ir-reference/decorations/node-id-decoration.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/ir-reference/decorations/node-is-program-entry-decoration.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/ir-reference/decorations/node-is-program-entry-decoration.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/ir-reference/decorations/node-is-program-entry-decoration.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/ir-reference/decorations/node-launch-coalescing-mode.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/ir-reference/decorations/node-launch-coalescing-mode.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/ir-reference/decorations/node-launch-coalescing-mode.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/ir-reference/decorations/node-launch-thread-mode.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/ir-reference/decorations/node-launch-thread-mode.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/ir-reference/decorations/node-launch-thread-mode.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/ir-reference/decorations/node-max-dispatch-grid-decoration.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/ir-reference/decorations/node-max-dispatch-grid-decoration.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/ir-reference/decorations/node-max-dispatch-grid-decoration.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/ir-reference/decorations/node-output-array-param-decorations.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/ir-reference/decorations/node-output-array-param-decorations.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/ir-reference/decorations/node-output-array-param-decorations.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/ir-reference/misc/node-output-record-get-element-ptr.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/ir-reference/misc/node-output-record-get-element-ptr.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/ir-reference/misc/node-output-record-get-element-ptr.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/ir-reference/misc/workgraph-barrier-named-flag-constants.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/ir-reference/misc/workgraph-barrier-named-flag-constants.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/ir-reference/misc/workgraph-barrier-named-flag-constants.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/ir-reference/misc/workgraph-barrier-unnamed-bit-diagnostic.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/ir-reference/misc/workgraph-barrier-unnamed-bit-diagnostic.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/ir-reference/misc/workgraph-barrier-unnamed-bit-diagnostic.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/ir-reference/types/workgraph-dispatch-node-input-record.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/ir-reference/types/workgraph-dispatch-node-input-record.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/ir-reference/types/workgraph-dispatch-node-input-record.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/ir-reference/types/workgraph-empty-node-types.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/ir-reference/types/workgraph-empty-node-types.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/ir-reference/types/workgraph-empty-node-types.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/ir-reference/types/workgraph-group-node-input-records.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/ir-reference/types/workgraph-group-node-input-records.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/ir-reference/types/workgraph-group-node-input-records.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/ir-reference/types/workgraph-group-node-output-records.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/ir-reference/types/workgraph-group-node-output-records.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/ir-reference/types/workgraph-group-node-output-records.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/ir-reference/types/workgraph-node-output-array.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/ir-reference/types/workgraph-node-output-array.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/ir-reference/types/workgraph-node-output-array.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/ir-reference/types/workgraph-thread-node-input-record.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/ir-reference/types/workgraph-thread-node-input-record.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/ir-reference/types/workgraph-thread-node-input-record.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/pipeline/04-ast-to-ir/entry-point-node-launch-attribute-lowers-to-string-decoration.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/pipeline/04-ast-to-ir/entry-point-node-launch-attribute-lowers-to-string-decoration.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/pipeline/04-ast-to-ir/entry-point-node-launch-attribute-lowers-to-string-decoration.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/pipeline/06-emit/hlsl-barrier-flags-emit-named-constants.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/pipeline/06-emit/hlsl-barrier-flags-emit-named-constants.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/pipeline/06-emit/hlsl-barrier-flags-emit-named-constants.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/pipeline/06-emit/hlsl-work-graph-attributes-emit-symbolically.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/pipeline/06-emit/hlsl-work-graph-attributes-emit-symbolically.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/pipeline/06-emit/hlsl-work-graph-attributes-emit-symbolically.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/pipeline/06-emit/hlsl-work-graph-record-type-spelling.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/pipeline/06-emit/hlsl-work-graph-record-type-spelling.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/pipeline/06-emit/hlsl-work-graph-record-type-spelling.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/target-pipelines/hlsl/barrier-flags-invalid-memory-type-diag.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/target-pipelines/hlsl/barrier-flags-invalid-memory-type-diag.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/target-pipelines/hlsl/barrier-flags-invalid-memory-type-diag.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/target-pipelines/hlsl/barrier-flags-named-constants-emit.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/target-pipelines/hlsl/barrier-flags-named-constants-emit.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/target-pipelines/hlsl/barrier-flags-named-constants-emit.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/target-pipelines/hlsl/node-launch-mode-string-emit.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/target-pipelines/hlsl/node-launch-mode-string-emit.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/target-pipelines/hlsl/node-launch-mode-string-emit.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "docs/generated/tests/design/target-pipelines/hlsl/work-graph-record-type-names-emit.slang",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "docs/generated/tests/design/target-pipelines/hlsl/work-graph-record-type-names-emit.slang",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "docs/generated/tests/design/target-pipelines/hlsl/work-graph-record-type-names-emit.slang",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "gfx-unit-test-tool/neuralSlangNetworkConverterCUDA.internal",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "gfx-unit-test-tool/neuralSlangNetworkConverterCUDA.internal",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "gfx-unit-test-tool/neuralSlangNetworkConverterCUDA.internal",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "gfx-unit-test-tool/neuralSlangNetworkConverterVulkan.internal",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "gfx-unit-test-tool/neuralSlangNetworkConverterVulkan.internal",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "gfx-unit-test-tool/neuralSlangNetworkConverterVulkan.internal",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "gfx-unit-test-tool/neuralTensorViewAddressCUDA.internal",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "gfx-unit-test-tool/neuralTensorViewAddressCUDA.internal",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "gfx-unit-test-tool/neuralTensorViewAddressCUDA.internal",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "slang-unit-test-tool/structuralRayTracingEntryPointAcceptsMethodSelection.internal",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "slang-unit-test-tool/structuralRayTracingEntryPointAcceptsMethodSelection.internal",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "slang-unit-test-tool/structuralRayTracingEntryPointAcceptsMethodSelection.internal",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "slang-unit-test-tool/structuralRayTracingEntryPointLookupIsModuleLocal.internal",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "slang-unit-test-tool/structuralRayTracingEntryPointLookupIsModuleLocal.internal",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "slang-unit-test-tool/structuralRayTracingEntryPointLookupIsModuleLocal.internal",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    {
+      "stock_arm": "generated-8-r1-stock",
+      "candidate_arm": "generated-8-stock",
+      "case": "slang-unit-test-tool/structuralRayTracingEntryPointNamesIncludeStage.internal",
+      "reasons": [
+        "first",
+        "final",
+        "reports"
+      ],
+      "stock": {
+        "case": "slang-unit-test-tool/structuralRayTracingEntryPointNamesIncludeStage.internal",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "candidate": {
+        "case": "slang-unit-test-tool/structuralRayTracingEntryPointNamesIncludeStage.internal",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    }
+  ],
+  "corrected_stock": {
+    "stock_ids": 6880,
+    "candidate_ids": 6880,
+    "differences": {}
+  }
+}

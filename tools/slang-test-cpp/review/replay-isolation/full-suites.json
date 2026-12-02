@@ -1,0 +1,537 @@
+{
+  "generated": {
+    "changed_sdk_test_products": {},
+    "stock": {
+      "arm": "matched-generated-8-stock",
+      "wall_s": 77.84958700003335,
+      "mean_cores": 4.46614443824668,
+      "seconds_at_7_6_cores": 0,
+      "peak_tree_gib": 14.09100341796875,
+      "exit": 1,
+      "survivors_at_grace": {
+        "processes": 1,
+        "sampled": [
+          {
+            "pid": 38412,
+            "name": "mspdbsrv.exe",
+            "private_bytes": 15998976
+          }
+        ]
+      },
+      "remaining_after_cleanup": 0,
+      "supervisor_intervention": null,
+      "cases": {
+        "unique": 6880,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+      "recording_roots": {
+        ".slang-replays": 137,
+        ".slang-replays-test": 4,
+        ".slang-replays-fs-test": 1
+      },
+      "suffixed_recordings": 42,
+      "structural_findings": [],
+      "known_corruption": [],
+      "isolated_signatures_found": {
+        "replayFileSystemProxyGetPathType": 1,
+        "replayContextDtorLeavesSingletonClean": 1,
+        "replayContextRecordStaticCallSkipsLockWhenIdle": 1,
+        "replayContextFullRoundTrip": 1
+      },
+      "event_kinds": {},
+      "faults": [],
+      "event_console_mismatch": null,
+      "original_stock_comparison": {
+        "stock_ids": 6880,
+        "candidate_ids": 6880,
+        "differences": {}
+      },
+      "archive": {
+        "bundle": "matched-generated-8-stock.zip",
+        "files": 8,
+        "bytes": 187326,
+        "sha256": "c78d366ceecc2dfe5faae0f5e46d43798fbf76aefb1b747cbe4fd8bae5ee5b9e"
+      },
+      "recordings_archive": {
+        "bundle": "matched-generated-8-stock-recordings.zip",
+        "files": 299,
+        "bytes": 204404,
+        "sha256": "62adb76bc72fd97ae6d63cf6de6a2e182d4a9dc52f92cc47cb139da288a79e8c"
+      }
+    },
+    "prototype": {
+      "arm": "matched-generated-8-prototype",
+      "wall_s": 68.67096519999905,
+      "mean_cores": 4.812350445891281,
+      "seconds_at_7_6_cores": 0,
+      "peak_tree_gib": 13.261009216308594,
+      "exit": 1,
+      "survivors_at_grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining_after_cleanup": 0,
+      "supervisor_intervention": null,
+      "cases": {
+        "unique": 6880,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "executable_sha256": "fefbfaa18902d4bc973c2570f9a6dec91b1ceb2dc3191fec8877b9f96443d16e",
+      "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+      "recording_roots": {
+        ".slang-replays": 137,
+        ".slang-replays-test": 4,
+        ".slang-replays-fs-test": 1
+      },
+      "suffixed_recordings": 53,
+      "structural_findings": [],
+      "known_corruption": [],
+      "isolated_signatures_found": {
+        "replayContextDtorLeavesSingletonClean": 1,
+        "replayContextRecordStaticCallSkipsLockWhenIdle": 1,
+        "replayFileSystemProxyGetPathType": 1,
+        "replayContextFullRoundTrip": 1
+      },
+      "event_kinds": {
+        "start": 1,
+        "manifest": 6885,
+        "queued": 5070,
+        "admitted": 5070,
+        "dispatch": 6880,
+        "ack": 6876,
+        "disposition": 6880,
+        "pending_retry": 192,
+        "group_done": 5070,
+        "worker_fault": 4,
+        "module_produced": 8,
+        "module_input_verified": 8,
+        "discovery_complete": 5,
+        "shutdown_fault": 2,
+        "worker_stop": 8,
+        "accounted": 1
+      },
+      "faults": [
+        {
+          "attempt": 1,
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "decode_us": null,
+          "detail": "",
+          "event": "worker_fault",
+          "exit": "3221225477",
+          "fault": "worker or connection exited",
+          "first_byte_after_write_us": null,
+          "generation": 5,
+          "last_acknowledged_case": "docs/generated/tests/conformance/basics-execution-divergence-reconvergence/wave-op-divergent-if-spirv-emission.slang.5",
+          "method": "tool",
+          "ordinal": 91,
+          "pid": 18068,
+          "read_after_first_byte_us": null,
+          "read_bytes": 0,
+          "replay": 0,
+          "request": 584,
+          "run": 1796192292348808500,
+          "slot": 0,
+          "stage": "read",
+          "stderr": "",
+          "us": 12250018,
+          "write_bytes": 333,
+          "write_us": 3
+        },
+        {
+          "attempt": 1,
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "decode_us": null,
+          "detail": "",
+          "event": "worker_fault",
+          "exit": "3221225477",
+          "fault": "worker or connection exited",
+          "first_byte_after_write_us": null,
+          "generation": 6,
+          "last_acknowledged_case": "docs/generated/tests/design/pipeline/03-semantic-check/visibility-private-visible-from-extension.slang.1 (cuda)",
+          "method": "tool",
+          "ordinal": 65,
+          "pid": 26996,
+          "read_after_first_byte_us": null,
+          "read_bytes": 0,
+          "replay": 0,
+          "request": 609,
+          "run": 1796192292348808500,
+          "slot": 2,
+          "stage": "read",
+          "stderr": "",
+          "us": 12281016,
+          "write_bytes": 265,
+          "write_us": 3
+        },
+        {
+          "attempt": 1,
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "decode_us": null,
+          "detail": "",
+          "event": "worker_fault",
+          "exit": "3221225477",
+          "fault": "worker or connection exited",
+          "first_byte_after_write_us": null,
+          "generation": 9,
+          "last_acknowledged_case": "",
+          "method": "tool",
+          "ordinal": 1,
+          "pid": 39428,
+          "read_after_first_byte_us": null,
+          "read_bytes": 0,
+          "replay": 1,
+          "request": 614,
+          "run": 1796192292348808500,
+          "slot": 0,
+          "stage": "read",
+          "stderr": "",
+          "us": 12428232,
+          "write_bytes": 333,
+          "write_us": 3
+        },
+        {
+          "attempt": 1,
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "decode_us": null,
+          "detail": "",
+          "event": "worker_fault",
+          "exit": "3221225477",
+          "fault": "worker or connection exited",
+          "first_byte_after_write_us": null,
+          "generation": 10,
+          "last_acknowledged_case": "",
+          "method": "tool",
+          "ordinal": 1,
+          "pid": 10892,
+          "read_after_first_byte_us": null,
+          "read_bytes": 0,
+          "replay": 1,
+          "request": 623,
+          "run": 1796192292348808500,
+          "slot": 2,
+          "stage": "read",
+          "stderr": "",
+          "us": 12462074,
+          "write_bytes": 265,
+          "write_us": 3
+        },
+        {
+          "event": "shutdown_fault",
+          "exit": "0",
+          "exited_before_deadline": true,
+          "fault": "unsolicited stdout during shutdown",
+          "generation": 11,
+          "last_acknowledged_case": "slang-unit-test-tool/optixMultipleDefinition.internal",
+          "ordinal": 789,
+          "pid": 26516,
+          "run": 1796192292348808500,
+          "shutdown_elapsed_us": 161369,
+          "shutdown_grace_ms": 30000,
+          "stderr": "[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000005EE2E245640, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000005EE2E245640, handle=0]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=000005EE2DFE3600, handle=0]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=000005EE2EB34780, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000005EE3A53BE20, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000005EE3A53BE20, handle=256]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=000005EE3BFCB580, handle=258]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=000005EE3B668780, handle=259]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000005EE288955E0, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000005EE288955E0, handle=0]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=000005EE35F83800, handle=0]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=000005EE29051600, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000005EE2C21A500, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000005EE2C21A500, handle=256]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=000005EE33FF1500, handle=258]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=000005EE2D903E80, handle=259]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000002408DFFCF80, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000002408DFFCF80, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000002408DFFCAC0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=000002408DFFCAC0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPath [this=000002408DFFCF00, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPath [this=000002408DFFCF00, handle=0]\r\n[REPLAY] MutableFileSystemProxy::remove [this=000002408DFFCCC0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::remove [this=000002408DFFCCC0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::saveFile [this=000002408DFFCE40, handle=0]\r\n[REPLAY] MutableFileSystemProxy::saveFile [this=000002408DFFCE40, handle=0]\r\ngetEntryPointCode failed:\r\nnvrtc 13.0: : error : Failed to locate OptiX headers (optix.h) required for OptiX ray tracing support. Please install OptiX SDK.\r\n\r\n",
+          "stdout_bytes": 138,
+          "stdout_excerpt": "  Stripped SPIR-V size: 3877 bytes\r\n  Debug SPIR-V size: 15471 bytes\r\n  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c\r\n",
+          "us": 68554001
+        },
+        {
+          "event": "shutdown_fault",
+          "exit": "0",
+          "exited_before_deadline": true,
+          "fault": "unsolicited stdout during shutdown",
+          "generation": 1,
+          "last_acknowledged_case": "slang-unit-test-tool/spirvValidationAcceptingValidatorReportsNothing.internal",
+          "ordinal": 839,
+          "pid": 39964,
+          "run": 1796192292348808500,
+          "shutdown_elapsed_us": 188253,
+          "shutdown_grace_ms": 30000,
+          "stderr": "skipped metal: the downstream tool is not available\r\nerror: line 36: Expected input to be int scalar or vector: ConvertSToF\r\n  %r = OpConvertSToF %float %float_1\r\n\r\n",
+          "stdout_bytes": 2571,
+          "stdout_excerpt": "; SPIR-V\r\n; Version: 1.5\r\n; Generator: Khronos Slang Compiler; 0\r\n; Bound: 24\r\n; Schema: 0\r\n               OpCapability Shader\r\n               OpExtension \"SPV_KHR_storage_buffer_storage_class\"\r\n               OpMemoryModel Logical GLSL450\r\n               ",
+          "us": 68580983
+        }
+      ],
+      "event_console_mismatch": [],
+      "original_stock_comparison": {
+        "stock_ids": 6880,
+        "candidate_ids": 6880,
+        "differences": {}
+      },
+      "archive": {
+        "bundle": "matched-generated-8-prototype.zip",
+        "files": 9,
+        "bytes": 1022583,
+        "sha256": "cc8e3464af54e95c39f1065a2d568339f9273f853074a607d291b52695349c43"
+      },
+      "recordings_archive": {
+        "bundle": "matched-generated-8-prototype-recordings.zip",
+        "files": 299,
+        "bytes": 204845,
+        "sha256": "11bb2b2893582463043b44c861d60937ead06b3e5adc4fb287dad0c5b97f180f"
+      }
+    },
+    "matched_comparison": {
+      "stock_ids": 6880,
+      "candidate_ids": 6880,
+      "differences": {}
+    },
+    "members_matched_recordings": 141,
+    "normalized_members_matched_recordings": 142
+  },
+  "default": {
+    "changed_sdk_test_products": {
+      "class-com.exe": [
+        "tests/cpu-program/class-com.slang"
+      ],
+      "class-new-single-arg.exe": [
+        "tests/cpu-program/class-new-single-arg.slang"
+      ],
+      "class.exe": [
+        "tests/cpu-program/class.slang"
+      ],
+      "cpu-hello-world-test.exe": [
+        "tests/cpu-program/cpu-hello-world-test.slang"
+      ],
+      "gfx-smoke.exe": [
+        "tests/cpu-program/gfx-smoke.slang"
+      ],
+      "gh-7499.exe": [
+        "tests/bugs/gh-7499.slang"
+      ],
+      "interface-lvalue.exe": [
+        "tests/bugs/interface-lvalue.slang"
+      ],
+      "pointer-basics.exe": [
+        "tests/cpu-program/pointer-basics.slang"
+      ],
+      "pointer-deref.exe": [
+        "tests/cpu-program/pointer-deref.slang"
+      ],
+      "ptr-extension.exe": [
+        "tests/language-feature/extensions/ptr-extension.slang"
+      ],
+      "raw-string-literal.exe": [
+        "tests/front-end/raw-string-literal.slang"
+      ],
+      "string-passing.exe": [
+        "tests/cpu-program/string-passing.slang"
+      ],
+      "type-prelude.exe": [
+        "tests/interop/type-prelude.slang"
+      ]
+    },
+    "stock": {
+      "arm": "matched-default-8-stock",
+      "wall_s": 430.57154749997426,
+      "mean_cores": 5.245389850104146,
+      "seconds_at_7_6_cores": 45.0,
+      "peak_tree_gib": 41.98295974731445,
+      "exit": 1,
+      "survivors_at_grace": {
+        "processes": 1,
+        "sampled": [
+          {
+            "pid": 42864,
+            "name": "mspdbsrv.exe",
+            "private_bytes": 17420288
+          }
+        ]
+      },
+      "remaining_after_cleanup": 0,
+      "supervisor_intervention": null,
+      "cases": {
+        "unique": 21892,
+        "final_counts": {
+          "pass": 20647,
+          "ignored": 1012,
+          "fail": 233
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+      "recording_roots": {
+        ".slang-replays": 137,
+        ".slang-replays-test": 4,
+        ".slang-replays-fs-test": 1
+      },
+      "suffixed_recordings": 30,
+      "structural_findings": [],
+      "known_corruption": [],
+      "isolated_signatures_found": {
+        "replayFileSystemProxyGetPathType": 1,
+        "replayContextRecordStaticCallSkipsLockWhenIdle": 1,
+        "replayContextDtorLeavesSingletonClean": 1,
+        "replayContextFullRoundTrip": 1
+      },
+      "event_kinds": {},
+      "faults": [],
+      "event_console_mismatch": null,
+      "original_stock_comparison": {
+        "stock_ids": 21892,
+        "candidate_ids": 21892,
+        "differences": {
+          "first": 1,
+          "reports": 1,
+          "cases": 1
+        }
+      },
+      "archive": {
+        "bundle": "matched-default-8-stock.zip",
+        "files": 8,
+        "bytes": 337102,
+        "sha256": "511a04cc87625aa8a6ccd8314eab315e32c44613daace82f96ac90fecf76eff8"
+      },
+      "recordings_archive": {
+        "bundle": "matched-default-8-stock-recordings.zip",
+        "files": 299,
+        "bytes": 203818,
+        "sha256": "8ef03240567cacb73b5f53c313463e38ea18dae7809034ec4e9ff10a74ba43e3"
+      }
+    },
+    "prototype": {
+      "arm": "matched-default-8-prototype",
+      "wall_s": 363.0968368999893,
+      "mean_cores": 6.025338222934171,
+      "seconds_at_7_6_cores": 75.0,
+      "peak_tree_gib": 35.785972595214844,
+      "exit": 1,
+      "survivors_at_grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining_after_cleanup": 0,
+      "supervisor_intervention": null,
+      "cases": {
+        "unique": 21892,
+        "final_counts": {
+          "pass": 20646,
+          "ignored": 1012,
+          "fail": 234
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "executable_sha256": "fefbfaa18902d4bc973c2570f9a6dec91b1ceb2dc3191fec8877b9f96443d16e",
+      "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+      "recording_roots": {
+        ".slang-replays": 137,
+        ".slang-replays-test": 4,
+        ".slang-replays-fs-test": 1
+      },
+      "suffixed_recordings": 46,
+      "structural_findings": [],
+      "known_corruption": [],
+      "isolated_signatures_found": {
+        "replayContextDtorLeavesSingletonClean": 1,
+        "replayFileSystemProxyGetPathType": 1,
+        "replayContextFullRoundTrip": 1,
+        "replayContextRecordStaticCallSkipsLockWhenIdle": 1
+      },
+      "event_kinds": {
+        "start": 1,
+        "manifest": 21897,
+        "queued": 6351,
+        "admitted": 6351,
+        "dispatch": 21278,
+        "ack": 21278,
+        "disposition": 21892,
+        "group_done": 6351,
+        "pending_retry": 234,
+        "module_produced": 49,
+        "module_input_verified": 103,
+        "discovery_complete": 5,
+        "worker_stop": 8,
+        "shutdown_fault": 2,
+        "accounted": 1
+      },
+      "faults": [
+        {
+          "event": "shutdown_fault",
+          "exit": "0",
+          "exited_before_deadline": true,
+          "fault": "unsolicited stdout during shutdown",
+          "generation": 5,
+          "last_acknowledged_case": "slang-unit-test-tool/spirvValidationUnavailableDiagnosesMissingValidator.internal",
+          "ordinal": 2573,
+          "pid": 41980,
+          "run": 1796193095510481600,
+          "shutdown_elapsed_us": 1429934,
+          "shutdown_grace_ms": 30000,
+          "stderr": "\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/mod.slang:42:6\r\n   |\r\n42 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/mod.slang:42:6\r\n   |\r\n42 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/mod.slang:42:6\r\n   |\r\n42 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nskipped metal: the downstream tool is not available\r\nerror: line 36: Expected input to be int scalar or vector: ConvertSToF\r\n  %r = OpConvertSToF %float %float_1\r\n\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000005B559404780, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000005B559404780, handle=0]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=000005B5ACC3BDC0, handle=0]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=000005B5AC2F1180, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000005B5B617BAC0, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000005B5B617BAC0, handle=256]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=000005B5B5FD3E00, handle=258]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=000005B5B4C42D80, handle=259]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000005B5594042C0, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000005B5594042C0, handle=0]\r\n[REPLAY] SessionProxy::addRef [this=000005B5B4B2BFC0, handle=0]\r\n[REPLAY] SessionProxy::release [this=000005B5B4B2BFC0, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000005B5ABFC1080, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000005B5ABFC1080, handle=256]\r\n[REPLAY] SessionProxy::addRef [this=000005B5B5FD78C0, handle=258]\r\n[REPLAY] SessionProxy::release [this=000005B5B5FD78C0, handle=258]\r\n[REPLAY] TestCalculatorProxy::add [this=0000025EF790CBE0, handle=0]\r\n[REPLAY] TestCalculatorProxy::setOffset [this=0000025EF790CBE0, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=0000025EF790CBE0, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=0000025EF790CBA0, handle=256]\r\n[REPLAY] TestCalculatorProxy::setOffset [this=0000025EF790CBA0, handle=256]\r\n[REPLAY] TestCalculatorProxy::add [this=0000025EF790CBA0, handle=256]\r\n",
+          "stdout_bytes": 2571,
+          "stdout_excerpt": "; SPIR-V\r\n; Version: 1.5\r\n; Generator: Khronos Slang Compiler; 0\r\n; Bound: 24\r\n; Schema: 0\r\n               OpCapability Shader\r\n               OpExtension \"SPV_KHR_storage_buffer_storage_class\"\r\n               OpMemoryModel Logical GLSL450\r\n               ",
+          "us": 361935422
+        },
+        {
+          "event": "shutdown_fault",
+          "exit": "0",
+          "exited_before_deadline": true,
+          "fault": "unsolicited stdout during shutdown",
+          "generation": 7,
+          "last_acknowledged_case": "slang-unit-test-tool/separateDebugAtO0WithValidationDoesNotCallOptimizer.internal",
+          "ordinal": 2794,
+          "pid": 38992,
+          "run": 1796193095510481600,
+          "shutdown_elapsed_us": 1437023,
+          "shutdown_grace_ms": 30000,
+          "stderr": "n target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/scalar-mul.slang:33:6\r\n   |\r\n33 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/fp8-cuda.slang:39:6\r\n   |\r\n39 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'glsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/fp8-cuda-e5m2.slang:39:6\r\n   |\r\n39 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'glsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/int8.slang:37:6\r\n   |\r\n37 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'wgsl' compilation target.\r\n---'\r\nnote: see using of 'Load'\r\nnote: see definition of 'Load'\r\n--> hlsl.meta.slang:31120:17\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:31119:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/int8.slang:37:6\r\n   |\r\n37 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\nerror: Failed to load module: error[E36107]: unavailable features in entry point\r\n  --> tests/cooperative-matrix/int8.slang:37:6\r\n   |\r\n37 | void computeMain()\r\n   |      ^^^^^^^^^^^ entrypoint 'computeMain' uses features that are not available in 'compute' stage for 'hlsl' compilation target.\r\n---'\r\nnote: see using of 'Store'\r\nnote: see definition of 'Store'\r\n--> hlsl.meta.slang:30857:10\r\n-'\r\nnote: see declaration of 'require'\r\n--> hlsl.meta.slang:30856:6\r\n-'\r\nerror[E39999]: import failed due to compilation error\r\nfatal error[E40003]: compilation ceased\r\nabort compilation: fatal error[E40003]: compilation ceased\r\n\r\n",
+          "stdout_bytes": 138,
+          "stdout_excerpt": "  Stripped SPIR-V size: 3877 bytes\r\n  Debug SPIR-V size: 15471 bytes\r\n  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c\r\n",
+          "us": 361942837
+        }
+      ],
+      "event_console_mismatch": [],
+      "original_stock_comparison": {
+        "stock_ids": 21892,
+        "candidate_ids": 21892,
+        "differences": {
+          "first": 2,
+          "reports": 2,
+          "cases": 2,
+          "final": 1
+        }
+      },
+      "archive": {
+        "bundle": "matched-default-8-prototype.zip",
+        "files": 9,
+        "bytes": 2229471,
+        "sha256": "cf8e7878a809c3c2f70b23790e7bb7147021941500fb27eb38ed4522518e6762"
+      },
+      "recordings_archive": {
+        "bundle": "matched-default-8-prototype-recordings.zip",
+        "files": 299,
+        "bytes": 204525,
+        "sha256": "4f21d3bd2dc66bfe0d6b3f9060df2df80478c6f3d29ecb39b7739fa7311bde1f"
+      }
+    },
+    "matched_comparison": {
+      "stock_ids": 21892,
+      "candidate_ids": 21892,
+      "differences": {
+        "first": 1,
+        "final": 1,
+        "reports": 1,
+        "cases": 1
+      }
+    },
+    "members_matched_recordings": 141,
+    "normalized_members_matched_recordings": 142
+  }
+}
