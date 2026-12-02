@@ -4,6 +4,16 @@
 
 Shortening those three steps by 20% would have advanced the last required job in nine workflows, with a **6 min 57 s median saving across all twelve**, including zero savings. Shortening x64 Debug CPU alone by 20% would have advanced only one workflow, by 247 s. These estimates hold job start times and other step durations fixed. The cohort covers twelve distinct revisions and excludes failed attempts. [Per-revision dependencies, elapsed times and model](gate-cohort.json) · [Detailed timings for the latest three workflows](ci-step-times.json)
 
+| Windows Debug steps shortened by 20% | Workflows finishing earlier | Mean time saved at the gate across all 12 | Median runner-minutes saved per workflow |
+|---|---:|---:|---:|
+| ARM64 CPU | 5 | 80 s | 7.9 |
+| x64 T4 | 3 | 53 s | 6.8 |
+| x64 CPU | 1 | 21 s | 7.8 |
+| ARM64 CPU and x64 T4 | 8 | 191 s | 14.8 |
+| All three | 9 | 306 s | 22.6 |
+
+Several Windows jobs often finished close together. Shortening one job let a second one determine the finish time. Coordinated reductions can therefore save more gate time than the sum of the three single-job projections. The local x64 CPU comparison directly addresses only the x64 configuration. ARM64 and a real T4 need measurements on their own workers.
+
 ## What CI runs
 
 | CI configuration | Current test servers | Observed median test-step time | Implication |
@@ -24,6 +34,8 @@ Windows is the measured platform for the new blocking pipe reader. An immediate 
 ## What changes PR wait time
 
 A smaller Windows change already has an end-to-end control. Keeping the stock coordinator and changing only how its native worker waits for the next request reduced the compiler-only selection from **33.30 to 22.56 s**, generated from **80.11 to 69.17 s**, and unfiltered default from **424.21 to 407.89 s** on eight physical cores. The mixed control went from 9.42 to 8.40 s. All four selections matched final verdicts. The full suites had one pair each and the smaller selections had three. This makes the blocking reader a candidate for an isolated stock change even while whole-coordinator promotion is on hold. The compiler-only selection differs from the CI CPU filter, which also runs CPU and LLVM render variants and native units. [Stock-coordinator pipe trial](../../native-server/README.md#completed-pipe-comparison) · [Raw comparisons](../../native-server/paired/summary.json)
+
+The promotion blocker matters specifically to green CI jobs. With only `obfuscationWithSeparateDebug` selected, both coordinators reported the test passed. Stock exited 0 and the prototype exited 1 after the native worker printed 138 bytes outside the final protocol reply. Both process trees were empty. The UTF-8 control passed with exit 0 on both. Route the native prints through the reporter, keep strict framing, and require the one-test job to pass before using the prototype as a CI gate. [Six clean and malformed-output controls](../passing-stdout.json) · [Raw traces and consoles](../passing-stdout.zip)
 
 The Linux caps have production history. When Linux GPU went from four to eight servers, the upstream change reported its Debug median falling from about 11 min 37 s to 10 min. The hosted Linux x64 CPU job went from about 5 min 14 s to 3 min when it moved from one in-process runner to four isolated servers. Later, the project consolidated three per-API Windows jobs that had repeated API-independent cases and split compile-only, CPU and GPU tiers after observing 7,619 duplicate Linux passes in one merge queue run. Retain the tier boundaries when comparing caps. A new split would need a per-case union and duplicate audit against the current tier and must preserve dependent file groups. [Measured Linux cap change](https://github.com/shader-slang/slang/pull/12422) · [Windows consolidation](https://github.com/shader-slang/slang/pull/13813) · [Current coverage split](https://github.com/shader-slang/slang/pull/14674)
 

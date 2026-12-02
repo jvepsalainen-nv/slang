@@ -55,6 +55,7 @@
   "arms/mixed-8-control-prototype.zip": "5f620b546d8ebb478f26af12e92bc660b38b544bc60683bcfe37df0a77bfb527",
   "arms/mixed-8-control-rust.zip": "4ab0ae1783a9a604cf401cc09e5fcdc4660a9938a514bb70a71e88d750b521e9",
   "arms/mixed-8-control-stock.zip": "8e3df17337e4e9f4051276fd396986c10b0647a0eb77e6a212260f83efbba2d7",
+  "blocking-default/passing-stdout.zip": "31d279e0dece302fe53c81c86ed9333c3d601b3bc95fb77e9829df73b7f0d200",
   "executables/linux-detached.zip": "7ae79d0d185fec9673cf67b1f7ccebd7f9458ecce914bbb632a282772f2ec494",
   "executables/linux-sidecar.zip": "c3f956a07e090182bdea6db6a5693db8da67fbd306bb612965c124236ddc86e3",
   "executables/linux.zip": "900aa1427cf2955624e044089cc2ed9682187659ce4489e7896a7fd86e1fed59",

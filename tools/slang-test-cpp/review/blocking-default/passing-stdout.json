@@ -1,0 +1,138 @@
+[
+  {
+    "unit": "utf8Decode",
+    "side": "stock",
+    "exit": 0,
+    "cases": {
+      "slang-unit-test-tool/utf8Decode.internal": {
+        "case": "slang-unit-test-tool/utf8Decode.internal",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      }
+    },
+    "remaining": 0,
+    "faults": []
+  },
+  {
+    "unit": "utf8Decode",
+    "side": "prototype",
+    "exit": 0,
+    "cases": {
+      "slang-unit-test-tool/utf8Decode.internal": {
+        "case": "slang-unit-test-tool/utf8Decode.internal",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      }
+    },
+    "remaining": 0,
+    "faults": []
+  },
+  {
+    "unit": "ValidateWithDownstreamCompiler",
+    "side": "stock",
+    "exit": 1,
+    "cases": {
+      "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal": {
+        "case": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    "remaining": 0,
+    "faults": []
+  },
+  {
+    "unit": "ValidateWithDownstreamCompiler",
+    "side": "prototype",
+    "exit": 1,
+    "cases": {
+      "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal": {
+        "case": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+        "first": "fail",
+        "final": "fail",
+        "reports": [
+          "pending-failure",
+          "fail"
+        ],
+        "final_reports": 1
+      }
+    },
+    "remaining": 0,
+    "faults": [
+      {
+        "event": "worker_fault",
+        "fault": "unsolicited stdout",
+        "stage": "read",
+        "exit": "running",
+        "case": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+        "last_acknowledged_case": ""
+      },
+      {
+        "event": "worker_fault",
+        "fault": "unsolicited stdout",
+        "stage": "read",
+        "exit": "running",
+        "case": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+        "last_acknowledged_case": ""
+      }
+    ]
+  },
+  {
+    "unit": "obfuscationWithSeparateDebug",
+    "side": "stock",
+    "exit": 0,
+    "cases": {
+      "slang-unit-test-tool/obfuscationWithSeparateDebug.internal": {
+        "case": "slang-unit-test-tool/obfuscationWithSeparateDebug.internal",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      }
+    },
+    "remaining": 0,
+    "faults": []
+  },
+  {
+    "unit": "obfuscationWithSeparateDebug",
+    "side": "prototype",
+    "exit": 1,
+    "cases": {
+      "slang-unit-test-tool/obfuscationWithSeparateDebug.internal": {
+        "case": "slang-unit-test-tool/obfuscationWithSeparateDebug.internal",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      }
+    },
+    "remaining": 0,
+    "faults": [
+      {
+        "event": "shutdown_fault",
+        "fault": "unsolicited stdout during shutdown",
+        "stdout_bytes": 138,
+        "stdout_excerpt": "  Stripped SPIR-V size: 3877 bytes\r\n  Debug SPIR-V size: 15471 bytes\r\n  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c\r\n",
+        "exit": "0",
+        "last_acknowledged_case": "slang-unit-test-tool/obfuscationWithSeparateDebug.internal"
+      }
+    ]
+  }
+]
