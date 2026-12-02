@@ -69,7 +69,7 @@ def source_byte_dump(text, fixture):
                 original_path=str(fixture), normalized_sha256=sha(data[:pos]+b"<FIXTURE>"+data[pos+len(path):]))
 
 
-def dll_byte_dump(text):
+def decode_dll_dump(text):
     """Check the complete native getOutput envelope, dump length, signed-char hash and ASCII column."""
     lines = text.split(b"\r\n")
     if lines[:4] != [b"result code = 0", b"standard error = {", b"}", b"standard output = {"] or lines[-3:] != [b"--END--", b"}", b""]:
@@ -92,7 +92,12 @@ def dll_byte_dump(text):
         checksum = (65599 * checksum + value) & 0xFFFFFFFF
     if len(image) != size or checksum != (declared_checksum & 0xFFFFFFFF):
         raise ValueError("Native dump length or checksum mismatch")
-    return dict(native_checksum=declared_checksum, image_bytes=len(image), **identify(image, dll=True))
+    return bytes(image), declared_checksum
+
+
+def dll_byte_dump(text):
+    image, checksum = decode_dll_dump(text)
+    return dict(native_checksum=checksum, image_bytes=len(image), **identify(image, dll=True))
 
 
 def analyze(args):

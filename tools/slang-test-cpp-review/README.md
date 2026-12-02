@@ -6,6 +6,7 @@ This directory contains the external benchmark harness, fixture and fault contro
 |---|---|
 | Build the native Windows candidate against the pinned Release SDK | [build.py](build.py) |
 | Run both full suites on the fixed eight-core allocation at 1, 2, 4, 8 and 16 servers | [blocking_matrix.py](blocking_matrix.py) |
+| Pair each server count with the same number of physical cores | [matched_core_sweep.py](matched_core_sweep.py) |
 | Compare case ledgers, fixture changes, native outputs and replay files | [blocking_review.py](blocking_review.py) |
 | Exercise worker loss, malformed replies, timeouts and descendant cleanup | [faults.py](faults.py) |
 | Verify published archive hashes without running the native suite | [verify_archives.py](verify_archives.py) |
@@ -35,6 +36,26 @@ python -B "$trial/matrix.py" --source ../slang --harness $harness --bin $dist --
 Measured cost histories reflect the calibration machine. Supply the archived histories to reproduce the original priority order exactly. Each matrix arm records the executable and history hashes, command line, fixture revision, host topology, affinity and cache policy. The shared workstation mutex covers fixture staging, execution and cleanup. Full-suite timing uses fresh fixture roots scratch-allocated underneath the system temp directory. The Linux SDK build command is documented by `build_linux.py --help`. Linux was used for process-supervision tests.
 
 After measurement, `archive_evidence.py arms ROOT DESTINATION HARNESS` packages each run's protocol, console, verdicts and available process-tree samples. It also includes every recorded C++ and Rust event stream, so scheduling, retry and cleanup claims can be checked from the downloaded archives. The compiler-only overhead control deliberately disables events in its uninstrumented runs.
+
+### One physical core per test server
+
+The matched-core sweep compares the frozen blocking-read candidate and stock on both full suites. Counts of 1, 2, 4 and 8 select performance cores. The 16-core pair uses all eight performance cores plus eight efficiency cores on the trial workstation. Each Windows job and its descendants share the selected processors. The recorded job affinity and coordinator affinity must match the requested mask. Each suite uses its preselected eight-on-eight pair from the fixed matrix.
+
+Run the fixed blocking matrix and its pair audits first. The matched sweep reuses the staged binaries and cost histories by hash. Keep the fixed matrix's raw arm directories, staged fixtures, and summary alongside the new evidence.
+
+```powershell
+$trial = 'tools/slang-test-cpp-review'
+$review = 'tools/slang-test-cpp/review'
+$fixed = '../output/cpp-runner/blocking-default'
+$matched = '../output/cpp-runner/matched-reproduction'
+$fixedReview = "$review/blocking-default"
+python -B "$trial/matched_core_sweep.py" --source ../slang --harness ../slang-rust-trial/tools/slang-test-rs/trial --fixed $fixed --calibration ../output/cpp-runner/production-trial/v3 --historic ../output/cpp-runner/replay-isolation --out $matched --review "$matched/review" --known "$review/outputs/generated-fixture/primary-replay-matches.json"
+python -B "$trial/matched_core_review.py" $matched "$matched/review" $fixed $fixedReview
+foreach ($suite in 'default','generated') {
+    python -B "$trial/plot.py" "$matched/arms" $suite "$matched/review/$suite-core-utilization.png" --matched-cores --shared-eight "$fixed/arms"
+    python -B "$trial/plot.py" "$matched/arms" $suite "$matched/review/$suite-core-utilization-low-slots.png" --matched-cores --shared-eight "$fixed/arms" --slots 1 2
+}
+```
 
 To verify a downloaded review checkout, run `python -B tools/slang-test-cpp-review/verify_archives.py`. This checks the whole-file SHA-256 of every published ZIP, then reads each contained file and compares its size and digest with the archive manifest. The five single-executable archives use their separate executable manifest. The check works offline with Python 3.11 or later. [Archive inventory](../slang-test-cpp/review/verification/all-archives.json)
 

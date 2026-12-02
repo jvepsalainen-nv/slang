@@ -23,7 +23,8 @@ def main(argv=None):
     for name in ("source", "harness", "bin", "out"):
         parser.add_argument("--" + name, type=lambda s: Path(s).resolve(), required=True)
     parser.add_argument("--workers", type=int, choices=(1, 2, 4, 8, 16), default=8)
-    parser.add_argument("--physical-cores", type=int, choices=(1, 8, 16), default=8)
+    parser.add_argument("--device-permits", type=int, help="Override the prototype's native device-group ceiling")
+    parser.add_argument("--physical-cores", type=int, choices=(1, 2, 4, 8, 16), default=8)
     parser.add_argument("--suite", choices=("default", "generated", "mixed", "compiler"), default="default")
     parser.add_argument("--runner", type=Path)
     parser.add_argument("--scratch", type=Path, default=Path(tempfile.gettempdir()))
@@ -35,6 +36,8 @@ def main(argv=None):
     parser.add_argument("--rust", action="store_true")
     parser.add_argument("--compiler-files", type=lambda p: Path(p).resolve())
     args = parser.parse_args(argv)
+    if args.device_permits is not None and (not args.runner or args.rust or not 1 <= args.device_permits <= args.workers):
+        parser.error("--device-permits requires a C++ prototype and a limit between one and --workers")
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(args.harness))
     from host_lock import local_experiment
@@ -46,7 +49,7 @@ def main(argv=None):
     if rev != BASE:
         raise ValueError(f"Fixture revision {rev} differs from {BASE}")
     runner = (args.runner or args.bin / "slang-test.exe").resolve()
-    topology, cpus = performance_cores(1 if args.physical_cores == 1 else 8)
+    topology, cpus = performance_cores(min(args.physical_cores, 8))
     if args.physical_cores == 16:
         chosen = {}
         for cpu in sorted((c for c in topology if c["group"]==0),key=lambda c:(-c["efficiency"],c["logical"])):
@@ -72,6 +75,8 @@ def main(argv=None):
         cli += ["--bin-dir", str(args.bin), "--events", str(args.out / "rust-events.jsonl")]
     elif args.runner:
         cli += ["--cpp-schedule", args.order]
+        if args.device_permits is not None:
+            cli += ["--cpp-device-permits", str(args.device_permits)]
         if args.order == "history":
             if not args.history:
                 raise ValueError("History scheduling needs --history with measured costs")
@@ -103,7 +108,7 @@ def main(argv=None):
                         harness_sha256={k: digest(args.harness / (k + ".py")) for k in HARNESSES},
                         host=platform.node(), topology=topology, selected_logical=cpus, mask=hex(mask),
                         physical_cores=args.physical_cores, supervisor_deadline_s=deadline_s,
-                        worker_ceiling=args.workers, gpu_ceiling=args.workers, retries="disabled" if args.suite=="compiler" else "native Release defaults",
+                        worker_ceiling=args.workers, gpu_ceiling=args.device_permits or args.workers, retries="disabled" if args.suite=="compiler" else "native Release defaults",
                         cache=cache_policy, schedule=args.order if args.runner and not args.rust else "native",
                         history_sha256=digest(args.history) if args.history else None,
                         sampler_sha256=digest(Path(__file__).with_name("trial_sampler.py")),

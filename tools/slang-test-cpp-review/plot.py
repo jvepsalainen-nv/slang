@@ -8,15 +8,19 @@ from reportlab.lib.colors import HexColor
 import pypdfium2 as pdfium
 
 
-def plot(root, suite, output, reference="stock", slots_to_plot=(4, 8, 16)):
+def plot(root, suite, output, reference="stock", slots_to_plot=(4, 8, 16), matched_cores=False,
+         shared_eight=None):
     from profile_run import read, cpu_bins
     data = {}
     for slots in slots_to_plot:
         for arm, name in (("A", reference), ("B", "prototype")):
-            directory = root / f"{suite}-{slots}-r1-{name}"
+            arm_root = shared_eight if slots == 8 and shared_eight else root
+            directory = arm_root / f"{suite}-{slots}-r1-{name}"
             protocol = read(directory / "protocol.json")
             metric = read(directory / "run.json")
-            if protocol["worker_ceiling"] != slots or len(protocol["selected_logical"]) != 8:
+            allocated = slots if matched_cores else 8
+            if (protocol["worker_ceiling"] != slots or protocol["physical_cores"] != allocated
+                    or len(protocol["selected_logical"]) != allocated):
                 raise ValueError(f"Unmatched caps in {directory}")
             if metric["job_affinity_mask"] != protocol["mask"] or metric["remaining_after_cleanup"]:
                 raise ValueError(f"Unverified affinity or tree cleanup in {directory}")
@@ -29,7 +33,8 @@ def plot(root, suite, output, reference="stock", slots_to_plot=(4, 8, 16)):
     def label(x,y,s,size=10,bold=False,color="#223247"):
         drawing.add(String(x,y,s,fontName="Helvetica-Bold" if bold else "Helvetica",fontSize=size,fillColor=HexColor(color)))
     label(45,698,"CPU utilization during the Slang test suite",25,True)
-    label(45,675,f"{suite.capitalize()} Windows suite and native units  /  eight physical cores  /  normal retries  /  five-second averages  /  paired repetition 1",12)
+    allocation = "one physical core per server" if matched_cores else "eight physical cores"
+    label(45,675,f"{suite.capitalize()} Windows suite and native units  /  {allocation}  /  normal retries  /  five-second averages  /  paired repetition 1",12)
     colors={"A":"#326498","B":"#be572b"}
     names = {"A": "Stock" if reference == "stock" else "Serial reads",
              "B": "Prototype" if reference == "stock" else "Parallel reads"}
@@ -50,7 +55,12 @@ def plot(root, suite, output, reference="stock", slots_to_plot=(4, 8, 16)):
     for column,(limit,keys) in enumerate(panels):
         if not keys:continue
         x=57+column*500
-        label(x,611,f"{limit} worker slot" + ("s" if limit != 1 else ""),17,True)
+        title = f"{limit} worker slot" + ("s" if limit != 1 else "")
+        if matched_cores:
+            title += f"  /  {limit} physical core" + ("s" if limit != 1 else "")
+            if limit == 16:
+                title += " (8 P + 8 E)"
+        label(x,611,title,17,True)
         for index,key in enumerate(keys):
             arm=data[key]["arm"]
             name=names[arm]
@@ -60,7 +70,14 @@ def plot(root, suite, output, reference="stock", slots_to_plot=(4, 8, 16)):
             label(x,bottom+129,title,11,True)
             vals=[[(b["t"],b[field]) for b in data[k]["bins"]] for k in keys]
             maxval=max(y for series in vals for _,y in series)
-            ystep=1 if not fixed and limit<=2 else 4 if not fixed and limit==16 else 2
+            if matched_cores and field == "cores":
+                fixed = limit
+            ystep = 2
+            if not fixed or matched_cores:
+                if limit <= 2:
+                    ystep = 1
+                elif limit == 16:
+                    ystep = 4
             ymax=max(fixed or limit,ystep*math.ceil(maxval/ystep))
             chart=LinePlot();chart.x=x;chart.y=bottom;chart.width=406;chart.height=110;chart.data=vals
             chart.xValueAxis.valueMin=0;chart.xValueAxis.valueMax=xmax;chart.xValueAxis.valueStep=xtick
@@ -90,5 +107,7 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--reference", choices=["stock", "serial"], default="stock")
     parser.add_argument("--slots",type=int,nargs="+",choices=(1,2,4,8,16),default=(4,8,16))
+    parser.add_argument("--matched-cores", action="store_true")
+    parser.add_argument("--shared-eight", type=Path, help="Reuse the fixed matrix's measured eight-core pair")
     a = parser.parse_args()
-    plot(a.root, a.suite, a.output, a.reference, a.slots)
+    plot(a.root, a.suite, a.output, a.reference, a.slots, a.matched_cores, a.shared_eight)

@@ -22,7 +22,7 @@ def wait_for(path):
         time.sleep(2)
 
 
-def audit_pair(key, root, dest, tracked, known, historic, products):
+def audit_pair(key, root, dest, tracked, known, historic, products, physical_cores=8):
     from output_audit import normalized,retained_files
     pair = dest/key
     pair.mkdir(exist_ok=True,parents=True)
@@ -34,7 +34,8 @@ def audit_pair(key, root, dest, tracked, known, historic, products):
     session_counts=[]
     rows=[]
     for arm,p,fixture in zip(arms,protocols,fixtures):
-        assert p["physical_cores"]==8 and p["worker_ceiling"]==p["gpu_ceiling"]==int(slots)
+        assert p["physical_cores"]==physical_cores and p["worker_ceiling"]==p["gpu_ceiling"]==int(slots)
+        assert p["mask"]==protocols[0]["mask"]==read(arm/"run.json")["job_affinity_mask"]
         r=inspect_arm(arm,known,{})
         sessions=read(arm/"replay-sessions.json")
         normalize_sdk_path(p,fixture,sessions)
