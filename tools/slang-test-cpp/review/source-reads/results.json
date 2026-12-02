@@ -1,0 +1,1943 @@
+{
+  "4": {
+    "arms": {
+      "stock": {
+        "arm": "generated-4-r1-stock",
+        "wall_s": 137.5836994999554,
+        "mean_cores": 2.698698147741843,
+        "seconds_at_7_6_cores": 0,
+        "peak_tree_gib": 8.19903564453125,
+        "exit": 1,
+        "survivors_at_grace": {
+          "processes": 1,
+          "sampled": [
+            {
+              "pid": 16540,
+              "name": "mspdbsrv.exe",
+              "private_bytes": 14946304
+            }
+          ]
+        },
+        "remaining_after_cleanup": 0,
+        "supervisor_intervention": null,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+        "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+        "recording_roots": {
+          ".slang-replays": 137,
+          ".slang-replays-test": 4,
+          ".slang-replays-fs-test": 1
+        },
+        "suffixed_recordings": 37,
+        "structural_findings": [],
+        "known_corruption": [],
+        "isolated_signatures_found": {},
+        "event_kinds": {},
+        "faults": [],
+        "event_console_mismatch": null,
+        "sdk_path_recordings": [
+          {
+            "directory": "2026-12-02_09-06-54-761",
+            "blob": "12bd230bc9a223752dce39040b348acefc865c8e",
+            "path": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\source-reads\\control\\Release\\bin\\slang-glslang.dll",
+            "dll_sha256": "45e3c71f74455af51101222add0b28767a556c81fcd07ececced1b99e61fac88"
+          }
+        ],
+        "archive": {
+          "bundle": "generated-4-r1-stock.zip",
+          "files": 8,
+          "bytes": 191063,
+          "sha256": "f47b741ab0f8f85e8e7dc343c876b0e1c9352716c8886a55a47f0c649f4df4c5"
+        }
+      },
+      "serial": {
+        "arm": "generated-4-r1-serial",
+        "wall_s": 110.1090758999926,
+        "mean_cores": 3.2709043015410884,
+        "seconds_at_7_6_cores": 0,
+        "peak_tree_gib": 7.779365539550781,
+        "exit": 1,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "remaining_after_cleanup": 0,
+        "supervisor_intervention": null,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "executable_sha256": "fefbfaa18902d4bc973c2570f9a6dec91b1ceb2dc3191fec8877b9f96443d16e",
+        "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+        "recording_roots": {
+          ".slang-replays": 137,
+          ".slang-replays-test": 4,
+          ".slang-replays-fs-test": 1
+        },
+        "suffixed_recordings": 40,
+        "structural_findings": [],
+        "known_corruption": [],
+        "isolated_signatures_found": {},
+        "event_kinds": {
+          "start": 1,
+          "manifest": 6885,
+          "queued": 5070,
+          "admitted": 5070,
+          "dispatch": 6880,
+          "ack": 6876,
+          "disposition": 6880,
+          "pending_retry": 192,
+          "group_done": 5070,
+          "worker_fault": 4,
+          "module_produced": 8,
+          "module_input_verified": 8,
+          "discovery_complete": 5,
+          "worker_stop": 4,
+          "shutdown_fault": 1,
+          "accounted": 1
+        },
+        "faults": [
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 2,
+            "last_acknowledged_case": "docs/generated/tests/design/pipeline/03-semantic-check/visibility-private-visible-from-extension.slang.1 (cuda)",
+            "method": "tool",
+            "ordinal": 156,
+            "pid": 31356,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 0,
+            "request": 578,
+            "run": 1796194801982980800,
+            "slot": 3,
+            "stage": "read",
+            "stderr": "",
+            "us": 18291533,
+            "write_bytes": 333,
+            "write_us": 2
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 5,
+            "last_acknowledged_case": "",
+            "method": "tool",
+            "ordinal": 1,
+            "pid": 27932,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 1,
+            "request": 586,
+            "run": 1796194801982980800,
+            "slot": 3,
+            "stage": "read",
+            "stderr": "",
+            "us": 18442301,
+            "write_bytes": 333,
+            "write_us": 2
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 4,
+            "last_acknowledged_case": "docs/generated/tests/conformance/basics-execution-divergence-reconvergence/loop-divergence-reconvergence-emission.slang.6",
+            "method": "tool",
+            "ordinal": 148,
+            "pid": 12928,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 0,
+            "request": 618,
+            "run": 1796194801982980800,
+            "slot": 1,
+            "stage": "read",
+            "stderr": "",
+            "us": 18538403,
+            "write_bytes": 265,
+            "write_us": 3
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 7,
+            "last_acknowledged_case": "",
+            "method": "tool",
+            "ordinal": 1,
+            "pid": 33152,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 1,
+            "request": 625,
+            "run": 1796194801982980800,
+            "slot": 1,
+            "stage": "read",
+            "stderr": "",
+            "us": 18707561,
+            "write_bytes": 265,
+            "write_us": 3
+          },
+          {
+            "event": "shutdown_fault",
+            "exit": "0",
+            "exited_before_deadline": true,
+            "fault": "unsolicited stdout during shutdown",
+            "generation": 3,
+            "last_acknowledged_case": "slang-unit-test-tool/separateDebugAtO0WithValidationDoesNotCallOptimizer.internal",
+            "ordinal": 1771,
+            "pid": 31736,
+            "run": 1796194801982980800,
+            "shutdown_elapsed_us": 196568,
+            "shutdown_grace_ms": 30000,
+            "stderr": "skipped metal: the downstream tool is not available\r\nerror: line 36: Expected input to be int scalar or vector: ConvertSToF\r\n  %r = OpConvertSToF %float %float_1\r\n\r\ngetEntryPointCode failed:\r\nnvrtc 13.0: : error : Failed to locate OptiX headers (optix.h) required for OptiX ray tracing support. Please install OptiX SDK.\r\n\r\n",
+            "stdout_bytes": 2709,
+            "stdout_excerpt": "  Stripped SPIR-V size: 3877 bytes\r\n  Debug SPIR-V size: 15471 bytes\r\n  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c\r\n; SPIR-V\r\n; Version: 1.5\r\n; Generator: Khronos Slang Compiler; 0\r\n; Bound: 24\r\n; Schema: 0\r\n               OpCapabilit",
+            "us": 110019381
+          }
+        ],
+        "event_console_mismatch": [],
+        "read_phase": {
+          "initial_groups": 4248,
+          "order_sha256": "01d236117d070e007ecba61a084cdf62dd98833d947139ccdfae740498a075a4",
+          "discovery_complete_s": 69.63424429999999,
+          "verified_module_inputs": 8,
+          "final_2000_arrivals": {
+            "start_s": 57.1085273,
+            "end_s": 69.57576929999999,
+            "duration_s": 12.467241999999992,
+            "mean_cores": 0.5609506897583896,
+            "mean_inflight": 1.8578084872339617,
+            "queue_empty_s": 12.396440999999804,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "lowest_file_15s": {
+            "start_s": 54.57576929999999,
+            "end_s": 69.57576929999999,
+            "duration_s": 15.0,
+            "mean_cores": 0.6112493253166121,
+            "mean_inflight": 1.9376928666666464,
+            "queue_empty_s": 14.843536999999827,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "lowest_interior_15s": {
+            "start_s": 54.631713600014336,
+            "end_s": 69.63171360001434,
+            "duration_s": 15.0,
+            "mean_cores": 0.607693537810466,
+            "mean_inflight": 1.923336493331398,
+            "queue_empty_s": 14.897399999999834,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          "historical_clock_15s": {
+            "start_s": 50,
+            "end_s": 65,
+            "duration_s": 15,
+            "mean_cores": 0.9224295252509668,
+            "mean_inflight": 2.5555631533333285,
+            "queue_empty_s": 10.285419699999835,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          }
+        },
+        "sdk_path_recordings": [
+          {
+            "directory": "2026-12-02_09-01-38-503",
+            "blob": "12bd230bc9a223752dce39040b348acefc865c8e",
+            "path": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\source-reads\\control\\Release\\bin\\slang-glslang.dll",
+            "dll_sha256": "45e3c71f74455af51101222add0b28767a556c81fcd07ececced1b99e61fac88"
+          }
+        ],
+        "archive": {
+          "bundle": "generated-4-r1-serial.zip",
+          "files": 9,
+          "bytes": 1026093,
+          "sha256": "1d26f34dca33dd723ec0dcc9b4ac88638099e844923d0e3e53740833901fd825"
+        }
+      },
+      "prototype": {
+        "arm": "generated-4-r1-prototype",
+        "wall_s": 103.57432489999337,
+        "mean_cores": 3.4695796988972023,
+        "seconds_at_7_6_cores": 0,
+        "peak_tree_gib": 7.9057159423828125,
+        "exit": 1,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "remaining_after_cleanup": 0,
+        "supervisor_intervention": null,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "executable_sha256": "01715da2b16c399a23f8c65b6ed96ff57bfc774298925ddc03d9efaddf820b29",
+        "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+        "recording_roots": {
+          ".slang-replays": 137,
+          ".slang-replays-test": 4,
+          ".slang-replays-fs-test": 1
+        },
+        "suffixed_recordings": 40,
+        "structural_findings": [],
+        "known_corruption": [],
+        "isolated_signatures_found": {},
+        "event_kinds": {
+          "start": 1,
+          "manifest": 6885,
+          "queued": 5070,
+          "admitted": 5070,
+          "dispatch": 6880,
+          "ack": 6876,
+          "disposition": 6880,
+          "pending_retry": 192,
+          "group_done": 5070,
+          "worker_fault": 4,
+          "module_produced": 8,
+          "module_input_verified": 8,
+          "discovery_complete": 5,
+          "worker_stop": 4,
+          "shutdown_fault": 2,
+          "accounted": 1
+        },
+        "faults": [
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 3,
+            "last_acknowledged_case": "docs/generated/tests/conformance/basics-execution-divergence-reconvergence/if-divergence-reconvergence-emission.slang.6",
+            "method": "tool",
+            "ordinal": 150,
+            "pid": 516,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 0,
+            "request": 582,
+            "run": 1796195616699008100,
+            "slot": 3,
+            "stage": "read",
+            "stderr": "",
+            "us": 18032353,
+            "write_bytes": 333,
+            "write_us": 3
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 5,
+            "last_acknowledged_case": "",
+            "method": "tool",
+            "ordinal": 1,
+            "pid": 9736,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 1,
+            "request": 596,
+            "run": 1796195616699008100,
+            "slot": 3,
+            "stage": "read",
+            "stderr": "",
+            "us": 18188122,
+            "write_bytes": 333,
+            "write_us": 3
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 2,
+            "last_acknowledged_case": "docs/generated/tests/conformance/basics-execution-divergence-reconvergence/loop-divergence-reconvergence-emission.slang.6",
+            "method": "tool",
+            "ordinal": 169,
+            "pid": 35012,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 0,
+            "request": 619,
+            "run": 1796195616699008100,
+            "slot": 1,
+            "stage": "read",
+            "stderr": "",
+            "us": 18201228,
+            "write_bytes": 265,
+            "write_us": 3
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 7,
+            "last_acknowledged_case": "",
+            "method": "tool",
+            "ordinal": 1,
+            "pid": 3920,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 1,
+            "request": 622,
+            "run": 1796195616699008100,
+            "slot": 1,
+            "stage": "read",
+            "stderr": "",
+            "us": 18373379,
+            "write_bytes": 265,
+            "write_us": 3
+          },
+          {
+            "event": "shutdown_fault",
+            "exit": "0",
+            "exited_before_deadline": true,
+            "fault": "unsolicited stdout during shutdown",
+            "generation": 1,
+            "last_acknowledged_case": "slang-unit-test-tool/separateDebugAtO0WithValidationDoesNotCallOptimizer.internal",
+            "ordinal": 1714,
+            "pid": 41644,
+            "run": 1796195616699008100,
+            "shutdown_elapsed_us": 136780,
+            "shutdown_grace_ms": 30000,
+            "stderr": "wnstream tool is not available\r\nerror: line 36: Expected input to be int scalar or vector: ConvertSToF\r\n  %r = OpConvertSToF %float %float_1\r\n\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=00000561C91D0C80, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=00000561C91D0C80, handle=0]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=00000561D1FB8F80, handle=0]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=00000561CEE31A00, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=00000561DA907460, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=00000561DA907460, handle=256]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=00000561DFFE0FC0, handle=258]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=00000561DBCB4B80, handle=259]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=00000561CF0B0C20, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=00000561CF0B0C20, handle=0]\r\n[REPLAY] SessionProxy::addRef [this=00000561CFFC9140, handle=0]\r\n[REPLAY] SessionProxy::release [this=00000561CFFC9140, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=00000561D61843E0, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=00000561D61843E0, handle=256]\r\n[REPLAY] SessionProxy::addRef [this=00000561D9FE4A80, handle=258]\r\n[REPLAY] SessionProxy::release [this=00000561D9FE4A80, handle=258]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=00000561CF6C0C20, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=00000561CF6C0C20, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=00000561CF6C0C20, handle=0]\r\n[REPLAY] SessionProxy::addRef [this=00000561DBFD9140, handle=0]\r\n[REPLAY] SessionProxy::release [this=00000561DBFD9140, handle=0]\r\n[REPLAY] SessionProxy::addRef [this=00000561DBFD9400, handle=0]\r\n[REPLAY] SessionProxy::release [this=00000561DBFD9400, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=00000561D21946E0, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=00000561D21946E0, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=00000561D21946E0, handle=256]\r\n[REPLAY] SessionProxy::addRef [this=00000561DDFF4C40, handle=258]\r\n[REPLAY] SessionProxy::release [this=00000561DDFF4C40, handle=258]\r\n[REPLAY] SessionProxy::addRef [this=00000561DDFF4F00, handle=260]\r\n[REPLAY] SessionProxy::release [this=00000561DDFF4F00, handle=260]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::getSessionDescDigest [this=00000561CED00C00, handle=0]\r\n[REPLAY] MutableFileSystemProxy::saveFileBlob [this=0000016EAAC19820, handle=0]\r\n[REPLAY] MutableFileSystemProxy::saveFileBlob [this=0000016EAAC19820, handle=0]\r\n[REPLAY] MutableFileSystemProxy::enumeratePathContents [this=0000016EAAC19820, handle=0]\r\n[REPLAY] MutableFileSystemProxy::enumeratePathContents [this=0000016EAAC19820, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=0000016EAAC19820, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=0000016EAAC19820, handle=0]\r\n[REPLAY] `anonymous-namespace'::recordStaticCallLocksMutex [static]\r\n[REPLAY] MutableFileSystemProxy::clearCache [this=0000016EAAC1E560, handle=0]\r\n[REPLAY] MutableFileSystemProxy::clearCache [this=0000016EAAC1E560, handle=0]\r\n[REPLAY] MutableFileSystemProxy::saveFile [this=0000016EAAC1EFA0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::saveFile [this=0000016EAAC1EFA0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPathType [this=0000016EAAC1E820, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPathType [this=0000016EAAC1E820, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=0000016EF0346F80, handle=0]\r\n[REPLAY] TestCalculatorProxy::setOffset [this=0000016EF0346F80, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=0000016EF0346F80, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=0000016EF0346FA0, handle=256]\r\n[REPLAY] TestCalculatorProxy::setOffset [this=0000016EF0346FA0, handle=256]\r\n[REPLAY] TestCalculatorProxy::add [this=0000016EF0346FA0, handle=256]\r\n",
+            "stdout_bytes": 2571,
+            "stdout_excerpt": "; SPIR-V\r\n; Version: 1.5\r\n; Generator: Khronos Slang Compiler; 0\r\n; Bound: 24\r\n; Schema: 0\r\n               OpCapability Shader\r\n               OpExtension \"SPV_KHR_storage_buffer_storage_class\"\r\n               OpMemoryModel Logical GLSL450\r\n               ",
+            "us": 103479229
+          },
+          {
+            "event": "shutdown_fault",
+            "exit": "0",
+            "exited_before_deadline": true,
+            "fault": "unsolicited stdout during shutdown",
+            "generation": 4,
+            "last_acknowledged_case": "slang-unit-test-tool/spirvValidationRejectionStillDiagnosesValidationFailure.internal",
+            "ordinal": 1706,
+            "pid": 36104,
+            "run": 1796195616699008100,
+            "shutdown_elapsed_us": 157824,
+            "shutdown_grace_ms": 30000,
+            "stderr": "getEntryPointCode failed:\r\nnvrtc 13.0: : error : Failed to locate OptiX headers (optix.h) required for OptiX ray tracing support. Please install OptiX SDK.\r\n\r\n",
+            "stdout_bytes": 138,
+            "stdout_excerpt": "  Stripped SPIR-V size: 3877 bytes\r\n  Debug SPIR-V size: 15471 bytes\r\n  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c\r\n",
+            "us": 103500076
+          }
+        ],
+        "event_console_mismatch": [],
+        "read_phase": {
+          "initial_groups": 4248,
+          "order_sha256": "01d236117d070e007ecba61a084cdf62dd98833d947139ccdfae740498a075a4",
+          "discovery_complete_s": 63.4576107,
+          "verified_module_inputs": 8,
+          "final_2000_arrivals": {
+            "start_s": 55.4056627,
+            "end_s": 63.4505157,
+            "duration_s": 8.044852999999996,
+            "mean_cores": 0.7531518458495302,
+            "mean_inflight": 3.872170815302658,
+            "queue_empty_s": 0,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "lowest_file_15s": {
+            "start_s": 48.4505157,
+            "end_s": 63.4505157,
+            "duration_s": 15.0,
+            "mean_cores": 1.0067691864181825,
+            "mean_inflight": 3.805623466666659,
+            "queue_empty_s": 0,
+            "gpu_busy_samples_percent": [
+              3,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "lowest_interior_15s": {
+            "start_s": 48.64749280002434,
+            "end_s": 63.64749280002434,
+            "duration_s": 15.0,
+            "mean_cores": 0.9945581813632278,
+            "mean_inflight": 3.8063439333333244,
+            "queue_empty_s": 0,
+            "gpu_busy_samples_percent": [
+              3,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "historical_clock_15s": {
+            "start_s": 50,
+            "end_s": 65,
+            "duration_s": 15,
+            "mean_cores": 1.4211380229232893,
+            "mean_inflight": 3.8233622666666607,
+            "queue_empty_s": 0.021971999999991,
+            "gpu_busy_samples_percent": [
+              3,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "sdk_path_recordings": [
+          {
+            "directory": "2026-12-02_09-15-07-064",
+            "blob": "e9c1cb2b9886d51e7de31125f497442b7a993e61",
+            "path": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\source-reads\\build\\Release\\bin\\slang-glslang.dll",
+            "dll_sha256": "45e3c71f74455af51101222add0b28767a556c81fcd07ececced1b99e61fac88"
+          }
+        ],
+        "archive": {
+          "bundle": "generated-4-r1-prototype.zip",
+          "files": 9,
+          "bytes": 1062178,
+          "sha256": "d673ca8548ccaed61b3575f2b2c5a3ef351c904c06e3a8297f00db7b26e865bb"
+        }
+      }
+    },
+    "comparisons": {
+      "stock": {
+        "cases": {
+          "stock_ids": 6880,
+          "candidate_ids": 6880,
+          "differences": {}
+        },
+        "outputs": {
+          "identical": 556,
+          "equivalent-declaration-pointer": 1,
+          "equivalent-text": 1
+        },
+        "members_matched_recordings": 140,
+        "normalized_members_matched_recordings": 141,
+        "fixture_and_sdk_members_matched_recordings": 142
+      },
+      "serial": {
+        "cases": {
+          "stock_ids": 6880,
+          "candidate_ids": 6880,
+          "differences": {}
+        },
+        "outputs": {
+          "identical": 556,
+          "equivalent-declaration-pointer": 1,
+          "equivalent-text": 1
+        },
+        "members_matched_recordings": 140,
+        "normalized_members_matched_recordings": 141,
+        "fixture_and_sdk_members_matched_recordings": 142
+      }
+    },
+    "tracked_files": 4551,
+    "changed_sdk_files": [
+      "slang-test-cpp.exe"
+    ]
+  },
+  "8": {
+    "arms": {
+      "stock": {
+        "arm": "generated-8-r1-stock",
+        "wall_s": 77.82082769996487,
+        "mean_cores": 4.717366620866277,
+        "seconds_at_7_6_cores": 0,
+        "peak_tree_gib": 14.703014373779297,
+        "exit": 1,
+        "survivors_at_grace": {
+          "processes": 1,
+          "sampled": [
+            {
+              "pid": 9876,
+              "name": "mspdbsrv.exe",
+              "private_bytes": 14958592
+            }
+          ]
+        },
+        "remaining_after_cleanup": 0,
+        "supervisor_intervention": null,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+        "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+        "recording_roots": {
+          ".slang-replays": 137,
+          ".slang-replays-test": 4,
+          ".slang-replays-fs-test": 1
+        },
+        "suffixed_recordings": 57,
+        "structural_findings": [],
+        "known_corruption": [],
+        "isolated_signatures_found": {},
+        "event_kinds": {},
+        "faults": [],
+        "event_console_mismatch": null,
+        "sdk_path_recordings": [
+          {
+            "directory": "2026-12-02_09-02-56-220",
+            "blob": "12bd230bc9a223752dce39040b348acefc865c8e",
+            "path": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\source-reads\\control\\Release\\bin\\slang-glslang.dll",
+            "dll_sha256": "45e3c71f74455af51101222add0b28767a556c81fcd07ececced1b99e61fac88"
+          }
+        ],
+        "archive": {
+          "bundle": "generated-8-r1-stock.zip",
+          "files": 8,
+          "bytes": 187954,
+          "sha256": "e393c784e93dccaa19bb2da108d844934c0570905ba7a3d1ac60a3578488d355"
+        }
+      },
+      "serial": {
+        "arm": "generated-8-r1-serial",
+        "wall_s": 67.98191659996519,
+        "mean_cores": 5.080624999621985,
+        "seconds_at_7_6_cores": 0,
+        "peak_tree_gib": 12.817066192626953,
+        "exit": 1,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "remaining_after_cleanup": 0,
+        "supervisor_intervention": null,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "executable_sha256": "fefbfaa18902d4bc973c2570f9a6dec91b1ceb2dc3191fec8877b9f96443d16e",
+        "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+        "recording_roots": {
+          ".slang-replays": 137,
+          ".slang-replays-test": 4,
+          ".slang-replays-fs-test": 1
+        },
+        "suffixed_recordings": 50,
+        "structural_findings": [],
+        "known_corruption": [],
+        "isolated_signatures_found": {},
+        "event_kinds": {
+          "start": 1,
+          "manifest": 6885,
+          "queued": 5070,
+          "admitted": 5070,
+          "dispatch": 6880,
+          "ack": 6876,
+          "disposition": 6880,
+          "pending_retry": 192,
+          "group_done": 5070,
+          "worker_fault": 4,
+          "module_produced": 8,
+          "module_input_verified": 8,
+          "discovery_complete": 5,
+          "shutdown_fault": 1,
+          "worker_stop": 8,
+          "accounted": 1
+        },
+        "faults": [
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 7,
+            "last_acknowledged_case": "docs/generated/tests/conformance/basics-execution-divergence-reconvergence/if-divergence-reconvergence-emission.slang.6",
+            "method": "tool",
+            "ordinal": 69,
+            "pid": 25328,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 0,
+            "request": 584,
+            "run": 1796195394482380600,
+            "slot": 1,
+            "stage": "read",
+            "stderr": "",
+            "us": 12002218,
+            "write_bytes": 333,
+            "write_us": 2
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 4,
+            "last_acknowledged_case": "docs/generated/tests/design/ast-reference/statements/switchstmt-case-decl-used-in-later-case.slang.1 (cuda)",
+            "method": "tool",
+            "ordinal": 72,
+            "pid": 21636,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 0,
+            "request": 610,
+            "run": 1796195394482380600,
+            "slot": 4,
+            "stage": "read",
+            "stderr": "",
+            "us": 12155958,
+            "write_bytes": 265,
+            "write_us": 2
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 9,
+            "last_acknowledged_case": "",
+            "method": "tool",
+            "ordinal": 1,
+            "pid": 26900,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 1,
+            "request": 591,
+            "run": 1796195394482380600,
+            "slot": 1,
+            "stage": "read",
+            "stderr": "",
+            "us": 12175431,
+            "write_bytes": 333,
+            "write_us": 3
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 10,
+            "last_acknowledged_case": "",
+            "method": "tool",
+            "ordinal": 1,
+            "pid": 35128,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 1,
+            "request": 629,
+            "run": 1796195394482380600,
+            "slot": 4,
+            "stage": "read",
+            "stderr": "",
+            "us": 12334155,
+            "write_bytes": 265,
+            "write_us": 3
+          },
+          {
+            "event": "shutdown_fault",
+            "exit": "0",
+            "exited_before_deadline": true,
+            "fault": "unsolicited stdout during shutdown",
+            "generation": 2,
+            "last_acknowledged_case": "gfx-unit-test-tool/mutableShaderObjectD3D12.internal",
+            "ordinal": 901,
+            "pid": 19264,
+            "run": 1796195394482380600,
+            "shutdown_elapsed_us": 155894,
+            "shutdown_grace_ms": 30000,
+            "stderr": "skipped metal: the downstream tool is not available\r\nerror: line 36: Expected input to be int scalar or vector: ConvertSToF\r\n  %r = OpConvertSToF %float %float_1\r\n\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=0000047155369560, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=0000047155369560, handle=0]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=00000471558A83C0, handle=0]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=0000047153F52F80, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000004715FFBFD40, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000004715FFBFD40, handle=256]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=0000047165C40400, handle=258]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=000004714E55A600, handle=259]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=00000471573A9500, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=00000471573A9500, handle=0]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=00000471575085C0, handle=0]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=000004715FD43F80, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=0000047161CCE420, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=0000047161CCE420, handle=256]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=0000047153F96240, handle=258]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=0000047163CFAF00, handle=259]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=0000014CD6E135E0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=0000014CD6E135E0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::enumeratePathContents [this=0000014CD6E12F60, handle=0]\r\n[REPLAY] MutableFileSystemProxy::enumeratePathContents [this=0000014CD6E12F60, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=0000014CD6E13760, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=0000014CD6E13760, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPath [this=0000014CD6E13CE0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPath [this=0000014CD6E13CE0, handle=0]\r\n",
+            "stdout_bytes": 2709,
+            "stdout_excerpt": "  Stripped SPIR-V size: 3877 bytes\r\n  Debug SPIR-V size: 15471 bytes\r\n  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c\r\n; SPIR-V\r\n; Version: 1.5\r\n; Generator: Khronos Slang Compiler; 0\r\n; Bound: 24\r\n; Schema: 0\r\n               OpCapabilit",
+            "us": 67834264
+          }
+        ],
+        "event_console_mismatch": [],
+        "read_phase": {
+          "initial_groups": 4248,
+          "order_sha256": "01d236117d070e007ecba61a084cdf62dd98833d947139ccdfae740498a075a4",
+          "discovery_complete_s": 45.1738703,
+          "verified_module_inputs": 8,
+          "final_2000_arrivals": {
+            "start_s": 34.8695203,
+            "end_s": 45.1282083,
+            "duration_s": 10.258688,
+            "mean_cores": 0.7576231453186758,
+            "mean_inflight": 2.5214472844870257,
+            "queue_empty_s": 10.215092999999875,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "lowest_file_15s": {
+            "start_s": 30.126640699978452,
+            "end_s": 45.12664069997845,
+            "duration_s": 15.0,
+            "mean_cores": 1.0474243573720419,
+            "mean_inflight": 2.914401693339053,
+            "queue_empty_s": 14.404316399978356,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "lowest_interior_15s": {
+            "start_s": 30.126640699978452,
+            "end_s": 45.12664069997845,
+            "duration_s": 15.0,
+            "mean_cores": 1.0474243573720419,
+            "mean_inflight": 2.914401693339053,
+            "queue_empty_s": 14.404316399978356,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "historical_clock_15s": {
+            "start_s": 35,
+            "end_s": 50,
+            "duration_s": 15,
+            "mean_cores": 2.769494119210081,
+            "mean_inflight": 4.262677233333309,
+            "queue_empty_s": 10.137217299999875,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "sdk_path_recordings": [
+          {
+            "directory": "2026-12-02_09-10-54-506",
+            "blob": "12bd230bc9a223752dce39040b348acefc865c8e",
+            "path": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\source-reads\\control\\Release\\bin\\slang-glslang.dll",
+            "dll_sha256": "45e3c71f74455af51101222add0b28767a556c81fcd07ececced1b99e61fac88"
+          }
+        ],
+        "archive": {
+          "bundle": "generated-8-r1-serial.zip",
+          "files": 9,
+          "bytes": 1023253,
+          "sha256": "40cc975a361b6ae52334f9e52d86941bb78aa82c851deff46a32964f6aba5ef2"
+        }
+      },
+      "prototype": {
+        "arm": "generated-8-r1-prototype",
+        "wall_s": 59.655289999966044,
+        "mean_cores": 5.736079734088876,
+        "seconds_at_7_6_cores": 0,
+        "peak_tree_gib": 13.272216796875,
+        "exit": 1,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "remaining_after_cleanup": 0,
+        "supervisor_intervention": null,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "executable_sha256": "01715da2b16c399a23f8c65b6ed96ff57bfc774298925ddc03d9efaddf820b29",
+        "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+        "recording_roots": {
+          ".slang-replays": 137,
+          ".slang-replays-test": 4,
+          ".slang-replays-fs-test": 1
+        },
+        "suffixed_recordings": 53,
+        "structural_findings": [],
+        "known_corruption": [],
+        "isolated_signatures_found": {},
+        "event_kinds": {
+          "start": 1,
+          "manifest": 6885,
+          "queued": 5070,
+          "admitted": 5070,
+          "dispatch": 6880,
+          "ack": 6876,
+          "disposition": 6880,
+          "pending_retry": 192,
+          "group_done": 5070,
+          "worker_fault": 4,
+          "module_produced": 8,
+          "module_input_verified": 8,
+          "discovery_complete": 5,
+          "worker_stop": 8,
+          "shutdown_fault": 2,
+          "accounted": 1
+        },
+        "faults": [
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 8,
+            "last_acknowledged_case": "docs/generated/tests/design/syntax-reference/grammar/stmt-throw-requires-semicolon.slang.1 (cuda)",
+            "method": "tool",
+            "ordinal": 75,
+            "pid": 36616,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 0,
+            "request": 577,
+            "run": 1796195268428963900,
+            "slot": 6,
+            "stage": "read",
+            "stderr": "",
+            "us": 12349444,
+            "write_bytes": 333,
+            "write_us": 3
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 4,
+            "last_acknowledged_case": "docs/generated/tests/conformance/basics-execution-divergence-reconvergence/wave-op-divergent-if-spirv-emission.slang.5",
+            "method": "tool",
+            "ordinal": 80,
+            "pid": 37088,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 0,
+            "request": 609,
+            "run": 1796195268428963900,
+            "slot": 2,
+            "stage": "read",
+            "stderr": "",
+            "us": 12476212,
+            "write_bytes": 265,
+            "write_us": 1
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 9,
+            "last_acknowledged_case": "",
+            "method": "tool",
+            "ordinal": 1,
+            "pid": 44936,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 1,
+            "request": 591,
+            "run": 1796195268428963900,
+            "slot": 6,
+            "stage": "read",
+            "stderr": "",
+            "us": 12538811,
+            "write_bytes": 333,
+            "write_us": 3
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 10,
+            "last_acknowledged_case": "",
+            "method": "tool",
+            "ordinal": 1,
+            "pid": 32920,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 1,
+            "request": 629,
+            "run": 1796195268428963900,
+            "slot": 2,
+            "stage": "read",
+            "stderr": "",
+            "us": 12659158,
+            "write_bytes": 265,
+            "write_us": 3
+          },
+          {
+            "event": "shutdown_fault",
+            "exit": "0",
+            "exited_before_deadline": true,
+            "fault": "unsolicited stdout during shutdown",
+            "generation": 6,
+            "last_acknowledged_case": "slang-unit-test-tool/optixMultipleDefinition.internal",
+            "ordinal": 843,
+            "pid": 38304,
+            "run": 1796195268428963900,
+            "shutdown_elapsed_us": 174955,
+            "shutdown_grace_ms": 30000,
+            "stderr": "skipped metal: the downstream tool is not available\r\nerror: line 36: Expected input to be int scalar or vector: ConvertSToF\r\n  %r = OpConvertSToF %float %float_1\r\n\r\ngetEntryPointCode failed:\r\nnvrtc 13.0: : error : Failed to locate OptiX headers (optix.h) required for OptiX ray tracing support. Please install OptiX SDK.\r\n\r\n",
+            "stdout_bytes": 2571,
+            "stdout_excerpt": "; SPIR-V\r\n; Version: 1.5\r\n; Generator: Khronos Slang Compiler; 0\r\n; Bound: 24\r\n; Schema: 0\r\n               OpCapability Shader\r\n               OpExtension \"SPV_KHR_storage_buffer_storage_class\"\r\n               OpMemoryModel Logical GLSL450\r\n               ",
+            "us": 58746355
+          },
+          {
+            "event": "shutdown_fault",
+            "exit": "0",
+            "exited_before_deadline": true,
+            "fault": "unsolicited stdout during shutdown",
+            "generation": 1,
+            "last_acknowledged_case": "slang-unit-test-tool/spirvValidationUnavailableDiagnosesMissingValidator.internal",
+            "ordinal": 853,
+            "pid": 35004,
+            "run": 1796195268428963900,
+            "shutdown_elapsed_us": 183795,
+            "shutdown_grace_ms": 30000,
+            "stderr": "",
+            "stdout_bytes": 138,
+            "stdout_excerpt": "  Stripped SPIR-V size: 3877 bytes\r\n  Debug SPIR-V size: 15471 bytes\r\n  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c\r\n",
+            "us": 58755432
+          }
+        ],
+        "event_console_mismatch": [],
+        "read_phase": {
+          "initial_groups": 4248,
+          "order_sha256": "01d236117d070e007ecba61a084cdf62dd98833d947139ccdfae740498a075a4",
+          "discovery_complete_s": 36.5931032,
+          "verified_module_inputs": 8,
+          "final_2000_arrivals": {
+            "start_s": 33.5316102,
+            "end_s": 36.5851802,
+            "duration_s": 3.0535700000000006,
+            "mean_cores": 2.260245614328826,
+            "mean_inflight": 7.641834311969291,
+            "queue_empty_s": 0.013871000000008848,
+            "gpu_busy_samples_percent": [
+              0,
+              0
+            ]
+          },
+          "lowest_file_15s": {
+            "start_s": 21.585180200000003,
+            "end_s": 36.5851802,
+            "duration_s": 15.0,
+            "mean_cores": 4.986341538939792,
+            "mean_inflight": 7.7148381333333385,
+            "queue_empty_s": 0.013871000000008848,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "lowest_interior_15s": {
+            "start_s": 28.87490950000938,
+            "end_s": 43.87490950000938,
+            "duration_s": 15.0,
+            "mean_cores": 4.85259525663937,
+            "mean_inflight": 7.735428266666675,
+            "queue_empty_s": 0.0357010000000102,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              3,
+              0
+            ]
+          },
+          "historical_clock_15s": {
+            "start_s": 35,
+            "end_s": 50,
+            "duration_s": 15,
+            "mean_cores": 6.573474871656846,
+            "mean_inflight": 7.95340293333334,
+            "queue_empty_s": 0.0357010000000102,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              3,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "sdk_path_recordings": [
+          {
+            "directory": "2026-12-02_09-08-39-178",
+            "blob": "e9c1cb2b9886d51e7de31125f497442b7a993e61",
+            "path": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\source-reads\\build\\Release\\bin\\slang-glslang.dll",
+            "dll_sha256": "45e3c71f74455af51101222add0b28767a556c81fcd07ececced1b99e61fac88"
+          }
+        ],
+        "archive": {
+          "bundle": "generated-8-r1-prototype.zip",
+          "files": 9,
+          "bytes": 1055871,
+          "sha256": "5e3ca30edb59f42bc3c0afdce05ed969f40e3960d233388699e1d9aafe75642c"
+        }
+      }
+    },
+    "comparisons": {
+      "stock": {
+        "cases": {
+          "stock_ids": 6880,
+          "candidate_ids": 6880,
+          "differences": {}
+        },
+        "outputs": {
+          "identical": 556,
+          "equivalent-declaration-pointer": 1,
+          "equivalent-text": 1
+        },
+        "members_matched_recordings": 140,
+        "normalized_members_matched_recordings": 141,
+        "fixture_and_sdk_members_matched_recordings": 142
+      },
+      "serial": {
+        "cases": {
+          "stock_ids": 6880,
+          "candidate_ids": 6880,
+          "differences": {}
+        },
+        "outputs": {
+          "identical": 556,
+          "equivalent-declaration-pointer": 1,
+          "equivalent-text": 1
+        },
+        "members_matched_recordings": 140,
+        "normalized_members_matched_recordings": 141,
+        "fixture_and_sdk_members_matched_recordings": 142
+      }
+    },
+    "tracked_files": 4551,
+    "changed_sdk_files": [
+      "slang-test-cpp.exe"
+    ]
+  },
+  "16": {
+    "arms": {
+      "stock": {
+        "arm": "generated-16-r1-stock",
+        "wall_s": 62.16631960001541,
+        "mean_cores": 6.164662432419515,
+        "seconds_at_7_6_cores": 5.0,
+        "peak_tree_gib": 24.3704833984375,
+        "exit": 1,
+        "survivors_at_grace": {
+          "processes": 1,
+          "sampled": [
+            {
+              "pid": 38144,
+              "name": "mspdbsrv.exe",
+              "private_bytes": 16273408
+            }
+          ]
+        },
+        "remaining_after_cleanup": 0,
+        "supervisor_intervention": null,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+        "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+        "recording_roots": {
+          ".slang-replays": 137,
+          ".slang-replays-test": 4,
+          ".slang-replays-fs-test": 1
+        },
+        "suffixed_recordings": 34,
+        "structural_findings": [],
+        "known_corruption": [],
+        "isolated_signatures_found": {},
+        "event_kinds": {},
+        "faults": [],
+        "event_console_mismatch": null,
+        "sdk_path_recordings": [
+          {
+            "directory": "2026-12-02_09-12-52-516",
+            "blob": "12bd230bc9a223752dce39040b348acefc865c8e",
+            "path": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\source-reads\\control\\Release\\bin\\slang-glslang.dll",
+            "dll_sha256": "45e3c71f74455af51101222add0b28767a556c81fcd07ececced1b99e61fac88"
+          }
+        ],
+        "archive": {
+          "bundle": "generated-16-r1-stock.zip",
+          "files": 8,
+          "bytes": 188473,
+          "sha256": "9dc6eaa0a92eeb9603db080fc2845b92eae9f8948addf968415c6690407348b7"
+        }
+      },
+      "serial": {
+        "arm": "generated-16-r1-serial",
+        "wall_s": 67.49522929999512,
+        "mean_cores": 5.349220659659662,
+        "seconds_at_7_6_cores": 10.0,
+        "peak_tree_gib": 26.320480346679688,
+        "exit": 1,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "remaining_after_cleanup": 0,
+        "supervisor_intervention": null,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "executable_sha256": "fefbfaa18902d4bc973c2570f9a6dec91b1ceb2dc3191fec8877b9f96443d16e",
+        "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+        "recording_roots": {
+          ".slang-replays": 137,
+          ".slang-replays-test": 4,
+          ".slang-replays-fs-test": 1
+        },
+        "suffixed_recordings": 37,
+        "structural_findings": [],
+        "known_corruption": [],
+        "isolated_signatures_found": {},
+        "event_kinds": {
+          "start": 1,
+          "manifest": 6885,
+          "queued": 5070,
+          "admitted": 5070,
+          "dispatch": 6880,
+          "ack": 6876,
+          "disposition": 6880,
+          "pending_retry": 192,
+          "group_done": 5070,
+          "worker_fault": 4,
+          "module_produced": 8,
+          "module_input_verified": 8,
+          "discovery_complete": 5,
+          "worker_stop": 16,
+          "shutdown_fault": 2,
+          "accounted": 1
+        },
+        "faults": [
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 14,
+            "last_acknowledged_case": "docs/generated/tests/conformance/generics/type-conformance-constraint-functional.slang.1 (cuda)",
+            "method": "tool",
+            "ordinal": 11,
+            "pid": 40220,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 0,
+            "request": 229,
+            "run": 1796195031735343500,
+            "slot": 10,
+            "stage": "read",
+            "stderr": "",
+            "us": 4330667,
+            "write_bytes": 333,
+            "write_us": 2
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 17,
+            "last_acknowledged_case": "",
+            "method": "tool",
+            "ordinal": 1,
+            "pid": 29144,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 1,
+            "request": 256,
+            "run": 1796195031735343500,
+            "slot": 10,
+            "stage": "read",
+            "stderr": "",
+            "us": 4563543,
+            "write_bytes": 333,
+            "write_us": 3
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 6,
+            "last_acknowledged_case": "docs/generated/tests/conformance/basics-execution-divergence-reconvergence/wave-op-divergent-if-spirv-emission.slang.5",
+            "method": "tool",
+            "ordinal": 17,
+            "pid": 44104,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 0,
+            "request": 269,
+            "run": 1796195031735343500,
+            "slot": 12,
+            "stage": "read",
+            "stderr": "",
+            "us": 5110947,
+            "write_bytes": 265,
+            "write_us": 2
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 19,
+            "last_acknowledged_case": "",
+            "method": "tool",
+            "ordinal": 1,
+            "pid": 41620,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 1,
+            "request": 376,
+            "run": 1796195031735343500,
+            "slot": 12,
+            "stage": "read",
+            "stderr": "",
+            "us": 5395745,
+            "write_bytes": 265,
+            "write_us": 5
+          },
+          {
+            "event": "shutdown_fault",
+            "exit": "0",
+            "exited_before_deadline": true,
+            "fault": "unsolicited stdout during shutdown",
+            "generation": 5,
+            "last_acknowledged_case": "slang-unit-test-tool/separateDebugAtO0WithValidationDoesNotCallOptimizer.internal",
+            "ordinal": 428,
+            "pid": 27000,
+            "run": 1796195031735343500,
+            "shutdown_elapsed_us": 249430,
+            "shutdown_grace_ms": 30000,
+            "stderr": "skipped metal: the downstream tool is not available\r\nerror: line 36: Expected input to be int scalar or vector: ConvertSToF\r\n  %r = OpConvertSToF %float %float_1\r\n\r\n",
+            "stdout_bytes": 2571,
+            "stdout_excerpt": "; SPIR-V\r\n; Version: 1.5\r\n; Generator: Khronos Slang Compiler; 0\r\n; Bound: 24\r\n; Schema: 0\r\n               OpCapability Shader\r\n               OpExtension \"SPV_KHR_storage_buffer_storage_class\"\r\n               OpMemoryModel Logical GLSL450\r\n               ",
+            "us": 67381081
+          },
+          {
+            "event": "shutdown_fault",
+            "exit": "0",
+            "exited_before_deadline": true,
+            "fault": "unsolicited stdout during shutdown",
+            "generation": 7,
+            "last_acknowledged_case": "gfx-unit-test-tool/getBufferResourceHandleD3D12.internal",
+            "ordinal": 507,
+            "pid": 31172,
+            "run": 1796195031735343500,
+            "shutdown_elapsed_us": 266692,
+            "shutdown_grace_ms": 30000,
+            "stderr": "[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000003728EEBD660, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000003728EEBD660, handle=0]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=0000037289F93F00, handle=0]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=00000372A11A2100, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000003728DD42560, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000003728DD42560, handle=256]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=0000037295FD1E00, handle=258]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=0000037299E08F80, handle=259]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::getSessionDescDigest [this=000003728E86D5E0, handle=0]\r\n[REPLAY] GlobalSessionProxy::getSessionDescDigest [this=000003728D8C0B20, handle=256]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::getSessionDescDigest [this=000003728E1BD5E0, handle=0]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] MutableFileSystemProxy::enumeratePathContents [this=00000219C3E090B0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::enumeratePathContents [this=00000219C3E090B0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=00000219C3E09CB0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::loadFile [this=00000219C3E09CB0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPath [this=00000219C3E09770, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPath [this=00000219C3E09770, handle=0]\r\n[REPLAY] MutableFileSystemProxy::calcCombinedPath [this=00000219C3E09130, handle=0]\r\n[REPLAY] MutableFileSystemProxy::calcCombinedPath [this=00000219C3E09130, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getOSPathKind [this=00000219C3E094F0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getOSPathKind [this=00000219C3E094F0, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=00000219C30818F0, handle=0]\r\n[REPLAY] TestCalculatorProxy::setOffset [this=00000219C30818F0, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=00000219C30818F0, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=00000219C3081EB0, handle=256]\r\n[REPLAY] TestCalculatorProxy::setOffset [this=00000219C3081EB0, handle=256]\r\n[REPLAY] TestCalculatorProxy::add [this=00000219C3081EB0, handle=256]\r\n",
+            "stdout_bytes": 138,
+            "stdout_excerpt": "  Stripped SPIR-V size: 3877 bytes\r\n  Debug SPIR-V size: 15471 bytes\r\n  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c\r\n",
+            "us": 67398988
+          }
+        ],
+        "event_console_mismatch": [],
+        "read_phase": {
+          "initial_groups": 4248,
+          "order_sha256": "01d236117d070e007ecba61a084cdf62dd98833d947139ccdfae740498a075a4",
+          "discovery_complete_s": 45.2987417,
+          "verified_module_inputs": 8,
+          "final_2000_arrivals": {
+            "start_s": 34.1873467,
+            "end_s": 45.2560347,
+            "duration_s": 11.068688000000002,
+            "mean_cores": 0.6636900432857925,
+            "mean_inflight": 3.196809233397857,
+            "queue_empty_s": 11.02595199999994,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "lowest_file_15s": {
+            "start_s": 30.176587499969173,
+            "end_s": 45.17658749996917,
+            "duration_s": 15.0,
+            "mean_cores": 0.8951398378703497,
+            "mean_inflight": 3.425408453331285,
+            "queue_empty_s": 14.942069999999902,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "lowest_interior_15s": {
+            "start_s": 30.176587499969173,
+            "end_s": 45.17658749996917,
+            "duration_s": 15.0,
+            "mean_cores": 0.8951398378703497,
+            "mean_inflight": 3.425408453331285,
+            "queue_empty_s": 14.942069999999902,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "historical_clock_15s": {
+            "start_s": 30,
+            "end_s": 45,
+            "duration_s": 15,
+            "mean_cores": 0.9073560283383699,
+            "mean_inflight": 3.4420068733333404,
+            "queue_empty_s": 14.942070999999938,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "sdk_path_recordings": [
+          {
+            "directory": "2026-12-02_09-04-45-245",
+            "blob": "12bd230bc9a223752dce39040b348acefc865c8e",
+            "path": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\source-reads\\control\\Release\\bin\\slang-glslang.dll",
+            "dll_sha256": "45e3c71f74455af51101222add0b28767a556c81fcd07ececced1b99e61fac88"
+          }
+        ],
+        "archive": {
+          "bundle": "generated-16-r1-serial.zip",
+          "files": 9,
+          "bytes": 1035444,
+          "sha256": "e6e1b1394b902c5f440673d0b13c2f92724c1cfa14ff34b82c697ce279e7de18"
+        }
+      },
+      "prototype": {
+        "arm": "generated-16-r1-prototype",
+        "wall_s": 54.13738979998743,
+        "mean_cores": 6.771255990625634,
+        "seconds_at_7_6_cores": 15.0,
+        "peak_tree_gib": 26.327190399169922,
+        "exit": 1,
+        "survivors_at_grace": {
+          "processes": 0,
+          "sampled": []
+        },
+        "remaining_after_cleanup": 0,
+        "supervisor_intervention": null,
+        "cases": {
+          "unique": 6880,
+          "final_counts": {
+            "pass": 6603,
+            "fail": 192,
+            "expected-fail": 67,
+            "ignored": 18
+          },
+          "missing_final": 0,
+          "repeated_final": 0
+        },
+        "executable_sha256": "01715da2b16c399a23f8c65b6ed96ff57bfc774298925ddc03d9efaddf820b29",
+        "dll_sha256": "2154381adab51054d411944a51dc1715abe2d8c11a605708aa50fa22a7fdfa9f",
+        "recording_roots": {
+          ".slang-replays": 137,
+          ".slang-replays-test": 4,
+          ".slang-replays-fs-test": 1
+        },
+        "suffixed_recordings": 38,
+        "structural_findings": [],
+        "known_corruption": [],
+        "isolated_signatures_found": {},
+        "event_kinds": {
+          "start": 1,
+          "manifest": 6885,
+          "queued": 5070,
+          "admitted": 5070,
+          "dispatch": 6880,
+          "ack": 6876,
+          "disposition": 6880,
+          "pending_retry": 192,
+          "group_done": 5070,
+          "worker_fault": 4,
+          "module_produced": 8,
+          "module_input_verified": 8,
+          "discovery_complete": 5,
+          "worker_stop": 16,
+          "shutdown_fault": 2,
+          "accounted": 1
+        },
+        "faults": [
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 8,
+            "last_acknowledged_case": "docs/generated/tests/conformance/types-vector-and-matrix/matrix-mul-vs-star.slang.8 (cuda)",
+            "method": "tool",
+            "ordinal": 10,
+            "pid": 35700,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 0,
+            "request": 186,
+            "run": 1796195469812886600,
+            "slot": 7,
+            "stage": "read",
+            "stderr": "",
+            "us": 3702384,
+            "write_bytes": 333,
+            "write_us": 2
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 5,
+            "last_acknowledged_case": "docs/generated/tests/conformance/basics-execution-divergence-reconvergence/wave-op-divergent-if-hlsl-emission.slang.5",
+            "method": "tool",
+            "ordinal": 16,
+            "pid": 620,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 0,
+            "request": 218,
+            "run": 1796195469812886600,
+            "slot": 3,
+            "stage": "read",
+            "stderr": "",
+            "us": 3762640,
+            "write_bytes": 265,
+            "write_us": 3
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 17,
+            "last_acknowledged_case": "",
+            "method": "tool",
+            "ordinal": 1,
+            "pid": 25532,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 1,
+            "request": 205,
+            "run": 1796195469812886600,
+            "slot": 7,
+            "stage": "read",
+            "stderr": "",
+            "us": 3943133,
+            "write_bytes": 333,
+            "write_us": 5
+          },
+          {
+            "attempt": 1,
+            "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+            "decode_us": null,
+            "detail": "",
+            "event": "worker_fault",
+            "exit": "3221225477",
+            "fault": "worker or connection exited",
+            "first_byte_after_write_us": null,
+            "generation": 18,
+            "last_acknowledged_case": "",
+            "method": "tool",
+            "ordinal": 1,
+            "pid": 9452,
+            "read_after_first_byte_us": null,
+            "read_bytes": 0,
+            "replay": 1,
+            "request": 227,
+            "run": 1796195469812886600,
+            "slot": 3,
+            "stage": "read",
+            "stderr": "",
+            "us": 4063306,
+            "write_bytes": 265,
+            "write_us": 4
+          },
+          {
+            "event": "shutdown_fault",
+            "exit": "0",
+            "exited_before_deadline": true,
+            "fault": "unsolicited stdout during shutdown",
+            "generation": 20,
+            "last_acknowledged_case": "slang-unit-test-tool/optixMultipleDefinition.internal",
+            "ordinal": 469,
+            "pid": 29976,
+            "run": 1796195469812886600,
+            "shutdown_elapsed_us": 215166,
+            "shutdown_grace_ms": 30000,
+            "stderr": "[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000004F0AA02FD80, handle=0]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000004F0AA02FD80, handle=0]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=000004F0ADFC7F00, handle=0]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=000004F0A82B0100, handle=0]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000004F0B5E74C80, handle=256]\r\n[REPLAY] GlobalSessionProxy::createSession [this=000004F0B5E74C80, handle=256]\r\n[REPLAY] SessionProxy::loadModuleFromSourceString [this=000004F0B9FB5E00, handle=258]\r\n[REPLAY] ComponentTypeProxy::getLayout [this=000004F0BBED7000, handle=259]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::getSessionDescDigest [this=000004F0A17CFD20, handle=0]\r\n[REPLAY] GlobalSessionProxy::getSessionDescDigest [this=000004F0B5843260, handle=256]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::getSessionDescDigest [this=000004F0A185FD20, handle=0]\r\n[REPLAY] slang_createGlobalSession2 [static]\r\n[REPLAY] GlobalSessionProxy::findProfile [this=000004F0A9A9FD20, handle=0]\r\n[REPLAY] `anonymous-namespace'::recordStaticCallLocksMutex [static]\r\n[REPLAY] MutableFileSystemProxy::calcCombinedPath [this=0000014AD89DDBC0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::calcCombinedPath [this=0000014AD89DDBC0, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPathType [this=0000014AD89DD600, handle=0]\r\n[REPLAY] MutableFileSystemProxy::getPathType [this=0000014AD89DD600, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=0000014AFDE6DA40, handle=0]\r\n[REPLAY] TestCalculatorProxy::setOffset [this=0000014AFDE6DA40, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=0000014AFDE6DA40, handle=0]\r\n[REPLAY] TestCalculatorProxy::add [this=0000014AFDE6D9E0, handle=256]\r\n[REPLAY] TestCalculatorProxy::setOffset [this=0000014AFDE6D9E0, handle=256]\r\n[REPLAY] TestCalculatorProxy::add [this=0000014AFDE6D9E0, handle=256]\r\ngetEntryPointCode failed:\r\nnvrtc 13.0: : error : Failed to locate OptiX headers (optix.h) required for OptiX ray tracing support. Please install OptiX SDK.\r\n\r\n",
+            "stdout_bytes": 138,
+            "stdout_excerpt": "  Stripped SPIR-V size: 3877 bytes\r\n  Debug SPIR-V size: 15471 bytes\r\n  Debug Build Identifier: 8e22f1c8af7471076b71d1f7a2fe3559dde79c8c\r\n",
+            "us": 53995366
+          },
+          {
+            "event": "shutdown_fault",
+            "exit": "0",
+            "exited_before_deadline": true,
+            "fault": "unsolicited stdout during shutdown",
+            "generation": 11,
+            "last_acknowledged_case": "gfx-unit-test-tool/pointerInParamBlockRoundtripVulkan.internal",
+            "ordinal": 359,
+            "pid": 23232,
+            "run": 1796195469812886600,
+            "shutdown_elapsed_us": 272206,
+            "shutdown_grace_ms": 30000,
+            "stderr": "skipped metal: the downstream tool is not available\r\nerror: line 36: Expected input to be int scalar or vector: ConvertSToF\r\n  %r = OpConvertSToF %float %float_1\r\n\r\n",
+            "stdout_bytes": 2571,
+            "stdout_excerpt": "; SPIR-V\r\n; Version: 1.5\r\n; Generator: Khronos Slang Compiler; 0\r\n; Bound: 24\r\n; Schema: 0\r\n               OpCapability Shader\r\n               OpExtension \"SPV_KHR_storage_buffer_storage_class\"\r\n               OpMemoryModel Logical GLSL450\r\n               ",
+            "us": 54052658
+          }
+        ],
+        "event_console_mismatch": [],
+        "read_phase": {
+          "initial_groups": 4248,
+          "order_sha256": "01d236117d070e007ecba61a084cdf62dd98833d947139ccdfae740498a075a4",
+          "discovery_complete_s": 32.078626,
+          "verified_module_inputs": 8,
+          "final_2000_arrivals": {
+            "start_s": 30.170597,
+            "end_s": 32.071899,
+            "duration_s": 1.9013020000000012,
+            "mean_cores": 5.1420417371156155,
+            "mean_inflight": 13.986792208707442,
+            "queue_empty_s": 0.4256459999999649,
+            "gpu_busy_samples_percent": []
+          },
+          "lowest_file_15s": {
+            "start_s": 0.283475,
+            "end_s": 15.283475,
+            "duration_s": 15.0,
+            "mean_cores": 6.321835685507982,
+            "mean_inflight": 14.2864314,
+            "queue_empty_s": 1.0181349999999998,
+            "gpu_busy_samples_percent": [
+              0,
+              18,
+              31,
+              34,
+              8,
+              3,
+              0
+            ]
+          },
+          "lowest_interior_15s": {
+            "start_s": 27.293655499990564,
+            "end_s": 42.293655499990564,
+            "duration_s": 15.0,
+            "mean_cores": 6.996948492905726,
+            "mean_inflight": 15.532285966666024,
+            "queue_empty_s": 0.4401179999999769,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "historical_clock_15s": {
+            "start_s": 30,
+            "end_s": 45,
+            "duration_s": 15,
+            "mean_cores": 7.114340889024402,
+            "mean_inflight": 15.72323206666666,
+            "queue_empty_s": 0.4401179999999769,
+            "gpu_busy_samples_percent": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "sdk_path_recordings": [
+          {
+            "directory": "2026-12-02_09-11-50-070",
+            "blob": "e9c1cb2b9886d51e7de31125f497442b7a993e61",
+            "path": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\source-reads\\build\\Release\\bin\\slang-glslang.dll",
+            "dll_sha256": "45e3c71f74455af51101222add0b28767a556c81fcd07ececced1b99e61fac88"
+          }
+        ],
+        "archive": {
+          "bundle": "generated-16-r1-prototype.zip",
+          "files": 9,
+          "bytes": 1079347,
+          "sha256": "5d08c3c0cf43abf9c20919b2fd8be2a1dde2a8f19dfd54fb47eec6cbffbafcf5"
+        }
+      }
+    },
+    "comparisons": {
+      "stock": {
+        "cases": {
+          "stock_ids": 6880,
+          "candidate_ids": 6880,
+          "differences": {}
+        },
+        "outputs": {
+          "identical": 556,
+          "equivalent-declaration-pointer": 1,
+          "equivalent-text": 1
+        },
+        "members_matched_recordings": 140,
+        "normalized_members_matched_recordings": 141,
+        "fixture_and_sdk_members_matched_recordings": 142
+      },
+      "serial": {
+        "cases": {
+          "stock_ids": 6880,
+          "candidate_ids": 6880,
+          "differences": {}
+        },
+        "outputs": {
+          "identical": 556,
+          "equivalent-declaration-pointer": 1,
+          "equivalent-text": 1
+        },
+        "members_matched_recordings": 140,
+        "normalized_members_matched_recordings": 141,
+        "fixture_and_sdk_members_matched_recordings": 142
+      }
+    },
+    "tracked_files": 4551,
+    "changed_sdk_files": [
+      "slang-test-cpp.exe"
+    ]
+  }
+}

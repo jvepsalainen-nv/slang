@@ -4,6 +4,8 @@ Stock `slang-test` remains the production gate. The independent coordinator runs
 
 The follow-up trial pairs both runners with the same corrected native replay library. It includes a collision regression, fresh full-suite runs, a phase diagnosis of the generated-suite utilization dip and a source-size comparison. [Corrected-runtime trial](replay-isolation/README.md) · [Runner source size](replay-isolation/code-size.md)
 
+Bounded parallel source reads shortened the generated suite at four, eight and sixteen servers on the same eight physical cores. The eight-server wall time fell from 67.98 to 59.66 seconds versus the serial prototype. All nine fresh runs matched on case outcomes. [Utilization, isolation checks and timings](source-reads/README.md)
+
 ## What stock establishes
 
 The initial stock baseline selected 21,892 IDs in the default suite and 6,880 in the generated suite. It reported one final verdict per ID. The default had 233 failures. The generated suite had 192 failures and 67 expected failures. Both processes exited 1. Parity therefore requires reproducing the selected cases, first attempts, retries and final failure signal. A lower failure count on its own cannot establish an improvement. [Case ledgers, time series and commands](baseline/README.md)

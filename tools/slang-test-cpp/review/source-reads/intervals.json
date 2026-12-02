@@ -1,0 +1,47 @@
+[
+  {
+    "arm": "generated-4-r1-serial",
+    "launch_utc_ns": 1796194801937708500,
+    "empty_utc_ns": 1796194912046824100
+  },
+  {
+    "arm": "generated-8-r1-stock",
+    "launch_utc_ns": 1796194919413355800,
+    "empty_utc_ns": 1796195012250703700
+  },
+  {
+    "arm": "generated-16-r1-serial",
+    "launch_utc_ns": 1796195031690254800,
+    "empty_utc_ns": 1796195099185530900
+  },
+  {
+    "arm": "generated-4-r1-stock",
+    "launch_utc_ns": 1796195106682589700,
+    "empty_utc_ns": 1796195259318710400
+  },
+  {
+    "arm": "generated-8-r1-prototype",
+    "launch_utc_ns": 1796195267575697700,
+    "empty_utc_ns": 1796195327231024600
+  },
+  {
+    "arm": "generated-8-r1-serial",
+    "launch_utc_ns": 1796195394440853300,
+    "empty_utc_ns": 1796195462422817000
+  },
+  {
+    "arm": "generated-16-r1-prototype",
+    "launch_utc_ns": 1796195469782521600,
+    "empty_utc_ns": 1796195523919949000
+  },
+  {
+    "arm": "generated-16-r1-stock",
+    "launch_utc_ns": 1796195532157537500,
+    "empty_utc_ns": 1796195609372881000
+  },
+  {
+    "arm": "generated-4-r1-prototype",
+    "launch_utc_ns": 1796195616668063400,
+    "empty_utc_ns": 1796195720242432100
+  }
+]

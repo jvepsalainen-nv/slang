@@ -5,10 +5,12 @@
 #include "trace.h"
 
 #include <algorithm>
+#include <array>
 #include <condition_variable>
 #include <deque>
 #include <filesystem>
 #include <fstream>
+#include <optional>
 #include <random>
 #include <set>
 #include <thread>
@@ -42,6 +44,100 @@ SlangResult discover(TestContext& context, const String& directory, List<String>
     for (const auto& child : children)
         SLANG_RETURN_ON_FAIL(discover(context, child, files));
     return SLANG_OK;
+}
+
+// Only source bytes cross this boundary. The coordinator parses in its selected order,
+// using its own TestContext. Each lane owns at most one speculative read.
+struct SourceSnapshot
+{
+    std::filesystem::path path;
+    std::filesystem::file_time_type modified;
+    String text;
+    SlangResult status = SLANG_FAIL;
+
+    void read(const String& name)
+    {
+        path = std::filesystem::u8path(name.getBuffer());
+        std::error_code error;
+        modified = std::filesystem::last_write_time(path, error);
+        if (!error)
+            status = File::readAllText(name, text);
+    }
+
+    const String* currentText() const
+    {
+        std::error_code error;
+        if (SLANG_SUCCEEDED(status) && std::filesystem::last_write_time(path, error) == modified &&
+            !error)
+            return &text;
+        // A failed read or a file changed since read-ahead uses native reads and retry diagnostics.
+        return nullptr;
+    }
+};
+
+template<typename Consume>
+void readSources(const List<String>& files, int slots, const Consume& consume)
+{
+    struct Lane
+    {
+        std::mutex mutex;
+        std::condition_variable_any changed;
+        std::optional<SourceSnapshot> ready;
+    };
+    constexpr int maxReaders = 8;
+    const Index count = std::min<Index>(files.getCount(), std::min(slots, maxReaders));
+    std::array<Lane, maxReaders> lanes;
+    std::vector<std::jthread> readers;
+    for (Index i = 0; count > 1 && i < count; ++i)
+    {
+        try
+        {
+            readers.emplace_back(
+                [&, i](std::stop_token stop)
+                {
+                    auto& lane = lanes[i];
+                    for (Index j = i; j < files.getCount(); j += count)
+                    {
+                        std::unique_lock lock(lane.mutex);
+                        if (!lane.changed.wait(lock, stop, [&] { return !lane.ready; }))
+                            return;
+                        auto& source = lane.ready.emplace();
+                        try
+                        {
+                            source.read(files[j]);
+                        }
+                        catch (...)
+                        {
+                            // Let the synchronous native reader handle speculative I/O failures.
+                            source.status = SLANG_FAIL;
+                        }
+                        lock.unlock();
+                        lane.changed.notify_one();
+                    }
+                });
+        }
+        catch (const std::system_error&)
+        {
+            break; // Read unstaffed lanes synchronously when a thread cannot be started.
+        }
+    }
+    for (Index j = 0; j < files.getCount(); ++j)
+    {
+        const Index i = j % count;
+        if (size_t(i) >= readers.size())
+        {
+            consume(files[j], nullptr);
+            continue;
+        }
+        auto& lane = lanes[i];
+        std::unique_lock lock(lane.mutex);
+        lane.changed.wait(lock, [&] { return lane.ready.has_value(); });
+        auto source = std::move(*lane.ready);
+        lane.ready.reset();
+        lock.unlock();
+        lane.changed.notify_one();
+        consume(files[j], source.currentText());
+    }
 }
 
 struct Work
@@ -394,27 +490,30 @@ SlangResult runSuite(TestContext& context, TestCategory* unit, TestCategory* smo
             context,
             [&](const Submit& submit)
             {
-                for (const auto& path : files)
-                {
-                    FileGroup group;
-                    group.path = path;
-                    if (SLANG_FAILED(prepareFile(context, group)))
+                readSources(
+                    files,
+                    options.serverCount,
+                    [&](const String& path, const String* source)
                     {
-                        group.cases.clear();
-                        group.cases.add(
-                            {path,
-                             [&, path]
-                             {
-                                 auto* r = context.getTestReporter();
-                                 TestReporter::TestScope test(r, path);
-                                 r->message(
-                                     TestMessageType::RunError,
-                                     "unable to prepare native file directives");
-                                 r->addResult(TestResult::Fail);
-                             }});
-                    }
-                    submit(std::move(group));
-                }
+                        FileGroup group;
+                        group.path = path;
+                        if (SLANG_FAILED(prepareFile(context, group, source)))
+                        {
+                            group.cases.clear();
+                            group.cases.add(
+                                {path,
+                                 [&, path]
+                                 {
+                                     auto* r = context.getTestReporter();
+                                     TestReporter::TestScope test(r, path);
+                                     r->message(
+                                         TestMessageType::RunError,
+                                         "unable to prepare native file directives");
+                                     r->addResult(TestResult::Fail);
+                                 }});
+                        }
+                        submit(std::move(group));
+                    });
             });
     }
     {

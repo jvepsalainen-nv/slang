@@ -8,11 +8,11 @@ from reportlab.lib.colors import HexColor
 import pypdfium2 as pdfium
 
 
-def plot(root, suite, output):
+def plot(root, suite, output, reference="stock"):
     from profile_run import read, cpu_bins
     data = {}
     for slots in (4, 8, 16):
-        for arm, name in (("A", "stock"), ("B", "prototype")):
+        for arm, name in (("A", reference), ("B", "prototype")):
             directory = root / f"{suite}-{slots}-r1-{name}"
             protocol = read(directory / "protocol.json")
             metric = read(directory / "run.json")
@@ -31,7 +31,11 @@ def plot(root, suite, output):
     label(45,698,"CPU utilization during the Slang test suite",25,True)
     label(45,675,f"{suite.capitalize()} Windows suite and native units  /  eight physical cores  /  normal retries  /  five-second averages  /  paired repetition 1",12)
     colors={"A":"#326498","B":"#be572b"}
-    for i,(arm,s) in enumerate((("A","Stock C++"),("B","C++ prototype"))):
+    names = {"A": "Stock" if reference == "stock" else "Serial reads",
+             "B": "Prototype" if reference == "stock" else "Parallel reads"}
+    legends = ("Stock C++", "C++ prototype") if reference == "stock" else (
+        "C++ prototype, serial reads", "C++ prototype, parallel reads")
+    for i,(arm,s) in enumerate(zip(("A","B"), legends)):
         x=45+i*190;drawing.add(Line(x,648,x+24,648,strokeColor=HexColor(colors[arm]),strokeWidth=2.4))
         label(x+30,644,s.replace("’","'"),11)
     rows=[("cores","CPU core-equivalents used",8),
@@ -49,7 +53,7 @@ def plot(root, suite, output):
         label(x,611,f"{limit} worker slots",17,True)
         for index,key in enumerate(keys):
             arm=data[key]["arm"]
-            name={"A":"Stock","B":"Prototype"}[arm]
+            name=names[arm]
             label(x+index*130,594,f"{name}  {data[key]['elapsed_s']:,.1f} s",10,True,colors[arm])
         for i,(field,title,fixed) in enumerate(rows):
             bottom=452-i*188
@@ -84,5 +88,6 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("suite", choices=["default","generated"])
     parser.add_argument("output", type=Path)
+    parser.add_argument("--reference", choices=["stock", "serial"], default="stock")
     a = parser.parse_args()
-    plot(a.root, a.suite, a.output)
+    plot(a.root, a.suite, a.output, a.reference)

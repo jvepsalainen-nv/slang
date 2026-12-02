@@ -840,7 +840,8 @@ static SlangResult _gatherTestsForFile(
     TestCategorySet* categorySet,
     String filePath,
     FileTestList* outTestList,
-    TestContext* context = nullptr)
+    TestContext* context,
+    const String* source)
 {
     outTestList->tests.clear();
 
@@ -852,7 +853,7 @@ static SlangResult _gatherTestsForFile(
 
     // Try reading the file with retries on failure to handle intermittent I/O errors
     // (commonly seen on macOS in CI environments)
-    SlangResult readResult = SLANG_FAIL;
+    SlangResult readResult = source ? SLANG_OK : SLANG_FAIL;
     for (int retryCount = 0; retryCount < 3 && SLANG_FAILED(readResult); ++retryCount)
     {
         if (retryCount)
@@ -901,7 +902,7 @@ static SlangResult _gatherTestsForFile(
     }
 
     // Walk through the lines of the file, looking for test commands
-    char const* cursor = fileContents.begin();
+    char const* cursor = source ? source->begin() : fileContents.begin();
 
     // Options that are specified across all tests in the file.
     TestOptions fileOptions;
@@ -7233,7 +7234,8 @@ static void executeFileCase(
 
 static SlangResult _runTestsOnFile(
     TestContext* context,
-    String filePath
+    String filePath,
+    const String* source = nullptr
 #ifdef SLANG_CPP_TRIAL
     ,
     SlangTrial::FileGroup* group = nullptr
@@ -7243,7 +7245,8 @@ static SlangResult _runTestsOnFile(
     // Gather a list of tests to run
     FileTestList testList;
 
-    SLANG_RETURN_ON_FAIL(_gatherTestsForFile(&context->categorySet, filePath, &testList, context));
+    SLANG_RETURN_ON_FAIL(
+        _gatherTestsForFile(&context->categorySet, filePath, &testList, context, source));
 
     if (testList.tests.getCount() == 0)
     {
@@ -8148,9 +8151,9 @@ bool SlangTrial::accepts(TestContext& context, const String& path)
     return shouldRunTest(&context, path);
 }
 
-SlangResult SlangTrial::prepareFile(TestContext& context, FileGroup& group)
+SlangResult SlangTrial::prepareFile(TestContext& context, FileGroup& group, const String* source)
 {
-    return _runTestsOnFile(&context, group.path, &group);
+    return _runTestsOnFile(&context, group.path, source, &group);
 }
 
 SlangResult SlangTrial::runModule(

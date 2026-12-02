@@ -26,7 +26,7 @@ struct FileGroup
     Slang::List<Slang::String> outputs;
     bool usesDevice = false;
 };
-SlangResult prepareFile(TestContext& context, FileGroup& group);
+SlangResult prepareFile(TestContext& context, FileGroup& group, const Slang::String* source);
 SlangResult runModule(
     TestContext& context,
     const char* name,
