@@ -5,10 +5,13 @@ import difflib
 import hashlib
 import json
 from pathlib import Path
+import re
 import struct
 import subprocess
 import sys
 import zipfile
+
+from pe_product_audit import identify
 
 
 def sha(data):
@@ -51,6 +54,47 @@ def dump(compiler,blob,root,paths):
     return dict(exit=result.returncode,output_sha256=sha(content),bytes=len(content))
 
 
+def source_byte_dump(text, fixture):
+    """Decode the exact native 16-column source initializer and locate the staged path."""
+    data = bytes.fromhex(text.replace(b"0x", b"").replace(b",", b"").decode("ascii"))
+    lines = [b"".join(b"0x%02x, " % value for value in data[pos:pos+16])
+             for pos in range(0, len(data), 16)]
+    if b"\r\n".join(lines) + b"\r\n" != text or data[:4] != b"RIFF":
+        raise ValueError("Unexpected Windows source initializer")
+    path = str(fixture).encode("utf-8")
+    pos = data.find(path)
+    if pos < 0 or data.count(path) != 1:
+        raise ValueError("Expected one exact staged path in the module")
+    return dict(binary_sha256=sha(data), binary_bytes=len(data), path_offset=pos,
+                original_path=str(fixture), normalized_sha256=sha(data[:pos]+b"<FIXTURE>"+data[pos+len(path):]))
+
+
+def dll_byte_dump(text):
+    """Check the complete native getOutput envelope, dump length, signed-char hash and ASCII column."""
+    lines = text.split(b"\r\n")
+    if lines[:4] != [b"result code = 0", b"standard error = {", b"}", b"standard output = {"] or lines[-3:] != [b"--END--", b"}", b""]:
+        raise ValueError("Unexpected native dump envelope")
+    header = re.fullmatch(rb"--START-- (\d+) (-?\d+)", lines[4])
+    if not header:
+        raise ValueError("Missing length or checksum")
+    size, declared_checksum = map(int, header.groups())
+    if lines[4] != b"--START-- %d %d" % (size, declared_checksum) or len(lines[5:-3]) != (size+23)//24:
+        raise ValueError("Unexpected native dump layout")
+    image = bytearray()
+    printable = bytes(b if 32 <= b < 128 else ord(".") for b in range(256))
+    for line in lines[5:-3]:
+        chunk = bytes.fromhex(line[:48].decode("ascii"))
+        if len(chunk) != min(24, size-len(image)) or line != b"%-48s " % chunk.hex().encode("ascii") + chunk.translate(printable):
+            raise ValueError("Inconsistent native hex and ASCII columns")
+        image.extend(chunk)
+    checksum = 0
+    for value in memoryview(image).cast("b"):
+        checksum = (65599 * checksum + value) & 0xFFFFFFFF
+    if len(image) != size or checksum != (declared_checksum & 0xFFFFFFFF):
+        raise ValueError("Native dump length or checksum mismatch")
+    return dict(native_checksum=declared_checksum, image_bytes=len(image), **identify(image, dll=True))
+
+
 def analyze(args):
     protocols=[json.loads((p/"protocol.json").read_text()) for p in (args.left,args.right,args.repeat)]
     fixtures=[Path(p["fixture"]) for p in protocols]
@@ -68,7 +112,20 @@ def analyze(args):
         a,b,c=data
         row=dict(path=path,raw_sha256=[sha(x) for x in data],bytes=list(map(len,data)),stock_repeats_differ=a!=c)
         classified="unresolved"
-        if path.endswith(".slang-module"):
+        if path in ("tests/serialization/slang-glsl-module-generated.actual",
+                    "tests/cpp-compiler/c-compile-pass-through-shared-library.c.actual"):
+            source_dump = path.endswith("slang-glsl-module-generated.actual")
+            try:
+                details = [source_byte_dump(x,fixture) if source_dump else dll_byte_dump(x)
+                           for x,fixture in zip(data,fixtures)]
+            except (ValueError, struct.error) as error:
+                row["decode_diagnostic"] = str(error)
+            else:
+                row["decoded"] = details
+                if details[0]["normalized_sha256"] == details[1]["normalized_sha256"]:
+                    classified = ("identical decoded module after fixture path substitution" if source_dump
+                                  else "identical decoded DLL after PE metadata normalization")
+        elif path.endswith(".slang-module"):
             dumps=[dump(compiler,x,args.out,p) for x,p in zip(data,roots)]
             row["native_dump"]=dumps
             if dumps[0]["exit"]==0 and dumps[0]==dumps[1]:

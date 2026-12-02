@@ -1,0 +1,134 @@
+{
+  "comparisons": {
+    "tests/serialization/slang-glsl-module-generated.actual": {
+      "rows": [
+        {
+          "arm": "default-8-r1-stock",
+          "path": "tests/serialization/slang-glsl-module-generated.actual",
+          "git_blob": "57ba6ee19941fe5879948f656cd1ff927d1dd79e",
+          "text_sha256": "7b9177b55f0d1dc1b5b423df2f41aed833471a1e9f9ede7cc9927f370a52c1a9",
+          "binary_sha256": "d9a4315c1db70c5621e7047609e8b3d273e71797fd7649d0ff2e0f09da20b4cd",
+          "binary_bytes": 1266175,
+          "path_offset": 164,
+          "original_path": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\cpp-trial-3ya1jd4d\\suite",
+          "normalized_sha256": "6f8ee2836d299e9f222f826491c12338fdcfd77fc383e68930d0962bd9bd1520"
+        },
+        {
+          "arm": "default-8-r1-prototype",
+          "path": "tests/serialization/slang-glsl-module-generated.actual",
+          "git_blob": "dcacc554f2f0403229f4f635dc960322c14f5611",
+          "text_sha256": "5fefc9f74e756f897ebb321ee71c2143743a213f4344cb96d4dbd401ddd82ca4",
+          "binary_sha256": "a3c2770112669f3340b4ee266683c27384e1bdef8f009283434d3eea03f1b1ec",
+          "binary_bytes": 1266175,
+          "path_offset": 164,
+          "original_path": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\cpp-trial-zy9dkird\\suite",
+          "normalized_sha256": "6f8ee2836d299e9f222f826491c12338fdcfd77fc383e68930d0962bd9bd1520"
+        },
+        {
+          "arm": "default-8-r2-stock",
+          "path": "tests/serialization/slang-glsl-module-generated.actual",
+          "git_blob": "166992b637dc95d0fffdd8e3198535d83d02ea45",
+          "text_sha256": "69162904558e0d84a5133954dc31e893e197309cf6b078ebbfa4701baa4d2750",
+          "binary_sha256": "d0daf71b1dfef8d730d1733085be5f1dc29dba710839111b2dc16b7a98a83563",
+          "binary_bytes": 1266175,
+          "path_offset": 164,
+          "original_path": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\cpp-trial-mfljmg0i\\suite",
+          "normalized_sha256": "6f8ee2836d299e9f222f826491c12338fdcfd77fc383e68930d0962bd9bd1520"
+        }
+      ],
+      "all_three_match": true
+    },
+    "tests/cpp-compiler/c-compile-pass-through-shared-library.c.actual": {
+      "rows": [
+        {
+          "arm": "default-8-r1-stock",
+          "path": "tests/cpp-compiler/c-compile-pass-through-shared-library.c.actual",
+          "git_blob": "021d49b7b72c0cd6a1656ec1e8d87180fa2984eb",
+          "text_sha256": "93baad91896ee0b666fb307e8fbacf2eea8e8a3bbc93e73f2aed044dc95b3162",
+          "native_checksum": 934418302,
+          "image_bytes": 345088,
+          "raw_sha256": "417f6d50219843c2da9be2bdfac86ce14fe600644a45a1fbc27f2a89ed31b408",
+          "normalized_sha256": "ed7c121143a3875920517ca3cbb4d016a8cf485ecfc2e631683609bfaec07330",
+          "fields": [
+            {
+              "field": "COFF timestamp",
+              "offset": 272,
+              "original_hex": "46350f6b"
+            },
+            {
+              "field": "debug directory timestamp",
+              "offset": 317604,
+              "original_hex": "46350f6b"
+            },
+            {
+              "field": "export temporary image name",
+              "offset": 325074,
+              "original_hex": "736c61443841362e746d702e646c6c"
+            }
+          ]
+        },
+        {
+          "arm": "default-8-r1-prototype",
+          "path": "tests/cpp-compiler/c-compile-pass-through-shared-library.c.actual",
+          "git_blob": "e31ef6aa5f2444887dd8cba6e57d10ebf0fad617",
+          "text_sha256": "8ef40e43a913e4e2468708993061ba2f5b25c2ec92663a47bcca0577f6286afe",
+          "native_checksum": -1496383323,
+          "image_bytes": 345088,
+          "raw_sha256": "294094305e2a10af02929fea43fe0f30c7c36d926c72518233ecffa918bd7686",
+          "normalized_sha256": "ed7c121143a3875920517ca3cbb4d016a8cf485ecfc2e631683609bfaec07330",
+          "fields": [
+            {
+              "field": "COFF timestamp",
+              "offset": 272,
+              "original_hex": "25370f6b"
+            },
+            {
+              "field": "debug directory timestamp",
+              "offset": 317604,
+              "original_hex": "25370f6b"
+            },
+            {
+              "field": "export temporary image name",
+              "offset": 325074,
+              "original_hex": "736c61323934352e746d702e646c6c"
+            }
+          ]
+        },
+        {
+          "arm": "default-8-r2-stock",
+          "path": "tests/cpp-compiler/c-compile-pass-through-shared-library.c.actual",
+          "git_blob": "17a44cdcd5ef0ced4c227a39ff25569e1eadc762",
+          "text_sha256": "8883f63dc49c33d9e9877102b3dd6a92f3b9aa59e3724c470afb1448c69978ac",
+          "native_checksum": -268186774,
+          "image_bytes": 345088,
+          "raw_sha256": "24cf3f03c04735d59e6ae6e21b870216b359014a434270c8ca2f64834536c939",
+          "normalized_sha256": "ed7c121143a3875920517ca3cbb4d016a8cf485ecfc2e631683609bfaec07330",
+          "fields": [
+            {
+              "field": "COFF timestamp",
+              "offset": 272,
+              "original_hex": "784a0f6b"
+            },
+            {
+              "field": "debug directory timestamp",
+              "offset": 317604,
+              "original_hex": "784a0f6b"
+            },
+            {
+              "field": "export temporary image name",
+              "offset": 325074,
+              "original_hex": "736c61413331422e746d702e646c6c"
+            }
+          ]
+        }
+      ],
+      "all_three_match": true
+    }
+  },
+  "archive": {
+    "bundle": "encoded-outputs.zip",
+    "files": 6,
+    "bytes": 4754417,
+    "sha256": "1eca6d33fa7589ddfe91b072818e478340a4df85f639cd6f367c557b4d49bf24"
+  }
+}

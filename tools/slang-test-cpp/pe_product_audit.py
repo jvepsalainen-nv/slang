@@ -7,7 +7,7 @@ import re
 import struct
 
 
-def identify(image):
+def identify(image, *, dll=False):
     pe, = struct.unpack_from("<I", image, 60)
     if image[:2] != b"MZ" or image[pe:pe+4] != b"PE\0\0":
         raise ValueError("Invalid PE image")
@@ -50,7 +50,8 @@ def identify(image):
         offset=file_offset(name_rva,1)
         # Restrict normalization to the Slang temporary filename in the export
         # directory's image-name field. Other strings and symbols stay significant.
-        match=re.match(rb"sla[0-9a-fA-F]{1,4}\.tmp\.exe\x00",image[offset:offset+32])
+        extension = b"dll" if dll else b"exe"
+        match=re.match(rb"sla[0-9a-fA-F]{1,4}\.tmp\."+extension+rb"\x00",image[offset:offset+32])
         if match:
             fields.append(("export temporary image name",offset,len(match[0])-1))
     normalized=bytearray(image)
