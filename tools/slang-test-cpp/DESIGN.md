@@ -6,6 +6,8 @@
 
 The blocking-read prototype has **17,044 maintained C++ lines**, compared with **14,421** in stock `slang-test` at the pinned baseline, an increase of **2,623 lines (18.2%)**. The build compiles 14,614 lines of native test driver and headers, plus 2,430 lines for the independent coordinator, process supervision and both platform implementations. Keeping the stock test commands, expectations, retries and console reporting accounts for most of the retained source. Counting the separate native test-server as well gives 18,110 lines in the prototype and 15,426 in stock. The measured Windows runner binaries are 2,052,096 and 1,860,096 bytes, respectively. Counts include blank lines and comments and exclude the shared libraries, build scripts and Python review tools. [Per-file counts and pinned source revisions](review/blocking-default/code-size.json) · [Native build inputs](CMakeLists.txt)
 
+Counting code alone gives **10,580 lines in stock and 13,050 in the prototype**, an increase of **2,470 lines (23.3%)**. Of that increase, 2,286 lines are in the independent coordinator directory and 184 are in the native driver. Including the separate test-server gives **11,290 and 13,816 code lines**, respectively (+22.4%). The count uses `cloc 2.02 --by-file --skip-uniqueness --json` on the same Git blobs. It excludes blank and comment-only lines and counts preprocessor directives and brace-only lines. [Per-file code, comment and blank counts](review/blocking-default/code-only-lines.json)
+
 ## Where elapsed time goes
 
 | Design choice | Why it reduces elapsed time | Controlled observation on eight physical cores |

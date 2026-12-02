@@ -1,0 +1,419 @@
+{
+  "tool": "cloc 2.02",
+  "tool_sha256": "373b4424acdf4bfb38e735a85c8a0e5731ee789e2fd95df2618d254cbdb7f355",
+  "options": [
+    "--by-file",
+    "--skip-uniqueness",
+    "--json"
+  ],
+  "sides": {
+    "stock": {
+      "commit": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+      "components": {
+        "slang-test": {
+          "total": {
+            "code": 10580,
+            "comment": 2024,
+            "blank": 1817
+          },
+          "files": {
+            "tools/slang-test/diagnostic-annotation-util.cpp": {
+              "code": 633,
+              "comment": 132,
+              "blank": 102
+            },
+            "tools/slang-test/diagnostic-annotation-util.h": {
+              "code": 16,
+              "comment": 210,
+              "blank": 6
+            },
+            "tools/slang-test/directory-util.cpp": {
+              "code": 30,
+              "comment": 1,
+              "blank": 5
+            },
+            "tools/slang-test/directory-util.h": {
+              "code": 40,
+              "comment": 10,
+              "blank": 9
+            },
+            "tools/slang-test/filecheck.h": {
+              "code": 27,
+              "comment": 1,
+              "blank": 6
+            },
+            "tools/slang-test/options.cpp": {
+              "code": 704,
+              "comment": 67,
+              "blank": 48
+            },
+            "tools/slang-test/options.h": {
+              "code": 94,
+              "comment": 61,
+              "blank": 51
+            },
+            "tools/slang-test/parse-diagnostic-util.cpp": {
+              "code": 405,
+              "comment": 65,
+              "blank": 78
+            },
+            "tools/slang-test/parse-diagnostic-util.h": {
+              "code": 91,
+              "comment": 19,
+              "blank": 20
+            },
+            "tools/slang-test/slang-test-main.cpp": {
+              "code": 6391,
+              "comment": 1005,
+              "blank": 1079
+            },
+            "tools/slang-test/slang-test-optimization-options.h": {
+              "code": 93,
+              "comment": 47,
+              "blank": 19
+            },
+            "tools/slang-test/slangc-tool.cpp": {
+              "code": 52,
+              "comment": 12,
+              "blank": 15
+            },
+            "tools/slang-test/slangc-tool.h": {
+              "code": 12,
+              "comment": 3,
+              "blank": 4
+            },
+            "tools/slang-test/slangi-tool-impl.h": {
+              "code": 210,
+              "comment": 6,
+              "blank": 18
+            },
+            "tools/slang-test/slangi-tool.cpp": {
+              "code": 6,
+              "comment": 1,
+              "blank": 3
+            },
+            "tools/slang-test/slangi-tool.h": {
+              "code": 12,
+              "comment": 3,
+              "blank": 4
+            },
+            "tools/slang-test/test-context.cpp": {
+              "code": 324,
+              "comment": 16,
+              "blank": 63
+            },
+            "tools/slang-test/test-context.h": {
+              "code": 151,
+              "comment": 61,
+              "blank": 48
+            },
+            "tools/slang-test/test-output-path-util.cpp": {
+              "code": 72,
+              "comment": 20,
+              "blank": 15
+            },
+            "tools/slang-test/test-output-path-util.h": {
+              "code": 13,
+              "comment": 14,
+              "blank": 5
+            },
+            "tools/slang-test/test-reporter.cpp": {
+              "code": 872,
+              "comment": 85,
+              "blank": 128
+            },
+            "tools/slang-test/test-reporter.h": {
+              "code": 135,
+              "comment": 123,
+              "blank": 51
+            },
+            "tools/slang-test/test-target-util.cpp": {
+              "code": 152,
+              "comment": 9,
+              "blank": 24
+            },
+            "tools/slang-test/test-target-util.h": {
+              "code": 45,
+              "comment": 53,
+              "blank": 16
+            }
+          }
+        },
+        "slang-test-cpp": {
+          "total": {
+            "code": 0,
+            "comment": 0,
+            "blank": 0
+          },
+          "files": {}
+        },
+        "test-server": {
+          "total": {
+            "code": 710,
+            "comment": 137,
+            "blank": 158
+          },
+          "files": {
+            "tools/test-server/test-server-diagnostic-defs.h": {
+              "code": 14,
+              "comment": 13,
+              "blank": 4
+            },
+            "tools/test-server/test-server-diagnostics.cpp": {
+              "code": 11,
+              "comment": 0,
+              "blank": 4
+            },
+            "tools/test-server/test-server-diagnostics.h": {
+              "code": 16,
+              "comment": 0,
+              "blank": 6
+            },
+            "tools/test-server/test-server-main.cpp": {
+              "code": 669,
+              "comment": 124,
+              "blank": 144
+            }
+          }
+        }
+      }
+    },
+    "prototype": {
+      "commit": "5740d025f5706365cd798fd2fedcab9bdaa05eb1",
+      "components": {
+        "slang-test": {
+          "total": {
+            "code": 10764,
+            "comment": 2024,
+            "blank": 1826
+          },
+          "files": {
+            "tools/slang-test/diagnostic-annotation-util.cpp": {
+              "code": 633,
+              "comment": 132,
+              "blank": 102
+            },
+            "tools/slang-test/diagnostic-annotation-util.h": {
+              "code": 16,
+              "comment": 210,
+              "blank": 6
+            },
+            "tools/slang-test/directory-util.cpp": {
+              "code": 30,
+              "comment": 1,
+              "blank": 5
+            },
+            "tools/slang-test/directory-util.h": {
+              "code": 40,
+              "comment": 10,
+              "blank": 9
+            },
+            "tools/slang-test/filecheck.h": {
+              "code": 27,
+              "comment": 1,
+              "blank": 6
+            },
+            "tools/slang-test/options.cpp": {
+              "code": 704,
+              "comment": 67,
+              "blank": 48
+            },
+            "tools/slang-test/options.h": {
+              "code": 94,
+              "comment": 61,
+              "blank": 51
+            },
+            "tools/slang-test/parse-diagnostic-util.cpp": {
+              "code": 405,
+              "comment": 65,
+              "blank": 78
+            },
+            "tools/slang-test/parse-diagnostic-util.h": {
+              "code": 91,
+              "comment": 19,
+              "blank": 20
+            },
+            "tools/slang-test/slang-test-main.cpp": {
+              "code": 6562,
+              "comment": 1005,
+              "blank": 1086
+            },
+            "tools/slang-test/slang-test-optimization-options.h": {
+              "code": 93,
+              "comment": 47,
+              "blank": 19
+            },
+            "tools/slang-test/slangc-tool.cpp": {
+              "code": 52,
+              "comment": 12,
+              "blank": 15
+            },
+            "tools/slang-test/slangc-tool.h": {
+              "code": 12,
+              "comment": 3,
+              "blank": 4
+            },
+            "tools/slang-test/slangi-tool-impl.h": {
+              "code": 210,
+              "comment": 6,
+              "blank": 18
+            },
+            "tools/slang-test/slangi-tool.cpp": {
+              "code": 6,
+              "comment": 1,
+              "blank": 3
+            },
+            "tools/slang-test/slangi-tool.h": {
+              "code": 12,
+              "comment": 3,
+              "blank": 4
+            },
+            "tools/slang-test/test-context.cpp": {
+              "code": 324,
+              "comment": 16,
+              "blank": 63
+            },
+            "tools/slang-test/test-context.h": {
+              "code": 151,
+              "comment": 61,
+              "blank": 48
+            },
+            "tools/slang-test/test-output-path-util.cpp": {
+              "code": 72,
+              "comment": 20,
+              "blank": 15
+            },
+            "tools/slang-test/test-output-path-util.h": {
+              "code": 13,
+              "comment": 14,
+              "blank": 5
+            },
+            "tools/slang-test/test-reporter.cpp": {
+              "code": 884,
+              "comment": 85,
+              "blank": 129
+            },
+            "tools/slang-test/test-reporter.h": {
+              "code": 136,
+              "comment": 123,
+              "blank": 52
+            },
+            "tools/slang-test/test-target-util.cpp": {
+              "code": 152,
+              "comment": 9,
+              "blank": 24
+            },
+            "tools/slang-test/test-target-util.h": {
+              "code": 45,
+              "comment": 53,
+              "blank": 16
+            }
+          }
+        },
+        "slang-test-cpp": {
+          "total": {
+            "code": 2286,
+            "comment": 47,
+            "blank": 97
+          },
+          "files": {
+            "tools/slang-test-cpp/artifacts.cpp": {
+              "code": 105,
+              "comment": 2,
+              "blank": 7
+            },
+            "tools/slang-test-cpp/artifacts.h": {
+              "code": 34,
+              "comment": 1,
+              "blank": 2
+            },
+            "tools/slang-test-cpp/control.cpp": {
+              "code": 106,
+              "comment": 3,
+              "blank": 3
+            },
+            "tools/slang-test-cpp/control.h": {
+              "code": 6,
+              "comment": 1,
+              "blank": 1
+            },
+            "tools/slang-test-cpp/coordinator.cpp": {
+              "code": 524,
+              "comment": 8,
+              "blank": 18
+            },
+            "tools/slang-test-cpp/native-api.h": {
+              "code": 36,
+              "comment": 2,
+              "blank": 4
+            },
+            "tools/slang-test-cpp/trace.cpp": {
+              "code": 117,
+              "comment": 0,
+              "blank": 5
+            },
+            "tools/slang-test-cpp/trace.h": {
+              "code": 13,
+              "comment": 0,
+              "blank": 2
+            },
+            "tools/slang-test-cpp/worker-process-linux.cpp": {
+              "code": 386,
+              "comment": 10,
+              "blank": 12
+            },
+            "tools/slang-test-cpp/worker-process-win.cpp": {
+              "code": 330,
+              "comment": 9,
+              "blank": 15
+            },
+            "tools/slang-test-cpp/worker-process.h": {
+              "code": 41,
+              "comment": 1,
+              "blank": 5
+            },
+            "tools/slang-test-cpp/worker.cpp": {
+              "code": 567,
+              "comment": 10,
+              "blank": 21
+            },
+            "tools/slang-test-cpp/worker.h": {
+              "code": 21,
+              "comment": 0,
+              "blank": 2
+            }
+          }
+        },
+        "test-server": {
+          "total": {
+            "code": 766,
+            "comment": 139,
+            "blank": 161
+          },
+          "files": {
+            "tools/test-server/test-server-diagnostic-defs.h": {
+              "code": 14,
+              "comment": 13,
+              "blank": 4
+            },
+            "tools/test-server/test-server-diagnostics.cpp": {
+              "code": 11,
+              "comment": 0,
+              "blank": 4
+            },
+            "tools/test-server/test-server-diagnostics.h": {
+              "code": 16,
+              "comment": 0,
+              "blank": 6
+            },
+            "tools/test-server/test-server-main.cpp": {
+              "code": 725,
+              "comment": 126,
+              "blank": 147
+            }
+          }
+        }
+      }
+    }
+  }
+}
