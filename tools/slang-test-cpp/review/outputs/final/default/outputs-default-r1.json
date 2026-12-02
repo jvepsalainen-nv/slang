@@ -1,0 +1,939 @@
+{
+  "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+  "subtree": "tests",
+  "tracked": 6907,
+  "arms": [
+    "default-8-r1-stock",
+    "default-8-r1-prototype"
+  ],
+  "counts": {
+    "identical": 13806,
+    "different": 66
+  },
+  "differences": [
+    {
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.cuda.actual.txt",
+      "left": {
+        "change": "created",
+        "git_blob": "075ce7ab3e3e2f94377cc2b83ad41159bae6fc64",
+        "bytes": 154
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "e59506c9762b07783855175fe9f2b565bca2adb8",
+        "bytes": 154
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.glsl.actual.txt",
+      "left": {
+        "change": "created",
+        "git_blob": "a1c5dd53f452e9b8b62c742113f4d6a4802bda32",
+        "bytes": 154
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "facff31ec0e4c75a0b61ee1d57bcd57edf63038a",
+        "bytes": 154
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.vk.actual.txt",
+      "left": {
+        "change": "created",
+        "git_blob": "a1c5dd53f452e9b8b62c742113f4d6a4802bda32",
+        "bytes": 154
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "12aa3f1bf7027299eed93adf2200b2482d2459c0",
+        "bytes": 154
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/bugs/legalize-defuse-no-zero-init.slang.5.cpu.actual.txt",
+      "left": {
+        "change": "created",
+        "git_blob": "9a503f2041f70a2cd144f673659461ebb26482ca",
+        "bytes": 129
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "594a6480112cbe68340f8828749cb8b3edfa7e9b",
+        "bytes": 107
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/cpp-compiler/c-compile-pass-through-shared-library.c.actual",
+      "left": {
+        "change": "created",
+        "git_blob": "021d49b7b72c0cd6a1656ec1e8d87180fa2984eb",
+        "bytes": 1078518
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "e31ef6aa5f2444887dd8cba6e57d10ebf0fad617",
+        "bytes": 1078520
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/basic-compute.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "3a5de4641fc6f033c6343e6d87ea59934ec6a7ba",
+        "bytes": 3572
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "d28efb62e8fc76b22173d6a842158eccf0dd43af",
+        "bytes": 3564
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/bool-locals.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "ec61486e024d4afef821008ed18564a04c91a7d4",
+        "bytes": 3992
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "1cbd3870827870555f241b8edd2fe4b20209388f",
+        "bytes": 3984
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/builtin-branch.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "867c62fdb71d3716d69aa7c256a7c3e98d022ad3",
+        "bytes": 3604
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "b7841e6e08e8a8135b53fe49ece1768bdf68201f",
+        "bytes": 3596
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/builtin-thread-id.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "1f8613a2fe2be07871e32c8e9055a992e4f44b62",
+        "bytes": 3716
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "a9756aa501b1262ca585f41c1231883046a95346",
+        "bytes": 3708
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/debug-do-while-locals.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "e708ce89df421ceab2c685f3bedef12a436af42b",
+        "bytes": 6048
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "57e40b88de552c09b4da8516883609c570f704a3",
+        "bytes": 6040
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/debug-generic-inlined.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "f6e9cd1261befd6927033ea85d563767f3da244c",
+        "bytes": 4044
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "7a28ffe618b233858e1d98956067ce659adb235f",
+        "bytes": 4036
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/debug-import-location.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "1ca5b719d977c1cb538e633eec17530ec3ce8d3c",
+        "bytes": 4860
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "6b215381e8b530724efa0f2ff991ed2b653f73b3",
+        "bytes": 4852
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/debug-matrix-layout.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "c5d08f0567c0294ada60edc292bacd007a59a083",
+        "bytes": 4872
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "0c3a96f3bda59fa729cf579e7bece8523e56a70b",
+        "bytes": 4864
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/debug-no-else-if.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "9b6c169714f961614e87568253075b8f7302042b",
+        "bytes": 5468
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "20ee09a41f1419d715bcdc0b86c8e883f60934ef",
+        "bytes": 5460
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/debug-step-into-ctor.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "9bedfc65d9510222313cf43a53cc6ac7a913882e",
+        "bytes": 5804
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "2fcc2585c66c3451df18dc0b3f56604bb412d304",
+        "bytes": 5796
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/debug-struct-opt.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "db62b8459e28e1ed4aa72f146c159b1f215f55c9",
+        "bytes": 3988
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "bcceb2ec979bedb39f24c7ca6850c0f5b8b63566",
+        "bytes": 3980
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/debug-this-in-init.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "8973d3ab9df479615610788c04491955b67c11f9",
+        "bytes": 4964
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "1553f295c2dcb57a5a34670ecb5577ae5855a94a",
+        "bytes": 4956
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/debug-void-return.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "ff792a5e6c58eeaa5d7f88fed346442687d66628",
+        "bytes": 3632
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "a2fb3b341713252f889ee013135a12a2cc090128",
+        "bytes": 3624
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/debug-void-typed-var.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "92b0c24ae825fbbfd4a6c152d9ebeb9ffcaa182b",
+        "bytes": 3840
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "102f5699a81aa7017d1ec04eef738a2c3153ee4e",
+        "bytes": 3832
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/float-locals.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "461612cb13e1e558c5d5a1c3dd91bd32b513c679",
+        "bytes": 4380
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "e88b7f168aec83d78f41061c6ca69b3c52e07b7a",
+        "bytes": 4372
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/fragment-shader.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "c7f0ec86126c0032a49c1434b5318ff8fa765a0f",
+        "bytes": 3456
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "1d14090ac7296cdea77b592503b0fba812becef0",
+        "bytes": 3452
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/function-parameters.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "11130d26f7a6e2843ee59d194f601f8e5088e0a6",
+        "bytes": 5668
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "75998d0fe7f8dd58776b917d9ba9481f8c26252e",
+        "bytes": 5660
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/if-else-stepping.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "1b0daec7a56164dba1e2255731fd3bd1a92eab1a",
+        "bytes": 4732
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "176600f1d065874e0abdfb5d58c243c46550e2dd",
+        "bytes": 4724
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/inlined.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "fa3a90a344603305517c29735d18284d937ac36f",
+        "bytes": 4456
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "8595271c58514a54c29987dc2666cc109457e6e4",
+        "bytes": 4448
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/lexical-scope.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "563d2a1521d19d33dfbed5cc458641992c00351f",
+        "bytes": 4396
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "278485e1c6db8b4503b9dad52e8e2794c973c6f7",
+        "bytes": 4388
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/loop-stepping.slang.1.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "7abce91ed8365b0eb1ecbc6fb6e6b37394a5ce5e",
+        "bytes": 5708
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "42660d3e91c77dc97aebb5f1282b897c13f13247",
+        "bytes": 5700
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/loop-stepping.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "32c6a761442bff8d4eee374f846fd5c64e26deca",
+        "bytes": 5700
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "e6764204cfbcedba8cd50801897b879292330e2b",
+        "bytes": 5692
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/non-inlined-call.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "f7090422bbf65f2b6bc18708e0b21ec2f5fbf53e",
+        "bytes": 4956
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "4bcf08c8b47a220581bf3f535b7f32783cc1d860",
+        "bytes": 4948
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/stepping.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "6cfba85bf468d1301b0ec476a8de448ce3ffe664",
+        "bytes": 3888
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "55eda49ded7a001f810c7bda1531ea66528cf66c",
+        "bytes": 3880
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/struct-locals.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "b9748a3ba5e5e25d4e982ac404dff1c006debc07",
+        "bytes": 4868
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "d4e3bd24aa9ae96f84d5c17dcac8261b4dc2b719",
+        "bytes": 4860
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/variable-shadowing.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "35dd369160a6ec297af6a49eeff83997b12b8423",
+        "bytes": 3964
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "d3d07191706b37f35e17649ac42eccc10621a5f2",
+        "bytes": 3956
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/vertex-shader.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "394b76f156b0abd81be40472964ed7e2f906c7cc",
+        "bytes": 3812
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "da4c4ffe752909327fec3084f928ba16029ea75b",
+        "bytes": 3804
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/debuginfo/while-loop.slang.spvdb.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "3f7bdef3720b908705f286e3aea1c543e835af43",
+        "bytes": 4896
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "b9d1d04b0f6be137a46976467535ab80eeb6d76a",
+        "bytes": 4888
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/diagnostics/module-format-not-finalized/emit-source-map.zip",
+      "left": {
+        "change": "created",
+        "git_blob": "a9a12900cb9486feadd425d9ee22b2d4dd5e995d",
+        "bytes": 10387
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "69ee1c26b7c240a4a6521db7f93885c91779d8cb",
+        "bytes": 10387
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/glsl-intrinsic/atomic/atomic-counter-separate-compilation-module.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "48994b43652753a54a2693ee8f03b2374396badd",
+        "bytes": 29684
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "d9a7c11c8dcc943f096d642c91ad1422a78ef9f8",
+        "bytes": 29684
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/glsl-intrinsic/raytracing/ray-location-separate-compilation-module.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "ab2caf3f5eda605ce43b69da5a229b8ed215ef87",
+        "bytes": 20820
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "86d147356c080a856f3649518d4e517ca08a0851",
+        "bytes": 20820
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/ir/dump-module.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "f51f5690af6af5ef8194a2b08e26d5a840c4f640",
+        "bytes": 87788
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "3e84442cd5d20f053e1f89f09202531af514084e",
+        "bytes": 87788
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/library/export-library-generics-test.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "02eb01b74b441fd21f8f772b08fb16c40915597b",
+        "bytes": 87812
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "3bf21cf90dd5d900f084291e7247d735112ea754",
+        "bytes": 87812
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/library/export-library-generics.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "c318971bc726fe28458eea39827c8efee9e1f5c9",
+        "bytes": 87812
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "bca9e62efbb49237548be035bf052ef10ce55af8",
+        "bytes": 87812
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/library/linked.dxil",
+      "left": {
+        "change": "created",
+        "git_blob": "1f434129b6cead8498afa3b43d4a7c35d6f06469",
+        "bytes": 3428
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "f53cb5fc5d38cb12ac696660ac4e33ffbc4c3336",
+        "bytes": 2876
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/library/linked.spirv",
+      "left": {
+        "change": "created",
+        "git_blob": "ace1f47a5f9aa2d0cbead5ae33c869ac26272421",
+        "bytes": 948
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "7cf09a2bac34aff8b7ac90651ee3a17185196e84",
+        "bytes": 2016
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/modules/multi-target-module.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "cc3ec67b8d7c9716cd47432b728a7ea50f3cbd1f",
+        "bytes": 83565
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "009a1b5a347a367827826d40202b357b84c235e1",
+        "bytes": 83565
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/ray-tracing-2/compatibility/legacy-only/metadata-values-cache.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "ab01688dfc15548758e3d8751bc65cf695c1930f",
+        "bytes": 44184
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "c7f5aa6e4b503815907d8007816b3870968ccc0a",
+        "bytes": 44328
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/ray-tracing-2/compatibility/mixed-api/command-line-stage-cache.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "57eafdeeedabdaf9f3b4b685c29af98837ae5486",
+        "bytes": 21508
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "1bfd84bbff421edcd46a30c715366085292c0122",
+        "bytes": 21652
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/ray-tracing-2/compatibility/mixed-api/native-entry-stage-input-cache.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "4628b5b0d422ce81e75b4da9e19b5e7b6c34dda3",
+        "bytes": 21420
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "69337e24f934c7486cade996e9cb9cd8b8a326d2",
+        "bytes": 21564
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/ray-tracing-2/frontend/module/descriptor-cache.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "5ddaaab266752e44d73d3c8ffc3ebf96042563d2",
+        "bytes": 13500
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "d2a185a9195ad0536c2b6f7bb6af417eaed3197b",
+        "bytes": 13644
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/ray-tracing-2/frontend/module/magic-first-stage-cache.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "a487230068b7a9d7f42bbfdd004be7bfbce05277",
+        "bytes": 13068
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "40a6406ca5dc205082d2726cbe4fc0df32dfeb80",
+        "bytes": 13212
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/ray-tracing-2/frontend/module/magic-second-stage-cache.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "35caf9113810853573d297870d2185b8d91f7dda",
+        "bytes": 13252
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "663df7a58b3a7252b035ff6be9eadeb99fa5a8fd",
+        "bytes": 13396
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/ray-tracing-2/frontend/module/refined-miss-invoke-cache.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "93b4e89d5b7a72dab4a8528245a4cd920802f256",
+        "bytes": 51156
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "5b70b676f7e39cbaf6e8c4858f81c69767dce1f5",
+        "bytes": 51300
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/ray-tracing-2/frontend/module/stage-input-copy-cache.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "f68bc02b19168bbc008778ba7028c4d6742c9bf0",
+        "bytes": 34508
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "13174781068c79f5ccb67490e6669e1aa97eacad",
+        "bytes": 34652
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/serialization/obfuscated-loc-module.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "5bfabce5fffd6afbddcc295e9b92fd36d41c75c3",
+        "bytes": 7516
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "1be69f5efa521bfa2dbfe938b76a938d2d59152b",
+        "bytes": 7516
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/serialization/obfuscated-loc-module.zip",
+      "left": {
+        "change": "created",
+        "git_blob": "9972e334e67b69834ae6101a8d42a7557684fa0d",
+        "bytes": 2790
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "5400c10cb6b406bfbe2a9d8ed206a954a99bd7b2",
+        "bytes": 2793
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/serialization/obfuscated-serialized-module.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "e2b30b7bf0ae2678ddfffd5ab084bc26987f34fa",
+        "bytes": 6436
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "28c5050ec38ec2f8e122f56c3359dffb91fa65f1",
+        "bytes": 6436
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/serialization/slang-glsl-module-generated.actual",
+      "left": {
+        "change": "created",
+        "git_blob": "57ba6ee19941fe5879948f656cd1ff927d1dd79e",
+        "bytes": 7755322
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "dcacc554f2f0403229f4f635dc960322c14f5611",
+        "bytes": 7755322
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/spirv/debug-function-scope-separate-compilation-module.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "156ca0a7730eec24a75b61985b3806d9a3c2e1a3",
+        "bytes": 6708
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "68cdf89a6985b26c8573edae9a8d27f5da6e6d83",
+        "bytes": 6708
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/spirv/debug-info-artificial-generics.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "a86729487f254322e0c8c030950108c864b9a981",
+        "bytes": 35188
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "c15a3d021ba703a8cb57cb9d0108cdb18daef231",
+        "bytes": 35188
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/spirv/debug-info-artificial-witness.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "cbe38ca370d0b415277bb2d4ed57716717984a83",
+        "bytes": 86724
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "f48d525b8aedf04608e059edcfa4b57d7326d09f",
+        "bytes": 86724
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/spirv/debug-info-opaque-types.dbg.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "b00e919d06cb35e476cd6a1983b946e1ddd5df99",
+        "bytes": 9556
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "6ddcaaad9b66201deb78058c1747c7f7283e4095",
+        "bytes": 9556
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/spirv/debug-lexical-scope-module.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "fb01f1b1868cb826b89096ed9a6db6cf3fdcd392",
+        "bytes": 9172
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "d55766d2c1a83c002be7301a71ec645eb3aff300",
+        "bytes": 9172
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/spirv/debug-lexical-scope-restore.dbg.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "ba70f80a3d977542f262b88d114ac415bb6438fa",
+        "bytes": 12380
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "0d655dd7efd419074790a7c0f0f11b4526f51bd0",
+        "bytes": 12380
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/spirv/debug-lexical-scope-serialized-minimal.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "004dbab98800ffcb40b100c94d229a2f922e886a",
+        "bytes": 29172
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "52fcd5ef71e56ab53eae46ae0ad26a414a27a65e",
+        "bytes": 29172
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/spirv/debug-scope-restore-module.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "6cec47aa31b6e76f8a9b81eb420298b1dd8e99a7",
+        "bytes": 7428
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "2f053b1ed7f1a952cc763e835bce6560dbea40b9",
+        "bytes": 7428
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/spirv/debug-source-separate-compilation-module.slang-module",
+      "left": {
+        "change": "created",
+        "git_blob": "96f6d5464d8a713377e18b069c2ca13284117adc",
+        "bytes": 4668
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "ec1ad744192ce3bdbacf767dcbd76dd56ec7ff17",
+        "bytes": 4668
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/spirv/separate-debug-without-spirv-opt-O0.dbg.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "55ef2f0309703794c6032c661a39517bcd036112",
+        "bytes": 5340
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "5ba3cbcd41788be31527f140a2cf5ae5c9b9bf5a",
+        "bytes": 5332
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/spirv/separate-debug-without-spirv-opt-O0.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "1dad0e9440ab094ffc33749839f374a4338296ce",
+        "bytes": 1024
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "7e1a5e5d3be300efcd3c0ae0cd609c01c9e98357",
+        "bytes": 1024
+      },
+      "classification": "different"
+    },
+    {
+      "path": "tests/spirv/separate-debug.dbg.spv",
+      "left": {
+        "change": "created",
+        "git_blob": "e0d98596611c38457bd690ac266bd34fbd4483d5",
+        "bytes": 4648
+      },
+      "right": {
+        "change": "created",
+        "git_blob": "07359db8aaa6dd3da40e724cc19f942f94237ba6",
+        "bytes": 4648
+      },
+      "classification": "different"
+    }
+  ]
+}

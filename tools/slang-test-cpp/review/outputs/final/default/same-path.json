@@ -1,0 +1,997 @@
+{
+  "scratch": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\cpp-path-control-tey_bgj6",
+  "selected": 63,
+  "counts": {
+    "different-from-both-stock": 12,
+    "matches-one-stock": 2,
+    "all-identical": 52
+  },
+  "output_sources": {
+    "tests/autodiff/was/warped-sampling-1d.slang.cuda.actual.txt": [
+      "tests/autodiff/was/warped-sampling-1d.slang"
+    ],
+    "tests/autodiff/was/warped-sampling-1d.slang.glsl.actual.txt": [
+      "tests/autodiff/was/warped-sampling-1d.slang"
+    ],
+    "tests/autodiff/was/warped-sampling-1d.slang.vk.actual.txt": [
+      "tests/autodiff/was/warped-sampling-1d.slang"
+    ],
+    "tests/bugs/legalize-defuse-no-zero-init.slang.5.cpu.actual.txt": [
+      "tests/bugs/legalize-defuse-no-zero-init.slang"
+    ],
+    "tests/cpp-compiler/c-compile-pass-through-shared-library.c.actual": [
+      "tests/cpp-compiler/c-compile-pass-through-shared-library.c"
+    ],
+    "tests/debuginfo/basic-compute.slang.spvdb.spv": [
+      "tests/debuginfo/basic-compute.slang"
+    ],
+    "tests/debuginfo/bool-locals.slang.spvdb.spv": [
+      "tests/debuginfo/bool-locals.slang"
+    ],
+    "tests/debuginfo/builtin-branch.slang.spvdb.spv": [
+      "tests/debuginfo/builtin-branch.slang"
+    ],
+    "tests/debuginfo/builtin-thread-id.slang.spvdb.spv": [
+      "tests/debuginfo/builtin-thread-id.slang"
+    ],
+    "tests/debuginfo/debug-do-while-locals.slang.spvdb.spv": [
+      "tests/debuginfo/debug-do-while-locals.slang"
+    ],
+    "tests/debuginfo/debug-generic-inlined.slang.spvdb.spv": [
+      "tests/debuginfo/debug-generic-inlined.slang"
+    ],
+    "tests/debuginfo/debug-import-location.slang.spvdb.spv": [
+      "tests/debuginfo/debug-import-location.slang"
+    ],
+    "tests/debuginfo/debug-matrix-layout.slang.spvdb.spv": [
+      "tests/debuginfo/debug-matrix-layout.slang"
+    ],
+    "tests/debuginfo/debug-no-else-if.slang.spvdb.spv": [
+      "tests/debuginfo/debug-no-else-if.slang"
+    ],
+    "tests/debuginfo/debug-step-into-ctor.slang.spvdb.spv": [
+      "tests/debuginfo/debug-step-into-ctor.slang"
+    ],
+    "tests/debuginfo/debug-struct-opt.slang.spvdb.spv": [
+      "tests/debuginfo/debug-struct-opt.slang"
+    ],
+    "tests/debuginfo/debug-this-in-init.slang.spvdb.spv": [
+      "tests/debuginfo/debug-this-in-init.slang"
+    ],
+    "tests/debuginfo/debug-void-return.slang.spvdb.spv": [
+      "tests/debuginfo/debug-void-return.slang"
+    ],
+    "tests/debuginfo/debug-void-typed-var.slang.spvdb.spv": [
+      "tests/debuginfo/debug-void-typed-var.slang"
+    ],
+    "tests/debuginfo/float-locals.slang.spvdb.spv": [
+      "tests/debuginfo/float-locals.slang"
+    ],
+    "tests/debuginfo/fragment-shader.slang.spvdb.spv": [
+      "tests/debuginfo/fragment-shader.slang"
+    ],
+    "tests/debuginfo/function-parameters.slang.spvdb.spv": [
+      "tests/debuginfo/function-parameters.slang"
+    ],
+    "tests/debuginfo/if-else-stepping.slang.spvdb.spv": [
+      "tests/debuginfo/if-else-stepping.slang"
+    ],
+    "tests/debuginfo/inlined.slang.spvdb.spv": [
+      "tests/debuginfo/inlined.slang"
+    ],
+    "tests/debuginfo/lexical-scope.slang.spvdb.spv": [
+      "tests/debuginfo/lexical-scope.slang"
+    ],
+    "tests/debuginfo/loop-stepping.slang.1.spvdb.spv": [
+      "tests/debuginfo/loop-stepping.slang"
+    ],
+    "tests/debuginfo/loop-stepping.slang.spvdb.spv": [
+      "tests/debuginfo/loop-stepping.slang"
+    ],
+    "tests/debuginfo/non-inlined-call.slang.spvdb.spv": [
+      "tests/debuginfo/non-inlined-call.slang"
+    ],
+    "tests/debuginfo/stepping.slang.spvdb.spv": [
+      "tests/debuginfo/stepping.slang"
+    ],
+    "tests/debuginfo/struct-locals.slang.spvdb.spv": [
+      "tests/debuginfo/struct-locals.slang"
+    ],
+    "tests/debuginfo/variable-shadowing.slang.spvdb.spv": [
+      "tests/debuginfo/variable-shadowing.slang"
+    ],
+    "tests/debuginfo/vertex-shader.slang.spvdb.spv": [
+      "tests/debuginfo/vertex-shader.slang"
+    ],
+    "tests/debuginfo/while-loop.slang.spvdb.spv": [
+      "tests/debuginfo/while-loop.slang"
+    ],
+    "tests/diagnostics/module-format-not-finalized/emit-source-map.zip": [
+      "tests/diagnostics/module-format-not-finalized/emit-source-map.slang"
+    ],
+    "tests/glsl-intrinsic/atomic/atomic-counter-separate-compilation-module.slang-module": [
+      "tests/glsl-intrinsic/atomic/atomic-counter-separate-compilation.slang"
+    ],
+    "tests/glsl-intrinsic/raytracing/ray-location-separate-compilation-module.slang-module": [
+      "tests/glsl-intrinsic/raytracing/ray-location-separate-compilation.slang"
+    ],
+    "tests/ir/dump-module.slang-module": [
+      "tests/ir/dump-module.slang"
+    ],
+    "tests/library/export-library-generics-test.slang-module": [
+      "tests/library/export-library-generics.slang"
+    ],
+    "tests/library/export-library-generics.slang-module": [
+      "tests/library/precompiled-dxil-generics.slang",
+      "tests/library/precompiled-spirv-generics.slang"
+    ],
+    "tests/library/linked.dxil": [
+      "tests/library/precompiled-dxil-generics.slang",
+      "tests/library/precompiled-dxil.slang"
+    ],
+    "tests/library/linked.spirv": [
+      "tests/library/precompiled-spirv-generics.slang",
+      "tests/library/precompiled-spirv-pointer-param.slang"
+    ],
+    "tests/modules/multi-target-module.slang-module": [
+      "tests/modules/multi-target-module.slang"
+    ],
+    "tests/ray-tracing-2/compatibility/legacy-only/metadata-values-cache.slang-module": [
+      "tests/ray-tracing-2/compatibility/legacy-only/metadata-does-not-activate.slang"
+    ],
+    "tests/ray-tracing-2/compatibility/mixed-api/command-line-stage-cache.slang-module": [
+      "tests/ray-tracing-2/compatibility/mixed-api/command-line-stage.slang"
+    ],
+    "tests/ray-tracing-2/compatibility/mixed-api/native-entry-stage-input-cache.slang-module": [
+      "tests/ray-tracing-2/compatibility/mixed-api/native-entry-stage-input.slang"
+    ],
+    "tests/ray-tracing-2/frontend/module/descriptor-cache.slang-module": [
+      "tests/ray-tracing-2/frontend/module/intrinsic-descriptor.slang"
+    ],
+    "tests/ray-tracing-2/frontend/module/magic-first-stage-cache.slang-module": [
+      "tests/ray-tracing-2/frontend/module/magic-stage-module.slang"
+    ],
+    "tests/ray-tracing-2/frontend/module/magic-second-stage-cache.slang-module": [
+      "tests/ray-tracing-2/frontend/module/magic-stage-module.slang"
+    ],
+    "tests/ray-tracing-2/frontend/module/refined-miss-invoke-cache.slang-module": [
+      "tests/ray-tracing-2/frontend/module/refined-stage-direct-invoke.slang"
+    ],
+    "tests/ray-tracing-2/frontend/module/stage-input-copy-cache.slang-module": [
+      "tests/ray-tracing-2/frontend/module/stage-input-copy-module.slang"
+    ],
+    "tests/serialization/obfuscated-loc-module.slang-module": [
+      "tests/serialization/obfuscated-module-check-loc.slang"
+    ],
+    "tests/serialization/obfuscated-loc-module.zip": [
+      "tests/serialization/obfuscated-module-check-loc.slang"
+    ],
+    "tests/serialization/obfuscated-serialized-module.slang-module": [
+      "tests/serialization/obfuscated-serialized-module-test.slang"
+    ],
+    "tests/serialization/slang-glsl-module-generated.actual": [
+      "tests/serialization/std-lib-serialize.slang",
+      "tests/serialization/obfuscated-serialized-module-test.slang",
+      "tests/serialization/serialized-module-test.slang",
+      "tests/serialization/obfuscated-module-check-loc.slang",
+      "tests/serialization/effective-this-param-info.slang"
+    ],
+    "tests/spirv/debug-function-scope-separate-compilation-module.slang-module": [
+      "tests/spirv/debug-function-scope-separate-compilation.slang"
+    ],
+    "tests/spirv/debug-info-artificial-generics.slang-module": [
+      "tests/spirv/debug-info-artificial-generics.slang"
+    ],
+    "tests/spirv/debug-info-artificial-witness.slang-module": [
+      "tests/spirv/debug-info-artificial-witness.slang"
+    ],
+    "tests/spirv/debug-info-opaque-types.dbg.spv": [
+      "tests/spirv/debug-info-opaque-types.slang"
+    ],
+    "tests/spirv/debug-lexical-scope-module.slang-module": [
+      "tests/spirv/debug-lexical-scope-serialized.slang"
+    ],
+    "tests/spirv/debug-lexical-scope-restore.dbg.spv": [
+      "tests/spirv/debug-lexical-scope-restore.slang"
+    ],
+    "tests/spirv/debug-lexical-scope-serialized-minimal.slang-module": [
+      "tests/spirv/debug-lexical-scope-serialized-minimal.slang"
+    ],
+    "tests/spirv/debug-scope-restore-module.slang-module": [
+      "tests/spirv/debug-scope-restore-serialized.slang"
+    ],
+    "tests/spirv/debug-source-separate-compilation-module.slang-module": [
+      "tests/spirv/debug-source-separate-compilation.slang"
+    ],
+    "tests/spirv/separate-debug-without-spirv-opt-O0.dbg.spv": [
+      "tests/spirv/separate-debug-without-spirv-opt.slang"
+    ],
+    "tests/spirv/separate-debug-without-spirv-opt-O0.spv": [
+      "tests/spirv/separate-debug-without-spirv-opt.slang"
+    ],
+    "tests/spirv/separate-debug.dbg.spv": [
+      "tests/spirv/separate-debug.slang"
+    ]
+  },
+  "paths": [
+    {
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.cuda.actual.txt",
+      "status": "different-from-both-stock",
+      "stock_first": "edd7079eeaa68f03c056446bd08ee58282b4b55d9da3305e5dba2d45e4b9ab1c",
+      "prototype": "7e223e9ff98a75833fb2a59fe13e2c154f631e8d0ad759159108d989a2fc76b8",
+      "stock_second": "ca72cfd7f2f1a54a05897f8ddb58f601cef7d18f94d83bf679e0f711c90c3b74",
+      "stock_varies": true
+    },
+    {
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.glsl.actual.txt",
+      "status": "different-from-both-stock",
+      "stock_first": "cc9bda95264ded8a82a1281053b41339fe3825f93b1dff0ca8d9b75da6ca960b",
+      "prototype": "3fbe8a65bec080c628cb30537b92c9a1557c3a3897f67668b28d65cae6c9b531",
+      "stock_second": "f4e9b6bbf0182d4042197cbcd4b271d28c6acf675d9c5124ca6c6b92e7ad7f6d",
+      "stock_varies": true
+    },
+    {
+      "path": "tests/autodiff/was/warped-sampling-1d.slang.vk.actual.txt",
+      "status": "matches-one-stock",
+      "stock_first": "2afca6a91d74f5a068365fd4dc55ca4a224a732b567a8eb48f294f95a699a507",
+      "prototype": "2afca6a91d74f5a068365fd4dc55ca4a224a732b567a8eb48f294f95a699a507",
+      "stock_second": "6c53f44d32ff8fe3ed1f16d99d33308c187f8658a6aad26dfb24b6c67afdb822",
+      "stock_varies": true
+    },
+    {
+      "path": "tests/bugs/legalize-defuse-no-zero-init.slang.5.cpu.actual.txt",
+      "status": "different-from-both-stock",
+      "stock_first": "5bd9058db4299de8fc763a487e3482f2ccdc27ed8d3a4fdf92d3953de0f05f33",
+      "prototype": "2d19b206d118c71ef7220f33138ba64916e70a7c162ec11fd1b3186f8eb88055",
+      "stock_second": "bb98bc29143495d44ba659cadfcafc2e33b4e688a7ea6415821f6e26865de0c2",
+      "stock_varies": true
+    },
+    {
+      "path": "tests/cpp-compiler/c-compile-pass-through-shared-library.c.actual",
+      "status": "different-from-both-stock",
+      "stock_first": "6ed0ce12ab3e099c574e663f11ac3f2f105cfdd959ee3af4256ac815ac4613bd",
+      "prototype": "c0a2bf66feb104c42ab7a9e76d32086b673c3b283002213ef771b5db08646261",
+      "stock_second": "a037ce340cf6a8c189f4b7bd2490cb848976c570ac33842ab35a8bcfabb1ac3e",
+      "stock_varies": true
+    },
+    {
+      "path": "tests/debuginfo/basic-compute.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "852ef04823d9111af0104ef12d926ec7631fa69e798483297e7344fa6a35c25b",
+      "prototype": "852ef04823d9111af0104ef12d926ec7631fa69e798483297e7344fa6a35c25b",
+      "stock_second": "852ef04823d9111af0104ef12d926ec7631fa69e798483297e7344fa6a35c25b",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/bool-locals.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "61ec553021649bfb36c13c736a14961f49afa6a3b901b50902381e77c7f8900c",
+      "prototype": "61ec553021649bfb36c13c736a14961f49afa6a3b901b50902381e77c7f8900c",
+      "stock_second": "61ec553021649bfb36c13c736a14961f49afa6a3b901b50902381e77c7f8900c",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/builtin-branch.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "ab6565ddff12427d427340c4951ac6ef346c2b2f27203e07507d6fedc3a58a40",
+      "prototype": "ab6565ddff12427d427340c4951ac6ef346c2b2f27203e07507d6fedc3a58a40",
+      "stock_second": "ab6565ddff12427d427340c4951ac6ef346c2b2f27203e07507d6fedc3a58a40",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/builtin-thread-id.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "e622e333ff0f091e586a299edfb62930870e5688a2e1acbe95afa22b0723edb6",
+      "prototype": "e622e333ff0f091e586a299edfb62930870e5688a2e1acbe95afa22b0723edb6",
+      "stock_second": "e622e333ff0f091e586a299edfb62930870e5688a2e1acbe95afa22b0723edb6",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/debug-do-while-locals.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "d81a5034a7e13d99c0851e47a7bc379846dbac11cea838c161ecaaaf34d0d899",
+      "prototype": "d81a5034a7e13d99c0851e47a7bc379846dbac11cea838c161ecaaaf34d0d899",
+      "stock_second": "d81a5034a7e13d99c0851e47a7bc379846dbac11cea838c161ecaaaf34d0d899",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/debug-generic-inlined.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "8cb107668dbc460951c8de2273cd13b1cf1652392d83c6db64949894171ab574",
+      "prototype": "8cb107668dbc460951c8de2273cd13b1cf1652392d83c6db64949894171ab574",
+      "stock_second": "8cb107668dbc460951c8de2273cd13b1cf1652392d83c6db64949894171ab574",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/debug-import-location.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "182afe8a7213b1117b7f8ffa5cdf6158e75158059f7373d57f1425071066ffb5",
+      "prototype": "182afe8a7213b1117b7f8ffa5cdf6158e75158059f7373d57f1425071066ffb5",
+      "stock_second": "182afe8a7213b1117b7f8ffa5cdf6158e75158059f7373d57f1425071066ffb5",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/debug-matrix-layout.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "9c60976d096dee563548cfc9fffb8d8d16dd670bca1351caf49613c56be34b98",
+      "prototype": "9c60976d096dee563548cfc9fffb8d8d16dd670bca1351caf49613c56be34b98",
+      "stock_second": "9c60976d096dee563548cfc9fffb8d8d16dd670bca1351caf49613c56be34b98",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/debug-no-else-if.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "08dcc68ae237e3423a4ef6fba90a1950d123811da1b0ef090ee4aa3afb44ca31",
+      "prototype": "08dcc68ae237e3423a4ef6fba90a1950d123811da1b0ef090ee4aa3afb44ca31",
+      "stock_second": "08dcc68ae237e3423a4ef6fba90a1950d123811da1b0ef090ee4aa3afb44ca31",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/debug-step-into-ctor.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "144074019a9ca89f663c50e2ca8928a01ef1578dee69e24bad0c1905334c1a8a",
+      "prototype": "144074019a9ca89f663c50e2ca8928a01ef1578dee69e24bad0c1905334c1a8a",
+      "stock_second": "144074019a9ca89f663c50e2ca8928a01ef1578dee69e24bad0c1905334c1a8a",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/debug-struct-opt.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "6aa95ac9d23e752ef38408baf13759a7312c528c2d673e5bbea71b74be4e4115",
+      "prototype": "6aa95ac9d23e752ef38408baf13759a7312c528c2d673e5bbea71b74be4e4115",
+      "stock_second": "6aa95ac9d23e752ef38408baf13759a7312c528c2d673e5bbea71b74be4e4115",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/debug-this-in-init.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "9db2e1897d003b1ce26c85db871effb2eb5f5fb58c88ca8a6e51b9c5f869d29a",
+      "prototype": "9db2e1897d003b1ce26c85db871effb2eb5f5fb58c88ca8a6e51b9c5f869d29a",
+      "stock_second": "9db2e1897d003b1ce26c85db871effb2eb5f5fb58c88ca8a6e51b9c5f869d29a",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/debug-void-return.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "56169645bd1415195c0891898fa5495646967afb601708e336644322cb13b7c5",
+      "prototype": "56169645bd1415195c0891898fa5495646967afb601708e336644322cb13b7c5",
+      "stock_second": "56169645bd1415195c0891898fa5495646967afb601708e336644322cb13b7c5",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/debug-void-typed-var.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "770459a651228f0c6f4e7ef5e4ae8e0b91fe00ffdc823df32fb770bc5fe2cbe8",
+      "prototype": "770459a651228f0c6f4e7ef5e4ae8e0b91fe00ffdc823df32fb770bc5fe2cbe8",
+      "stock_second": "770459a651228f0c6f4e7ef5e4ae8e0b91fe00ffdc823df32fb770bc5fe2cbe8",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/float-locals.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "52baf3a430062cbd1d6d0fbb77938a80b813148a4958251d0c0300814ba9584b",
+      "prototype": "52baf3a430062cbd1d6d0fbb77938a80b813148a4958251d0c0300814ba9584b",
+      "stock_second": "52baf3a430062cbd1d6d0fbb77938a80b813148a4958251d0c0300814ba9584b",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/fragment-shader.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "f8963e5ceb78c995e126499d1813dfaedcc1ecca02d1f229dc598d65b54ee042",
+      "prototype": "f8963e5ceb78c995e126499d1813dfaedcc1ecca02d1f229dc598d65b54ee042",
+      "stock_second": "f8963e5ceb78c995e126499d1813dfaedcc1ecca02d1f229dc598d65b54ee042",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/function-parameters.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "36f89d3f814a781bf9f2a4fc58870be21cd607d3f0c0cb0114c33a3dcbd65a5e",
+      "prototype": "36f89d3f814a781bf9f2a4fc58870be21cd607d3f0c0cb0114c33a3dcbd65a5e",
+      "stock_second": "36f89d3f814a781bf9f2a4fc58870be21cd607d3f0c0cb0114c33a3dcbd65a5e",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/if-else-stepping.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "3f1922d23d85c652a658f7d94b2216f9f59add4ef444ba10fd464006bcac4626",
+      "prototype": "3f1922d23d85c652a658f7d94b2216f9f59add4ef444ba10fd464006bcac4626",
+      "stock_second": "3f1922d23d85c652a658f7d94b2216f9f59add4ef444ba10fd464006bcac4626",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/inlined.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "b7f3e9d120c81fca97b8582ea1c11d5581327ade0e7e1231773c923c46244e96",
+      "prototype": "b7f3e9d120c81fca97b8582ea1c11d5581327ade0e7e1231773c923c46244e96",
+      "stock_second": "b7f3e9d120c81fca97b8582ea1c11d5581327ade0e7e1231773c923c46244e96",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/lexical-scope.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "584dd186c306149d60ac2d05f6448f96f666eb5a64f9c9bf92c3ece1c2d306a2",
+      "prototype": "584dd186c306149d60ac2d05f6448f96f666eb5a64f9c9bf92c3ece1c2d306a2",
+      "stock_second": "584dd186c306149d60ac2d05f6448f96f666eb5a64f9c9bf92c3ece1c2d306a2",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/loop-stepping.slang.1.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "028f017d25d11328473c4fa9c5adb7c373601545014d5a331352c4d5651654a6",
+      "prototype": "028f017d25d11328473c4fa9c5adb7c373601545014d5a331352c4d5651654a6",
+      "stock_second": "028f017d25d11328473c4fa9c5adb7c373601545014d5a331352c4d5651654a6",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/loop-stepping.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "ed48b446470927b18a23dd7516d3ced073f1586221ea0260fb51369acf0d569e",
+      "prototype": "ed48b446470927b18a23dd7516d3ced073f1586221ea0260fb51369acf0d569e",
+      "stock_second": "ed48b446470927b18a23dd7516d3ced073f1586221ea0260fb51369acf0d569e",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/non-inlined-call.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "9bef7d3f92cf21c52e3e6fec2faa006ee9435d6911a3e282796591b7fb6f4dd2",
+      "prototype": "9bef7d3f92cf21c52e3e6fec2faa006ee9435d6911a3e282796591b7fb6f4dd2",
+      "stock_second": "9bef7d3f92cf21c52e3e6fec2faa006ee9435d6911a3e282796591b7fb6f4dd2",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/stepping.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "b20952f470a003eb675797e9f5a69cbeafc74c9db9f36bed588e3d5d6aa673e4",
+      "prototype": "b20952f470a003eb675797e9f5a69cbeafc74c9db9f36bed588e3d5d6aa673e4",
+      "stock_second": "b20952f470a003eb675797e9f5a69cbeafc74c9db9f36bed588e3d5d6aa673e4",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/struct-locals.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "1af82a91caf0a4ece43faf1ee12ca78891482848a6c40fb0e24618c1d2556744",
+      "prototype": "1af82a91caf0a4ece43faf1ee12ca78891482848a6c40fb0e24618c1d2556744",
+      "stock_second": "1af82a91caf0a4ece43faf1ee12ca78891482848a6c40fb0e24618c1d2556744",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/variable-shadowing.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "31d20319ab1505085bef84608c9716c5fc39ba1132cf7f73845ac0b1bcdd4f9c",
+      "prototype": "31d20319ab1505085bef84608c9716c5fc39ba1132cf7f73845ac0b1bcdd4f9c",
+      "stock_second": "31d20319ab1505085bef84608c9716c5fc39ba1132cf7f73845ac0b1bcdd4f9c",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/vertex-shader.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "da35c2fd2577a1e5ea140bab718ae557e999874ce0ef82aa48611567b6c74171",
+      "prototype": "da35c2fd2577a1e5ea140bab718ae557e999874ce0ef82aa48611567b6c74171",
+      "stock_second": "da35c2fd2577a1e5ea140bab718ae557e999874ce0ef82aa48611567b6c74171",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/debuginfo/while-loop.slang.spvdb.spv",
+      "status": "all-identical",
+      "stock_first": "a763d6baa63980e4ee4d25a4dac14bb3ec4d2404ff4ab48b7a6fcb0356ec43b6",
+      "prototype": "a763d6baa63980e4ee4d25a4dac14bb3ec4d2404ff4ab48b7a6fcb0356ec43b6",
+      "stock_second": "a763d6baa63980e4ee4d25a4dac14bb3ec4d2404ff4ab48b7a6fcb0356ec43b6",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/diagnostics/module-format-not-finalized/emit-source-map.zip",
+      "status": "different-from-both-stock",
+      "stock_first": "008b463c776f67bd585d61fc7186f37e4598e3a2e1343da4bedaf58efc7e3fbc",
+      "prototype": "8405f9e5b1baed6cf892fc46aecaf5df3e9ff57a34b4deb1c131732ac0c4933a",
+      "stock_second": "5123561da6fd386de1e07ae12d044d5897b7128f97cbf836e87e51315232067e",
+      "stock_varies": true
+    },
+    {
+      "path": "tests/glsl-intrinsic/atomic/atomic-counter-separate-compilation-module.slang-module",
+      "status": "different-from-both-stock",
+      "stock_first": "45b386c7e3b19c5f3b6bff9bf81e42298b9f355a61492d6d16dcca86a0f3946a",
+      "prototype": "4e6175c97def2d113f6c69baa688718bdcbf31ef9777233454f461a4ce8719c5",
+      "stock_second": "4baaecc876e9b17fef0fd6bc601150e2f3b5248d034a680ee6290b0b012e2ded",
+      "stock_varies": true
+    },
+    {
+      "path": "tests/glsl-intrinsic/raytracing/ray-location-separate-compilation-module.slang-module",
+      "status": "different-from-both-stock",
+      "stock_first": "467e1b2865314677e4a0be1ee23d772855fdb0d19c3aa4fbf719ea42cbd0b753",
+      "prototype": "e6b3e6a563c466111c0ab0bca4bab3187f0f29f0e482014b86904a6d033a1ab5",
+      "stock_second": "b4e1752d0265b66cbb05ed2b9a99cb11c49ff4d2dcc2efe5a916cddd799f6568",
+      "stock_varies": true
+    },
+    {
+      "path": "tests/ir/dump-module.slang-module",
+      "status": "different-from-both-stock",
+      "stock_first": "0f155deffd999821014bd80cbce58ce97522292e947010f87fc4a73fd412b566",
+      "prototype": "f452c847469e9517f26667559dc0c867b0924f1a732d4210f521d4f929cd7b9e",
+      "stock_second": "8d2aef9cc10527dc8f0cde8bd8ae0ce3fb87773c113d6685d81577ace51d99a9",
+      "stock_varies": true
+    },
+    {
+      "path": "tests/library/export-library-generics-test.slang-module",
+      "status": "different-from-both-stock",
+      "stock_first": "cf3060c0877ab933b7b62fb583f1b8df2776a42c5872fbb5ffb2f500fefb9fc2",
+      "prototype": "58e7b7e425de4c29ca95f05150095056184fb2131de2a2561f1129d585b85827",
+      "stock_second": "c98447adaecd530ff375b58667e9d0911c4bc8d9012b81ebe6e6421b992d1b5a",
+      "stock_varies": true
+    },
+    {
+      "path": "tests/library/export-library-generics.slang-module",
+      "status": "different-from-both-stock",
+      "stock_first": "0f7a0b922aec1ba48728fe52d6b0f25f55ece51490efffbd17bd3c5e811e29c7",
+      "prototype": "58e7b7e425de4c29ca95f05150095056184fb2131de2a2561f1129d585b85827",
+      "stock_second": "c98447adaecd530ff375b58667e9d0911c4bc8d9012b81ebe6e6421b992d1b5a",
+      "stock_varies": true
+    },
+    {
+      "path": "tests/library/linked.dxil",
+      "status": "all-identical",
+      "stock_first": "7718e5a571f068e2345a50daef242974891d540ae8a8ad8ca0aa2fd9d562e4d3",
+      "prototype": "7718e5a571f068e2345a50daef242974891d540ae8a8ad8ca0aa2fd9d562e4d3",
+      "stock_second": "7718e5a571f068e2345a50daef242974891d540ae8a8ad8ca0aa2fd9d562e4d3",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/library/linked.spirv",
+      "status": "matches-one-stock",
+      "stock_first": "5ae7a1b2a5ce49873319bf4bc8841695ce2552517320ffa49f6214bcca42bc9e",
+      "prototype": "fe97dd1c3a78ce00e30b35c12eff8688a39e3fe67edbf8eaf45da45b2bd43231",
+      "stock_second": "fe97dd1c3a78ce00e30b35c12eff8688a39e3fe67edbf8eaf45da45b2bd43231",
+      "stock_varies": true
+    },
+    {
+      "path": "tests/modules/multi-target-module.slang-module",
+      "status": "different-from-both-stock",
+      "stock_first": "dab3ded95cdc01a36cf0a49b01eb808714798836a13d8ec2942932a2141d1154",
+      "prototype": "c149fa5f5410071ea036187ee7ef64a8ccce1dcbd618c11c858c21ccf65897fb",
+      "stock_second": "4e549bed68d93a2a42b883cfe367164cc920beeb544f4f2e3f4cf110d7b1a713",
+      "stock_varies": true
+    },
+    {
+      "path": "tests/ray-tracing-2/compatibility/legacy-only/metadata-values-cache.slang-module",
+      "status": "all-identical",
+      "stock_first": "891e483d03ed60af29777cea544ac1631ee58c16590c07b2e1fa8302a6df77fa",
+      "prototype": "891e483d03ed60af29777cea544ac1631ee58c16590c07b2e1fa8302a6df77fa",
+      "stock_second": "891e483d03ed60af29777cea544ac1631ee58c16590c07b2e1fa8302a6df77fa",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/ray-tracing-2/compatibility/mixed-api/command-line-stage-cache.slang-module",
+      "status": "all-identical",
+      "stock_first": "d62eb4c03415fd86c7927c5c593a4dcaa858fb285ac3e6c03a9656774a9a2366",
+      "prototype": "d62eb4c03415fd86c7927c5c593a4dcaa858fb285ac3e6c03a9656774a9a2366",
+      "stock_second": "d62eb4c03415fd86c7927c5c593a4dcaa858fb285ac3e6c03a9656774a9a2366",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/ray-tracing-2/compatibility/mixed-api/native-entry-stage-input-cache.slang-module",
+      "status": "all-identical",
+      "stock_first": "75052610d792fb4d4ede097e05d7b6cc5c6f0015746eaab2487eeaa183dd54f9",
+      "prototype": "75052610d792fb4d4ede097e05d7b6cc5c6f0015746eaab2487eeaa183dd54f9",
+      "stock_second": "75052610d792fb4d4ede097e05d7b6cc5c6f0015746eaab2487eeaa183dd54f9",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/ray-tracing-2/frontend/module/descriptor-cache.slang-module",
+      "status": "all-identical",
+      "stock_first": "b40675bd04585bbf6e991f9c5fe566b7c4568af9deed51a5b3497b3a6fbe7cbc",
+      "prototype": "b40675bd04585bbf6e991f9c5fe566b7c4568af9deed51a5b3497b3a6fbe7cbc",
+      "stock_second": "b40675bd04585bbf6e991f9c5fe566b7c4568af9deed51a5b3497b3a6fbe7cbc",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/ray-tracing-2/frontend/module/magic-first-stage-cache.slang-module",
+      "status": "all-identical",
+      "stock_first": "0d3a84bac7bd673014bab14686a9a3127cbcf06867703616d1670616f9751a70",
+      "prototype": "0d3a84bac7bd673014bab14686a9a3127cbcf06867703616d1670616f9751a70",
+      "stock_second": "0d3a84bac7bd673014bab14686a9a3127cbcf06867703616d1670616f9751a70",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/ray-tracing-2/frontend/module/magic-second-stage-cache.slang-module",
+      "status": "all-identical",
+      "stock_first": "b5701143f841c844cffcb3641e5cfb264c0955514db811cb41a349c191946bf3",
+      "prototype": "b5701143f841c844cffcb3641e5cfb264c0955514db811cb41a349c191946bf3",
+      "stock_second": "b5701143f841c844cffcb3641e5cfb264c0955514db811cb41a349c191946bf3",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/ray-tracing-2/frontend/module/refined-miss-invoke-cache.slang-module",
+      "status": "all-identical",
+      "stock_first": "1043eb9fade18eeca977528ddae9687fd3a579bf53a7192809498498816ebe40",
+      "prototype": "1043eb9fade18eeca977528ddae9687fd3a579bf53a7192809498498816ebe40",
+      "stock_second": "1043eb9fade18eeca977528ddae9687fd3a579bf53a7192809498498816ebe40",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/ray-tracing-2/frontend/module/stage-input-copy-cache.slang-module",
+      "status": "all-identical",
+      "stock_first": "280440a034a8229a983aeafff772ecede741894f0fbfec0dfbea92468675ce30",
+      "prototype": "280440a034a8229a983aeafff772ecede741894f0fbfec0dfbea92468675ce30",
+      "stock_second": "280440a034a8229a983aeafff772ecede741894f0fbfec0dfbea92468675ce30",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/serialization/obfuscated-loc-module.slang-module",
+      "status": "all-identical",
+      "stock_first": "1607ddd3f95794fc740fdc840fc2e26a7b8d2b576860a7a693f559afbf2dd7bd",
+      "prototype": "1607ddd3f95794fc740fdc840fc2e26a7b8d2b576860a7a693f559afbf2dd7bd",
+      "stock_second": "1607ddd3f95794fc740fdc840fc2e26a7b8d2b576860a7a693f559afbf2dd7bd",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/serialization/obfuscated-loc-module.zip",
+      "status": "different-from-both-stock",
+      "stock_first": "b3c793391f691cced78ab5bfba94e446b9d277608ef0bb023aac27be35f86536",
+      "prototype": "dbf3ed717e7b553c6627db99fd5ba2c2b9ee07784aa7a69e8d04735941783730",
+      "stock_second": "f6d4967a2d529fd24e918c13c69d3725915fce47da2bbc2e2371a92d1da191e5",
+      "stock_varies": true
+    },
+    {
+      "path": "tests/serialization/obfuscated-serialized-module.slang-module",
+      "status": "all-identical",
+      "stock_first": "79fdf26ac2c17f5ac34585af79a711da3e5413973e05334b3edab2ced8d36aa9",
+      "prototype": "79fdf26ac2c17f5ac34585af79a711da3e5413973e05334b3edab2ced8d36aa9",
+      "stock_second": "79fdf26ac2c17f5ac34585af79a711da3e5413973e05334b3edab2ced8d36aa9",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/serialization/slang-glsl-module-generated.actual",
+      "status": "all-identical",
+      "stock_first": "5304974c5bebfd6924e562521e3839040a81e520e032b2ef86af9b9653b44ed0",
+      "prototype": "5304974c5bebfd6924e562521e3839040a81e520e032b2ef86af9b9653b44ed0",
+      "stock_second": "5304974c5bebfd6924e562521e3839040a81e520e032b2ef86af9b9653b44ed0",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/spirv/debug-function-scope-separate-compilation-module.slang-module",
+      "status": "all-identical",
+      "stock_first": "af2e150c204f8f7045e9b1f138474d82a1eaa22e9aaaae999c6b12d310707a18",
+      "prototype": "af2e150c204f8f7045e9b1f138474d82a1eaa22e9aaaae999c6b12d310707a18",
+      "stock_second": "af2e150c204f8f7045e9b1f138474d82a1eaa22e9aaaae999c6b12d310707a18",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/spirv/debug-info-artificial-generics.slang-module",
+      "status": "all-identical",
+      "stock_first": "6f404c5c6367d918960728846a7ddf295bc59e0f5a97998c384b6855dcdde99c",
+      "prototype": "6f404c5c6367d918960728846a7ddf295bc59e0f5a97998c384b6855dcdde99c",
+      "stock_second": "6f404c5c6367d918960728846a7ddf295bc59e0f5a97998c384b6855dcdde99c",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/spirv/debug-info-artificial-witness.slang-module",
+      "status": "all-identical",
+      "stock_first": "4f30e29fef562a39b62fc6a8516ae6965403b758d7d9412faf3128e2e3249098",
+      "prototype": "4f30e29fef562a39b62fc6a8516ae6965403b758d7d9412faf3128e2e3249098",
+      "stock_second": "4f30e29fef562a39b62fc6a8516ae6965403b758d7d9412faf3128e2e3249098",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/spirv/debug-info-opaque-types.dbg.spv",
+      "status": "all-identical",
+      "stock_first": "1661ba8cc14b32e0eb72a456edbc5dce9ebf1c75dd536db804d5d143605759e0",
+      "prototype": "1661ba8cc14b32e0eb72a456edbc5dce9ebf1c75dd536db804d5d143605759e0",
+      "stock_second": "1661ba8cc14b32e0eb72a456edbc5dce9ebf1c75dd536db804d5d143605759e0",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/spirv/debug-lexical-scope-module.slang-module",
+      "status": "all-identical",
+      "stock_first": "4857c224fbbd1b8b557a1a6456ea853c17d261f4f925f6f9b4f9bfe1765d7121",
+      "prototype": "4857c224fbbd1b8b557a1a6456ea853c17d261f4f925f6f9b4f9bfe1765d7121",
+      "stock_second": "4857c224fbbd1b8b557a1a6456ea853c17d261f4f925f6f9b4f9bfe1765d7121",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/spirv/debug-lexical-scope-restore.dbg.spv",
+      "status": "all-identical",
+      "stock_first": "ab3461090e064670c3cee35515c1af43da426d9801f7df663a413624522a0927",
+      "prototype": "ab3461090e064670c3cee35515c1af43da426d9801f7df663a413624522a0927",
+      "stock_second": "ab3461090e064670c3cee35515c1af43da426d9801f7df663a413624522a0927",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/spirv/debug-lexical-scope-serialized-minimal.slang-module",
+      "status": "all-identical",
+      "stock_first": "62f41bf652f86e064fa393d5b11fd2a1980fdc30acf276e6ebedd23c944ca891",
+      "prototype": "62f41bf652f86e064fa393d5b11fd2a1980fdc30acf276e6ebedd23c944ca891",
+      "stock_second": "62f41bf652f86e064fa393d5b11fd2a1980fdc30acf276e6ebedd23c944ca891",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/spirv/debug-scope-restore-module.slang-module",
+      "status": "all-identical",
+      "stock_first": "f3cd7e0fd423da1876615a3cdab8537ab82b4428bbbf59272acddb107d5f85eb",
+      "prototype": "f3cd7e0fd423da1876615a3cdab8537ab82b4428bbbf59272acddb107d5f85eb",
+      "stock_second": "f3cd7e0fd423da1876615a3cdab8537ab82b4428bbbf59272acddb107d5f85eb",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/spirv/debug-source-separate-compilation-module.slang-module",
+      "status": "all-identical",
+      "stock_first": "8c38f9883a2f2a21fa7b59d62b4dd05e53b48aa92777aa1bdd88fda31d11ae5b",
+      "prototype": "8c38f9883a2f2a21fa7b59d62b4dd05e53b48aa92777aa1bdd88fda31d11ae5b",
+      "stock_second": "8c38f9883a2f2a21fa7b59d62b4dd05e53b48aa92777aa1bdd88fda31d11ae5b",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/spirv/separate-debug-without-spirv-opt-O0.dbg.spv",
+      "status": "all-identical",
+      "stock_first": "9e5674aa501c31d28621a73503613b1bcfaa10bfa4aaad8e8568953c10ce2dce",
+      "prototype": "9e5674aa501c31d28621a73503613b1bcfaa10bfa4aaad8e8568953c10ce2dce",
+      "stock_second": "9e5674aa501c31d28621a73503613b1bcfaa10bfa4aaad8e8568953c10ce2dce",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/spirv/separate-debug-without-spirv-opt-O0.spv",
+      "status": "all-identical",
+      "stock_first": "290baddd2331b5e680cf0f1c09bfedc3e468d515af9b168baa9155630ecf116e",
+      "prototype": "290baddd2331b5e680cf0f1c09bfedc3e468d515af9b168baa9155630ecf116e",
+      "stock_second": "290baddd2331b5e680cf0f1c09bfedc3e468d515af9b168baa9155630ecf116e",
+      "stock_varies": false
+    },
+    {
+      "path": "tests/spirv/separate-debug.dbg.spv",
+      "status": "all-identical",
+      "stock_first": "619f41465af3713eb0984894da32fcd00cd6fc9d4132434b1d4107158771b13e",
+      "prototype": "619f41465af3713eb0984894da32fcd00cd6fc9d4132434b1d4107158771b13e",
+      "stock_second": "619f41465af3713eb0984894da32fcd00cd6fc9d4132434b1d4107158771b13e",
+      "stock_varies": false
+    }
+  ],
+  "arms": [
+    {
+      "arm": "stock",
+      "command": [
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate-v3\\Release\\bin\\slang-test.exe",
+        "-use-test-server",
+        "-server-count",
+        "8",
+        "-include-list",
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\same-path-default\\files.txt"
+      ],
+      "fixture": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\cpp-path-control-tey_bgj6\\suite",
+      "hashes": {
+        "tests/autodiff/was/warped-sampling-1d.slang.cuda.actual.txt": "edd7079eeaa68f03c056446bd08ee58282b4b55d9da3305e5dba2d45e4b9ab1c",
+        "tests/autodiff/was/warped-sampling-1d.slang.glsl.actual.txt": "cc9bda95264ded8a82a1281053b41339fe3825f93b1dff0ca8d9b75da6ca960b",
+        "tests/autodiff/was/warped-sampling-1d.slang.vk.actual.txt": "2afca6a91d74f5a068365fd4dc55ca4a224a732b567a8eb48f294f95a699a507",
+        "tests/bugs/legalize-defuse-no-zero-init.slang.5.cpu.actual.txt": "5bd9058db4299de8fc763a487e3482f2ccdc27ed8d3a4fdf92d3953de0f05f33",
+        "tests/cpp-compiler/c-compile-pass-through-shared-library.c.actual": "6ed0ce12ab3e099c574e663f11ac3f2f105cfdd959ee3af4256ac815ac4613bd",
+        "tests/debuginfo/basic-compute.slang.spvdb.spv": "852ef04823d9111af0104ef12d926ec7631fa69e798483297e7344fa6a35c25b",
+        "tests/debuginfo/bool-locals.slang.spvdb.spv": "61ec553021649bfb36c13c736a14961f49afa6a3b901b50902381e77c7f8900c",
+        "tests/debuginfo/builtin-branch.slang.spvdb.spv": "ab6565ddff12427d427340c4951ac6ef346c2b2f27203e07507d6fedc3a58a40",
+        "tests/debuginfo/builtin-thread-id.slang.spvdb.spv": "e622e333ff0f091e586a299edfb62930870e5688a2e1acbe95afa22b0723edb6",
+        "tests/debuginfo/debug-do-while-locals.slang.spvdb.spv": "d81a5034a7e13d99c0851e47a7bc379846dbac11cea838c161ecaaaf34d0d899",
+        "tests/debuginfo/debug-generic-inlined.slang.spvdb.spv": "8cb107668dbc460951c8de2273cd13b1cf1652392d83c6db64949894171ab574",
+        "tests/debuginfo/debug-import-location.slang.spvdb.spv": "182afe8a7213b1117b7f8ffa5cdf6158e75158059f7373d57f1425071066ffb5",
+        "tests/debuginfo/debug-matrix-layout.slang.spvdb.spv": "9c60976d096dee563548cfc9fffb8d8d16dd670bca1351caf49613c56be34b98",
+        "tests/debuginfo/debug-no-else-if.slang.spvdb.spv": "08dcc68ae237e3423a4ef6fba90a1950d123811da1b0ef090ee4aa3afb44ca31",
+        "tests/debuginfo/debug-step-into-ctor.slang.spvdb.spv": "144074019a9ca89f663c50e2ca8928a01ef1578dee69e24bad0c1905334c1a8a",
+        "tests/debuginfo/debug-struct-opt.slang.spvdb.spv": "6aa95ac9d23e752ef38408baf13759a7312c528c2d673e5bbea71b74be4e4115",
+        "tests/debuginfo/debug-this-in-init.slang.spvdb.spv": "9db2e1897d003b1ce26c85db871effb2eb5f5fb58c88ca8a6e51b9c5f869d29a",
+        "tests/debuginfo/debug-void-return.slang.spvdb.spv": "56169645bd1415195c0891898fa5495646967afb601708e336644322cb13b7c5",
+        "tests/debuginfo/debug-void-typed-var.slang.spvdb.spv": "770459a651228f0c6f4e7ef5e4ae8e0b91fe00ffdc823df32fb770bc5fe2cbe8",
+        "tests/debuginfo/float-locals.slang.spvdb.spv": "52baf3a430062cbd1d6d0fbb77938a80b813148a4958251d0c0300814ba9584b",
+        "tests/debuginfo/fragment-shader.slang.spvdb.spv": "f8963e5ceb78c995e126499d1813dfaedcc1ecca02d1f229dc598d65b54ee042",
+        "tests/debuginfo/function-parameters.slang.spvdb.spv": "36f89d3f814a781bf9f2a4fc58870be21cd607d3f0c0cb0114c33a3dcbd65a5e",
+        "tests/debuginfo/if-else-stepping.slang.spvdb.spv": "3f1922d23d85c652a658f7d94b2216f9f59add4ef444ba10fd464006bcac4626",
+        "tests/debuginfo/inlined.slang.spvdb.spv": "b7f3e9d120c81fca97b8582ea1c11d5581327ade0e7e1231773c923c46244e96",
+        "tests/debuginfo/lexical-scope.slang.spvdb.spv": "584dd186c306149d60ac2d05f6448f96f666eb5a64f9c9bf92c3ece1c2d306a2",
+        "tests/debuginfo/loop-stepping.slang.1.spvdb.spv": "028f017d25d11328473c4fa9c5adb7c373601545014d5a331352c4d5651654a6",
+        "tests/debuginfo/loop-stepping.slang.spvdb.spv": "ed48b446470927b18a23dd7516d3ced073f1586221ea0260fb51369acf0d569e",
+        "tests/debuginfo/non-inlined-call.slang.spvdb.spv": "9bef7d3f92cf21c52e3e6fec2faa006ee9435d6911a3e282796591b7fb6f4dd2",
+        "tests/debuginfo/stepping.slang.spvdb.spv": "b20952f470a003eb675797e9f5a69cbeafc74c9db9f36bed588e3d5d6aa673e4",
+        "tests/debuginfo/struct-locals.slang.spvdb.spv": "1af82a91caf0a4ece43faf1ee12ca78891482848a6c40fb0e24618c1d2556744",
+        "tests/debuginfo/variable-shadowing.slang.spvdb.spv": "31d20319ab1505085bef84608c9716c5fc39ba1132cf7f73845ac0b1bcdd4f9c",
+        "tests/debuginfo/vertex-shader.slang.spvdb.spv": "da35c2fd2577a1e5ea140bab718ae557e999874ce0ef82aa48611567b6c74171",
+        "tests/debuginfo/while-loop.slang.spvdb.spv": "a763d6baa63980e4ee4d25a4dac14bb3ec4d2404ff4ab48b7a6fcb0356ec43b6",
+        "tests/diagnostics/module-format-not-finalized/emit-source-map.zip": "008b463c776f67bd585d61fc7186f37e4598e3a2e1343da4bedaf58efc7e3fbc",
+        "tests/glsl-intrinsic/atomic/atomic-counter-separate-compilation-module.slang-module": "45b386c7e3b19c5f3b6bff9bf81e42298b9f355a61492d6d16dcca86a0f3946a",
+        "tests/glsl-intrinsic/raytracing/ray-location-separate-compilation-module.slang-module": "467e1b2865314677e4a0be1ee23d772855fdb0d19c3aa4fbf719ea42cbd0b753",
+        "tests/ir/dump-module.slang-module": "0f155deffd999821014bd80cbce58ce97522292e947010f87fc4a73fd412b566",
+        "tests/library/export-library-generics-test.slang-module": "cf3060c0877ab933b7b62fb583f1b8df2776a42c5872fbb5ffb2f500fefb9fc2",
+        "tests/library/export-library-generics.slang-module": "0f7a0b922aec1ba48728fe52d6b0f25f55ece51490efffbd17bd3c5e811e29c7",
+        "tests/library/linked.dxil": "7718e5a571f068e2345a50daef242974891d540ae8a8ad8ca0aa2fd9d562e4d3",
+        "tests/library/linked.spirv": "5ae7a1b2a5ce49873319bf4bc8841695ce2552517320ffa49f6214bcca42bc9e",
+        "tests/modules/multi-target-module.slang-module": "dab3ded95cdc01a36cf0a49b01eb808714798836a13d8ec2942932a2141d1154",
+        "tests/ray-tracing-2/compatibility/legacy-only/metadata-values-cache.slang-module": "891e483d03ed60af29777cea544ac1631ee58c16590c07b2e1fa8302a6df77fa",
+        "tests/ray-tracing-2/compatibility/mixed-api/command-line-stage-cache.slang-module": "d62eb4c03415fd86c7927c5c593a4dcaa858fb285ac3e6c03a9656774a9a2366",
+        "tests/ray-tracing-2/compatibility/mixed-api/native-entry-stage-input-cache.slang-module": "75052610d792fb4d4ede097e05d7b6cc5c6f0015746eaab2487eeaa183dd54f9",
+        "tests/ray-tracing-2/frontend/module/descriptor-cache.slang-module": "b40675bd04585bbf6e991f9c5fe566b7c4568af9deed51a5b3497b3a6fbe7cbc",
+        "tests/ray-tracing-2/frontend/module/magic-first-stage-cache.slang-module": "0d3a84bac7bd673014bab14686a9a3127cbcf06867703616d1670616f9751a70",
+        "tests/ray-tracing-2/frontend/module/magic-second-stage-cache.slang-module": "b5701143f841c844cffcb3641e5cfb264c0955514db811cb41a349c191946bf3",
+        "tests/ray-tracing-2/frontend/module/refined-miss-invoke-cache.slang-module": "1043eb9fade18eeca977528ddae9687fd3a579bf53a7192809498498816ebe40",
+        "tests/ray-tracing-2/frontend/module/stage-input-copy-cache.slang-module": "280440a034a8229a983aeafff772ecede741894f0fbfec0dfbea92468675ce30",
+        "tests/serialization/obfuscated-loc-module.slang-module": "1607ddd3f95794fc740fdc840fc2e26a7b8d2b576860a7a693f559afbf2dd7bd",
+        "tests/serialization/obfuscated-loc-module.zip": "b3c793391f691cced78ab5bfba94e446b9d277608ef0bb023aac27be35f86536",
+        "tests/serialization/obfuscated-serialized-module.slang-module": "79fdf26ac2c17f5ac34585af79a711da3e5413973e05334b3edab2ced8d36aa9",
+        "tests/serialization/slang-glsl-module-generated.actual": "5304974c5bebfd6924e562521e3839040a81e520e032b2ef86af9b9653b44ed0",
+        "tests/spirv/debug-function-scope-separate-compilation-module.slang-module": "af2e150c204f8f7045e9b1f138474d82a1eaa22e9aaaae999c6b12d310707a18",
+        "tests/spirv/debug-info-artificial-generics.slang-module": "6f404c5c6367d918960728846a7ddf295bc59e0f5a97998c384b6855dcdde99c",
+        "tests/spirv/debug-info-artificial-witness.slang-module": "4f30e29fef562a39b62fc6a8516ae6965403b758d7d9412faf3128e2e3249098",
+        "tests/spirv/debug-info-opaque-types.dbg.spv": "1661ba8cc14b32e0eb72a456edbc5dce9ebf1c75dd536db804d5d143605759e0",
+        "tests/spirv/debug-lexical-scope-module.slang-module": "4857c224fbbd1b8b557a1a6456ea853c17d261f4f925f6f9b4f9bfe1765d7121",
+        "tests/spirv/debug-lexical-scope-restore.dbg.spv": "ab3461090e064670c3cee35515c1af43da426d9801f7df663a413624522a0927",
+        "tests/spirv/debug-lexical-scope-serialized-minimal.slang-module": "62f41bf652f86e064fa393d5b11fd2a1980fdc30acf276e6ebedd23c944ca891",
+        "tests/spirv/debug-scope-restore-module.slang-module": "f3cd7e0fd423da1876615a3cdab8537ab82b4428bbbf59272acddb107d5f85eb",
+        "tests/spirv/debug-source-separate-compilation-module.slang-module": "8c38f9883a2f2a21fa7b59d62b4dd05e53b48aa92777aa1bdd88fda31d11ae5b",
+        "tests/spirv/separate-debug-without-spirv-opt-O0.dbg.spv": "9e5674aa501c31d28621a73503613b1bcfaa10bfa4aaad8e8568953c10ce2dce",
+        "tests/spirv/separate-debug-without-spirv-opt-O0.spv": "290baddd2331b5e680cf0f1c09bfedc3e468d515af9b168baa9155630ecf116e",
+        "tests/spirv/separate-debug.dbg.spv": "619f41465af3713eb0984894da32fcd00cd6fc9d4132434b1d4107158771b13e"
+      },
+      "exit": 0
+    },
+    {
+      "arm": "prototype",
+      "command": [
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate-v3\\Release\\bin\\slang-test-cpp.exe",
+        "-use-test-server",
+        "-server-count",
+        "8",
+        "-include-list",
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\same-path-default\\files.txt",
+        "--cpp-schedule",
+        "history",
+        "--cpp-history",
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\resources-default-8\\history.json",
+        "--cpp-events",
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\same-path-default\\1-prototype\\events.jsonl"
+      ],
+      "fixture": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\cpp-path-control-tey_bgj6\\suite",
+      "hashes": {
+        "tests/autodiff/was/warped-sampling-1d.slang.cuda.actual.txt": "7e223e9ff98a75833fb2a59fe13e2c154f631e8d0ad759159108d989a2fc76b8",
+        "tests/autodiff/was/warped-sampling-1d.slang.glsl.actual.txt": "3fbe8a65bec080c628cb30537b92c9a1557c3a3897f67668b28d65cae6c9b531",
+        "tests/autodiff/was/warped-sampling-1d.slang.vk.actual.txt": "2afca6a91d74f5a068365fd4dc55ca4a224a732b567a8eb48f294f95a699a507",
+        "tests/bugs/legalize-defuse-no-zero-init.slang.5.cpu.actual.txt": "2d19b206d118c71ef7220f33138ba64916e70a7c162ec11fd1b3186f8eb88055",
+        "tests/cpp-compiler/c-compile-pass-through-shared-library.c.actual": "c0a2bf66feb104c42ab7a9e76d32086b673c3b283002213ef771b5db08646261",
+        "tests/debuginfo/basic-compute.slang.spvdb.spv": "852ef04823d9111af0104ef12d926ec7631fa69e798483297e7344fa6a35c25b",
+        "tests/debuginfo/bool-locals.slang.spvdb.spv": "61ec553021649bfb36c13c736a14961f49afa6a3b901b50902381e77c7f8900c",
+        "tests/debuginfo/builtin-branch.slang.spvdb.spv": "ab6565ddff12427d427340c4951ac6ef346c2b2f27203e07507d6fedc3a58a40",
+        "tests/debuginfo/builtin-thread-id.slang.spvdb.spv": "e622e333ff0f091e586a299edfb62930870e5688a2e1acbe95afa22b0723edb6",
+        "tests/debuginfo/debug-do-while-locals.slang.spvdb.spv": "d81a5034a7e13d99c0851e47a7bc379846dbac11cea838c161ecaaaf34d0d899",
+        "tests/debuginfo/debug-generic-inlined.slang.spvdb.spv": "8cb107668dbc460951c8de2273cd13b1cf1652392d83c6db64949894171ab574",
+        "tests/debuginfo/debug-import-location.slang.spvdb.spv": "182afe8a7213b1117b7f8ffa5cdf6158e75158059f7373d57f1425071066ffb5",
+        "tests/debuginfo/debug-matrix-layout.slang.spvdb.spv": "9c60976d096dee563548cfc9fffb8d8d16dd670bca1351caf49613c56be34b98",
+        "tests/debuginfo/debug-no-else-if.slang.spvdb.spv": "08dcc68ae237e3423a4ef6fba90a1950d123811da1b0ef090ee4aa3afb44ca31",
+        "tests/debuginfo/debug-step-into-ctor.slang.spvdb.spv": "144074019a9ca89f663c50e2ca8928a01ef1578dee69e24bad0c1905334c1a8a",
+        "tests/debuginfo/debug-struct-opt.slang.spvdb.spv": "6aa95ac9d23e752ef38408baf13759a7312c528c2d673e5bbea71b74be4e4115",
+        "tests/debuginfo/debug-this-in-init.slang.spvdb.spv": "9db2e1897d003b1ce26c85db871effb2eb5f5fb58c88ca8a6e51b9c5f869d29a",
+        "tests/debuginfo/debug-void-return.slang.spvdb.spv": "56169645bd1415195c0891898fa5495646967afb601708e336644322cb13b7c5",
+        "tests/debuginfo/debug-void-typed-var.slang.spvdb.spv": "770459a651228f0c6f4e7ef5e4ae8e0b91fe00ffdc823df32fb770bc5fe2cbe8",
+        "tests/debuginfo/float-locals.slang.spvdb.spv": "52baf3a430062cbd1d6d0fbb77938a80b813148a4958251d0c0300814ba9584b",
+        "tests/debuginfo/fragment-shader.slang.spvdb.spv": "f8963e5ceb78c995e126499d1813dfaedcc1ecca02d1f229dc598d65b54ee042",
+        "tests/debuginfo/function-parameters.slang.spvdb.spv": "36f89d3f814a781bf9f2a4fc58870be21cd607d3f0c0cb0114c33a3dcbd65a5e",
+        "tests/debuginfo/if-else-stepping.slang.spvdb.spv": "3f1922d23d85c652a658f7d94b2216f9f59add4ef444ba10fd464006bcac4626",
+        "tests/debuginfo/inlined.slang.spvdb.spv": "b7f3e9d120c81fca97b8582ea1c11d5581327ade0e7e1231773c923c46244e96",
+        "tests/debuginfo/lexical-scope.slang.spvdb.spv": "584dd186c306149d60ac2d05f6448f96f666eb5a64f9c9bf92c3ece1c2d306a2",
+        "tests/debuginfo/loop-stepping.slang.1.spvdb.spv": "028f017d25d11328473c4fa9c5adb7c373601545014d5a331352c4d5651654a6",
+        "tests/debuginfo/loop-stepping.slang.spvdb.spv": "ed48b446470927b18a23dd7516d3ced073f1586221ea0260fb51369acf0d569e",
+        "tests/debuginfo/non-inlined-call.slang.spvdb.spv": "9bef7d3f92cf21c52e3e6fec2faa006ee9435d6911a3e282796591b7fb6f4dd2",
+        "tests/debuginfo/stepping.slang.spvdb.spv": "b20952f470a003eb675797e9f5a69cbeafc74c9db9f36bed588e3d5d6aa673e4",
+        "tests/debuginfo/struct-locals.slang.spvdb.spv": "1af82a91caf0a4ece43faf1ee12ca78891482848a6c40fb0e24618c1d2556744",
+        "tests/debuginfo/variable-shadowing.slang.spvdb.spv": "31d20319ab1505085bef84608c9716c5fc39ba1132cf7f73845ac0b1bcdd4f9c",
+        "tests/debuginfo/vertex-shader.slang.spvdb.spv": "da35c2fd2577a1e5ea140bab718ae557e999874ce0ef82aa48611567b6c74171",
+        "tests/debuginfo/while-loop.slang.spvdb.spv": "a763d6baa63980e4ee4d25a4dac14bb3ec4d2404ff4ab48b7a6fcb0356ec43b6",
+        "tests/diagnostics/module-format-not-finalized/emit-source-map.zip": "8405f9e5b1baed6cf892fc46aecaf5df3e9ff57a34b4deb1c131732ac0c4933a",
+        "tests/glsl-intrinsic/atomic/atomic-counter-separate-compilation-module.slang-module": "4e6175c97def2d113f6c69baa688718bdcbf31ef9777233454f461a4ce8719c5",
+        "tests/glsl-intrinsic/raytracing/ray-location-separate-compilation-module.slang-module": "e6b3e6a563c466111c0ab0bca4bab3187f0f29f0e482014b86904a6d033a1ab5",
+        "tests/ir/dump-module.slang-module": "f452c847469e9517f26667559dc0c867b0924f1a732d4210f521d4f929cd7b9e",
+        "tests/library/export-library-generics-test.slang-module": "58e7b7e425de4c29ca95f05150095056184fb2131de2a2561f1129d585b85827",
+        "tests/library/export-library-generics.slang-module": "58e7b7e425de4c29ca95f05150095056184fb2131de2a2561f1129d585b85827",
+        "tests/library/linked.dxil": "7718e5a571f068e2345a50daef242974891d540ae8a8ad8ca0aa2fd9d562e4d3",
+        "tests/library/linked.spirv": "fe97dd1c3a78ce00e30b35c12eff8688a39e3fe67edbf8eaf45da45b2bd43231",
+        "tests/modules/multi-target-module.slang-module": "c149fa5f5410071ea036187ee7ef64a8ccce1dcbd618c11c858c21ccf65897fb",
+        "tests/ray-tracing-2/compatibility/legacy-only/metadata-values-cache.slang-module": "891e483d03ed60af29777cea544ac1631ee58c16590c07b2e1fa8302a6df77fa",
+        "tests/ray-tracing-2/compatibility/mixed-api/command-line-stage-cache.slang-module": "d62eb4c03415fd86c7927c5c593a4dcaa858fb285ac3e6c03a9656774a9a2366",
+        "tests/ray-tracing-2/compatibility/mixed-api/native-entry-stage-input-cache.slang-module": "75052610d792fb4d4ede097e05d7b6cc5c6f0015746eaab2487eeaa183dd54f9",
+        "tests/ray-tracing-2/frontend/module/descriptor-cache.slang-module": "b40675bd04585bbf6e991f9c5fe566b7c4568af9deed51a5b3497b3a6fbe7cbc",
+        "tests/ray-tracing-2/frontend/module/magic-first-stage-cache.slang-module": "0d3a84bac7bd673014bab14686a9a3127cbcf06867703616d1670616f9751a70",
+        "tests/ray-tracing-2/frontend/module/magic-second-stage-cache.slang-module": "b5701143f841c844cffcb3641e5cfb264c0955514db811cb41a349c191946bf3",
+        "tests/ray-tracing-2/frontend/module/refined-miss-invoke-cache.slang-module": "1043eb9fade18eeca977528ddae9687fd3a579bf53a7192809498498816ebe40",
+        "tests/ray-tracing-2/frontend/module/stage-input-copy-cache.slang-module": "280440a034a8229a983aeafff772ecede741894f0fbfec0dfbea92468675ce30",
+        "tests/serialization/obfuscated-loc-module.slang-module": "1607ddd3f95794fc740fdc840fc2e26a7b8d2b576860a7a693f559afbf2dd7bd",
+        "tests/serialization/obfuscated-loc-module.zip": "dbf3ed717e7b553c6627db99fd5ba2c2b9ee07784aa7a69e8d04735941783730",
+        "tests/serialization/obfuscated-serialized-module.slang-module": "79fdf26ac2c17f5ac34585af79a711da3e5413973e05334b3edab2ced8d36aa9",
+        "tests/serialization/slang-glsl-module-generated.actual": "5304974c5bebfd6924e562521e3839040a81e520e032b2ef86af9b9653b44ed0",
+        "tests/spirv/debug-function-scope-separate-compilation-module.slang-module": "af2e150c204f8f7045e9b1f138474d82a1eaa22e9aaaae999c6b12d310707a18",
+        "tests/spirv/debug-info-artificial-generics.slang-module": "6f404c5c6367d918960728846a7ddf295bc59e0f5a97998c384b6855dcdde99c",
+        "tests/spirv/debug-info-artificial-witness.slang-module": "4f30e29fef562a39b62fc6a8516ae6965403b758d7d9412faf3128e2e3249098",
+        "tests/spirv/debug-info-opaque-types.dbg.spv": "1661ba8cc14b32e0eb72a456edbc5dce9ebf1c75dd536db804d5d143605759e0",
+        "tests/spirv/debug-lexical-scope-module.slang-module": "4857c224fbbd1b8b557a1a6456ea853c17d261f4f925f6f9b4f9bfe1765d7121",
+        "tests/spirv/debug-lexical-scope-restore.dbg.spv": "ab3461090e064670c3cee35515c1af43da426d9801f7df663a413624522a0927",
+        "tests/spirv/debug-lexical-scope-serialized-minimal.slang-module": "62f41bf652f86e064fa393d5b11fd2a1980fdc30acf276e6ebedd23c944ca891",
+        "tests/spirv/debug-scope-restore-module.slang-module": "f3cd7e0fd423da1876615a3cdab8537ab82b4428bbbf59272acddb107d5f85eb",
+        "tests/spirv/debug-source-separate-compilation-module.slang-module": "8c38f9883a2f2a21fa7b59d62b4dd05e53b48aa92777aa1bdd88fda31d11ae5b",
+        "tests/spirv/separate-debug-without-spirv-opt-O0.dbg.spv": "9e5674aa501c31d28621a73503613b1bcfaa10bfa4aaad8e8568953c10ce2dce",
+        "tests/spirv/separate-debug-without-spirv-opt-O0.spv": "290baddd2331b5e680cf0f1c09bfedc3e468d515af9b168baa9155630ecf116e",
+        "tests/spirv/separate-debug.dbg.spv": "619f41465af3713eb0984894da32fcd00cd6fc9d4132434b1d4107158771b13e"
+      },
+      "exit": 0
+    },
+    {
+      "arm": "stock",
+      "command": [
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\candidate-v3\\Release\\bin\\slang-test.exe",
+        "-use-test-server",
+        "-server-count",
+        "8",
+        "-include-list",
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\same-path-default\\files.txt"
+      ],
+      "fixture": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\cpp-path-control-tey_bgj6\\suite",
+      "hashes": {
+        "tests/autodiff/was/warped-sampling-1d.slang.cuda.actual.txt": "ca72cfd7f2f1a54a05897f8ddb58f601cef7d18f94d83bf679e0f711c90c3b74",
+        "tests/autodiff/was/warped-sampling-1d.slang.glsl.actual.txt": "f4e9b6bbf0182d4042197cbcd4b271d28c6acf675d9c5124ca6c6b92e7ad7f6d",
+        "tests/autodiff/was/warped-sampling-1d.slang.vk.actual.txt": "6c53f44d32ff8fe3ed1f16d99d33308c187f8658a6aad26dfb24b6c67afdb822",
+        "tests/bugs/legalize-defuse-no-zero-init.slang.5.cpu.actual.txt": "bb98bc29143495d44ba659cadfcafc2e33b4e688a7ea6415821f6e26865de0c2",
+        "tests/cpp-compiler/c-compile-pass-through-shared-library.c.actual": "a037ce340cf6a8c189f4b7bd2490cb848976c570ac33842ab35a8bcfabb1ac3e",
+        "tests/debuginfo/basic-compute.slang.spvdb.spv": "852ef04823d9111af0104ef12d926ec7631fa69e798483297e7344fa6a35c25b",
+        "tests/debuginfo/bool-locals.slang.spvdb.spv": "61ec553021649bfb36c13c736a14961f49afa6a3b901b50902381e77c7f8900c",
+        "tests/debuginfo/builtin-branch.slang.spvdb.spv": "ab6565ddff12427d427340c4951ac6ef346c2b2f27203e07507d6fedc3a58a40",
+        "tests/debuginfo/builtin-thread-id.slang.spvdb.spv": "e622e333ff0f091e586a299edfb62930870e5688a2e1acbe95afa22b0723edb6",
+        "tests/debuginfo/debug-do-while-locals.slang.spvdb.spv": "d81a5034a7e13d99c0851e47a7bc379846dbac11cea838c161ecaaaf34d0d899",
+        "tests/debuginfo/debug-generic-inlined.slang.spvdb.spv": "8cb107668dbc460951c8de2273cd13b1cf1652392d83c6db64949894171ab574",
+        "tests/debuginfo/debug-import-location.slang.spvdb.spv": "182afe8a7213b1117b7f8ffa5cdf6158e75158059f7373d57f1425071066ffb5",
+        "tests/debuginfo/debug-matrix-layout.slang.spvdb.spv": "9c60976d096dee563548cfc9fffb8d8d16dd670bca1351caf49613c56be34b98",
+        "tests/debuginfo/debug-no-else-if.slang.spvdb.spv": "08dcc68ae237e3423a4ef6fba90a1950d123811da1b0ef090ee4aa3afb44ca31",
+        "tests/debuginfo/debug-step-into-ctor.slang.spvdb.spv": "144074019a9ca89f663c50e2ca8928a01ef1578dee69e24bad0c1905334c1a8a",
+        "tests/debuginfo/debug-struct-opt.slang.spvdb.spv": "6aa95ac9d23e752ef38408baf13759a7312c528c2d673e5bbea71b74be4e4115",
+        "tests/debuginfo/debug-this-in-init.slang.spvdb.spv": "9db2e1897d003b1ce26c85db871effb2eb5f5fb58c88ca8a6e51b9c5f869d29a",
+        "tests/debuginfo/debug-void-return.slang.spvdb.spv": "56169645bd1415195c0891898fa5495646967afb601708e336644322cb13b7c5",
+        "tests/debuginfo/debug-void-typed-var.slang.spvdb.spv": "770459a651228f0c6f4e7ef5e4ae8e0b91fe00ffdc823df32fb770bc5fe2cbe8",
+        "tests/debuginfo/float-locals.slang.spvdb.spv": "52baf3a430062cbd1d6d0fbb77938a80b813148a4958251d0c0300814ba9584b",
+        "tests/debuginfo/fragment-shader.slang.spvdb.spv": "f8963e5ceb78c995e126499d1813dfaedcc1ecca02d1f229dc598d65b54ee042",
+        "tests/debuginfo/function-parameters.slang.spvdb.spv": "36f89d3f814a781bf9f2a4fc58870be21cd607d3f0c0cb0114c33a3dcbd65a5e",
+        "tests/debuginfo/if-else-stepping.slang.spvdb.spv": "3f1922d23d85c652a658f7d94b2216f9f59add4ef444ba10fd464006bcac4626",
+        "tests/debuginfo/inlined.slang.spvdb.spv": "b7f3e9d120c81fca97b8582ea1c11d5581327ade0e7e1231773c923c46244e96",
+        "tests/debuginfo/lexical-scope.slang.spvdb.spv": "584dd186c306149d60ac2d05f6448f96f666eb5a64f9c9bf92c3ece1c2d306a2",
+        "tests/debuginfo/loop-stepping.slang.1.spvdb.spv": "028f017d25d11328473c4fa9c5adb7c373601545014d5a331352c4d5651654a6",
+        "tests/debuginfo/loop-stepping.slang.spvdb.spv": "ed48b446470927b18a23dd7516d3ced073f1586221ea0260fb51369acf0d569e",
+        "tests/debuginfo/non-inlined-call.slang.spvdb.spv": "9bef7d3f92cf21c52e3e6fec2faa006ee9435d6911a3e282796591b7fb6f4dd2",
+        "tests/debuginfo/stepping.slang.spvdb.spv": "b20952f470a003eb675797e9f5a69cbeafc74c9db9f36bed588e3d5d6aa673e4",
+        "tests/debuginfo/struct-locals.slang.spvdb.spv": "1af82a91caf0a4ece43faf1ee12ca78891482848a6c40fb0e24618c1d2556744",
+        "tests/debuginfo/variable-shadowing.slang.spvdb.spv": "31d20319ab1505085bef84608c9716c5fc39ba1132cf7f73845ac0b1bcdd4f9c",
+        "tests/debuginfo/vertex-shader.slang.spvdb.spv": "da35c2fd2577a1e5ea140bab718ae557e999874ce0ef82aa48611567b6c74171",
+        "tests/debuginfo/while-loop.slang.spvdb.spv": "a763d6baa63980e4ee4d25a4dac14bb3ec4d2404ff4ab48b7a6fcb0356ec43b6",
+        "tests/diagnostics/module-format-not-finalized/emit-source-map.zip": "5123561da6fd386de1e07ae12d044d5897b7128f97cbf836e87e51315232067e",
+        "tests/glsl-intrinsic/atomic/atomic-counter-separate-compilation-module.slang-module": "4baaecc876e9b17fef0fd6bc601150e2f3b5248d034a680ee6290b0b012e2ded",
+        "tests/glsl-intrinsic/raytracing/ray-location-separate-compilation-module.slang-module": "b4e1752d0265b66cbb05ed2b9a99cb11c49ff4d2dcc2efe5a916cddd799f6568",
+        "tests/ir/dump-module.slang-module": "8d2aef9cc10527dc8f0cde8bd8ae0ce3fb87773c113d6685d81577ace51d99a9",
+        "tests/library/export-library-generics-test.slang-module": "c98447adaecd530ff375b58667e9d0911c4bc8d9012b81ebe6e6421b992d1b5a",
+        "tests/library/export-library-generics.slang-module": "c98447adaecd530ff375b58667e9d0911c4bc8d9012b81ebe6e6421b992d1b5a",
+        "tests/library/linked.dxil": "7718e5a571f068e2345a50daef242974891d540ae8a8ad8ca0aa2fd9d562e4d3",
+        "tests/library/linked.spirv": "fe97dd1c3a78ce00e30b35c12eff8688a39e3fe67edbf8eaf45da45b2bd43231",
+        "tests/modules/multi-target-module.slang-module": "4e549bed68d93a2a42b883cfe367164cc920beeb544f4f2e3f4cf110d7b1a713",
+        "tests/ray-tracing-2/compatibility/legacy-only/metadata-values-cache.slang-module": "891e483d03ed60af29777cea544ac1631ee58c16590c07b2e1fa8302a6df77fa",
+        "tests/ray-tracing-2/compatibility/mixed-api/command-line-stage-cache.slang-module": "d62eb4c03415fd86c7927c5c593a4dcaa858fb285ac3e6c03a9656774a9a2366",
+        "tests/ray-tracing-2/compatibility/mixed-api/native-entry-stage-input-cache.slang-module": "75052610d792fb4d4ede097e05d7b6cc5c6f0015746eaab2487eeaa183dd54f9",
+        "tests/ray-tracing-2/frontend/module/descriptor-cache.slang-module": "b40675bd04585bbf6e991f9c5fe566b7c4568af9deed51a5b3497b3a6fbe7cbc",
+        "tests/ray-tracing-2/frontend/module/magic-first-stage-cache.slang-module": "0d3a84bac7bd673014bab14686a9a3127cbcf06867703616d1670616f9751a70",
+        "tests/ray-tracing-2/frontend/module/magic-second-stage-cache.slang-module": "b5701143f841c844cffcb3641e5cfb264c0955514db811cb41a349c191946bf3",
+        "tests/ray-tracing-2/frontend/module/refined-miss-invoke-cache.slang-module": "1043eb9fade18eeca977528ddae9687fd3a579bf53a7192809498498816ebe40",
+        "tests/ray-tracing-2/frontend/module/stage-input-copy-cache.slang-module": "280440a034a8229a983aeafff772ecede741894f0fbfec0dfbea92468675ce30",
+        "tests/serialization/obfuscated-loc-module.slang-module": "1607ddd3f95794fc740fdc840fc2e26a7b8d2b576860a7a693f559afbf2dd7bd",
+        "tests/serialization/obfuscated-loc-module.zip": "f6d4967a2d529fd24e918c13c69d3725915fce47da2bbc2e2371a92d1da191e5",
+        "tests/serialization/obfuscated-serialized-module.slang-module": "79fdf26ac2c17f5ac34585af79a711da3e5413973e05334b3edab2ced8d36aa9",
+        "tests/serialization/slang-glsl-module-generated.actual": "5304974c5bebfd6924e562521e3839040a81e520e032b2ef86af9b9653b44ed0",
+        "tests/spirv/debug-function-scope-separate-compilation-module.slang-module": "af2e150c204f8f7045e9b1f138474d82a1eaa22e9aaaae999c6b12d310707a18",
+        "tests/spirv/debug-info-artificial-generics.slang-module": "6f404c5c6367d918960728846a7ddf295bc59e0f5a97998c384b6855dcdde99c",
+        "tests/spirv/debug-info-artificial-witness.slang-module": "4f30e29fef562a39b62fc6a8516ae6965403b758d7d9412faf3128e2e3249098",
+        "tests/spirv/debug-info-opaque-types.dbg.spv": "1661ba8cc14b32e0eb72a456edbc5dce9ebf1c75dd536db804d5d143605759e0",
+        "tests/spirv/debug-lexical-scope-module.slang-module": "4857c224fbbd1b8b557a1a6456ea853c17d261f4f925f6f9b4f9bfe1765d7121",
+        "tests/spirv/debug-lexical-scope-restore.dbg.spv": "ab3461090e064670c3cee35515c1af43da426d9801f7df663a413624522a0927",
+        "tests/spirv/debug-lexical-scope-serialized-minimal.slang-module": "62f41bf652f86e064fa393d5b11fd2a1980fdc30acf276e6ebedd23c944ca891",
+        "tests/spirv/debug-scope-restore-module.slang-module": "f3cd7e0fd423da1876615a3cdab8537ab82b4428bbbf59272acddb107d5f85eb",
+        "tests/spirv/debug-source-separate-compilation-module.slang-module": "8c38f9883a2f2a21fa7b59d62b4dd05e53b48aa92777aa1bdd88fda31d11ae5b",
+        "tests/spirv/separate-debug-without-spirv-opt-O0.dbg.spv": "9e5674aa501c31d28621a73503613b1bcfaa10bfa4aaad8e8568953c10ce2dce",
+        "tests/spirv/separate-debug-without-spirv-opt-O0.spv": "290baddd2331b5e680cf0f1c09bfedc3e468d515af9b168baa9155630ecf116e",
+        "tests/spirv/separate-debug.dbg.spv": "619f41465af3713eb0984894da32fcd00cd6fc9d4132434b1d4107158771b13e"
+      },
+      "exit": 0
+    }
+  ]
+}

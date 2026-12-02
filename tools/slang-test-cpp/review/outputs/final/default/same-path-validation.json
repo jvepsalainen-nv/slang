@@ -1,0 +1,86 @@
+{
+  "selected_files": 63,
+  "selection_sha256": "17cf0b916f448c5f73ad2d53cd9839949bde7444e65c3628114bfcb9720c77f9",
+  "retained_paths": 66,
+  "counts": {
+    "different-from-both-stock": 12,
+    "matches-one-stock": 2,
+    "all-identical": 52
+  },
+  "arms": [
+    {
+      "arm": "0-stock",
+      "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "exit": 0,
+      "cases": {
+        "unique": 167,
+        "final_counts": {
+          "pass": 167
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "compared_to_first_stock": {
+        "stock_ids": 167,
+        "candidate_ids": 167,
+        "differences": {}
+      },
+      "cleanup": 0,
+      "paths_rehashed": 66
+    },
+    {
+      "arm": "1-prototype",
+      "executable_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+      "exit": 0,
+      "cases": {
+        "unique": 167,
+        "final_counts": {
+          "pass": 167
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "compared_to_first_stock": {
+        "stock_ids": 167,
+        "candidate_ids": 167,
+        "differences": {
+          "first": 1,
+          "reports": 1,
+          "cases": 1
+        }
+      },
+      "cleanup": 0,
+      "paths_rehashed": 66
+    },
+    {
+      "arm": "2-stock",
+      "executable_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "exit": 0,
+      "cases": {
+        "unique": 167,
+        "final_counts": {
+          "pass": 167
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "compared_to_first_stock": {
+        "stock_ids": 167,
+        "candidate_ids": 167,
+        "differences": {
+          "first": 1,
+          "reports": 1,
+          "cases": 1
+        }
+      },
+      "cleanup": 0,
+      "paths_rehashed": 66
+    }
+  ],
+  "archive": {
+    "bundle": "same-path-native-controls.zip",
+    "files": 15,
+    "bytes": 39067,
+    "sha256": "8fc71054c455729e83e48defd135571627b85bd578b883e7c11ca78f9e4cfc4a"
+  }
+}
