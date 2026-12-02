@@ -16,6 +16,7 @@ CASES = ["slang-unit-test-tool/" + name + ".internal" for name in (
 MODES = ("loss", "repeat-loss", "death", "orphan", "write", "hang", "noise", "truncated",
          "oversize", "wrong-id", "malformed", "expected", "skip", "cancel", "after-ack",
          "spawn", "stderr", "isolated", "late-noise", "bad-shutdown", "shutdown-hang", "bulk-late-noise", "slow-shutdown")
+RESULT_PAIR_MODES = ("contradictory-pass", "contradictory-skip", "contradictory-once")
 
 def alive(pid):
     if os.name == "nt":
@@ -101,7 +102,8 @@ def run(exe, out, mode, seed):
     faults = [r for r in records if r["event"] == "worker_fault"]
     finals = [r for r in records if r["event"] in ("disposition", "cancelled")]
     ids = Counter(r["case"] for r in finals)
-    recovered = mode in ("loss", "orphan", "after-ack", "expected", "skip", "stderr", "isolated", "slow-shutdown")
+    recovered = mode in ("loss", "orphan", "after-ack", "expected", "skip", "stderr", "isolated", "slow-shutdown",
+                         "contradictory-once")
     errors = []
     if (rc == 0) != recovered:
         errors.append("unexpected process exit")
@@ -151,6 +153,19 @@ def run(exe, out, mode, seed):
         errors.append("wrong intentional verdict")
     if mode == "cancel" and not any(r["event"] == "pending_retry" for r in records):
         errors.append("cancellation missed pending retry")
+    if mode in RESULT_PAIR_MODES:
+        dispatches = [r for r in records if r["event"] == "dispatch"]
+        acks = [r["request"] for r in records if r["event"] == "ack"]
+        persistent = mode != "contradictory-once"
+        if (len(dispatches) != 2 or [r["replay"] for r in dispatches] != [0, 1] or
+                len({r["generation"] for r in dispatches}) != 2 or
+                len({r["request"] for r in dispatches}) != 2):
+            errors.append("contradictory reply did not trigger a fresh-generation replay")
+        expected_acks = [dispatches[1]["request"]] if not persistent and len(dispatches) == 2 else []
+        if (len(faults) != 1 + int(persistent) or any(r["stage"] != "decode" for r in faults)
+                or acks != expected_acks
+                or [r["result"] for r in finals] != [3 if persistent else 1]):
+            errors.append("wrong fault, acknowledgement or final verdict for contradictory reply")
     return dict(seed=seed, mode=mode, exit=rc, observed_pids=pids,
                 survivors=[pid for pid in pids if alive(pid)], final_ids=dict(ids),
                 shutdown_faults=shutdown_faults, faults=[{k: r.get(k) for k in ("fault", "stage", "pid", "request", "ordinal", "generation",
@@ -161,7 +176,7 @@ def main():
     parser.add_argument("executable", type=lambda p: Path(p).resolve())
     parser.add_argument("out", type=lambda p: Path(p).resolve())
     parser.add_argument("--seeds", nargs="+", type=int, default=[17,17,31])
-    parser.add_argument("--modes", nargs="+", choices=MODES, default=MODES)
+    parser.add_argument("--modes", nargs="+", choices=MODES + RESULT_PAIR_MODES, default=MODES)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     rows = []

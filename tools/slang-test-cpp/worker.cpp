@@ -2,6 +2,7 @@
 
 #include "artifacts.h"
 #include "control.h"
+#include "core/slang-test-tool-util.h"
 #include "trace.h"
 #include "worker-process.h"
 
@@ -255,7 +256,7 @@ Fault readFrame(
 
 // Use the same byte-preserving JSON reader as the native coordinator. Diagnostics for
 // malformed input can contain bytes which a Unicode-only JSON library rejects.
-bool decode(const std::string& body, uint64_t id, ExecuteResult& output)
+bool decode(const std::string& body, uint64_t id, ExecuteResult& output, std::string& detail)
 {
     // The result schema is shallow. Bound recursive parser depth before processing an
     // untrusted frame, including braces or quotes inside an escaped diagnostic string.
@@ -317,7 +318,15 @@ bool decode(const std::string& body, uint64_t id, ExecuteResult& output)
     for (auto key : {"stdOut", "stdError", "debugLayer"})
         if (field(result, key).getKind() != JSONValue::Kind::String)
             return false;
-    output.resultCode = int(container.asInteger(field(result, "returnCode")));
+    auto nativeResult = SlangResult(container.asInteger(field(result, "result")));
+    auto returnCode = int(container.asInteger(field(result, "returnCode")));
+    if (returnCode != int(TestToolUtil::getReturnCode(nativeResult)))
+    {
+        detail = "inconsistent test-server result " + std::to_string(nativeResult) +
+                 " and returnCode " + std::to_string(returnCode);
+        return false;
+    }
+    output.resultCode = returnCode;
     output.standardOutput = String(container.getString(field(result, "stdOut")));
     output.standardError = String(container.getString(field(result, "stdError")));
     output.debugLayer = String(container.getString(field(result, "debugLayer")));
@@ -353,7 +362,7 @@ Fault exchange(
         return fault;
     stage = "decode";
     detail = body.substr(0, 256);
-    bool decoded = decode(body, id, output);
+    bool decoded = decode(body, id, output, detail);
     timing.decodeEnd = std::chrono::steady_clock::now();
     return decoded ? Fault::None : Fault::Reply;
 }

@@ -67,10 +67,18 @@ while True:
         sys.stderr.buffer.write(b"bounded-diagnostic " * 16384)
         sys.stderr.buffer.flush()
     code = 1 if mode in ("expected", "cancel") and rid == 1 else 4 if mode == "skip" else 0
-    result = dict(stdOut="", stdError="", debugLayer="", result=0, returnCode=code)
+    # Match the native unit reporter's SLANG_OK, SLANG_FAIL and SLANG_E_NOT_AVAILABLE.
+    native_result = {0: 0, 1: 0x80004005 - 2**32, 4: 0x82000007 - 2**32}[code]
+    if mode in ("contradictory-pass", "contradictory-skip") or (mode == "contradictory-once" and rid == 1):
+        native_result = 0x80004005 - 2**32
+        code = 4 if mode == "contradictory-skip" else 0
+    result = dict(stdOut="", stdError="", debugLayer="", result=native_result, returnCode=code)
     if mode == "malformed":
         del result["returnCode"]
     response = dict(jsonrpc="2.0", id=rid + int(mode == "wrong-id"), result=result)
+    if mode.startswith("contradictory-"):
+        with (root / "sent-replies.jsonl").open("a", encoding="utf-8") as sent:
+            print(json.dumps(response), file=sent)
     body = json.dumps(response).encode()
     sys.stdout.buffer.write(f"Content-Length: {len(body)}\r\n\r\n".encode() + body)
     sys.stdout.buffer.flush()
