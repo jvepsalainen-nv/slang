@@ -1,0 +1,47 @@
+{
+  "mixed-16": {
+    "stock_ids": 168,
+    "candidate_ids": 168,
+    "differences": {}
+  },
+  "mixed-1": {
+    "stock_ids": 168,
+    "candidate_ids": 168,
+    "differences": {}
+  },
+  "compiler-16": {
+    "stock_ids": 6133,
+    "candidate_ids": 6133,
+    "differences": {}
+  },
+  "compiler-1": {
+    "stock_ids": 6133,
+    "candidate_ids": 6133,
+    "differences": {}
+  },
+  "generated-16": {
+    "stock_ids": 6880,
+    "candidate_ids": 6880,
+    "differences": {}
+  },
+  "generated-1": {
+    "stock_ids": 6880,
+    "candidate_ids": 6880,
+    "differences": {}
+  },
+  "default-16": {
+    "stock_ids": 21892,
+    "candidate_ids": 21892,
+    "differences": {
+      "first": 1,
+      "final": 1,
+      "reports": 1,
+      "cases": 1
+    }
+  },
+  "default-1": {
+    "stock_ids": 21892,
+    "candidate_ids": 21892,
+    "differences": {}
+  }
+}

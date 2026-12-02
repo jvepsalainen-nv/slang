@@ -1,0 +1,40 @@
+{
+  "candidate": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+  "stock": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+  "schedule": [
+    [
+      "mixed",
+      16
+    ],
+    [
+      "mixed",
+      1
+    ],
+    [
+      "compiler",
+      16
+    ],
+    [
+      "compiler",
+      1
+    ],
+    [
+      "generated",
+      16
+    ],
+    [
+      "generated",
+      1
+    ],
+    [
+      "default",
+      16
+    ],
+    [
+      "default",
+      1
+    ]
+  ],
+  "worker_count": "one per allocated physical core",
+  "selection": "e56942130a62bbb6690fe6412b1706a44f87cde40ca853168df3ab857f35fa47"
+}

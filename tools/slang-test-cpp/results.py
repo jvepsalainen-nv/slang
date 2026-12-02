@@ -11,7 +11,7 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def compare_console_signals(stock_dir, candidate_dir, differences):
+def compare_console_signals(stock_dir, candidate_dir, differences, baseline_ids=None):
     def cases(directory):
         with (directory / "cases.jsonl").open(encoding="utf-8") as stream:
             rows = {}
@@ -37,7 +37,15 @@ def compare_console_signals(stock_dir, candidate_dir, differences):
             counts["cases"] += 1
             differences.write(json.dumps(dict(stock_arm=stock_dir.name, candidate_arm=candidate_dir.name,
                                                case=case, reasons=reasons, stock=before, candidate=after)) + "\n")
-    return dict(stock_ids=len(stock), candidate_ids=len(candidate), differences=dict(counts))
+    result = dict(stock_ids=len(stock), candidate_ids=len(candidate), differences=dict(counts))
+    if baseline_ids is not None:
+        result["baseline_id_differences"] = {
+            "stock_missing": sorted(baseline_ids - stock.keys()),
+            "stock_extra": sorted(stock.keys() - baseline_ids),
+            "candidate_missing": sorted(baseline_ids - candidate.keys()),
+            "candidate_extra": sorted(candidate.keys() - baseline_ids),
+        }
+    return result
 
 
 def report(root, out):
@@ -79,6 +87,14 @@ def report(root, out):
                 row[file] = {k:v for k,v in values.items() if k not in ("transport_faults","discovery_errors")}
         rows[key] = row
     out.mkdir(parents=True, exist_ok=True)
+    baselines = {}
+    for suite in ("default", "generated"):
+        ledger = Path(__file__).parent / "review/baseline" / suite / "cases.jsonl.gz"
+        with gzip.open(ledger, "rt", encoding="utf-8") as stream:
+            ids = [r["case"] for r in map(json.loads, stream)]
+        if not ids or len(ids) != len(set(ids)):
+            raise ValueError(f"Incomplete or duplicated baseline case inventory in {ledger}")
+        baselines[suite] = set(ids)
     signals = {}
     with gzip.open(out / "paired-console-differences.jsonl.gz", "wt", encoding="utf-8") as stream:
         for key, row in rows.items():
@@ -88,7 +104,7 @@ def report(root, out):
             if key.endswith(("-compatible-prototype", "-resources-prototype")):
                 # The two additional scheduling policies use the preselected first stock repetition.
                 stock_key = f"{row['suite']}-8-r1-stock"
-            signals[key] = compare_console_signals(root / stock_key, root / key, stream)
+            signals[key] = compare_console_signals(root / stock_key, root / key, stream, baselines.get(row["suite"]))
             signals[key]["stock_arm"] = stock_key
     (out / "paired-console-signals.json").write_text(json.dumps(signals, indent=2))
     (out / "arm-metrics.json").write_text(json.dumps(list(rows.values()), indent=2))
@@ -99,6 +115,7 @@ def report(root, out):
     summary = {}
     for suite in ("default", "generated"):
         times, peaks, stock, trial = [], [], [], []
+        matched_repetitions = []
         for rep in range(1,6):
             a,b = [rows[f"{suite}-8-r{rep}-{runner}"] for runner in ("stock","prototype")]
             ratio, memory = b["parent_s"]/a["parent_s"], b["peak_GiB"]/a["peak_GiB"]
@@ -107,6 +124,9 @@ def report(root, out):
             stock.append(a)
             trial.append(b)
             diff = signals[b["key"]]["differences"]
+            selection = signals[b["key"]]["baseline_id_differences"]
+            if not any(selection.values()) and not diff and a["exit"] == b["exit"]:
+                matched_repetitions.append(rep)
             lines.append(f"| {suite} | {rep} | {a['parent_s']:.2f} | {b['parent_s']:.2f} | {ratio:.4f} | "
                          f"{a['peak_GiB']:.2f} | {b['peak_GiB']:.2f} | {memory:.4f} | "
                          f"{diff.get('cases', 0)} | {diff.get('first', 0)} | {diff.get('final', 0)} |")
@@ -115,6 +135,13 @@ def report(root, out):
                               median_stock_s=median(r["parent_s"] for r in stock), median_prototype_s=median(r["parent_s"] for r in trial),
                               median_peak_ratio=median(peaks), max_pair_peak_ratio=max(peaks),
                               max_peak_ratio=max(r["peak_GiB"] for r in trial)/max(r["peak_GiB"] for r in stock))
+        timing_limit = reference["default_median_target" if suite == "default" else "generated_median_ceiling"]
+        memory_limit = reference["peak_tree_ceiling"]
+        summary[suite].update(
+            time_ratio_limit=timing_limit, median_time_within_limit=summary[suite]["ratio_of_medians"] <= timing_limit,
+            peak_memory_ratio_limit=memory_limit, all_pairs_within_memory_limit=max(peaks) <= memory_limit,
+            pre_tuning_stock_case_count=len(baselines[suite]), matched_console_and_exit_repetitions=matched_repetitions,
+        )
     (out / "primary-metrics.json").write_text(json.dumps(summary, indent=2))
     lines += ["", "Differing IDs counts cases with a missing ID, a changed sequence of reported outcomes, "
               "or a final report count other than one. The first and final columns count changed verdicts among shared IDs. "
@@ -128,6 +155,18 @@ def report(root, out):
         lines.append(f"| {suite} | {s['median_stock_s']:.2f} | {s['median_prototype_s']:.2f} | "
                      f"{s['median_paired_ratio']:.4f} ({low:.4f}–{high:.4f}) | {s['ratio_of_medians']:.4f} | "
                      f"{s['max_pair_peak_ratio']:.4f} |")
+    lines += ["", "The timing check uses the ratio of the two five-run medians. The memory check applies the "
+              "growth ceiling to each pair. The last column lists repetitions in which both runners selected the "
+              "pre-tuning stock inventory, reported the same sequence of case outcomes, and returned the same process exit code. "
+              "Required outputs, native diagnostics and worker recovery have separate evidence.", "",
+              "| Suite | Median time within limit | Every paired peak within limit | Repetitions with matching console outcomes and exit |",
+              "|---|---|---|---|"]
+    for suite, s in summary.items():
+        matched = ", ".join(map(str, s["matched_console_and_exit_repetitions"])) or "none"
+        timing = "yes" if s["median_time_within_limit"] else "no"
+        memory = "yes" if s["all_pairs_within_memory_limit"] else "no"
+        lines.append(f"| {suite} | {timing} (≤{s['time_ratio_limit']:.2f}) | "
+                     f"{memory} (≤{s['peak_memory_ratio_limit']:.2f}) | {matched} |")
     lines += ["", "## Utilization and cleanup across all arms", "",
               "The mean-core column divides job CPU seconds by parent wall time. Windows reads final job accounting after allowing descendants up to 15 seconds to exit, so it can include CPU consumed after the parent exits. The 7.6-core threshold uses time-weighted five-second means from samples taken while the parent ran. A partial final bin uses its observed width. Fractions use the entire parent wall time. The machine-readable table also records the sampled mean and the interval from the last sample to parent exit. A dash identifies a run with sampling disabled. The Rust rows retain absolute measurements and the outcome differences in their parity ledgers.", "",
               "| Arm | Parent s | Mean cores | Seconds ≥7.6 | Wall % ≥7.6 | Peak GiB | Tree empty s | Surviving processes before forced cleanup |",
