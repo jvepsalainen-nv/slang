@@ -1,0 +1,38 @@
+[
+  {
+    "bundle": "sidecar-linux-faults.zip",
+    "files": 217,
+    "bytes": 120353,
+    "sha256": "bca116157258595447d386c54cbfb0255f7fa068edd3c4501a66258289f5c13e"
+  },
+  {
+    "bundle": "sidecar-linux-detached.zip",
+    "files": 16,
+    "bytes": 4845,
+    "sha256": "810a33942d1b2d0c45de68770c9d756330ef3bac50a7f13ee1152d8893dd5e7a"
+  },
+  {
+    "bundle": "sidecar-linux-protected.zip",
+    "files": 17,
+    "bytes": 8417,
+    "sha256": "da158f810e8b2202d33406b9f172e93fc5a85c91b6458d5aab7351c8ec2ebb87"
+  },
+  {
+    "bundle": "sidecar-faults.zip",
+    "files": 217,
+    "bytes": 118280,
+    "sha256": "3831c379b37b8614c3ce5a80f42b08120eb66b6fe82aaf8b63da4e91e3750a90"
+  },
+  {
+    "bundle": "sidecar-protected.zip",
+    "files": 97,
+    "bytes": 43725,
+    "sha256": "ea4af3c5d5f58a70f576327855c9f259d87af86aa8c7c01a00957347a96b4ade"
+  },
+  {
+    "bundle": "sidecar-full.zip",
+    "files": 21,
+    "bytes": 3239020,
+    "sha256": "eb673ee213daf7b4207e1bd4967433670c5629f0195ca34a70c9d22fe8287640"
+  }
+]

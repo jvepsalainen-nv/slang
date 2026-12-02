@@ -1,0 +1,112 @@
+[
+  {
+    "suite": "generated",
+    "binary_sha256": "075c8d8390866ce88ca896678b8508817933058a899321ab19b143bc9d1a675f",
+    "signals": {
+      "stock_ids": 6880,
+      "candidate_ids": 6880,
+      "differences": {}
+    },
+    "schedule": {
+      "admitted_groups": 5070,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 14,
+      "paths_reserved_by_multiple_groups": 2,
+      "verified_module_inputs": 8,
+      "selected": 6880,
+      "final": 6880,
+      "errors": {},
+      "examples": []
+    },
+    "sidecar_admissions": [
+      {
+        "device_groups": 0,
+        "event": "admitted",
+        "group": "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+        "queued": 0,
+        "reservations": [
+          "*.dbg.spv"
+        ],
+        "run": 1796170898972998700,
+        "slot": 0,
+        "us": 44070478
+      },
+      {
+        "device_groups": 0,
+        "event": "admitted",
+        "group": "slang-unit-test-tool/SlangcCoverageManifestOutput.internal",
+        "queued": 63,
+        "reservations": [
+          "*.dbg.spv"
+        ],
+        "run": 1796170898972998700,
+        "slot": 0,
+        "us": 52293164
+      }
+    ],
+    "stock_arm": "generated-8-r1-stock",
+    "parent_s": 67.70258390001254,
+    "peak_job_commit_bytes": 14283345920,
+    "exit": 1,
+    "remaining_after_cleanup": 0
+  },
+  {
+    "suite": "default",
+    "binary_sha256": "075c8d8390866ce88ca896678b8508817933058a899321ab19b143bc9d1a675f",
+    "signals": {
+      "stock_ids": 21892,
+      "candidate_ids": 21892,
+      "differences": {
+        "first": 1,
+        "reports": 1,
+        "cases": 1
+      }
+    },
+    "schedule": {
+      "admitted_groups": 6351,
+      "max_queued": 64,
+      "max_active_groups": 8,
+      "max_device_groups": 8,
+      "distinct_reserved_paths": 165,
+      "paths_reserved_by_multiple_groups": 7,
+      "verified_module_inputs": 103,
+      "selected": 21892,
+      "final": 21892,
+      "errors": {},
+      "examples": []
+    },
+    "sidecar_admissions": [
+      {
+        "device_groups": 0,
+        "event": "admitted",
+        "group": "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+        "queued": 0,
+        "reservations": [
+          "*.dbg.spv"
+        ],
+        "run": 1796171174690295300,
+        "slot": 5,
+        "us": 336380942
+      },
+      {
+        "device_groups": 0,
+        "event": "admitted",
+        "group": "slang-unit-test-tool/SlangcCoverageManifestOutput.internal",
+        "queued": 63,
+        "reservations": [
+          "*.dbg.spv"
+        ],
+        "run": 1796171174690295300,
+        "slot": 5,
+        "us": 346340672
+      }
+    ],
+    "stock_arm": "default-8-r1-stock",
+    "parent_s": 361.9320923999767,
+    "peak_job_commit_bytes": 37674168320,
+    "exit": 1,
+    "remaining_after_cleanup": 0
+  }
+]

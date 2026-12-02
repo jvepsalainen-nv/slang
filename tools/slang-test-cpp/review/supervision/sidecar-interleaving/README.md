@@ -17,7 +17,13 @@ For the coordinated runs, a test-only launcher in a private SDK layout delayed t
 
 The supplemental coordinator reserves the shared `*.dbg.spv` directory scan for the two affected unit IDs before assigning a worker. It releases that reservation when the complete unit group finishes. In six Windows repetitions of each arrangement and one Linux repetition of each arrangement, both tests passed in every run. When both tests used the same fixture, the admission and release times showed zero overlap even with two available workers. The independently launched private-fixture tests also passed. The 56-run measurement matrix uses the earlier frozen prototype. [Windows case and admission records](sidecar-protected.json) · [Linux case and admission records](sidecar-linux-protected.json)
 
-## Reproduce on Windows
+## Full-suite and process supervision checks
+
+The supplemental Windows executable subsequently ran both full suites on eight performance cores with eight workers. Its generated run matched the first scored stock run on all 6,880 case records. Its default run matched all 21,892 final verdicts. The reader accounted for the only difference in the default case records. Stock reported a pending failure followed by a pass, and the supplemental executable passed on its first attempt. Both prototype runs exited 1, as stock did, and the external supervisor verified zero remaining processes. The reader released its reservation 12 microseconds before the writer was admitted in each run. The schedule audit found no reservation or accounting errors in either trace. [Admission and release timestamps](full-intervals.json) [Full-suite results](sidecar-full.json) · [Raw full-suite traces and console logs](sidecar-full.zip)
+
+The same supplemental source passed 69 supervisor controls on each operating system. All three Linux forced-death controls with a detached descendant also passed, with zero processes requiring an external kill. [Control archives](corrected-index.json) · [Windows executable](../../executables/windows-sidecar.zip) · [Linux executable](../../executables/linux-sidecar.zip)
+
+## Repeat the controlled interleaving on Windows
 
 Use the frozen Windows executable alongside its matching SDK and name a fresh output directory for each command. The first two commands use the original compiler throughout. The third builds a private compiler launcher with Visual Studio and runs the two coordinators under the same controlled conditions. Each experiment acquires the workstation measurement mutex. The launcher delays affect elapsed time, so these runs contribute correctness evidence only. [Control driver](../../../debug_sidecar_control.py) · [Test-only compiler launcher](../../../sidecar-interleave.cpp.in)
 

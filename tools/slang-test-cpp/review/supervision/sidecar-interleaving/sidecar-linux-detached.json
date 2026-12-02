@@ -1,0 +1,53 @@
+[
+  {
+    "seed": 17,
+    "mode": "death",
+    "exit": -9,
+    "observed_pids": [
+      569,
+      570
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/utf8Decode.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [],
+    "errors": [],
+    "external_cleanup_pids": []
+  },
+  {
+    "seed": 18,
+    "mode": "death",
+    "exit": -9,
+    "observed_pids": [
+      579,
+      580
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CapabilityGeneratorFailsOnError.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [],
+    "errors": [],
+    "external_cleanup_pids": []
+  },
+  {
+    "seed": 31,
+    "mode": "death",
+    "exit": -9,
+    "observed_pids": [
+      589,
+      590
+    ],
+    "survivors": [],
+    "final_ids": {
+      "slang-unit-test-tool/CDataLayoutReflectionStrideWithScalarLayout.internal": 1
+    },
+    "shutdown_faults": [],
+    "faults": [],
+    "errors": [],
+    "external_cleanup_pids": []
+  }
+]

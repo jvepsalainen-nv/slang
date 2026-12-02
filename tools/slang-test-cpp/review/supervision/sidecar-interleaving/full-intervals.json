@@ -1,0 +1,36 @@
+{
+  "generated": {
+    "intervals": {
+      "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+        "slot": 0,
+        "admitted_us": 44070478,
+        "released_us": 52293152
+      },
+      "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+        "slot": 0,
+        "admitted_us": 52293164,
+        "released_us": 56837291
+      }
+    },
+    "first": "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+    "second": "slang-unit-test-tool/SlangcCoverageManifestOutput.internal",
+    "gap_us": 12
+  },
+  "default": {
+    "intervals": {
+      "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal": {
+        "slot": 5,
+        "admitted_us": 336380942,
+        "released_us": 346340660
+      },
+      "slang-unit-test-tool/SlangcCoverageManifestOutput.internal": {
+        "slot": 5,
+        "admitted_us": 346340672,
+        "released_us": 350856716
+      }
+    },
+    "first": "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+    "second": "slang-unit-test-tool/SlangcCoverageManifestOutput.internal",
+    "gap_us": 12
+  }
+}

@@ -1,0 +1,688 @@
+{
+  "windows-frozen": [
+    {
+      "control": "0/17-contradictory-once",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 1
+    },
+    {
+      "control": "0/17-contradictory-pass",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 1
+    },
+    {
+      "control": "0/17-contradictory-skip",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          4
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 0
+    },
+    {
+      "control": "1/17-contradictory-once",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 1
+    },
+    {
+      "control": "1/17-contradictory-pass",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 1
+    },
+    {
+      "control": "1/17-contradictory-skip",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          4
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 0
+    },
+    {
+      "control": "2/31-contradictory-once",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 1
+    },
+    {
+      "control": "2/31-contradictory-pass",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 1
+    },
+    {
+      "control": "2/31-contradictory-skip",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          4
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 0
+    }
+  ],
+  "windows-corrected": [
+    {
+      "control": "0/17-contradictory-once",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [
+        2
+      ],
+      "decode_faults": 1,
+      "final": 1
+    },
+    {
+      "control": "0/17-contradictory-pass",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ],
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [],
+      "decode_faults": 2,
+      "final": 3
+    },
+    {
+      "control": "0/17-contradictory-skip",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          4
+        ],
+        [
+          -2147467259,
+          4
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [],
+      "decode_faults": 2,
+      "final": 3
+    },
+    {
+      "control": "1/17-contradictory-once",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [
+        2
+      ],
+      "decode_faults": 1,
+      "final": 1
+    },
+    {
+      "control": "1/17-contradictory-pass",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ],
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [],
+      "decode_faults": 2,
+      "final": 3
+    },
+    {
+      "control": "1/17-contradictory-skip",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          4
+        ],
+        [
+          -2147467259,
+          4
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [],
+      "decode_faults": 2,
+      "final": 3
+    },
+    {
+      "control": "2/31-contradictory-once",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [
+        2
+      ],
+      "decode_faults": 1,
+      "final": 1
+    },
+    {
+      "control": "2/31-contradictory-pass",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ],
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [],
+      "decode_faults": 2,
+      "final": 3
+    },
+    {
+      "control": "2/31-contradictory-skip",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          4
+        ],
+        [
+          -2147467259,
+          4
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [],
+      "decode_faults": 2,
+      "final": 3
+    }
+  ],
+  "linux-before": [
+    {
+      "control": "0/17-contradictory-once",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 1
+    },
+    {
+      "control": "0/17-contradictory-pass",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 1
+    },
+    {
+      "control": "0/17-contradictory-skip",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          4
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 0
+    },
+    {
+      "control": "1/17-contradictory-once",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 1
+    },
+    {
+      "control": "1/17-contradictory-pass",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 1
+    },
+    {
+      "control": "1/17-contradictory-skip",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          4
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 0
+    },
+    {
+      "control": "2/31-contradictory-once",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 1
+    },
+    {
+      "control": "2/31-contradictory-pass",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 1
+    },
+    {
+      "control": "2/31-contradictory-skip",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          4
+        ]
+      ],
+      "dispatch_request_ids": [
+        1
+      ],
+      "acknowledgements": [
+        1
+      ],
+      "decode_faults": 0,
+      "final": 0
+    }
+  ],
+  "linux-corrected": [
+    {
+      "control": "0/17-contradictory-once",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [
+        2
+      ],
+      "decode_faults": 1,
+      "final": 1
+    },
+    {
+      "control": "0/17-contradictory-pass",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ],
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [],
+      "decode_faults": 2,
+      "final": 3
+    },
+    {
+      "control": "0/17-contradictory-skip",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          4
+        ],
+        [
+          -2147467259,
+          4
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [],
+      "decode_faults": 2,
+      "final": 3
+    },
+    {
+      "control": "1/17-contradictory-once",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [
+        2
+      ],
+      "decode_faults": 1,
+      "final": 1
+    },
+    {
+      "control": "1/17-contradictory-pass",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ],
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [],
+      "decode_faults": 2,
+      "final": 3
+    },
+    {
+      "control": "1/17-contradictory-skip",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          4
+        ],
+        [
+          -2147467259,
+          4
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [],
+      "decode_faults": 2,
+      "final": 3
+    },
+    {
+      "control": "2/31-contradictory-once",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [
+        2
+      ],
+      "decode_faults": 1,
+      "final": 1
+    },
+    {
+      "control": "2/31-contradictory-pass",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          0
+        ],
+        [
+          -2147467259,
+          0
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [],
+      "decode_faults": 2,
+      "final": 3
+    },
+    {
+      "control": "2/31-contradictory-skip",
+      "sent_result_pairs": [
+        [
+          -2147467259,
+          4
+        ],
+        [
+          -2147467259,
+          4
+        ]
+      ],
+      "dispatch_request_ids": [
+        1,
+        2
+      ],
+      "acknowledgements": [],
+      "decode_faults": 2,
+      "final": 3
+    }
+  ]
+}
