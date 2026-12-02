@@ -1,0 +1,89 @@
+{
+  "case": "tests/autodiff/was/warped-sampling-1d.slang (vk)",
+  "path": "tests/autodiff/was/warped-sampling-1d.slang.vk.actual.txt",
+  "source_check_line": 290,
+  "arms": [
+    {
+      "arm": "default-8-r1-stock",
+      "parent_s": 424.404902499984,
+      "case_reports": [
+        "pass"
+      ],
+      "diagnostic": [],
+      "first_float_matches_check": true,
+      "first_two_floats": [
+        "-0.977000",
+        "0.973000"
+      ],
+      "source_sha256": "41d103157372a7f2974473439d7c89d3bf20d6f2ad048593ed3f4411cb3562d2",
+      "output_sha256": "2afca6a91d74f5a068365fd4dc55ca4a224a732b567a8eb48f294f95a699a507",
+      "output_hex": "747970653a20666c6f61740a2d302e3937373030300a302e3937333030300a302e3030303030300a302e3030343030300a302e3030303030300a302e3030303030300a302e3030303030300a302e3030303030300a302e3030303030300a302e3030303030300a747970653a20696e7433325f740a2d3937373837330a3937333836390a2d3632350a343631350a300a300a300a300a300a300a",
+      "cache": "fresh fixture and processes, shared warm OS and driver caches",
+      "coordinator_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "remaining_after_cleanup": 0
+    },
+    {
+      "arm": "default-8-r1-prototype",
+      "parent_s": 359.07369500002824,
+      "case_reports": [
+        "pass"
+      ],
+      "diagnostic": [],
+      "first_float_matches_check": true,
+      "first_two_floats": [
+        "-0.966000",
+        "0.958000"
+      ],
+      "source_sha256": "41d103157372a7f2974473439d7c89d3bf20d6f2ad048593ed3f4411cb3562d2",
+      "output_sha256": "34fe334a6b6f87b21cf3af7d36d822fed5dab1d9a5f3a5e7b4f20347b1b37dfc",
+      "output_hex": "747970653a20666c6f61740a2d302e3936363030300a302e3935383030300a302e3030303030300a302e3030343030300a302e3030303030300a302e3030303030300a302e3030303030300a302e3030303030300a302e3030303030300a302e3030303030300a747970653a20696e7433325f740a2d3937373837330a3937333836390a2d3632350a343631350a300a300a300a300a300a300a",
+      "cache": "fresh fixture and processes, shared warm OS and driver caches",
+      "coordinator_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+      "remaining_after_cleanup": 0
+    },
+    {
+      "arm": "default-8-cold-stock",
+      "parent_s": 426.8433590999921,
+      "case_reports": [
+        "pending-failure",
+        "fail"
+      ],
+      "diagnostic": [
+        "[tests/autodiff/was/warped-sampling-1d.slang (vk)] slang-test: tests/autodiff/was/warped-sampling-1d.slang:290:16: error: CHECK-NEXT: expected string not found in input"
+      ],
+      "first_float_matches_check": false,
+      "first_two_floats": [
+        "-0.906000",
+        "0.947000"
+      ],
+      "source_sha256": "41d103157372a7f2974473439d7c89d3bf20d6f2ad048593ed3f4411cb3562d2",
+      "output_sha256": "57275a464e98ffd8f59da3482f661b6079a2cf308062dcbbbc24d2361f34bc3b",
+      "output_hex": "747970653a20666c6f61740a2d302e3930363030300a302e3934373030300a302e3030303030300a302e3030343030300a302e3030303030300a302e3030303030300a302e3030303030300a302e3030303030300a302e3030303030300a302e3030303030300a747970653a20696e7433325f740a2d3937373837330a3937333836390a2d3632350a343631350a300a300a300a300a300a300a",
+      "cache": "fresh empty private temp, CUDA, GL and XDG caches; OS cache uncontrolled",
+      "coordinator_sha256": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "remaining_after_cleanup": 0
+    },
+    {
+      "arm": "default-8-cold-prototype",
+      "parent_s": 367.2249552999856,
+      "case_reports": [
+        "pending-failure",
+        "fail"
+      ],
+      "diagnostic": [
+        "[tests/autodiff/was/warped-sampling-1d.slang (vk)] slang-test: tests/autodiff/was/warped-sampling-1d.slang:290:16: error: CHECK-NEXT: expected string not found in input"
+      ],
+      "first_float_matches_check": false,
+      "first_two_floats": [
+        "-0.916000",
+        "0.974000"
+      ],
+      "source_sha256": "41d103157372a7f2974473439d7c89d3bf20d6f2ad048593ed3f4411cb3562d2",
+      "output_sha256": "7ca8434fdc0ca59451fe13998d7c4b4eb256718ee817b84030f23e44b4d6dc2a",
+      "output_hex": "747970653a20666c6f61740a2d302e3931363030300a302e3937343030300a302e3030303030300a302e3030343030300a302e3030303030300a302e3030303030300a302e3030303030300a302e3030303030300a302e3030303030300a302e3030303030300a747970653a20696e7433325f740a2d3937373837330a3937333836390a2d3632350a343631350a300a300a300a300a300a300a",
+      "cache": "fresh empty private temp, CUDA, GL and XDG caches; OS cache uncontrolled",
+      "coordinator_sha256": "322c49ec59c51c55bb04c36df63ff9aef40e4578a929ea972d64591bf0c5dec9",
+      "remaining_after_cleanup": 0
+    }
+  ]
+}
