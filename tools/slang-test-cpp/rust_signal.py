@@ -25,6 +25,8 @@ def compare(matrix, suite, out):
         with (directory / "cases.jsonl").open(encoding="utf-8") as stream:
             for line in stream:
                 row = json.loads(line)
+                if name in cases[row["case"]]:
+                    raise ValueError(f"{directory.name} contains duplicate ledger rows for {row['case']}")
                 cases[row["case"]][name] = dict(first=names.get(row["first"]),final=names.get(row["final"]),
                                                 finals=row["final_reports"])
     cpp_calls, rust_calls = defaultdict(list), defaultdict(list)
@@ -48,6 +50,7 @@ def compare(matrix, suite, out):
                 signals["finals"] += 1
                 signals["final"] = row["status"]
     issues = {name:Counter() for name in ("stock","prototype")}
+    changes = {name:{} for name in issues}
     counts = Counter()
     workload = Counter()
     out.mkdir(parents=True,exist_ok=True)
@@ -66,6 +69,12 @@ def compare(matrix, suite, out):
                 cpp_case,rust_case = row.get(name),row.get("rust")
                 if cpp_case is None and rust_case is None:
                     continue
+                cpp_final = (cpp_case["final"] or "no final") if cpp_case else "case absent"
+                rust_final = (rust_case["final"] or "no final") if rust_case else "case absent"
+                if cpp_final != rust_final:
+                    bucket = changes[name].setdefault((cpp_final, rust_final),
+                        dict(cpp_final=cpp_final, rust_final=rust_final, cases=0, example=case))
+                    bucket["cases"] += 1
                 if not cpp_case or not rust_case:
                     if not cpp_case:
                         issues[name]["missing-"+name] += 1
@@ -79,7 +88,9 @@ def compare(matrix, suite, out):
                         issues[name]["multiplicity"] += 1
             stream.write(json.dumps(dict(case=case, **row, prototype_rpc_methods=cpp_methods,
                                          rust_rpc_methods=rust_methods))+"\n")
-    return dict(suite=suite,counts=counts,issues=issues,parent_seconds=times,exit_codes=exits,
+    transitions = {name:sorted(buckets.values(), key=lambda b:(-b["cases"], b["cpp_final"], b["rust_final"]))
+                   for name,buckets in changes.items()}
+    return dict(suite=suite,counts=counts,issues=issues,final_transitions=transitions,parent_seconds=times,exit_codes=exits,
                 executable_sha256=binaries,rpc_workload=workload)
 
 def write_report(rows, out):
@@ -107,6 +118,21 @@ def write_report(rows, out):
             lines.append(f"| {r['suite']} | {name} | {issues.get('missing-'+name, 0)} | "
                          f"{issues.get('missing-rust', 0)} | {issues.get('first', 0)} | "
                          f"{issues.get('final', 0)} | {issues.get('multiplicity', 0)} |")
+    lines += ["", "## Which final outcomes changed", ""]
+    if any(changes for r in rows for changes in r["final_transitions"].values()):
+        lines += ["Each row groups case IDs by the final signal reported by the two runners. "
+                  "A missing case and an observed case without a final signal are counted separately. "
+                  "The example is the first case ID alphabetically in the group.", "",
+                  "| Suite | C++ runner | C++ final | Rust final | Cases | Example case |",
+                  "|---|---|---|---|---:|---|"]
+    else:
+        lines.append("Every compared ID had the same final-state label.")
+    for r in rows:
+        for name, changes in r["final_transitions"].items():
+            for change in changes:
+                example = change["example"].replace("|", r"\|")
+                lines.append(f"| {r['suite']} | {name} | {change['cpp_final']} | {change['rust_final']} | "
+                             f"{change['cases']} | `{example}` |")
     lines += ["", "## Native work issued by the two prototypes", "",
               "The event streams identify the RPC method of each dispatch, including replays. "
               "Different per-case method sequences establish a workload difference. Matching method "
