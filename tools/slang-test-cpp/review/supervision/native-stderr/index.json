@@ -1,0 +1,68 @@
+{
+  "bundles": [
+    {
+      "bundle": "windows-before.zip",
+      "files": 37,
+      "bytes": 16149,
+      "sha256": "0841a6e05b7a8137688fdfb1b4bed3d6c415439446e8f8c2e4c6a99e4ab278c8"
+    },
+    {
+      "bundle": "windows-after.zip",
+      "files": 367,
+      "bytes": 166965,
+      "sha256": "d66e4fee306556fea742503cbfb0f67720dd375abb6da84b838cb73749ffcde7"
+    },
+    {
+      "bundle": "linux-before.zip",
+      "files": 37,
+      "bytes": 16416,
+      "sha256": "704110e5e3a2c4af973b786211393683f470546903db72e3de870f439b2bb9cd"
+    },
+    {
+      "bundle": "linux-after.zip",
+      "files": 367,
+      "bytes": 169853,
+      "sha256": "b50df87c3b1699cc88255eca7c173c651accef38b31f7d2456758cf584cefae4"
+    },
+    {
+      "bundle": "detached.zip",
+      "files": 19,
+      "bytes": 5259,
+      "sha256": "efe5e4f8f71d71fe40cb42138fe2d2d27166a0add6f918a402346e87f09da67c"
+    },
+    {
+      "bundle": "denied-write.zip",
+      "files": 74,
+      "bytes": 26846,
+      "sha256": "f89d60b8a89549bb0f2d8167f56c43a5968c9ede0444ea4c11b19f3cff218d29"
+    },
+    {
+      "bundle": "windows-executable.zip",
+      "files": 1,
+      "bytes": 943207,
+      "sha256": "0cd730c2e28feb7827687dcc63826f5513a9ca532ffaff6b847ce36c1574f840"
+    },
+    {
+      "bundle": "linux-executable.zip",
+      "files": 1,
+      "bytes": 6246821,
+      "sha256": "c18c3fff2628678ec0938c32a804dee77d5d99efaea91bb0b9ea27602e3366fa"
+    }
+  ],
+  "source": {
+    "worker.cpp": "555597e231f7e6aa6feaa359810e296d05a56c72a1c64ce3a8f5712fd9321cfb",
+    "worker-process.h": "23aebd229bce278ea9d6bb7d37bc3f2335ce68434dbb7611b8238e05875ae31b",
+    "worker-process-linux.cpp": "7fc3622972d4c933771a06156146249d628c3d0586240a12c8c3b52c61e52cc5",
+    "worker-process-win.cpp": "bd18ab7052571a9de648ea914b0ed9b92d3b4f45a70da154bbb84cafee3b0f56",
+    "fault_worker.py": "50cdbc005e08755f9206a199643cd0830e3461f479833f2f43e9950370fe7408",
+    "faults.py": "a51805f12118826e720c4c430b6290d7ea0950b594f740b63862ea2333c06565"
+  },
+  "corrected_sha256": {
+    "windows": "fefbfaa18902d4bc973c2570f9a6dec91b1ceb2dc3191fec8877b9f96443d16e",
+    "linux": "e32c70ce30555ab5c64bae3c6b1ff8459c3ee0a7484d511138cd884b63bbe904"
+  },
+  "before_sha256": {
+    "windows": "2d2f59ce05413d5b3874b2ecc551bf18e7fa875ab9176bd1f573567212fcf1cc",
+    "linux": "c5fc2f5fda0e3cb9e5f14d27e10f01ae9b5d9a9a3a96488bbb4c26caf0347bda"
+  }
+}

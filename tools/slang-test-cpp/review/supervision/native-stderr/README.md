@@ -15,3 +15,15 @@ Both stock and the supplemental executable ran the LLVM, CPU and CUDA variants o
 | Passing bytes, locked against writes | Fail | 1 | `31 0a 31 0a` | Both reported errno 13 and the LLVM output path |
 
 CPU and CUDA passed in all six runs. Both locked-file failures on the corrected coordinator preserved the complete message with zero omitted bytes. The scored Windows build lost the diagnostic in both cases. The primary timing results use that scored executable. [Earlier controlled failures](../../outputs/denied-write/controls.json)
+
+## Supervision on Windows and Linux
+
+Each platform ran three tests for direct stderr with seeds 17, 17 and 31. The previous builds lost diagnostics in all nine controls per platform. The corrected builds passed all 87 supervision controls per platform, including the nine direct-stderr controls. Both platforms preserved the five ordinary acknowledgements and their case messages, and the intentional tool failure kept its failing verdict and exit status. [Windows before](windows-before.zip) · [Windows after](windows-after.zip) · [Linux before](linux-before.zip) · [Linux after](linux-after.zip)
+
+In the shutdown control the worker wrote 262,144 exclamation marks and a 23-byte diagnostic after acknowledging the case. Each of the six corrected runs preserved the final 4,096 bytes and reported 258,071 omitted bytes. The PID matched the worker that issued the acknowledgement. On Linux, three forced-parent-death controls also left zero detached descendants and required zero external cleanup. [Byte and acknowledgement ledger](observations.json) · [Detached descendant controls](detached.zip) · [Raw Windows native renderer controls](denied-write.zip)
+
+Extract the matching executable into the pinned SDK's bin directory and restore Linux execution permission with `chmod +x slang-test-cpp` if needed. Run the following from the checkout with a fresh output directory to reproduce the direct-stderr injections. [Windows executable](windows-executable.zip) · [Linux executable](linux-executable.zip) · [Source and executable digests](index.json)
+
+```powershell
+python -B tools/slang-test-cpp/faults.py $exe $out --modes stderr-sequence stderr-failed stderr-burst-late
+```

@@ -1,0 +1,574 @@
+{
+  "windows-before": [
+    {
+      "control": "17-stderr-sequence",
+      "worker": 33956,
+      "acks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "final_results": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_bytes": 143,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-failed",
+      "worker": 35100,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        3
+      ],
+      "native_bytes": 24,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-burst-late",
+      "worker": 43732,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        1
+      ],
+      "native_bytes": 262167,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-sequence",
+      "worker": 41596,
+      "acks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "final_results": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_bytes": 143,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-failed",
+      "worker": 35964,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        3
+      ],
+      "native_bytes": 24,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-burst-late",
+      "worker": 44260,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        1
+      ],
+      "native_bytes": 262167,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    },
+    {
+      "control": "31-stderr-sequence",
+      "worker": 40548,
+      "acks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "final_results": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_bytes": 143,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    },
+    {
+      "control": "31-stderr-failed",
+      "worker": 20900,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        3
+      ],
+      "native_bytes": 24,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    },
+    {
+      "control": "31-stderr-burst-late",
+      "worker": 4336,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        1
+      ],
+      "native_bytes": 262167,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    }
+  ],
+  "windows-after": [
+    {
+      "control": "17-stderr-sequence",
+      "worker": 34888,
+      "acks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "final_results": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_bytes": 143,
+      "reported_bytes": 143,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-failed",
+      "worker": 19396,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        3
+      ],
+      "native_bytes": 24,
+      "reported_bytes": 24,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-burst-late",
+      "worker": 12868,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        1
+      ],
+      "native_bytes": 262167,
+      "reported_bytes": 4096,
+      "reported_omission": 258071
+    },
+    {
+      "control": "17-stderr-sequence",
+      "worker": 35496,
+      "acks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "final_results": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_bytes": 143,
+      "reported_bytes": 143,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-failed",
+      "worker": 44348,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        3
+      ],
+      "native_bytes": 24,
+      "reported_bytes": 24,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-burst-late",
+      "worker": 33624,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        1
+      ],
+      "native_bytes": 262167,
+      "reported_bytes": 4096,
+      "reported_omission": 258071
+    },
+    {
+      "control": "31-stderr-sequence",
+      "worker": 37296,
+      "acks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "final_results": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_bytes": 143,
+      "reported_bytes": 143,
+      "reported_omission": 0
+    },
+    {
+      "control": "31-stderr-failed",
+      "worker": 28716,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        3
+      ],
+      "native_bytes": 24,
+      "reported_bytes": 24,
+      "reported_omission": 0
+    },
+    {
+      "control": "31-stderr-burst-late",
+      "worker": 37468,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        1
+      ],
+      "native_bytes": 262167,
+      "reported_bytes": 4096,
+      "reported_omission": 258071
+    }
+  ],
+  "linux-before": [
+    {
+      "control": "17-stderr-sequence",
+      "worker": 453,
+      "acks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "final_results": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_bytes": 143,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-failed",
+      "worker": 464,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        3
+      ],
+      "native_bytes": 24,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-burst-late",
+      "worker": 475,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        1
+      ],
+      "native_bytes": 262167,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-sequence",
+      "worker": 486,
+      "acks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "final_results": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_bytes": 143,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-failed",
+      "worker": 497,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        3
+      ],
+      "native_bytes": 24,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-burst-late",
+      "worker": 508,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        1
+      ],
+      "native_bytes": 262167,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    },
+    {
+      "control": "31-stderr-sequence",
+      "worker": 541,
+      "acks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "final_results": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_bytes": 143,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    },
+    {
+      "control": "31-stderr-failed",
+      "worker": 530,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        3
+      ],
+      "native_bytes": 24,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    },
+    {
+      "control": "31-stderr-burst-late",
+      "worker": 519,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        1
+      ],
+      "native_bytes": 262167,
+      "reported_bytes": 0,
+      "reported_omission": 0
+    }
+  ],
+  "linux-after": [
+    {
+      "control": "17-stderr-sequence",
+      "worker": 926,
+      "acks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "final_results": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_bytes": 143,
+      "reported_bytes": 143,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-failed",
+      "worker": 823,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        3
+      ],
+      "native_bytes": 24,
+      "reported_bytes": 24,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-burst-late",
+      "worker": 652,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        1
+      ],
+      "native_bytes": 262167,
+      "reported_bytes": 4096,
+      "reported_omission": 258071
+    },
+    {
+      "control": "17-stderr-sequence",
+      "worker": 1265,
+      "acks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "final_results": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_bytes": 143,
+      "reported_bytes": 143,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-failed",
+      "worker": 1162,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        3
+      ],
+      "native_bytes": 24,
+      "reported_bytes": 24,
+      "reported_omission": 0
+    },
+    {
+      "control": "17-stderr-burst-late",
+      "worker": 994,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        1
+      ],
+      "native_bytes": 262167,
+      "reported_bytes": 4096,
+      "reported_omission": 258071
+    },
+    {
+      "control": "31-stderr-sequence",
+      "worker": 1556,
+      "acks": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "final_results": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_bytes": 143,
+      "reported_bytes": 143,
+      "reported_omission": 0
+    },
+    {
+      "control": "31-stderr-failed",
+      "worker": 1404,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        3
+      ],
+      "native_bytes": 24,
+      "reported_bytes": 24,
+      "reported_omission": 0
+    },
+    {
+      "control": "31-stderr-burst-late",
+      "worker": 1481,
+      "acks": [
+        1
+      ],
+      "final_results": [
+        1
+      ],
+      "native_bytes": 262167,
+      "reported_bytes": 4096,
+      "reported_omission": 258071
+    }
+  ]
+}
