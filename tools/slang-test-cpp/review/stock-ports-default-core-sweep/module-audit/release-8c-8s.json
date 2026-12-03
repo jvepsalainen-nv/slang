@@ -1,0 +1,214 @@
+{
+  "prototype": {
+    "tests/ray-tracing-2/compatibility/legacy-only/metadata-values-cache.slang-module": {
+      "classification": "identical RIFF contents after verified SDK dependency relocation",
+      "normalized_sha256": "3d43b5cb193993ee7c3df2b1149b296addd8196168b43200f7cba9c118262199",
+      "standard_module_sources": {
+        "slang-standard-module-2026.23/slang/raytracing/ray-types.slang": "fd7cd06b272768538b8295167b95b91006be86e81b60715959d94b5e6f8645b1",
+        "slang-standard-module-2026.23/slang/raytracing/contexts.slang": "728c55fe8d55087638b1f2e5d6521e095c856df16437ca8fcbf04346ca35888f",
+        "slang-standard-module-2026.23/slang/raytracing/stage-inputs.slang": "8b4f3bb013468f1c9e69f06ae10fd1c299948e35d1df5a80d09cb406500953be",
+        "slang-standard-module-2026.23/slang/raytracing/stage-contracts.slang": "f45caa65954a63d2667d8f04b46b7a4d33a37b0e0c326ede2d58f654aefb37b7",
+        "slang-standard-module-2026.23/slang/raytracing/program-schema.slang": "2b9a284efdbcfd6add2f6a7cc030acde0373efea8d95751e6468a90c16c7104f",
+        "slang-standard-module-2026.23/slang/raytracing/descriptor.slang": "99be2dcd1196a56e1c6076045b0b26c5c7d54f62c007cb1c505dffa0b73112ac",
+        "slang-standard-module-2026.23/slang/raytracing/trace.slang": "7f242c30061ab67862a9270a58ae5a692097318a9ad42739f29304376ea985d5"
+      }
+    },
+    "tests/ray-tracing-2/compatibility/mixed-api/command-line-stage-cache.slang-module": {
+      "classification": "identical RIFF contents after verified SDK dependency relocation",
+      "normalized_sha256": "c1c229df70ab00b2945a8b196c1be2896809df68dee42d2bb578bea46dbfcdcf",
+      "standard_module_sources": {
+        "slang-standard-module-2026.23/slang/raytracing/ray-types.slang": "fd7cd06b272768538b8295167b95b91006be86e81b60715959d94b5e6f8645b1",
+        "slang-standard-module-2026.23/slang/raytracing/contexts.slang": "728c55fe8d55087638b1f2e5d6521e095c856df16437ca8fcbf04346ca35888f",
+        "slang-standard-module-2026.23/slang/raytracing/stage-inputs.slang": "8b4f3bb013468f1c9e69f06ae10fd1c299948e35d1df5a80d09cb406500953be",
+        "slang-standard-module-2026.23/slang/raytracing/stage-contracts.slang": "f45caa65954a63d2667d8f04b46b7a4d33a37b0e0c326ede2d58f654aefb37b7",
+        "slang-standard-module-2026.23/slang/raytracing/program-schema.slang": "2b9a284efdbcfd6add2f6a7cc030acde0373efea8d95751e6468a90c16c7104f",
+        "slang-standard-module-2026.23/slang/raytracing/descriptor.slang": "99be2dcd1196a56e1c6076045b0b26c5c7d54f62c007cb1c505dffa0b73112ac",
+        "slang-standard-module-2026.23/slang/raytracing/trace.slang": "7f242c30061ab67862a9270a58ae5a692097318a9ad42739f29304376ea985d5"
+      }
+    },
+    "tests/ray-tracing-2/compatibility/mixed-api/native-entry-stage-input-cache.slang-module": {
+      "classification": "identical RIFF contents after verified SDK dependency relocation",
+      "normalized_sha256": "1c8f9fcb93dacbadf3a9e6acb8e8a35f960ee6e9d7d89fb7e5aa56f4e572fb60",
+      "standard_module_sources": {
+        "slang-standard-module-2026.23/slang/raytracing/ray-types.slang": "fd7cd06b272768538b8295167b95b91006be86e81b60715959d94b5e6f8645b1",
+        "slang-standard-module-2026.23/slang/raytracing/contexts.slang": "728c55fe8d55087638b1f2e5d6521e095c856df16437ca8fcbf04346ca35888f",
+        "slang-standard-module-2026.23/slang/raytracing/stage-inputs.slang": "8b4f3bb013468f1c9e69f06ae10fd1c299948e35d1df5a80d09cb406500953be",
+        "slang-standard-module-2026.23/slang/raytracing/stage-contracts.slang": "f45caa65954a63d2667d8f04b46b7a4d33a37b0e0c326ede2d58f654aefb37b7",
+        "slang-standard-module-2026.23/slang/raytracing/program-schema.slang": "2b9a284efdbcfd6add2f6a7cc030acde0373efea8d95751e6468a90c16c7104f",
+        "slang-standard-module-2026.23/slang/raytracing/descriptor.slang": "99be2dcd1196a56e1c6076045b0b26c5c7d54f62c007cb1c505dffa0b73112ac",
+        "slang-standard-module-2026.23/slang/raytracing/trace.slang": "7f242c30061ab67862a9270a58ae5a692097318a9ad42739f29304376ea985d5"
+      }
+    },
+    "tests/ray-tracing-2/frontend/module/descriptor-cache.slang-module": {
+      "classification": "identical RIFF contents after verified SDK dependency relocation",
+      "normalized_sha256": "05c9fc219dffcb021409b5f7b8a0273c076159909165c1173802f12b6bcca51d",
+      "standard_module_sources": {
+        "slang-standard-module-2026.23/slang/raytracing/ray-types.slang": "fd7cd06b272768538b8295167b95b91006be86e81b60715959d94b5e6f8645b1",
+        "slang-standard-module-2026.23/slang/raytracing/contexts.slang": "728c55fe8d55087638b1f2e5d6521e095c856df16437ca8fcbf04346ca35888f",
+        "slang-standard-module-2026.23/slang/raytracing/stage-inputs.slang": "8b4f3bb013468f1c9e69f06ae10fd1c299948e35d1df5a80d09cb406500953be",
+        "slang-standard-module-2026.23/slang/raytracing/stage-contracts.slang": "f45caa65954a63d2667d8f04b46b7a4d33a37b0e0c326ede2d58f654aefb37b7",
+        "slang-standard-module-2026.23/slang/raytracing/program-schema.slang": "2b9a284efdbcfd6add2f6a7cc030acde0373efea8d95751e6468a90c16c7104f",
+        "slang-standard-module-2026.23/slang/raytracing/descriptor.slang": "99be2dcd1196a56e1c6076045b0b26c5c7d54f62c007cb1c505dffa0b73112ac",
+        "slang-standard-module-2026.23/slang/raytracing/trace.slang": "7f242c30061ab67862a9270a58ae5a692097318a9ad42739f29304376ea985d5"
+      }
+    },
+    "tests/ray-tracing-2/frontend/module/magic-first-stage-cache.slang-module": {
+      "classification": "identical RIFF contents after verified SDK dependency relocation",
+      "normalized_sha256": "98dc5428abe95ffe9db953cb6ae2928dc80309923780cc1a93740e60523d6e4b",
+      "standard_module_sources": {
+        "slang-standard-module-2026.23/slang/raytracing/ray-types.slang": "fd7cd06b272768538b8295167b95b91006be86e81b60715959d94b5e6f8645b1",
+        "slang-standard-module-2026.23/slang/raytracing/contexts.slang": "728c55fe8d55087638b1f2e5d6521e095c856df16437ca8fcbf04346ca35888f",
+        "slang-standard-module-2026.23/slang/raytracing/stage-inputs.slang": "8b4f3bb013468f1c9e69f06ae10fd1c299948e35d1df5a80d09cb406500953be",
+        "slang-standard-module-2026.23/slang/raytracing/stage-contracts.slang": "f45caa65954a63d2667d8f04b46b7a4d33a37b0e0c326ede2d58f654aefb37b7",
+        "slang-standard-module-2026.23/slang/raytracing/program-schema.slang": "2b9a284efdbcfd6add2f6a7cc030acde0373efea8d95751e6468a90c16c7104f",
+        "slang-standard-module-2026.23/slang/raytracing/descriptor.slang": "99be2dcd1196a56e1c6076045b0b26c5c7d54f62c007cb1c505dffa0b73112ac",
+        "slang-standard-module-2026.23/slang/raytracing/trace.slang": "7f242c30061ab67862a9270a58ae5a692097318a9ad42739f29304376ea985d5"
+      }
+    },
+    "tests/ray-tracing-2/frontend/module/magic-second-stage-cache.slang-module": {
+      "classification": "identical RIFF contents after verified SDK dependency relocation",
+      "normalized_sha256": "3e611b02533f5c9ca1633955fbbc637dc03d2fb9bea48baceb5d100ef0ee441c",
+      "standard_module_sources": {
+        "slang-standard-module-2026.23/slang/raytracing/ray-types.slang": "fd7cd06b272768538b8295167b95b91006be86e81b60715959d94b5e6f8645b1",
+        "slang-standard-module-2026.23/slang/raytracing/contexts.slang": "728c55fe8d55087638b1f2e5d6521e095c856df16437ca8fcbf04346ca35888f",
+        "slang-standard-module-2026.23/slang/raytracing/stage-inputs.slang": "8b4f3bb013468f1c9e69f06ae10fd1c299948e35d1df5a80d09cb406500953be",
+        "slang-standard-module-2026.23/slang/raytracing/stage-contracts.slang": "f45caa65954a63d2667d8f04b46b7a4d33a37b0e0c326ede2d58f654aefb37b7",
+        "slang-standard-module-2026.23/slang/raytracing/program-schema.slang": "2b9a284efdbcfd6add2f6a7cc030acde0373efea8d95751e6468a90c16c7104f",
+        "slang-standard-module-2026.23/slang/raytracing/descriptor.slang": "99be2dcd1196a56e1c6076045b0b26c5c7d54f62c007cb1c505dffa0b73112ac",
+        "slang-standard-module-2026.23/slang/raytracing/trace.slang": "7f242c30061ab67862a9270a58ae5a692097318a9ad42739f29304376ea985d5"
+      }
+    },
+    "tests/ray-tracing-2/frontend/module/refined-miss-invoke-cache.slang-module": {
+      "classification": "identical RIFF contents after verified SDK dependency relocation",
+      "normalized_sha256": "93e6f3b714dc2eb64ddddccae4f58201a6bdbcf4e8e8b3c5d2743d977844f9c4",
+      "standard_module_sources": {
+        "slang-standard-module-2026.23/slang/raytracing/ray-types.slang": "fd7cd06b272768538b8295167b95b91006be86e81b60715959d94b5e6f8645b1",
+        "slang-standard-module-2026.23/slang/raytracing/contexts.slang": "728c55fe8d55087638b1f2e5d6521e095c856df16437ca8fcbf04346ca35888f",
+        "slang-standard-module-2026.23/slang/raytracing/stage-inputs.slang": "8b4f3bb013468f1c9e69f06ae10fd1c299948e35d1df5a80d09cb406500953be",
+        "slang-standard-module-2026.23/slang/raytracing/stage-contracts.slang": "f45caa65954a63d2667d8f04b46b7a4d33a37b0e0c326ede2d58f654aefb37b7",
+        "slang-standard-module-2026.23/slang/raytracing/program-schema.slang": "2b9a284efdbcfd6add2f6a7cc030acde0373efea8d95751e6468a90c16c7104f",
+        "slang-standard-module-2026.23/slang/raytracing/descriptor.slang": "99be2dcd1196a56e1c6076045b0b26c5c7d54f62c007cb1c505dffa0b73112ac",
+        "slang-standard-module-2026.23/slang/raytracing/trace.slang": "7f242c30061ab67862a9270a58ae5a692097318a9ad42739f29304376ea985d5"
+      }
+    },
+    "tests/ray-tracing-2/frontend/module/stage-input-copy-cache.slang-module": {
+      "classification": "identical RIFF contents after verified SDK dependency relocation",
+      "normalized_sha256": "9e1b87214b2f31e57411707bce0f34b21e1371ebcb481f09c2a3984b209f835b",
+      "standard_module_sources": {
+        "slang-standard-module-2026.23/slang/raytracing/ray-types.slang": "fd7cd06b272768538b8295167b95b91006be86e81b60715959d94b5e6f8645b1",
+        "slang-standard-module-2026.23/slang/raytracing/contexts.slang": "728c55fe8d55087638b1f2e5d6521e095c856df16437ca8fcbf04346ca35888f",
+        "slang-standard-module-2026.23/slang/raytracing/stage-inputs.slang": "8b4f3bb013468f1c9e69f06ae10fd1c299948e35d1df5a80d09cb406500953be",
+        "slang-standard-module-2026.23/slang/raytracing/stage-contracts.slang": "f45caa65954a63d2667d8f04b46b7a4d33a37b0e0c326ede2d58f654aefb37b7",
+        "slang-standard-module-2026.23/slang/raytracing/program-schema.slang": "2b9a284efdbcfd6add2f6a7cc030acde0373efea8d95751e6468a90c16c7104f",
+        "slang-standard-module-2026.23/slang/raytracing/descriptor.slang": "99be2dcd1196a56e1c6076045b0b26c5c7d54f62c007cb1c505dffa0b73112ac",
+        "slang-standard-module-2026.23/slang/raytracing/trace.slang": "7f242c30061ab67862a9270a58ae5a692097318a9ad42739f29304376ea985d5"
+      }
+    }
+  },
+  "scheduled": {
+    "tests/ray-tracing-2/compatibility/legacy-only/metadata-values-cache.slang-module": {
+      "classification": "identical RIFF contents after verified SDK dependency relocation",
+      "normalized_sha256": "3d43b5cb193993ee7c3df2b1149b296addd8196168b43200f7cba9c118262199",
+      "standard_module_sources": {
+        "slang-standard-module-2026.23/slang/raytracing/ray-types.slang": "fd7cd06b272768538b8295167b95b91006be86e81b60715959d94b5e6f8645b1",
+        "slang-standard-module-2026.23/slang/raytracing/contexts.slang": "728c55fe8d55087638b1f2e5d6521e095c856df16437ca8fcbf04346ca35888f",
+        "slang-standard-module-2026.23/slang/raytracing/stage-inputs.slang": "8b4f3bb013468f1c9e69f06ae10fd1c299948e35d1df5a80d09cb406500953be",
+        "slang-standard-module-2026.23/slang/raytracing/stage-contracts.slang": "f45caa65954a63d2667d8f04b46b7a4d33a37b0e0c326ede2d58f654aefb37b7",
+        "slang-standard-module-2026.23/slang/raytracing/program-schema.slang": "2b9a284efdbcfd6add2f6a7cc030acde0373efea8d95751e6468a90c16c7104f",
+        "slang-standard-module-2026.23/slang/raytracing/descriptor.slang": "99be2dcd1196a56e1c6076045b0b26c5c7d54f62c007cb1c505dffa0b73112ac",
+        "slang-standard-module-2026.23/slang/raytracing/trace.slang": "7f242c30061ab67862a9270a58ae5a692097318a9ad42739f29304376ea985d5"
+      }
+    },
+    "tests/ray-tracing-2/compatibility/mixed-api/command-line-stage-cache.slang-module": {
+      "classification": "identical RIFF contents after verified SDK dependency relocation",
+      "normalized_sha256": "c1c229df70ab00b2945a8b196c1be2896809df68dee42d2bb578bea46dbfcdcf",
+      "standard_module_sources": {
+        "slang-standard-module-2026.23/slang/raytracing/ray-types.slang": "fd7cd06b272768538b8295167b95b91006be86e81b60715959d94b5e6f8645b1",
+        "slang-standard-module-2026.23/slang/raytracing/contexts.slang": "728c55fe8d55087638b1f2e5d6521e095c856df16437ca8fcbf04346ca35888f",
+        "slang-standard-module-2026.23/slang/raytracing/stage-inputs.slang": "8b4f3bb013468f1c9e69f06ae10fd1c299948e35d1df5a80d09cb406500953be",
+        "slang-standard-module-2026.23/slang/raytracing/stage-contracts.slang": "f45caa65954a63d2667d8f04b46b7a4d33a37b0e0c326ede2d58f654aefb37b7",
+        "slang-standard-module-2026.23/slang/raytracing/program-schema.slang": "2b9a284efdbcfd6add2f6a7cc030acde0373efea8d95751e6468a90c16c7104f",
+        "slang-standard-module-2026.23/slang/raytracing/descriptor.slang": "99be2dcd1196a56e1c6076045b0b26c5c7d54f62c007cb1c505dffa0b73112ac",
+        "slang-standard-module-2026.23/slang/raytracing/trace.slang": "7f242c30061ab67862a9270a58ae5a692097318a9ad42739f29304376ea985d5"
+      }
+    },
+    "tests/ray-tracing-2/compatibility/mixed-api/native-entry-stage-input-cache.slang-module": {
+      "classification": "identical RIFF contents after verified SDK dependency relocation",
+      "normalized_sha256": "1c8f9fcb93dacbadf3a9e6acb8e8a35f960ee6e9d7d89fb7e5aa56f4e572fb60",
+      "standard_module_sources": {
+        "slang-standard-module-2026.23/slang/raytracing/ray-types.slang": "fd7cd06b272768538b8295167b95b91006be86e81b60715959d94b5e6f8645b1",
+        "slang-standard-module-2026.23/slang/raytracing/contexts.slang": "728c55fe8d55087638b1f2e5d6521e095c856df16437ca8fcbf04346ca35888f",
+        "slang-standard-module-2026.23/slang/raytracing/stage-inputs.slang": "8b4f3bb013468f1c9e69f06ae10fd1c299948e35d1df5a80d09cb406500953be",
+        "slang-standard-module-2026.23/slang/raytracing/stage-contracts.slang": "f45caa65954a63d2667d8f04b46b7a4d33a37b0e0c326ede2d58f654aefb37b7",
+        "slang-standard-module-2026.23/slang/raytracing/program-schema.slang": "2b9a284efdbcfd6add2f6a7cc030acde0373efea8d95751e6468a90c16c7104f",
+        "slang-standard-module-2026.23/slang/raytracing/descriptor.slang": "99be2dcd1196a56e1c6076045b0b26c5c7d54f62c007cb1c505dffa0b73112ac",
+        "slang-standard-module-2026.23/slang/raytracing/trace.slang": "7f242c30061ab67862a9270a58ae5a692097318a9ad42739f29304376ea985d5"
+      }
+    },
+    "tests/ray-tracing-2/frontend/module/descriptor-cache.slang-module": {
+      "classification": "identical RIFF contents after verified SDK dependency relocation",
+      "normalized_sha256": "05c9fc219dffcb021409b5f7b8a0273c076159909165c1173802f12b6bcca51d",
+      "standard_module_sources": {
+        "slang-standard-module-2026.23/slang/raytracing/ray-types.slang": "fd7cd06b272768538b8295167b95b91006be86e81b60715959d94b5e6f8645b1",
+        "slang-standard-module-2026.23/slang/raytracing/contexts.slang": "728c55fe8d55087638b1f2e5d6521e095c856df16437ca8fcbf04346ca35888f",
+        "slang-standard-module-2026.23/slang/raytracing/stage-inputs.slang": "8b4f3bb013468f1c9e69f06ae10fd1c299948e35d1df5a80d09cb406500953be",
+        "slang-standard-module-2026.23/slang/raytracing/stage-contracts.slang": "f45caa65954a63d2667d8f04b46b7a4d33a37b0e0c326ede2d58f654aefb37b7",
+        "slang-standard-module-2026.23/slang/raytracing/program-schema.slang": "2b9a284efdbcfd6add2f6a7cc030acde0373efea8d95751e6468a90c16c7104f",
+        "slang-standard-module-2026.23/slang/raytracing/descriptor.slang": "99be2dcd1196a56e1c6076045b0b26c5c7d54f62c007cb1c505dffa0b73112ac",
+        "slang-standard-module-2026.23/slang/raytracing/trace.slang": "7f242c30061ab67862a9270a58ae5a692097318a9ad42739f29304376ea985d5"
+      }
+    },
+    "tests/ray-tracing-2/frontend/module/magic-first-stage-cache.slang-module": {
+      "classification": "identical RIFF contents after verified SDK dependency relocation",
+      "normalized_sha256": "98dc5428abe95ffe9db953cb6ae2928dc80309923780cc1a93740e60523d6e4b",
+      "standard_module_sources": {
+        "slang-standard-module-2026.23/slang/raytracing/ray-types.slang": "fd7cd06b272768538b8295167b95b91006be86e81b60715959d94b5e6f8645b1",
+        "slang-standard-module-2026.23/slang/raytracing/contexts.slang": "728c55fe8d55087638b1f2e5d6521e095c856df16437ca8fcbf04346ca35888f",
+        "slang-standard-module-2026.23/slang/raytracing/stage-inputs.slang": "8b4f3bb013468f1c9e69f06ae10fd1c299948e35d1df5a80d09cb406500953be",
+        "slang-standard-module-2026.23/slang/raytracing/stage-contracts.slang": "f45caa65954a63d2667d8f04b46b7a4d33a37b0e0c326ede2d58f654aefb37b7",
+        "slang-standard-module-2026.23/slang/raytracing/program-schema.slang": "2b9a284efdbcfd6add2f6a7cc030acde0373efea8d95751e6468a90c16c7104f",
+        "slang-standard-module-2026.23/slang/raytracing/descriptor.slang": "99be2dcd1196a56e1c6076045b0b26c5c7d54f62c007cb1c505dffa0b73112ac",
+        "slang-standard-module-2026.23/slang/raytracing/trace.slang": "7f242c30061ab67862a9270a58ae5a692097318a9ad42739f29304376ea985d5"
+      }
+    },
+    "tests/ray-tracing-2/frontend/module/magic-second-stage-cache.slang-module": {
+      "classification": "identical RIFF contents after verified SDK dependency relocation",
+      "normalized_sha256": "3e611b02533f5c9ca1633955fbbc637dc03d2fb9bea48baceb5d100ef0ee441c",
+      "standard_module_sources": {
+        "slang-standard-module-2026.23/slang/raytracing/ray-types.slang": "fd7cd06b272768538b8295167b95b91006be86e81b60715959d94b5e6f8645b1",
+        "slang-standard-module-2026.23/slang/raytracing/contexts.slang": "728c55fe8d55087638b1f2e5d6521e095c856df16437ca8fcbf04346ca35888f",
+        "slang-standard-module-2026.23/slang/raytracing/stage-inputs.slang": "8b4f3bb013468f1c9e69f06ae10fd1c299948e35d1df5a80d09cb406500953be",
+        "slang-standard-module-2026.23/slang/raytracing/stage-contracts.slang": "f45caa65954a63d2667d8f04b46b7a4d33a37b0e0c326ede2d58f654aefb37b7",
+        "slang-standard-module-2026.23/slang/raytracing/program-schema.slang": "2b9a284efdbcfd6add2f6a7cc030acde0373efea8d95751e6468a90c16c7104f",
+        "slang-standard-module-2026.23/slang/raytracing/descriptor.slang": "99be2dcd1196a56e1c6076045b0b26c5c7d54f62c007cb1c505dffa0b73112ac",
+        "slang-standard-module-2026.23/slang/raytracing/trace.slang": "7f242c30061ab67862a9270a58ae5a692097318a9ad42739f29304376ea985d5"
+      }
+    },
+    "tests/ray-tracing-2/frontend/module/refined-miss-invoke-cache.slang-module": {
+      "classification": "identical RIFF contents after verified SDK dependency relocation",
+      "normalized_sha256": "93e6f3b714dc2eb64ddddccae4f58201a6bdbcf4e8e8b3c5d2743d977844f9c4",
+      "standard_module_sources": {
+        "slang-standard-module-2026.23/slang/raytracing/ray-types.slang": "fd7cd06b272768538b8295167b95b91006be86e81b60715959d94b5e6f8645b1",
+        "slang-standard-module-2026.23/slang/raytracing/contexts.slang": "728c55fe8d55087638b1f2e5d6521e095c856df16437ca8fcbf04346ca35888f",
+        "slang-standard-module-2026.23/slang/raytracing/stage-inputs.slang": "8b4f3bb013468f1c9e69f06ae10fd1c299948e35d1df5a80d09cb406500953be",
+        "slang-standard-module-2026.23/slang/raytracing/stage-contracts.slang": "f45caa65954a63d2667d8f04b46b7a4d33a37b0e0c326ede2d58f654aefb37b7",
+        "slang-standard-module-2026.23/slang/raytracing/program-schema.slang": "2b9a284efdbcfd6add2f6a7cc030acde0373efea8d95751e6468a90c16c7104f",
+        "slang-standard-module-2026.23/slang/raytracing/descriptor.slang": "99be2dcd1196a56e1c6076045b0b26c5c7d54f62c007cb1c505dffa0b73112ac",
+        "slang-standard-module-2026.23/slang/raytracing/trace.slang": "7f242c30061ab67862a9270a58ae5a692097318a9ad42739f29304376ea985d5"
+      }
+    },
+    "tests/ray-tracing-2/frontend/module/stage-input-copy-cache.slang-module": {
+      "classification": "identical RIFF contents after verified SDK dependency relocation",
+      "normalized_sha256": "9e1b87214b2f31e57411707bce0f34b21e1371ebcb481f09c2a3984b209f835b",
+      "standard_module_sources": {
+        "slang-standard-module-2026.23/slang/raytracing/ray-types.slang": "fd7cd06b272768538b8295167b95b91006be86e81b60715959d94b5e6f8645b1",
+        "slang-standard-module-2026.23/slang/raytracing/contexts.slang": "728c55fe8d55087638b1f2e5d6521e095c856df16437ca8fcbf04346ca35888f",
+        "slang-standard-module-2026.23/slang/raytracing/stage-inputs.slang": "8b4f3bb013468f1c9e69f06ae10fd1c299948e35d1df5a80d09cb406500953be",
+        "slang-standard-module-2026.23/slang/raytracing/stage-contracts.slang": "f45caa65954a63d2667d8f04b46b7a4d33a37b0e0c326ede2d58f654aefb37b7",
+        "slang-standard-module-2026.23/slang/raytracing/program-schema.slang": "2b9a284efdbcfd6add2f6a7cc030acde0373efea8d95751e6468a90c16c7104f",
+        "slang-standard-module-2026.23/slang/raytracing/descriptor.slang": "99be2dcd1196a56e1c6076045b0b26c5c7d54f62c007cb1c505dffa0b73112ac",
+        "slang-standard-module-2026.23/slang/raytracing/trace.slang": "7f242c30061ab67862a9270a58ae5a692097318a9ad42739f29304376ea985d5"
+      }
+    }
+  }
+}

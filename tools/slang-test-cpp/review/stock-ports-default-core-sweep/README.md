@@ -2,6 +2,8 @@
 
 [Measured runtimes, CPU use, peak memory and native workload comparisons](measurements.md)
 
+The Release 8/8 comparison matched all 21,892 case histories, all 142 recordings, and every audited executable. The prototype and port issued the same 21,278 native requests in the same order within each case. The first fixture audit left eight ray-tracing module caches unresolved on each comparison with stock. A subsequent byte-level RIFF check verified every affected standard-library source and reconstructed every chunk after relocating the staged SDK paths. All eight modules then matched on both comparisons. The original fixture inventories remain downloadable. [Per-module dependency hashes and normalized module hashes](module-audit/release-8c-8s.json)
+
 The matrix comprises 30 local full default-suite invocations. Each of the two build configurations has five matched settings and three runners. Each invocation uses the normal file and unit selections and retries. The only stock arguments for selection and worker allocation are `-use-test-server -server-count N`. The two scheduled implementations use the same frozen default-suite cost history, the same native worker, and their native event ledger. The port runs as `slang-test.exe -test-schedule-history <path>`. The independent prototype uses `slang-test-cpp.exe --cpp-schedule history --cpp-history <path>`. Trace writes are included in both scheduled timings. The stock reference uses its original coordinator and worker with its native console reporting. All three load the same corrected compiler and native unit module within each build configuration.
 
 | Physical cores | Test servers | Workstation allocation |

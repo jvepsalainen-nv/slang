@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import struct
 from pe_product_audit import identify
+from riff_dependencies import compare as compare_riff_dependencies
 from triage_outputs import decode_dll_dump, spirv
 
 
@@ -22,11 +23,11 @@ def module_sdk_paths(name, roots, sdks):
         pattern = re.escape(prefix) + rb"(slang-standard-module-[\w.\-/]+?\.slang)"
         matches = list(re.finditer(pattern, data))
         if not matches or data.count(prefix) != len(matches):
-            raise ValueError(f"Unverified module dependency in {name}")
+            return compare_riff_dependencies(name, roots, sdks)
         sources.append({m[1].decode(): sha((sdk/m[1].decode()).read_bytes()) for m in matches})
         cleaned.append(data.replace(prefix, b"<SDK>/"))
     if sources[0] != sources[1] or cleaned[0] != cleaned[1]:
-        raise ValueError(f"Module differs beyond dependency paths: {name}")
+        return compare_riff_dependencies(name, roots, sdks)
     return dict(classification="identical module after verified SDK-relative source paths",
                 standard_module_sources=sources[0], normalized_sha256=sha(cleaned[0]))
 
