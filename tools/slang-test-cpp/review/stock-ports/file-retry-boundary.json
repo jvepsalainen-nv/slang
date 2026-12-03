@@ -1,0 +1,222 @@
+{
+  "Release": {
+    "stock_retry_decision": "Too many failed tests for retry(17) - setting all to failed",
+    "actual_second_attempts": {
+      "independent": 0,
+      "port": 0
+    },
+    "individual_results": {
+      "config": "Release",
+      "command": [
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\rollout-corrections\\fixed\\build\\Release\\bin\\slang-test-cpp.exe",
+        "-use-test-server",
+        "-server-count",
+        "2",
+        "-skip-api-detection",
+        "--cpp-events",
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\controls\\Release\\frozen-prototype-retry\\events.jsonl",
+        "tests/"
+      ],
+      "runner_sha256": "56a51ae7f76bfe2a2b7b30ea15d1fb7cf68b9f8e3f782de2a4891254e0eee602",
+      "exit": 1,
+      "reports_match_stock": true,
+      "second_attempt_requests": {
+        "independent": {
+          "tests/failure-01.slang": 0,
+          "tests/failure-00.slang": 0,
+          "tests/failure-02.slang": 0,
+          "tests/failure-03.slang": 0,
+          "tests/failure-04.slang": 0,
+          "tests/failure-05.slang": 0,
+          "tests/failure-06.slang": 0,
+          "tests/failure-07.slang": 0,
+          "tests/failure-08.slang": 0,
+          "tests/failure-09.slang": 0,
+          "tests/failure-10.slang": 0,
+          "tests/failure-11.slang": 0,
+          "tests/failure-12.slang": 0,
+          "tests/failure-13.slang": 0,
+          "tests/failure-14.slang": 0,
+          "tests/failure-15.slang": 0,
+          "tests/failure-16.slang": 0
+        },
+        "port": {
+          "tests/failure-00.slang": 0,
+          "tests/failure-01.slang": 0,
+          "tests/failure-02.slang": 0,
+          "tests/failure-03.slang": 0,
+          "tests/failure-04.slang": 0,
+          "tests/failure-05.slang": 0,
+          "tests/failure-06.slang": 0,
+          "tests/failure-07.slang": 0,
+          "tests/failure-08.slang": 0,
+          "tests/failure-09.slang": 0,
+          "tests/failure-10.slang": 0,
+          "tests/failure-11.slang": 0,
+          "tests/failure-12.slang": 0,
+          "tests/failure-13.slang": 0,
+          "tests/failure-14.slang": 0,
+          "tests/failure-15.slang": 0,
+          "tests/failure-16.slang": 0
+        }
+      }
+    },
+    "port_smoke": [
+      {
+        "mode": "default",
+        "case": "slang-unit-test-tool/utf8Decode.internal",
+        "exit": 0
+      },
+      {
+        "mode": "default",
+        "case": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+        "exit": 0
+      },
+      {
+        "mode": "default",
+        "case": "slang-unit-test-tool/obfuscationWithSeparateDebug.internal",
+        "exit": 0
+      },
+      {
+        "mode": "blocking",
+        "case": "slang-unit-test-tool/utf8Decode.internal",
+        "exit": 0
+      },
+      {
+        "mode": "blocking",
+        "case": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+        "exit": 0
+      },
+      {
+        "mode": "blocking",
+        "case": "slang-unit-test-tool/obfuscationWithSeparateDebug.internal",
+        "exit": 0
+      },
+      {
+        "mode": "scheduled",
+        "case": "slang-unit-test-tool/utf8Decode.internal",
+        "exit": 0
+      },
+      {
+        "mode": "scheduled",
+        "case": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+        "exit": 0
+      },
+      {
+        "mode": "scheduled",
+        "case": "slang-unit-test-tool/obfuscationWithSeparateDebug.internal",
+        "exit": 0
+      }
+    ]
+  },
+  "Debug": {
+    "stock_retry_decision": "Retrying 17 failed tests...",
+    "actual_second_attempts": {
+      "independent": 0,
+      "port": 17
+    },
+    "individual_results": {
+      "config": "Debug",
+      "command": [
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\rollout-corrections\\Debug\\build\\Debug\\bin\\slang-test-cpp.exe",
+        "-use-test-server",
+        "-server-count",
+        "2",
+        "-skip-api-detection",
+        "--cpp-events",
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\controls\\Debug\\frozen-prototype-retry\\events.jsonl",
+        "tests/"
+      ],
+      "runner_sha256": "43f4599b0c7468445713b92b7185fdc9dc456ec6f6122d1b8ffc47833050b111",
+      "exit": 1,
+      "reports_match_stock": true,
+      "second_attempt_requests": {
+        "independent": {
+          "tests/failure-01.slang": 0,
+          "tests/failure-00.slang": 0,
+          "tests/failure-02.slang": 0,
+          "tests/failure-03.slang": 0,
+          "tests/failure-04.slang": 0,
+          "tests/failure-05.slang": 0,
+          "tests/failure-06.slang": 0,
+          "tests/failure-07.slang": 0,
+          "tests/failure-08.slang": 0,
+          "tests/failure-09.slang": 0,
+          "tests/failure-10.slang": 0,
+          "tests/failure-11.slang": 0,
+          "tests/failure-12.slang": 0,
+          "tests/failure-13.slang": 0,
+          "tests/failure-14.slang": 0,
+          "tests/failure-15.slang": 0,
+          "tests/failure-16.slang": 0
+        },
+        "port": {
+          "tests/failure-00.slang": 1,
+          "tests/failure-01.slang": 1,
+          "tests/failure-02.slang": 1,
+          "tests/failure-03.slang": 1,
+          "tests/failure-04.slang": 1,
+          "tests/failure-05.slang": 1,
+          "tests/failure-06.slang": 1,
+          "tests/failure-07.slang": 1,
+          "tests/failure-08.slang": 1,
+          "tests/failure-09.slang": 1,
+          "tests/failure-10.slang": 1,
+          "tests/failure-11.slang": 1,
+          "tests/failure-12.slang": 1,
+          "tests/failure-13.slang": 1,
+          "tests/failure-14.slang": 1,
+          "tests/failure-15.slang": 1,
+          "tests/failure-16.slang": 1
+        }
+      }
+    },
+    "port_smoke": [
+      {
+        "mode": "default",
+        "case": "slang-unit-test-tool/utf8Decode.internal",
+        "exit": 0
+      },
+      {
+        "mode": "default",
+        "case": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+        "exit": 0
+      },
+      {
+        "mode": "default",
+        "case": "slang-unit-test-tool/obfuscationWithSeparateDebug.internal",
+        "exit": 0
+      },
+      {
+        "mode": "blocking",
+        "case": "slang-unit-test-tool/utf8Decode.internal",
+        "exit": 0
+      },
+      {
+        "mode": "blocking",
+        "case": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+        "exit": 0
+      },
+      {
+        "mode": "blocking",
+        "case": "slang-unit-test-tool/obfuscationWithSeparateDebug.internal",
+        "exit": 0
+      },
+      {
+        "mode": "scheduled",
+        "case": "slang-unit-test-tool/utf8Decode.internal",
+        "exit": 0
+      },
+      {
+        "mode": "scheduled",
+        "case": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+        "exit": 0
+      },
+      {
+        "mode": "scheduled",
+        "case": "slang-unit-test-tool/obfuscationWithSeparateDebug.internal",
+        "exit": 0
+      }
+    ]
+  }
+}
