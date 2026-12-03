@@ -40,7 +40,7 @@ def log_events(path):
         return []
     return [json.loads(line) for line in path.read_text().splitlines() if line]
 
-def run(exe, out, mode, seed):
+def run(exe, out, mode, seed, stock_scheduler=False):
     dest = out / f"{seed}-{mode}"
     dest.mkdir()
     events = dest / "events.jsonl"
@@ -70,6 +70,9 @@ def run(exe, out, mode, seed):
     timeout_ms = 1500 if mode in ("hang", "write", "shutdown-hang") else 10000
     env = dict(os.environ, SLANG_FAULT_DIR=str(dest), SLANG_FAULT_MODE=mode,
                SLANG_TEST_RPC_TIMEOUT_MS=str(timeout_ms), PYTHONDONTWRITEBYTECODE="1")
+    if stock_scheduler:
+        from stock_port_command import stock_command
+        cli,env=stock_command(cli,env)
     if mode == "after-ack":
         env["SLANG_CPP_DROP_AFTER_ACK"] = chosen[0]
     with (dest / "runner.log").open("wb") as file, subprocess.Popen(cli, cwd=dest, env=env,
@@ -195,6 +198,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("executable", type=lambda p: Path(p).resolve())
     parser.add_argument("out", type=lambda p: Path(p).resolve())
+    parser.add_argument("--stock-scheduler", action="store_true", help="Exercise the existing slang-test entry point")
     parser.add_argument("--seeds", nargs="+", type=int, default=[17,17,31])
     parser.add_argument("--modes", nargs="+", choices=MODES + RESULT_PAIR_MODES + DIRECT_STDERR_MODES, default=MODES)
     args = parser.parse_args()
@@ -206,7 +210,7 @@ def main():
         modes = list(args.modes)
         random.Random(seed).shuffle(modes)
         for mode in modes:
-            rows.append(run(args.executable, target, mode, seed))
+            rows.append(run(args.executable, target, mode, seed, args.stock_scheduler))
             (args.out / "summary.json").write_text(json.dumps(rows, indent=2))
     print(f"{len(rows)} controls, {sum(bool(r['errors']) for r in rows)} with discrepancies")
     return int(any(r["errors"] for r in rows))

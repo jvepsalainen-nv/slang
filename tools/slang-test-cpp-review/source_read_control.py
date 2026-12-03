@@ -11,7 +11,7 @@ from contextlib import ExitStack
 from ledger import VERDICT
 
 
-def check(exe, out):
+def check(exe, out, stock_scheduler=False):
     tests = out / "tests"
     tests.mkdir(parents=True, exist_ok=False)
     names = ["tests/" + s + ".slang" for s in ("00", "01", "02", "03")]
@@ -27,13 +27,17 @@ def check(exe, out):
     events = out / "events.jsonl"
     command = [str(exe), "-use-test-server", "-server-count", "4", "-skip-api-detection",
                "-disable-retries", "-v", "verbose", "-dry-run", "--cpp-events", str(events), *names]
+    env=None
+    if stock_scheduler:
+        from stock_port_command import stock_command
+        command,env=stock_command(command)
     with ExitStack() as stack:
         for name in names[:2]:
             handle = open_file(str(out / name), 0x80000000, 0, None, 3, 0, None)
             if handle == wintypes.HANDLE(-1).value:
                 raise ctypes.WinError(ctypes.get_last_error())
             stack.callback(kernel.CloseHandle, handle)
-        with subprocess.Popen(command, cwd=out, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as proc:
+        with subprocess.Popen(command, cwd=out, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as proc:
             try:
                 # The second locked source holds the parser in native retry after the first
                 # is queued. Other readers can already have captured the third source.

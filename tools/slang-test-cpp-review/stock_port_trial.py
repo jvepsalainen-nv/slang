@@ -1,0 +1,244 @@
+"""Run native stock port ablations with fresh fixtures, authoritative stock and exclusive CPU affinity."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+from archive_evidence import digest
+from blocking_matrix import capture_programs
+from ci_config_trial import ci_args
+from ledger import ledger
+from replay_trial_review import inspect_native, read, save
+from source_read_review import normalize_sdk_path
+from stock_port_build import PROJECT
+from trial_sampler import measure
+from verify_schedule import ScheduleAudit
+
+
+def run_arm(root, corrected, source, cfg, suite, mode, rep, stage, performance_cores):
+    cores = 4 if suite == "cpu" else 8
+    slots = cores
+    name = f"{cfg.lower()}-{suite}-{mode}-r{rep}"
+    arm = root / "arms" / name
+    arm.mkdir(exist_ok=True, parents=True)
+    if (arm / "summary.json").exists():
+        return
+    if (arm / "protocol.json").exists():
+        raise ValueError(f"Existing incomplete arm needs inspection: {arm}")
+    official = corrected / (
+        "Debug/stock/Debug/bin" if cfg == "Debug" else "fixed/stock/Release/bin"
+    )
+    candidate = corrected / (
+        "Debug/build/Debug/bin" if cfg == "Debug" else "fixed/build/Release/bin"
+    )
+    product_paths = subprocess.check_output(
+        [
+            "git",
+            "-C",
+            str(source),
+            "grep",
+            "-l",
+            "-z",
+            "-E",
+            "^[[:space:]]*//[[:space:]]*TEST([^:]*)?:EXECUTABLE:",
+            "HEAD",
+            "--",
+            "tests",
+            "docs/generated/tests",
+        ]
+    )
+    products = {
+        Path(p.decode().split(":", 1)[1]).stem + ".exe" for p in product_paths.split(b"\0") if p
+    }
+    sdk = root / "sdks" / name / cfg / "bin"
+    shutil.copytree(official.parent, sdk.parent, ignore=shutil.ignore_patterns(*products))
+    if mode != "stock":
+        variant = "matched-control" if mode == "control" else "ported"
+        shutil.copyfile(root / cfg / variant / "slang-test.exe", sdk / "slang-test.exe")
+        shutil.copyfile(candidate / "test-server.exe", sdk / "test-server.exe")
+        assert digest(sdk / "slang-test.exe") == read(root / cfg / "binaries.json")[variant]
+    fixture = Path(tempfile.mkdtemp(prefix="slang-stock-port-")) / "suite"
+    stage(source, fixture)
+    _, logical = performance_cores(cores)
+    mask = sum(1 << cpu for cpu in logical)
+    flags = (
+        ci_args("nogpu", cfg.lower(), slots, False)
+        if suite == "cpu"
+        else ["-use-test-server", "-server-count", str(slots)]
+    )
+    if suite == "generated":
+        flags += [
+            "-test-dir",
+            "docs/generated/tests",
+            "-expected-failure-list",
+            "docs/generated/tests/_meta/expected-failures.txt",
+        ]
+    env = {}
+    if suite == "cpu":
+        env.update(
+            SLANG_RUN_SPIRV_VALIDATION="1",
+            SLANG_USE_SPV_SOURCE_LANGUAGE_UNKNOWN="1",
+            SLANG_DISABLE_AVX512="1",
+        )
+        if cfg == "Release":
+            env["VK_INSTANCE_LAYERS"] = "VK_LAYER_KHRONOS_validation"
+    if mode == "blocking":
+        flags.append("-blocking-test-server-input")
+    scheduled = mode in ("scheduled", "compatible")
+    if scheduled:
+        env["SLANG_CPP_EVENTS"] = str(arm / "events.jsonl")
+        if mode == "scheduled":
+            history = (
+                corrected.parent
+                / "production-trial/v3"
+                / ("resources-generated-8" if suite == "generated" else "resources-default-8")
+                / "history.json"
+            )
+            flags += ["-test-schedule-history", str(history)]
+        else:
+            flags += ["-dependency-safe-schedule"]
+    command = [str(sdk / "slang-test.exe"), *flags]
+    protocol = dict(
+        command=command,
+        env=env,
+        fixture=str(fixture),
+        config=cfg.lower(),
+        suite=suite,
+        mode=mode,
+        physical_cores=cores,
+        server_limit=slots,
+        logical=logical,
+        mask=hex(mask),
+        revision=subprocess.check_output(
+            ["git", "-C", str(source), "rev-parse", "HEAD"], text=True
+        ).strip(),
+        runtime_binaries={
+            n: digest(sdk / n)
+            for n in (
+                "slang-test.exe",
+                "test-server.exe",
+                "slang-compiler.dll",
+                "slang-unit-test-tool.dll",
+                "slang-glslang.dll",
+            )
+        },
+    )
+    save(arm / "protocol.json", protocol)
+    previous = os.environ.copy()
+    try:
+        for key in list(os.environ):
+            if key.startswith(("SLANG_CPP_", "SLANG_FAULT_")) or key in (
+                "SLANG_RUN_SPIRV_VALIDATION",
+                "SLANG_USE_SPV_SOURCE_LANGUAGE_UNKNOWN",
+                "SLANG_DISABLE_AVX512",
+                "VK_INSTANCE_LAYERS",
+            ):
+                del os.environ[key]
+        os.environ.update(env)
+        os.environ["PATH"] = str(sdk) + os.pathsep + previous["PATH"]
+        print("Starting", name, flush=True)
+        measure(fixture, arm / "run", command, affinity=mask, deadline_s=5400)
+    finally:
+        os.environ.clear()
+        os.environ.update(previous)
+    r = read(arm / "run.json")
+    if (
+        r["remaining_after_cleanup"]
+        or r.get("supervisor_intervention")
+        or r["job_affinity_mask"] != hex(mask)
+        or r["coordinator_affinity_mask"] != hex(mask)
+    ):
+        raise ValueError(f"Invalid process-tree measurement at {name}")
+    signals = ledger(arm)
+    capture_programs(arm, products)
+    audit = None
+    faults = []
+    if scheduled:
+        a = ScheduleAudit(slots, slots)
+        with (arm / "events.jsonl").open(encoding="utf-8") as events:
+            for e in map(json.loads, events):
+                a.observe(e)
+                if e["event"] in ("worker_fault", "shutdown_fault", "output_error", "unresolved"):
+                    faults.append(
+                        {k: e.get(k) for k in ("event", "case", "fault", "replay", "stage")}
+                    )
+        audit = a.finish(set(signals))
+    roots = [
+        n
+        for n in (".slang-replays", ".slang-replays-test", ".slang-replays-fs-test")
+        if (fixture / n).is_dir()
+    ]
+    sessions = inspect_native(fixture, {}, {}, roots)
+    normalize_sdk_path(protocol, fixture, sessions)
+    save(arm / "recordings.json", sessions)
+    cpu = r["tree_user_cpu_s"] + r["tree_kernel_cpu_s"]
+    summary = dict(
+        arm=name,
+        mode=mode,
+        config=cfg,
+        suite=suite,
+        cores=cores,
+        servers=slots,
+        rep=rep,
+        wall_s=r["parent_wall_s"],
+        cpu_s=cpu,
+        mean_cores=cpu / r["parent_wall_s"],
+        peak_gib=r["peak_job_commit_bytes"] / 2**30,
+        exit=r["exit_code"],
+        after_cleanup=r["remaining_after_cleanup"],
+        at_grace=r["survivors"]["processes"],
+        cases=read(arm / "cases-summary.json"),
+        schedule=audit,
+        faults=faults,
+        replay_count=len(sessions),
+        replay_issues=[s["directory"] for s in sessions if s["issue"]],
+    )
+    save(arm / "summary.json", summary)
+    print("Finished", name, round(summary["wall_s"], 2), summary["cases"], flush=True)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("out", "corrected", "harness"):
+        p.add_argument(name, type=lambda s: Path(s).resolve())
+    p.add_argument("--cfg", choices=("Release", "Debug"), required=True)
+    p.add_argument("--suite", choices=("generated", "default", "cpu"), required=True)
+    p.add_argument(
+        "--modes",
+        nargs="+",
+        choices=("stock", "control", "buffer", "blocking", "compatible", "scheduled"),
+        required=True,
+    )
+    p.add_argument("--rep", type=int, default=1)
+    args = p.parse_args()
+    sys.path.insert(0, str(args.harness))
+    from host_lock import local_experiment
+    from four_core_trial import performance_cores
+    from stage import stage
+
+    source = (
+        PROJECT.parent / "slang"
+        if args.cfg == "Release"
+        else args.corrected.parent / "ci-configurations/debug-fixture"
+    )
+    while not (args.out / args.cfg / "binaries.json").is_file():
+        time.sleep(5)
+    for mode in args.modes:
+        with local_experiment():
+            run_arm(
+                args.out,
+                args.corrected,
+                source,
+                args.cfg,
+                args.suite,
+                mode,
+                args.rep,
+                stage,
+                performance_cores,
+            )

@@ -1,0 +1,50 @@
+# Porting the native test-runner improvements into stock Slang
+
+The four patches below apply in order to stock commit `783706505ad5635cde24d2f59e6f393bc52d4e95`. They preserve the existing `slang-test` executable, test definitions, expectations, native tools and Content-Length-framed JSON-RPC protocol. The fourth patch is optional. [Patch hashes, affected files and Git trees after each patch](patches/series.json)
+
+| Patch | Change | What to review |
+|---|---|---|
+| [1. Framed diagnostics and replay isolation](patches/01-framed-diagnostics-and-replay.patch) | Route SPIR-V validation and unit diagnostics through the native reporting channels. Atomically claim each new recording directory. | Fatal diagnostics still reach the test. Concurrent recorders cannot overwrite an existing session. |
+| [2. Adaptive shared pipe buffer](patches/02-buffered-pipe-growth.patch) | Grow the live byte buffer geometrically. Increase the requested read size from 1 KiB to at most 64 KiB as real bytes arrive. | Partial headers, adjacent frames, truncation and EOF. A large claimed frame length alone cannot trigger an allocation of that size. |
+| [3. Blocking Windows worker input](patches/03-blocking-worker-input.patch) | Add `-blocking-test-server-input` to stock. The worker examines already-buffered requests before sleeping in `ReadFile` on its stdin pipe. | Worker wakeup, buffered messages, parent death and shutdown. It uses the existing Win32 pipe and parent monitor. |
+| [4. Optional scheduler and supervisor](patches/04-optional-stock-scheduler.patch) | Link the native coordinator into stock behind `SLANG_ENABLE_EXPERIMENTAL_TEST_SCHEDULER`. Select it at run time with `-dependency-safe-schedule`. Add `-test-schedule-history <path>` for cost ordering. | Up to eight independent source reads, ordered directive parsing, dependency reservations, device permits, crash containment, replay and report accounting. |
+
+The first three patches can ship as a series without adding another scheduler. With patch 4 applied, the CMake switch defaults to `OFF`. An enabled build still uses the stock scheduler unless explicitly selected. The scheduler calls the native Slang test handlers. The existing worker-process boundary, fully isolated spawn mode and file grouping stay available. History ordering changes the priority of ready groups subject to reservations. Build-time and run-time selection allow a reviewer to exercise and roll back each change separately. The production paths are C++. Measurement and fault injection live in the separate review-tool directory. [Coordinator design and isolation boundaries](../../DESIGN.md) · [Measured cost of the old shared reader](../rollout-corrections/README.md)
+
+## Apply and exercise the patches
+
+Start from a clean checkout at the pinned stock revision. In PowerShell, set `$patchDirectory` to the absolute path of this review's `patches` directory. Each check must see the previous patch applied.
+
+```powershell
+$series = Get-Content -Raw (Join-Path $patchDirectory 'series.json') | ConvertFrom-Json
+if ((git rev-parse HEAD) -ne $series.base) { throw 'Wrong starting revision' }
+foreach ($entry in $series.series) {
+    $patch = Join-Path $patchDirectory $entry.patch
+    if ((Get-FileHash $patch -Algorithm SHA256).Hash -ne $entry.sha256) { throw 'Patch digest mismatch' }
+    git apply --check $patch
+    if ($LASTEXITCODE) { throw "Cannot apply $patch" }
+    git apply $patch
+    if ($LASTEXITCODE) { throw "Failed to apply $patch" }
+}
+```
+
+With a configured Slang build, add `-DSLANG_ENABLE_EXPERIMENTAL_TEST_SCHEDULER=ON` to the CMake configure command and build the `slang-test` and `test-server` targets. Supply the compiler and unit-test modules from the same configuration. From the repository root, an enabled build accepts the following selections.
+
+```powershell
+& $slangTest -use-test-server -server-count 8
+& $slangTest -use-test-server -server-count 8 -blocking-test-server-input
+& $slangTest -use-test-server -server-count 8 -dependency-safe-schedule
+& $slangTest -use-test-server -server-count 8 -test-schedule-history $historyFile
+```
+
+## Experiment design
+
+The Release source pin is the stock revision above. The Debug Windows SDK uses `d1e043f56df51cbc5b8d574eaf590c74e8326f26` and its matching source fixture. Each pair uses the same compiler, native unit modules, selection options, affinity and normal retry policy. Original stock coordinator and worker binaries supply the reference. All arms use the corrected compiler and native unit module for framed output and replay-directory allocation. This design holds patch 1 fixed when measuring patches 2–4.
+
+The **matched control** is the stock executable rebuilt locally with the original shared reader. It uses the same patched worker in legacy polling mode as the buffer-only arm. The **adaptive buffer** arm changes the reader in the coordinator build. The **blocking input** arm changes only the runtime switch, on the same pair of executables. The optional scheduler uses the same runner and worker binaries. Its compatible-order arm measures scheduling, source reads and process supervision together. Its history-order arm prioritizes costly files and units from a fixed measured history and uses the existing resource-mixing policy when choosing eligible groups. Comparing the matched control with the frozen stock binary captures build and worker differences.
+
+Generated-suite arms use eight physical performance cores and eight servers, with the six modes run in forward and reverse order. Default suite arms use eight cores and eight servers. Local Windows CPU CI selections use four physical cores and four servers, including Release and Debug. CPU CI stock references come from the matched corrected trial. Every timed invocation uses a fresh suite fixture, private SDK and a host-wide experiment lock. The reviewer compares full per-case attempt histories, programs and recording multisets against stock. A stock selection can itself report failed tests and return exit 1.
+
+The file retry boundary also needs a targeted test. Stock uses a threshold of 16 failed files in Release and 100 in Debug. The original independent prototype hard-coded 16. The port shares stock's configuration-dependent constant across both execution paths. Seventeen deliberately failing files distinguish the two policies with a short, deterministic test.
+
+[Build driver](../../../slang-test-cpp-review/stock_port_build.py) · [Native controls](../../../slang-test-cpp-review/stock_port_controls.py) · [Timed runs](../../../slang-test-cpp-review/stock_port_trial.py) · [Outcome and isolation audit](../../../slang-test-cpp-review/stock_port_review.py)

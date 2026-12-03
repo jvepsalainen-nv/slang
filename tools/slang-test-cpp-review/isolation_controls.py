@@ -18,7 +18,7 @@ void main() {}
 """
 
 
-def run(exe, cwd, out, slots, cases, trial=True, extra=(), env=None):
+def run(exe, cwd, out, slots, cases, trial=True, extra=(), env=None, stock_scheduler=False):
     (cwd / "tests").mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True)
     trace = out / "events.jsonl"
@@ -26,6 +26,9 @@ def run(exe, cwd, out, slots, cases, trial=True, extra=(), env=None):
     if trial:
         command += ["--cpp-events", str(trace)]
     command += [*extra, *cases]
+    if stock_scheduler and trial:
+        from stock_port_command import stock_command
+        command,env=stock_command(command,env)
     with (out / "run.log").open("wb") as stream:
         rc = subprocess.run(command, cwd=cwd, env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=60).returncode
     records = [json.loads(s) for s in trace.read_bytes().splitlines()] if trace.exists() else []
@@ -33,7 +36,7 @@ def run(exe, cwd, out, slots, cases, trial=True, extra=(), env=None):
                 log=(out / "run.log").read_text(encoding="utf-8", errors="replace"))
 
 
-def replay(exe, out, repetitions):
+def replay(exe, out, repetitions, stock_scheduler=False):
     rows = []
     for rep in range(repetitions):
         names = UNITS[rep % len(UNITS):] + UNITS[:rep % len(UNITS)]
@@ -41,11 +44,11 @@ def replay(exe, out, repetitions):
             base = out / str(rep) / mode
             if mode == "parallel-isolated":
                 with ThreadPoolExecutor(len(names)) as pool:
-                    futures = [pool.submit(run, exe, base / str(i), base / f"log{i}", 1, [name])
+                    futures = [pool.submit(run, exe, base / str(i), base / f"log{i}", 1, [name], stock_scheduler=stock_scheduler)
                                for i, name in enumerate(names)]
                     results = [f.result() for f in futures]
             else:
-                results = [run(exe, base / "shared", base / "log", 1 if mode == "sequential-shared" else 3, names)]
+                results = [run(exe, base / "shared", base / "log", 1 if mode == "sequential-shared" else 3, names, stock_scheduler=stock_scheduler)]
             intervals = {}
             exits = []
             for result in results:
@@ -70,7 +73,7 @@ def replay(exe, out, repetitions):
     return rows
 
 
-def other_controls(exe, stock, out):
+def other_controls(exe, stock, out, stock_scheduler=False):
     fixture = out / "rollback"
     (fixture / "tests").mkdir(parents=True)
     wrong = fixture / "tests/wrong.slang"
@@ -78,7 +81,7 @@ def other_controls(exe, stock, out):
     rows = []
     for runner in (exe, stock):
         for case, want in ((UTF8, 0), ("tests/wrong.slang", 1)):
-            test = run(runner, fixture, fixture / (runner.stem + "-" + str(want)), 1, [case], runner == exe)
+            test = run(runner, fixture, fixture / (("scheduled" if runner == exe else "stock") + "-" + str(want)), 1, [case], runner == exe, stock_scheduler=stock_scheduler)
             marker = ("FAILED test:" if want else "passed test:") + " '" + case + "'"
             assert test["exit"] == want and marker in test["log"], test["log"]
             rows.append(dict(case=case, command=test["command"], exit=test["exit"], marker=marker,
@@ -93,7 +96,7 @@ def other_controls(exe, stock, out):
         test = run(exe, base, base / "log", 1, ["tests/stamp.slang"],
                    extra=["--cpp-worker", sys.executable, "--cpp-worker-script",
                           str(Path(__file__).with_name("fault_worker.py").resolve())],
-                   env=dict(os.environ, SLANG_FAULT_MODE="success", SLANG_FAULT_DIR=str(base)))
+                   env=dict(os.environ, SLANG_FAULT_MODE="success", SLANG_FAULT_DIR=str(base)), stock_scheduler=stock_scheduler)
         errors = [e for e in test["records"] if e["event"] == "output_error"]
         assert test["exit"] != 0 and errors, test["log"]
         assert (artifact.read_bytes() if artifact.exists() else None) == (b"stale bytes\n" if stale else None)

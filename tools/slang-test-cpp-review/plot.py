@@ -28,31 +28,34 @@ def plot(root, suite, output, reference="stock", slots_to_plot=(4, 8, 16), match
                 raise ValueError(f"Unverified affinity or tree cleanup in {directory}")
             data[arm+str(slots)] = dict(workers=slots, arm=arm, elapsed_s=metric["parent_wall_s"],
                 bins=cpu_bins(read(directory / "run.activity.json"), metric))
-    limits=sorted({r["workers"] for r in data.values() if r["arm"] in ("A","B")})
-    width,height=10+500*len(limits),735
+    limits=sorted({r["workers"] for r in data.values()})
+    allocation = "one physical core per server" if matched_cores else "eight physical cores"
+    subtitle = (f"Windows {suite.removeprefix('ci-').capitalize()} CI CPU selection  /  four physical cores  /  five-second averages  /  one local pair per cap"
+                if ci_cpu else f"{suite.capitalize()} Windows suite and native units  /  {allocation}  /  normal retries  /  five-second averages  /  paired repetition 1")
+    names = ("Stock", "Prototype") if reference == "stock" else ("Serial reads", "Parallel reads")
+    legends = ("Stock C++", "C++ prototype") if reference == "stock" else (
+        "C++ prototype, serial reads", "C++ prototype, parallel reads")
+    panels = [(limit, sorted(k for k,r in data.items() if r["workers"]==limit), None) for limit in limits]
+    draw(data, panels, output, subtitle, names, legends, ci_cpu=ci_cpu, matched_cores=matched_cores)
+
+
+def draw(data, panels, output, subtitle, arm_names, legends, *, ci_cpu=False, matched_cores=False):
+    width,height=10+500*len(panels),735
     drawing=Drawing(width,height)
     drawing.add(Rect(0,0,width,height,fillColor=HexColor("#ffffff"),strokeColor=None))
     def label(x,y,s,size=10,bold=False,color="#223247"):
         drawing.add(String(x,y,s,fontName="Helvetica-Bold" if bold else "Helvetica",fontSize=size,fillColor=HexColor(color)))
     label(45,698,"CPU utilization during the Slang test suite",25,True)
-    allocation = "one physical core per server" if matched_cores else "eight physical cores"
-    subtitle = (f"Windows {suite.removeprefix('ci-').capitalize()} CI CPU selection  /  four physical cores  /  five-second averages  /  one local pair per cap"
-                if ci_cpu else f"{suite.capitalize()} Windows suite and native units  /  {allocation}  /  normal retries  /  five-second averages  /  paired repetition 1")
     label(45,675,subtitle,12)
     colors={"A":"#326498","B":"#be572b"}
-    names = {"A": "Stock" if reference == "stock" else "Serial reads",
-             "B": "Prototype" if reference == "stock" else "Parallel reads"}
-    legends = ("Stock C++", "C++ prototype") if reference == "stock" else (
-        "C++ prototype, serial reads", "C++ prototype, parallel reads")
+    names = dict(zip(("A","B"), arm_names))
     for i,(arm,s) in enumerate(zip(("A","B"), legends)):
         x=45+i*190;drawing.add(Line(x,648,x+24,648,strokeColor=HexColor(colors[arm]),strokeWidth=2.4))
         label(x+30,644,s.replace("’","'"),11)
     rows=[("cores","CPU core-equivalents used",4 if ci_cpu else 8),
           ("worker_running","Native worker groups on CPU",None),
           ("worker_cpu_active_interval","Native worker groups receiving CPU in each interval",None)]
-    panels=[(limit,sorted(key for key,r in data.items() if r["workers"]==limit and r["arm"] in colors))
-            for limit in limits]
-    longest=max(data[key]["elapsed_s"] for _,keys in panels for key in keys)
+    longest=max(data[key]["elapsed_s"] for _,keys,_ in panels for key in keys)
     step=10**math.floor(math.log10(longest/7))
     xtick=min((n*step for n in (1,2,5,10)),key=lambda tick:abs(longest/tick-7))
     xmax=xtick*math.ceil(longest/xtick)
@@ -60,7 +63,7 @@ def plot(root, suite, output, reference="stock", slots_to_plot=(4, 8, 16), match
         # Both server caps share the same four-core allocation. Keep the CPU axes
         # identical and retain tiny excursions from Windows accounting granularity.
         ci_core_max = max(4.0, max(b["cores"] for run in data.values() for b in run["bins"]))
-    for column,(limit,keys) in enumerate(panels):
+    for column,(limit,keys,custom_title) in enumerate(panels):
         if not keys:continue
         x=57+column*500
         title = f"{limit} worker slot" + ("s" if limit != 1 else "")
@@ -68,7 +71,7 @@ def plot(root, suite, output, reference="stock", slots_to_plot=(4, 8, 16), match
             title += f"  /  {limit} physical core" + ("s" if limit != 1 else "")
             if limit == 16:
                 title += " (8 P + 8 E)"
-        label(x,611,title,17,True)
+        label(x,611,custom_title or title,17,True)
         for index,key in enumerate(keys):
             arm=data[key]["arm"]
             name=names[arm]

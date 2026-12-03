@@ -1,0 +1,3155 @@
+diff --git a/tools/CMakeLists.txt b/tools/CMakeLists.txt
+index 862ecf9db..e605fa7d1 100644
+--- a/tools/CMakeLists.txt
++++ b/tools/CMakeLists.txt
+@@ -363,6 +363,22 @@ if(SLANG_ENABLE_TESTS AND SLANG_ENABLE_SLANG_RHI)
+         FOLDER test
+         DEBUG_DIR ${slang_SOURCE_DIR}
+     )
++    if(WIN32 OR CMAKE_SYSTEM_NAME STREQUAL "Linux")
++        option(SLANG_ENABLE_EXPERIMENTAL_TEST_SCHEDULER
++            "Include dependency-safe scheduling and worker supervision in slang-test" OFF)
++        if(SLANG_ENABLE_EXPERIMENTAL_TEST_SCHEDULER)
++            target_sources(slang-test PRIVATE
++                slang-test-cpp/artifacts.cpp
++                slang-test-cpp/control.cpp
++                slang-test-cpp/coordinator.cpp
++                slang-test-cpp/trace.cpp
++                slang-test-cpp/worker.cpp
++                slang-test-cpp/worker-process-linux.cpp
++                slang-test-cpp/worker-process-win.cpp)
++            target_compile_definitions(slang-test PRIVATE SLANG_ENABLE_DEPENDENCY_SCHEDULER=1)
++            target_include_directories(slang-test PRIVATE "${slang_SOURCE_DIR}/external/nlohmann-json/include")
++        endif()
++    endif()
+     add_dependencies(
+         slang-test
+         slang-neural-module
+diff --git a/tools/slang-test-cpp/artifacts.cpp b/tools/slang-test-cpp/artifacts.cpp
+new file mode 100644
+index 000000000..e1da3b504
+--- /dev/null
++++ b/tools/slang-test-cpp/artifacts.cpp
+@@ -0,0 +1,114 @@
++#include "artifacts.h"
++
++#include "core/slang-crypto.h"
++#include "trace.h"
++
++#include <fstream>
++
++namespace SlangTrial
++{
++namespace
++{
++thread_local ArtifactContext* current = nullptr;
++}
++ArtifactContext::ArtifactContext()
++{
++    SLANG_RELEASE_ASSERT(!current);
++    current = this;
++}
++ArtifactContext::~ArtifactContext()
++{
++    current = nullptr;
++}
++ArtifactContext& artifacts()
++{
++    SLANG_RELEASE_ASSERT(current);
++    return *current;
++}
++namespace fs = std::filesystem;
++
++bool inspectOutputs(const std::vector<std::string>& paths, std::vector<OutputStamp>& stamps)
++{
++    for (const auto& path : paths)
++    {
++        std::error_code error;
++        OutputStamp stamp{path};
++        stamp.existed = fs::exists(fs::u8path(path), error);
++        if (stamp.existed)
++            stamp.modified = fs::last_write_time(fs::u8path(path), error);
++        if (error)
++            return false;
++        stamps.push_back(std::move(stamp));
++    }
++    return true;
++}
++
++bool verifyOutputs(const std::vector<OutputStamp>& before, const std::string& name)
++{
++    constexpr size_t maxRetainedBytes = 64 * 1024 * 1024;
++    for (const auto& stamp : before)
++    {
++        auto path = fs::u8path(stamp.path);
++        std::error_code error;
++        auto modified = fs::last_write_time(path, error);
++        if (error || (stamp.existed && modified == stamp.modified))
++            return false;
++        // A consumer may import this module implicitly. Capture its provenance while the
++        // producing group owns the path. Other outputs need the freshness check above.
++        if (path.extension() != ".slang-module")
++            continue;
++        auto size = fs::file_size(path, error);
++        if (error || size > maxRetainedBytes)
++            return false;
++        auto bytes = std::make_shared<std::vector<char>>(size_t(size));
++        std::ifstream file(path, std::ios::binary);
++        if (!file.read(bytes->data(), std::streamsize(size)))
++            return false;
++        auto digest = Slang::SHA1::compute(bytes->data(), SlangInt(size)).toString();
++        artifacts().products[stamp.path] = {std::move(bytes), digest.getBuffer()};
++        trace(
++            "module_produced",
++            {{"case", name}, {"path", stamp.path}, {"sha1", digest.getBuffer()}});
++    }
++    return true;
++}
++
++bool verifyProducts(const Products& products, const std::string& consumer)
++{
++    for (const auto& [path, product] : products)
++    {
++        std::ifstream in(fs::u8path(path), std::ios::binary);
++        if (!in)
++            return false;
++        Slang::SHA1 hash;
++        char buf[16384];
++        while (in.read(buf, sizeof(buf)) || in.gcount())
++            hash.update(buf, size_t(in.gcount()));
++        if (!in.eof())
++            return false;
++        auto actual = hash.finalize().toString();
++        trace(
++            "module_input_verified",
++            {{"case", consumer},
++             {"path", path},
++             {"expected_sha1", product.digest},
++             {"observed_sha1", actual.getBuffer()}});
++        if (product.digest != actual.getBuffer())
++            return false;
++    }
++    return true;
++}
++
++bool restoreProducts(const Products& products)
++{
++    for (const auto& [path, product] : products)
++    {
++        std::ofstream out(fs::u8path(path), std::ios::binary | std::ios::trunc);
++        out.write(product.bytes->data(), std::streamsize(product.bytes->size()));
++        out.close();
++        if (!out)
++            return false;
++    }
++    return true;
++}
++} // namespace SlangTrial
+diff --git a/tools/slang-test-cpp/artifacts.h b/tools/slang-test-cpp/artifacts.h
+new file mode 100644
+index 000000000..d5669ab6a
+--- /dev/null
++++ b/tools/slang-test-cpp/artifacts.h
+@@ -0,0 +1,37 @@
++#pragma once
++
++#include <filesystem>
++#include <map>
++#include <memory>
++#include <string>
++#include <vector>
++
++namespace SlangTrial
++{
++// Keep the exact products of earlier directives alive through a deferred native retry.
++struct Product
++{
++    std::shared_ptr<std::vector<char>> bytes;
++    std::string digest;
++};
++using Products = std::map<std::string, Product>;
++struct ArtifactContext
++{
++    Products products;
++    std::vector<std::string> outputs;
++    ArtifactContext();
++    ~ArtifactContext();
++    ArtifactContext(const ArtifactContext&) = delete;
++};
++ArtifactContext& artifacts();
++bool verifyProducts(const Products& products, const std::string& consumer);
++bool restoreProducts(const Products& products);
++struct OutputStamp
++{
++    std::string path;
++    bool existed = false;
++    std::filesystem::file_time_type modified{};
++};
++bool inspectOutputs(const std::vector<std::string>& paths, std::vector<OutputStamp>& stamps);
++bool verifyOutputs(const std::vector<OutputStamp>& before, const std::string& name);
++} // namespace SlangTrial
+diff --git a/tools/slang-test-cpp/control.cpp b/tools/slang-test-cpp/control.cpp
+new file mode 100644
+index 000000000..ce708e851
+--- /dev/null
++++ b/tools/slang-test-cpp/control.cpp
+@@ -0,0 +1,117 @@
++#include "control.h"
++
++#include <atomic>
++#include <csignal>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <filesystem>
++
++#ifdef _WIN32
++#include <windows.h>
++#endif
++
++namespace SlangTrial
++{
++namespace
++{
++static_assert(std::atomic<bool>::is_always_lock_free);
++std::atomic_bool interrupted{false};
++const char* cancelFile = nullptr;
++void signalHandler(int)
++{
++    interrupted = 1;
++}
++#ifdef _WIN32
++BOOL WINAPI consoleHandler(DWORD event)
++{
++    if (event != CTRL_C_EVENT && event != CTRL_BREAK_EVENT)
++        return FALSE;
++    interrupted = 1;
++    return TRUE;
++}
++#endif
++} // namespace
++bool configureCommandLine(int& argc, char** argv)
++{
++    struct Option
++    {
++        const char* name;
++        const char* variable;
++    };
++    const Option options[] = {
++        {"--cpp-schedule", "SLANG_CPP_SCHEDULE"},
++        {"--cpp-history", "SLANG_CPP_HISTORY"},
++        {"--cpp-device-permits", "SLANG_CPP_DEVICE_PERMITS"},
++        {"--cpp-events", "SLANG_CPP_EVENTS"},
++        {"--cpp-worker", "SLANG_CPP_WORKER"},
++        {"--cpp-worker-script", "SLANG_CPP_WORKER_SCRIPT"},
++        {"--cpp-cancel-file", "SLANG_CPP_CANCEL_FILE"}};
++    int used = 1;
++    for (int i = 1; i < argc; ++i)
++    {
++        const Option* selected = nullptr;
++        for (const auto& option : options)
++            if (std::strcmp(argv[i], option.name) == 0)
++                selected = &option;
++        if (!selected)
++        {
++            argv[used++] = argv[i];
++            continue;
++        }
++        if (++i == argc)
++        {
++            std::fprintf(stderr, "%s requires a value\n", selected->name);
++            return false;
++        }
++#ifdef _WIN32
++        if (_putenv_s(selected->variable, argv[i]) != 0)
++#else
++        if (setenv(selected->variable, argv[i], 1) != 0)
++#endif
++            return false;
++    }
++    argc = used;
++    argv[used] = nullptr;
++    return initializeSupervisor();
++}
++
++bool initializeSupervisor()
++{
++    cancelFile = std::getenv("SLANG_CPP_CANCEL_FILE");
++#ifdef _WIN32
++    // Native expectation handlers and capability probes can launch helpers outside an RPC
++    // worker. The coordinator holds the sole non-inheritable handle for this outer job.
++    // Kernel handle rundown also tears down that tree after forced coordinator death.
++    HANDLE job = CreateJobObjectW(nullptr, nullptr);
++    JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits{};
++    limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
++    if (!job ||
++        !SetInformationJobObject(job, JobObjectExtendedLimitInformation, &limits, sizeof(limits)) ||
++        !AssignProcessToJobObject(job, GetCurrentProcess()))
++    {
++        std::fprintf(stderr, "cannot own coordinator descendants (Win32 %lu)\n", GetLastError());
++        if (job)
++            CloseHandle(job);
++        return false;
++    }
++    return SetConsoleCtrlHandler(consoleHandler, TRUE);
++#else
++    std::signal(SIGINT, signalHandler);
++    std::signal(SIGTERM, signalHandler);
++    return true;
++#endif
++}
++bool cancellationRequested()
++{
++    if (interrupted)
++        return true;
++    if (cancelFile)
++    {
++        std::error_code error;
++        if (std::filesystem::exists(std::filesystem::u8path(cancelFile), error) || error)
++            interrupted = 1;
++    }
++    return interrupted != 0;
++}
++} // namespace SlangTrial
+diff --git a/tools/slang-test-cpp/control.h b/tools/slang-test-cpp/control.h
+new file mode 100644
+index 000000000..ac211c215
+--- /dev/null
++++ b/tools/slang-test-cpp/control.h
+@@ -0,0 +1,9 @@
++#pragma once
++
++namespace SlangTrial
++{
++// Removes prototype options, preserving the remaining native runner arguments and their order.
++bool configureCommandLine(int& argc, char** argv);
++bool initializeSupervisor();
++bool cancellationRequested();
++} // namespace SlangTrial
+diff --git a/tools/slang-test-cpp/coordinator.cpp b/tools/slang-test-cpp/coordinator.cpp
+new file mode 100644
+index 000000000..b2068af2a
+--- /dev/null
++++ b/tools/slang-test-cpp/coordinator.cpp
+@@ -0,0 +1,556 @@
++#include "artifacts.h"
++#include "control.h"
++#include "native-api.h"
++#include "slang-test/directory-util.h"
++#include "trace.h"
++
++#include <algorithm>
++#include <array>
++#include <condition_variable>
++#include <deque>
++#include <filesystem>
++#include <fstream>
++#include <optional>
++#include <random>
++#include <set>
++#include <thread>
++#include <unordered_map>
++
++using namespace Slang;
++
++namespace SlangTrial
++{
++namespace
++{
++enum class Policy
++{
++    Compatible,
++    Resources,
++    History
++};
++Policy policy = Policy::Compatible;
++std::unordered_map<std::string, double> costs;
++int deviceLimit = 0;
++
++SlangResult discover(TestContext& context, const String& directory, List<String>& files)
++{
++    List<String> entries;
++    SLANG_RETURN_ON_FAIL(DirectoryUtil::findFiles(directory, entries));
++    for (const auto& entry : entries)
++        if (accepts(context, entry))
++            files.add(entry);
++    List<String> children;
++    SLANG_RETURN_ON_FAIL(DirectoryUtil::findDirectories(directory, children));
++    for (const auto& child : children)
++        SLANG_RETURN_ON_FAIL(discover(context, child, files));
++    return SLANG_OK;
++}
++
++// Only source bytes cross this boundary. The coordinator parses in its selected order,
++// using its own TestContext. Each lane owns at most one speculative read.
++struct SourceSnapshot
++{
++    std::filesystem::path path;
++    std::filesystem::file_time_type modified;
++    String text;
++    SlangResult status = SLANG_FAIL;
++
++    void read(const String& name)
++    {
++        path = std::filesystem::u8path(name.getBuffer());
++        std::error_code error;
++        modified = std::filesystem::last_write_time(path, error);
++        if (!error)
++            status = File::readAllText(name, text);
++    }
++
++    const String* currentText() const
++    {
++        std::error_code error;
++        if (SLANG_SUCCEEDED(status) && std::filesystem::last_write_time(path, error) == modified &&
++            !error)
++            return &text;
++        // A failed read or a file changed since read-ahead uses native reads and retry diagnostics.
++        return nullptr;
++    }
++};
++
++template<typename Consume>
++void readSources(const List<String>& files, int slots, const Consume& consume)
++{
++    struct Lane
++    {
++        std::mutex mutex;
++        std::condition_variable_any changed;
++        std::optional<SourceSnapshot> ready;
++    };
++    constexpr int maxReaders = 8;
++    const Index count = std::min<Index>(files.getCount(), std::min(slots, maxReaders));
++    std::array<Lane, maxReaders> lanes;
++    std::vector<std::jthread> readers;
++    for (Index i = 0; count > 1 && i < count; ++i)
++    {
++        try
++        {
++            readers.emplace_back(
++                [&, i](std::stop_token stop)
++                {
++                    auto& lane = lanes[i];
++                    for (Index j = i; j < files.getCount(); j += count)
++                    {
++                        std::unique_lock lock(lane.mutex);
++                        if (!lane.changed.wait(lock, stop, [&] { return !lane.ready; }))
++                            return;
++                        auto& source = lane.ready.emplace();
++                        try
++                        {
++                            source.read(files[j]);
++                        }
++                        catch (...)
++                        {
++                            // Let the synchronous native reader handle speculative I/O failures.
++                            source.status = SLANG_FAIL;
++                        }
++                        lock.unlock();
++                        lane.changed.notify_one();
++                    }
++                });
++        }
++        catch (const std::system_error&)
++        {
++            break; // Read unstaffed lanes synchronously when a thread cannot be started.
++        }
++    }
++    for (Index j = 0; j < files.getCount(); ++j)
++    {
++        const Index i = j % count;
++        if (size_t(i) >= readers.size())
++        {
++            consume(files[j], nullptr);
++            continue;
++        }
++        auto& lane = lanes[i];
++        std::unique_lock lock(lane.mutex);
++        lane.changed.wait(lock, [&] { return lane.ready.has_value(); });
++        auto source = std::move(*lane.ready);
++        lane.ready.reset();
++        lock.unlock();
++        lane.changed.notify_one();
++        consume(files[j], source.currentText());
++    }
++}
++
++struct Work
++{
++    FileGroup group;
++    std::vector<std::string> reservations;
++    uint64_t admittedAtEnqueue = 0;
++};
++
++using Submit = std::function<void(FileGroup)>;
++using Produce = std::function<void(const Submit&)>;
++
++std::vector<std::string> reservations(const FileGroup& group)
++{
++    std::vector<std::string> result;
++    for (const auto& output : group.outputs)
++    {
++        auto path = std::filesystem::u8path(output.getBuffer()).lexically_normal().generic_string();
++#ifdef _WIN32
++        std::transform(
++            path.begin(),
++            path.end(),
++            path.begin(),
++            [](unsigned char ch) { return char(std::tolower(ch)); });
++#endif
++        result.push_back(path);
++    }
++    const auto& id = group.path;
++    if (id.endsWith("/replayContextMirrorFileCreation.internal") ||
++        id.endsWith("/replayContextLoadLatestReplay.internal") ||
++        id.endsWith("/replayContextFindLatestFolder.internal"))
++        result.push_back(".slang-replays-test");
++    // Both units snapshot the current directory. The coverage unit also creates
++    // and removes an automatically named sidecar during one of its compilations.
++    if (id == "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal" ||
++        id == "slang-unit-test-tool/SlangcCoverageManifestOutput.internal")
++        result.push_back("*.dbg.spv");
++    return result;
++}
++
++bool stopped(TestContext& context)
++{
++    if (cancellationRequested())
++        context.stopSchedulingTests.store(true);
++    return context.stopSchedulingTests.load();
++}
++
++void cancel(const FileGroup& group, Index begin = 0)
++{
++    for (Index i = begin; i < group.cases.getCount(); ++i)
++        commitCase(group.cases[i].name.getBuffer(), "cancelled", -1);
++}
++
++void dispatch(TestContext& context, const Produce& produce)
++{
++    const int slots = context.options.serverCount;
++    const size_t capacity = std::max(64, slots * 8);
++    auto* parent = context.getTestReporter();
++    std::mutex mutex;
++    std::condition_variable changed;
++    std::deque<Work> queue;
++    std::set<std::string> owned;
++    std::vector<std::unique_ptr<TestReporter>> reporters;
++    uint64_t admissions = 0;
++    int devices = 0;
++    bool complete = false;
++
++    auto eligible = [&](const Work& w)
++    {
++        if (w.group.usesDevice && devices >= deviceLimit)
++            return false;
++        return std::none_of(
++            w.reservations.begin(),
++            w.reservations.end(),
++            [&](const auto& key) { return owned.count(key); });
++    };
++    auto worker = [&](int slot)
++    {
++        ArtifactContext artifactContext;
++        context.setThreadIndex(slot);
++        auto* reporter = reporters[slot].get();
++        context.setTestReporter(reporter);
++        TestReporter::SuiteScope suite(reporter, "tests");
++        for (;;)
++        {
++            Work work;
++            {
++                std::unique_lock lock(mutex);
++                auto chosen = queue.end();
++                // Recompute iterators under the lock after each wakeup. A producer may append
++                // while this worker sleeps, and another worker may consume any eligible group.
++                changed.wait(
++                    lock,
++                    [&]
++                    {
++                        if ((complete && queue.empty()) || stopped(context))
++                            return true;
++                        chosen = std::find_if(queue.begin(), queue.end(), eligible);
++                        if (chosen == queue.end())
++                            return false;
++                        if (policy != Policy::Compatible &&
++                            admissions - chosen->admittedAtEnqueue < uint64_t(2 * slots))
++                        {
++                            bool preferDevice = devices * 2 < slots;
++                            auto mixed = std::find_if(
++                                chosen,
++                                queue.end(),
++                                [&](const Work& w)
++                                { return w.group.usesDevice == preferDevice && eligible(w); });
++                            if (mixed != queue.end())
++                                chosen = mixed;
++                        }
++                        work = std::move(*chosen);
++                        queue.erase(chosen);
++                        owned.insert(work.reservations.begin(), work.reservations.end());
++                        devices += work.group.usesDevice;
++                        ++admissions;
++                        trace(
++                            "admitted",
++                            {{"group", work.group.path.getBuffer()},
++                             {"slot", slot},
++                             {"queued", queue.size()},
++                             {"device_groups", devices},
++                             {"reservations", work.reservations}});
++                        return true;
++                    });
++            }
++            if (!work.group.cases.getCount())
++                break;
++            changed.notify_all();
++            artifacts().products.clear();
++            Index i = 0;
++            for (; i < work.group.cases.getCount() && !stopped(context); ++i)
++            {
++                const auto& item = work.group.cases[i];
++                artifacts().outputs = item.outputs;
++                if (!verifyProducts(artifacts().products, item.name.getBuffer()))
++                {
++                    infrastructureFailure();
++                    TestReporter::TestScope test(reporter, item.name);
++                    reporter->message(
++                        TestMessageType::RunError,
++                        "module changed since its producer completed");
++                    reporter->addResult(TestResult::Fail);
++                    continue;
++                }
++                item.execute();
++            }
++            artifacts().outputs.clear();
++            artifacts().products.clear();
++            if (!context.isRetry)
++                cancel(work.group, i);
++            {
++                std::lock_guard lock(mutex);
++                devices -= work.group.usesDevice;
++                for (const auto& key : work.reservations)
++                    owned.erase(key);
++                trace("group_done", {{"group", work.group.path.getBuffer()}, {"slot", slot}});
++            }
++            changed.notify_all();
++        }
++        context.setTestReporter(nullptr);
++    };
++    for (int i = 0; i < slots; ++i)
++    {
++        auto reporter = std::make_unique<TestReporter>();
++        reporter->init(context.options, true);
++        reporters.push_back(std::move(reporter));
++    }
++    List<std::thread> threads;
++    for (int i = 0; i < slots; ++i)
++        threads.add(std::thread(worker, i));
++    produce(
++        [&](FileGroup group)
++        {
++            if (!group.cases.getCount())
++                return;
++            auto keys = reservations(group);
++            for (const auto& item : group.cases)
++            {
++                registerCase(item.name.getBuffer(), context.isRetry);
++                trace(
++                    "manifest",
++                    {{"case", item.name.getBuffer()},
++                     {"group", group.path.getBuffer()},
++                     {"retry", context.isRetry},
++                     {"device_group", group.usesDevice}});
++            }
++            std::unique_lock lock(mutex);
++            changed.wait(lock, [&] { return queue.size() < capacity || stopped(context); });
++            if (stopped(context))
++            {
++                if (!context.isRetry)
++                    cancel(group);
++                return;
++            }
++            trace("queued", {{"group", group.path.getBuffer()}, {"queued", queue.size() + 1}});
++            queue.push_back({std::move(group), std::move(keys), admissions});
++            lock.unlock();
++            changed.notify_all();
++        });
++    {
++        std::lock_guard lock(mutex);
++        complete = true;
++        trace("discovery_complete", {{"queued", queue.size()}});
++    }
++    changed.notify_all();
++    for (auto& thread : threads)
++        thread.join();
++    if (!context.isRetry)
++        for (const auto& work : queue)
++            cancel(work.group);
++    for (const auto& reporter : reporters)
++        parent->consolidateWith(reporter.get());
++}
++
++SlangResult configure(const Options& options)
++{
++    const int slots = options.serverCount;
++    std::string mode =
++        std::getenv("SLANG_CPP_SCHEDULE") ? std::getenv("SLANG_CPP_SCHEDULE") : "compatible";
++    if (options.testScheduleHistory.getLength())
++        mode = "history";
++    if (mode == "resources")
++        policy = Policy::Resources;
++    else if (mode == "history")
++    {
++        policy = Policy::History;
++        auto path = options.testScheduleHistory.getLength()
++                        ? options.testScheduleHistory.getBuffer()
++                        : std::getenv("SLANG_CPP_HISTORY");
++        if (!path)
++            return SLANG_E_INVALID_ARG;
++        std::ifstream in(std::filesystem::u8path(path));
++        auto history = Json::parse(in, nullptr, false);
++        if (!history.is_object())
++            return SLANG_E_INVALID_ARG;
++        for (const auto& [key, seconds] : history.items())
++        {
++            if (!seconds.is_number() || seconds.get<double>() < 0)
++                return SLANG_E_INVALID_ARG;
++            costs.emplace(key, seconds.get<double>());
++        }
++    }
++    else if (mode != "compatible")
++        return SLANG_E_INVALID_ARG;
++    deviceLimit = slots;
++    if (auto limit = std::getenv("SLANG_CPP_DEVICE_PERMITS"))
++    {
++        char* end = nullptr;
++        long value = std::strtol(limit, &end, 10);
++        if (*end || value < 1 || value > slots)
++            return SLANG_E_INVALID_ARG;
++        deviceLimit = int(value);
++    }
++    return SLANG_OK;
++}
++} // namespace
++
++void dispatchUnits(
++    TestContext& context,
++    const List<String>& names,
++    const List<RenderApiFlags>& apis,
++    const RunItem& run)
++{
++    dispatch(
++        context,
++        [&](const Submit& submit)
++        {
++            List<Index> order;
++            for (Index i = 0; i < names.getCount(); ++i)
++                order.add(i);
++            if (policy == Policy::History)
++            {
++                auto cost = [&](Index i)
++                {
++                    auto it = costs.find(names[i].getBuffer());
++                    return it == costs.end() ? 0.0 : it->second;
++                };
++                std::stable_sort(
++                    order.begin(),
++                    order.end(),
++                    [&](Index a, Index b) { return cost(a) > cost(b); });
++            }
++            for (Index i : order)
++            {
++                FileGroup group;
++                group.path = names[i];
++                group.usesDevice = (apis[i] & ~(RenderApiFlag::CPU | RenderApiFlag::LLVM)) != 0;
++                group.cases.add({names[i], [&, i] { run(int(i)); }});
++                submit(std::move(group));
++            }
++        });
++}
++
++SlangResult runSuite(TestContext& context, TestCategory* unit, TestCategory* smoke)
++{
++    auto& options = context.options;
++    if (!options.dryRun)
++        beginAccounting();
++    if (options.defaultSpawnType == SpawnType::Default)
++        options.defaultSpawnType = SpawnType::UseTestServer;
++    if (options.serverCount <= 0 ||
++        (options.defaultSpawnType != SpawnType::UseTestServer &&
++         options.defaultSpawnType != SpawnType::UseFullyIsolatedTestServer))
++        return SLANG_E_INVALID_ARG;
++    SLANG_RETURN_ON_FAIL(configure(options));
++    auto* reporter = context.getTestReporter();
++    context.setThreadIndex(options.serverCount);
++    context.setTestReporter(reporter);
++    List<String> files;
++    SLANG_RETURN_ON_FAIL(discover(context, options.testDir, files));
++    for (const auto& path : options.testPrefixes)
++        if (File::exists(path) && accepts(context, path) && files.indexOf(path) < 0)
++            files.add(path);
++    files.sort();
++    if (options.shuffleTests)
++    {
++        std::mt19937 order(options.shuffleSeed);
++        std::shuffle(files.begin(), files.end(), order);
++    }
++    if (policy == Policy::History)
++    {
++        auto cost = [&](const String& name)
++        {
++            auto it = costs.find(name.getBuffer());
++            return it == costs.end() ? 0.0 : it->second;
++        };
++        std::stable_sort(
++            files.begin(),
++            files.end(),
++            [&](const String& a, const String& b) { return cost(a) > cost(b); });
++    }
++    if (options.explicitTestOrder)
++    {
++        auto rank = [&](const String& path)
++        {
++            Index i = 0;
++            for (const auto& prefix : options.testPrefixes)
++            {
++                if (path.startsWith(prefix) || TestToolUtil::getSubtestIndex(prefix, path) >= 0)
++                    break;
++                ++i;
++            }
++            return i;
++        };
++        std::stable_sort(
++            files.begin(),
++            files.end(),
++            [&](const String& a, const String& b) { return rank(a) < rank(b); });
++    }
++    {
++        TestReporter::SuiteScope suite(reporter, "tests");
++        dispatch(
++            context,
++            [&](const Submit& submit)
++            {
++                readSources(
++                    files,
++                    options.serverCount,
++                    [&](const String& path, const String* source)
++                    {
++                        FileGroup group;
++                        group.path = path;
++                        if (SLANG_FAILED(prepareFile(context, group, source)))
++                        {
++                            group.cases.clear();
++                            group.cases.add(
++                                {path,
++                                 [&, path]
++                                 {
++                                     auto* r = context.getTestReporter();
++                                     TestReporter::TestScope test(r, path);
++                                     r->message(
++                                         TestMessageType::RunError,
++                                         "unable to prepare native file directives");
++                                     r->addResult(TestResult::Fail);
++                                 }});
++                        }
++                        submit(std::move(group));
++                    });
++            });
++    }
++    {
++        TestReporter::SuiteScope suite(reporter, "unit tests");
++        for (bool retry : {false, true})
++        {
++            if (retry &&
++                (stopped(context) || options.disableRetries || !context.failedUnitTests.getCount()))
++                break;
++            context.isRetry = retry;
++            if (retry)
++            {
++                options.testPrefixes = context.failedUnitTests;
++                context.failedUnitTests.clear();
++            }
++            SLANG_RETURN_ON_FAIL(runModule(context, "slang-unit-test-tool", unit, smoke));
++            SLANG_RETURN_ON_FAIL(runModule(context, "gfx-unit-test-tool", unit, nullptr));
++        }
++    }
++    if (!stopped(context) && !options.disableRetries &&
++        context.failedFileTests.getCount() <= Options::kFileRetryLimit)
++    {
++        TestReporter::SuiteScope suite(reporter, "tests");
++        context.isRetry = true;
++        context.setThreadIndex(0);
++        context.setTestReporter(reporter);
++        ArtifactContext artifactContext;
++        for (auto& file : context.failedFileTests)
++            retryFile(context, file);
++    }
++    context.setThreadIndex(0);
++    context.setTestReporter(reporter);
++    return SLANG_OK;
++}
++} // namespace SlangTrial
+diff --git a/tools/slang-test-cpp/native-api.h b/tools/slang-test-cpp/native-api.h
+new file mode 100644
+index 000000000..0494332e0
+--- /dev/null
++++ b/tools/slang-test-cpp/native-api.h
+@@ -0,0 +1,42 @@
++#pragma once
++
++#include "slang-test/test-context.h"
++
++#include <functional>
++#include <string>
++#include <vector>
++
++namespace SlangTrial
++{
++using RunItem = std::function<void(int)>;
++
++// The native adapter owns directive expansion, expected results and unit registry lifetimes.
++// Each file callback executes all selected directives in source order.
++bool accepts(TestContext& context, const Slang::String& path);
++struct Case
++{
++    Slang::String name;
++    std::function<void()> execute;
++    std::vector<std::string> outputs;
++};
++struct FileGroup
++{
++    Slang::String path;
++    Slang::List<Case> cases;
++    Slang::List<Slang::String> outputs;
++    bool usesDevice = false;
++};
++SlangResult prepareFile(TestContext& context, FileGroup& group, const Slang::String* source);
++SlangResult runModule(
++    TestContext& context,
++    const char* name,
++    TestCategory* unit,
++    TestCategory* smoke);
++void retryFile(TestContext& context, FileTestInfo* failure);
++void dispatchUnits(
++    TestContext& context,
++    const Slang::List<Slang::String>& names,
++    const Slang::List<Slang::RenderApiFlags>& apis,
++    const RunItem& run);
++SlangResult runSuite(TestContext& context, TestCategory* unit, TestCategory* smoke);
++} // namespace SlangTrial
+diff --git a/tools/slang-test-cpp/trace.cpp b/tools/slang-test-cpp/trace.cpp
+new file mode 100644
+index 000000000..752724a7e
+--- /dev/null
++++ b/tools/slang-test-cpp/trace.cpp
+@@ -0,0 +1,122 @@
++#include "trace.h"
++
++#include <atomic>
++#include <chrono>
++#include <cstdio>
++#include <cstdlib>
++#include <mutex>
++#include <string>
++#include <unordered_set>
++
++namespace SlangTrial
++{
++namespace
++{
++std::atomic_bool failed{false};
++bool accounting = false;
++std::mutex accountMutex;
++std::unordered_set<std::string> selected, terminal;
++struct Trace
++{
++    std::mutex mutex;
++    const std::chrono::steady_clock::time_point start = std::chrono::steady_clock::now();
++    const int64_t epoch = std::chrono::duration_cast<std::chrono::nanoseconds>(
++                              std::chrono::system_clock::now().time_since_epoch())
++                              .count();
++    FILE* out = nullptr;
++    Trace()
++    {
++        if (const char* path = std::getenv("SLANG_CPP_EVENTS"))
++        {
++            out = std::fopen(path, "wbx");
++            if (!out)
++            {
++                std::perror("create trial event ledger");
++                failed = true;
++            }
++        }
++    }
++    ~Trace()
++    {
++        if (out)
++            std::fclose(out);
++    }
++};
++} // namespace
++void trace(const char* type, Json data)
++{
++    static Trace log;
++    if (!log.out)
++        return;
++    std::lock_guard lock(log.mutex);
++    data["event"] = type;
++    data["run"] = log.epoch;
++    data["us"] = std::chrono::duration_cast<std::chrono::microseconds>(
++                     std::chrono::steady_clock::now() - log.start)
++                     .count();
++    std::string line = data.dump(-1, ' ', false, Json::error_handler_t::replace);
++    if (std::fprintf(log.out, "%s\n", line.c_str()) < 0 || std::fflush(log.out) != 0)
++        failed = true;
++}
++void beginAccounting()
++{
++    accounting = true;
++}
++
++void registerCase(const char* name, bool retry)
++{
++    if (!accounting || retry)
++        return;
++    std::lock_guard lock(accountMutex);
++    if (!selected.emplace(name).second)
++    {
++        failed = true;
++        trace("duplicate_selection", {{"case", name}});
++    }
++}
++
++void commitCase(const char* name, const char* event, int result)
++{
++    if (!accounting)
++        return;
++    std::lock_guard lock(accountMutex);
++    if (!terminal.emplace(name).second)
++    {
++        failed = true;
++        trace("duplicate_final", {{"case", name}});
++        return;
++    }
++    trace(event, {{"case", name}, {"result", result}});
++}
++
++void finishAccounting()
++{
++    if (!accounting)
++        return;
++    std::lock_guard lock(accountMutex);
++    for (const auto& name : selected)
++        if (!terminal.count(name))
++        {
++            failed = true;
++            trace("unresolved", {{"case", name}});
++        }
++    for (const auto& name : terminal)
++        if (!selected.count(name))
++        {
++            failed = true;
++            trace("unselected_final", {{"case", name}});
++        }
++    trace(
++        "accounted",
++        {{"selected", selected.size()}, {"final", terminal.size()}, {"failed", failed.load()}});
++    accounting = false;
++}
++void infrastructureFailure()
++{
++    failed = true;
++}
++bool infrastructureFailed()
++{
++    return failed.load();
++}
++} // namespace SlangTrial
+diff --git a/tools/slang-test-cpp/trace.h b/tools/slang-test-cpp/trace.h
+new file mode 100644
+index 000000000..96f2a6c0e
+--- /dev/null
++++ b/tools/slang-test-cpp/trace.h
+@@ -0,0 +1,15 @@
++#pragma once
++
++#include <nlohmann/json.hpp>
++
++namespace SlangTrial
++{
++using Json = nlohmann::json;
++void trace(const char* type, Json data = Json::object());
++void beginAccounting();
++void registerCase(const char* name, bool retry);
++void commitCase(const char* name, const char* event, int result);
++void finishAccounting();
++void infrastructureFailure();
++bool infrastructureFailed();
++} // namespace SlangTrial
+diff --git a/tools/slang-test-cpp/worker-process-linux.cpp b/tools/slang-test-cpp/worker-process-linux.cpp
+new file mode 100644
+index 000000000..b98d9c521
+--- /dev/null
++++ b/tools/slang-test-cpp/worker-process-linux.cpp
+@@ -0,0 +1,408 @@
++#include "control.h"
++#include "worker-process.h"
++
++#ifdef __linux__
++#include <algorithm>
++#include <array>
++#include <cerrno>
++#include <csignal>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <fcntl.h>
++#include <poll.h>
++#include <spawn.h>
++#include <sys/prctl.h>
++#include <sys/signalfd.h>
++#include <sys/syscall.h>
++#include <sys/wait.h>
++#include <thread>
++#include <unistd.h>
++#include <vector>
++
++extern char** environ;
++namespace SlangTrial
++{
++namespace
++{
++struct Pipe
++{
++    int fd[2] = {-1, -1};
++    ~Pipe()
++    {
++        for (int end : fd)
++            if (end >= 0)
++                close(end);
++    }
++    int take(int i)
++    {
++        int value = fd[i];
++        fd[i] = -1;
++        return value;
++    }
++};
++int remaining(Deadline deadline)
++{
++    auto ms =
++        std::chrono::ceil<std::chrono::milliseconds>(deadline - std::chrono::steady_clock::now());
++    return int(std::clamp<int64_t>(ms.count(), 0, INT32_MAX));
++}
++int checkedPoll(pollfd* fds, nfds_t count, Deadline deadline)
++{
++    int ready;
++    do
++        ready = poll(fds, count, remaining(deadline));
++    while (ready < 0 && errno == EINTR && remaining(deadline));
++    return ready;
++}
++} // namespace
++
++// This process has a separate lifetime from the worker process group. It monitors both
++// the coordinator and the worker and reaps grandchildren orphaned by a crashing worker.
++int runWorkerGuardian(const char* executable, const char* ownerText)
++{
++    pid_t owner = pid_t(std::strtol(ownerText, nullptr, 10));
++    sigset_t mask, empty;
++    sigemptyset(&mask);
++    sigemptyset(&empty);
++    sigaddset(&mask, SIGTERM);
++    sigaddset(&mask, SIGCHLD);
++    if (sigprocmask(SIG_BLOCK, &mask, nullptr) ||
++        prctl(PR_SET_CHILD_SUBREAPER, 1) || getppid() != owner)
++        return 125;
++    int wake = signalfd(-1, &mask, SFD_CLOEXEC);
++    if (wake < 0 || fcntl(3, F_SETFD, FD_CLOEXEC) < 0)
++        return 125;
++    // A worker-pool thread can exit before the coordinator retires its servers.
++    // PR_SET_PDEATHSIG observes that creating thread. Watch the process itself.
++    int ownerFd = -1;
++#ifdef SYS_pidfd_open
++    ownerFd = int(syscall(SYS_pidfd_open, owner, 0));
++#endif
++    if (getppid() != owner)
++        return 125;
++    posix_spawnattr_t attr;
++    posix_spawnattr_init(&attr);
++    posix_spawnattr_setsigmask(&attr, &empty);
++    posix_spawnattr_setpgroup(&attr, 0);
++    posix_spawnattr_setflags(&attr, POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETPGROUP);
++    std::vector<char*> args{const_cast<char*>(executable)};
++    if (char* script = std::getenv("SLANG_CPP_WORKER_SCRIPT"))
++        args.push_back(script);
++    args.insert(
++        args.end(),
++        {const_cast<char*>("-parent-pid"), const_cast<char*>(ownerText), nullptr});
++    pid_t child = -1;
++    int error = posix_spawn(&child, executable, nullptr, &attr, args.data(), environ);
++    posix_spawnattr_destroy(&attr);
++    int statusMessage = error ? -error : child;
++    bool reported = ::write(3, &statusMessage, sizeof(statusMessage)) == sizeof(statusMessage);
++    close(3);
++    close(STDIN_FILENO);
++    close(STDOUT_FILENO);
++    close(STDERR_FILENO);
++    if (error)
++        return 127;
++    int status = 0;
++    bool exited = false;
++    while (reported && getppid() == owner)
++    {
++        if (waitpid(child, &status, WNOHANG) == child)
++        {
++            exited = true;
++            break;
++        }
++        pollfd events[] = {{wake, POLLIN, 0}, {ownerFd, POLLIN, 0}};
++        int count;
++        do
++            count = poll(events, 2, ownerFd >= 0 ? -1 : 100);
++        while (count < 0 && errno == EINTR);
++        if (count < 0 || events[1].revents)
++            break;
++        if (!events[0].revents)
++            continue;
++        signalfd_siginfo signal{};
++        if (::read(wake, &signal, sizeof(signal)) != sizeof(signal) || signal.ssi_signo == SIGTERM)
++            break;
++    }
++    // While unreaped, the worker still owns its PID. After reaping the leader
++    // use our adopted children below, since the original PGID can be reused.
++    if (!exited)
++        kill(-child, SIGKILL);
++    auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(3);
++    for (;;)
++    {
++        int unused;
++        pid_t reaped = waitpid(-1, &unused, WNOHANG);
++        if (reaped < 0 && errno == ECHILD)
++            break;
++        if (reaped < 0 && errno != EINTR)
++            return 125;
++        if (std::chrono::steady_clock::now() >= deadline)
++            return 125;
++        if (!reaped)
++        {
++            // A tool may start a new session. Once orphaned, it is our direct child
++            // even though it no longer belongs to the original worker process group.
++            if (FILE* children = std::fopen("/proc/thread-self/children", "r"))
++            {
++                int pid;
++                while (std::fscanf(children, "%d", &pid) == 1)
++                    kill(pid, SIGKILL);
++                std::fclose(children);
++            }
++            std::this_thread::sleep_for(std::chrono::milliseconds(5));
++        }
++    }
++    if (exited && WIFSIGNALED(status))
++    {
++        int sig = WTERMSIG(status);
++        signal(sig, SIG_DFL);
++        sigset_t one;
++        sigemptyset(&one);
++        sigaddset(&one, sig);
++        sigprocmask(SIG_UNBLOCK, &one, nullptr);
++        raise(sig);
++    }
++    return exited && WIFEXITED(status) ? WEXITSTATUS(status) : 125;
++}
++
++struct WorkerProcess::State
++{
++    int input = -1, output = -1, error = -1;
++    pid_t guardian = -1, worker = -1;
++    int status = 0;
++    bool reaped = false;
++    WorkerProcess& owner;
++    explicit State(WorkerProcess& owner)
++        : owner(owner)
++    {}
++    bool drain()
++    {
++        char buf[4096];
++        ssize_t used;
++        do
++            used = ::read(error, buf, sizeof(buf));
++        while (used < 0 && errno == EINTR);
++        if (used > 0)
++        {
++            owner.appendStderr(buf, size_t(used));
++        }
++        else if (!used)
++        {
++            close(error);
++            error = -1;
++        }
++        return used > 0;
++    }
++    IoStatus ready(int fd, short events, Deadline deadline)
++    {
++        while (remaining(deadline))
++        {
++            pollfd fds[] = {{fd, events, 0}, {error, POLLIN, 0}};
++            if (cancellationRequested())
++                return IoStatus::Cancelled;
++            int rc = checkedPoll(
++                fds,
++                2,
++                std::min(
++                    deadline,
++                    std::chrono::steady_clock::now() + std::chrono::milliseconds(100)));
++            if (rc < 0)
++                return IoStatus::Error;
++            if (!rc)
++                continue;
++            if (fds[1].revents)
++                drain();
++            if (fds[0].revents)
++                return IoStatus::Ok;
++        }
++        return IoStatus::TimedOut;
++    }
++    void reap()
++    {
++        if (!reaped && guardian > 0)
++            reaped = waitpid(guardian, &status, WNOHANG) == guardian;
++    }
++};
++WorkerProcess::WorkerProcess()
++    : m_state(new State(*this))
++{
++}
++WorkerProcess::~WorkerProcess()
++{
++    stop();
++}
++
++bool WorkerProcess::start(const std::string& executable, std::string& diagnostic)
++{
++    auto& s = *m_state;
++    Pipe in, out, err, hello;
++    if (pipe2(in.fd, O_CLOEXEC) || pipe2(out.fd, O_CLOEXEC) || pipe2(err.fd, O_CLOEXEC) ||
++        pipe2(hello.fd, O_CLOEXEC))
++    {
++        diagnostic = strerror(errno);
++        return false;
++    }
++    posix_spawn_file_actions_t actions;
++    posix_spawn_file_actions_init(&actions);
++    posix_spawn_file_actions_adddup2(&actions, in.fd[0], 0);
++    posix_spawn_file_actions_adddup2(&actions, out.fd[1], 1);
++    posix_spawn_file_actions_adddup2(&actions, err.fd[1], 2);
++    posix_spawn_file_actions_adddup2(&actions, hello.fd[1], 3);
++    std::string owner = std::to_string(getpid());
++    char* args[] = {
++        const_cast<char*>("/proc/self/exe"),
++        const_cast<char*>("--worker-guardian"),
++        const_cast<char*>(executable.c_str()),
++        owner.data(),
++        nullptr};
++    int error = posix_spawn(&s.guardian, "/proc/self/exe", &actions, nullptr, args, environ);
++    posix_spawn_file_actions_destroy(&actions);
++    if (error)
++    {
++        diagnostic = strerror(error);
++        return false;
++    }
++    close(hello.take(1));
++    pollfd handshake{hello.fd[0], POLLIN, 0};
++    auto limit = std::chrono::steady_clock::now() + std::chrono::seconds(5);
++    int child = 0;
++    if (checkedPoll(&handshake, 1, limit) != 1 ||
++        ::read(hello.fd[0], &child, sizeof(child)) != sizeof(child) || child <= 0)
++    {
++        diagnostic = child < 0 ? strerror(-child) : "worker guardian startup failed";
++        return false;
++    }
++    s.worker = child;
++    s.input = in.take(1);
++    s.output = out.take(0);
++    s.error = err.take(0);
++    for (int fd : {s.input, s.output, s.error})
++        if (fcntl(fd, F_SETFL, O_NONBLOCK) < 0)
++        {
++            diagnostic = strerror(errno);
++            return false;
++        }
++    return true;
++}
++
++IoStatus WorkerProcess::write(const char* data, size_t size, Deadline deadline)
++{
++    while (size)
++    {
++        auto ready = m_state->ready(m_state->input, POLLOUT, deadline);
++        if (ready != IoStatus::Ok)
++            return ready;
++        ssize_t count = ::write(m_state->input, data, size);
++        if (count < 0 && (errno == EAGAIN || errno == EINTR))
++            continue;
++        if (count <= 0)
++            return errno == EPIPE ? IoStatus::Closed : IoStatus::Error;
++        data += count;
++        size -= size_t(count);
++    }
++    return IoStatus::Ok;
++}
++
++IoStatus WorkerProcess::read(char* data, size_t size, size_t& count, Deadline deadline)
++{
++    count = 0;
++    for (;;)
++    {
++        auto ready = m_state->ready(m_state->output, POLLIN, deadline);
++        if (ready != IoStatus::Ok)
++            return ready;
++        ssize_t used = ::read(m_state->output, data, size);
++        if (used < 0 && (errno == EAGAIN || errno == EINTR))
++            continue;
++        if (used <= 0)
++            return used == 0 ? IoStatus::Closed : IoStatus::Error;
++        count = size_t(used);
++        return IoStatus::Ok;
++    }
++}
++
++unsigned long WorkerProcess::pid() const
++{
++    return m_state->worker > 0 ? m_state->worker : 0;
++}
++
++std::string WorkerProcess::exitStatus()
++{
++    auto& s = *m_state;
++    s.reap();
++    if (!s.reaped)
++        return "running or exiting";
++    return WIFSIGNALED(s.status) ? "signal " + std::to_string(WTERMSIG(s.status))
++                                 : std::to_string(WEXITSTATUS(s.status));
++}
++
++void WorkerProcess::closeInput()
++{
++    auto& s = *m_state;
++    if (s.input >= 0)
++    {
++        close(s.input);
++        s.input = -1;
++    }
++}
++
++bool WorkerProcess::finish(Deadline deadline)
++{
++    auto& s = *m_state;
++    do
++    {
++        if (s.error >= 0)
++            s.drain();
++        s.reap();
++        if (s.reaped)
++            return true;
++        std::this_thread::sleep_for(std::chrono::milliseconds(2));
++    } while (remaining(deadline));
++    return false;
++}
++
++void WorkerProcess::stop()
++{
++    auto& s = *m_state;
++    if (s.guardian > 0 && !s.reaped)
++    {
++        kill(s.guardian, SIGTERM);
++        auto limit = std::chrono::steady_clock::now() + std::chrono::seconds(5);
++        while (!s.reaped && remaining(limit))
++        {
++            s.reap();
++            if (!s.reaped)
++                std::this_thread::sleep_for(std::chrono::milliseconds(5));
++        }
++        if (!s.reaped)
++        {
++            if (s.worker > 0)
++                kill(-s.worker, SIGKILL);
++            kill(s.guardian, SIGKILL);
++            std::terminate();
++        }
++    }
++    // The guardian has reaped the tree. Empty the remaining kernel buffer before
++    // closing it, including bytes written after the final RPC acknowledgement.
++    auto drainDeadline = std::chrono::steady_clock::now() + std::chrono::seconds(1);
++    while (s.error >= 0 && std::chrono::steady_clock::now() < drainDeadline)
++    {
++        pollfd pipe{s.error, POLLIN, 0};
++        int ready = poll(&pipe, 1, 0);
++        if (ready < 0 && errno == EINTR)
++            continue;
++        if (ready <= 0 || !s.drain())
++            break;
++    }
++    reportStderr();
++    for (int* fd : {&s.input, &s.output, &s.error})
++        if (*fd >= 0)
++        {
++            close(*fd);
++            *fd = -1;
++        }
++}
++} // namespace SlangTrial
++#endif
+diff --git a/tools/slang-test-cpp/worker-process-win.cpp b/tools/slang-test-cpp/worker-process-win.cpp
+new file mode 100644
+index 000000000..c02959aec
+--- /dev/null
++++ b/tools/slang-test-cpp/worker-process-win.cpp
+@@ -0,0 +1,354 @@
++#include "control.h"
++#include "worker-process.h"
++
++#ifdef _WIN32
++#include <algorithm>
++#include <array>
++#include <atomic>
++#include <filesystem>
++#include <thread>
++#include <vector>
++#include <windows.h>
++
++namespace SlangTrial
++{
++namespace
++{
++struct Handle
++{
++    HANDLE value = nullptr;
++    Handle() = default;
++    Handle(const Handle&) = delete;
++    Handle& operator=(const Handle&) = delete;
++    ~Handle() { reset(); }
++    void reset(HANDLE next = nullptr)
++    {
++        if (value && value != INVALID_HANDLE_VALUE)
++            CloseHandle(value);
++        value = next;
++    }
++};
++
++// Anonymous pipes cannot perform overlapped I/O. Only the server endpoint is
++// asynchronous. The native tool receives ordinary synchronous standard streams.
++bool makePipe(Handle& parent, Handle& child, bool parentWrites)
++{
++    static std::atomic_uint64_t serial{0};
++    std::wstring name = L"\\\\.\\pipe\\slang-test-cpp-" + std::to_wstring(GetCurrentProcessId()) +
++                        L"-" + std::to_wstring(++serial);
++    parent.reset(CreateNamedPipeW(
++        name.c_str(),
++        FILE_FLAG_FIRST_PIPE_INSTANCE | FILE_FLAG_OVERLAPPED |
++            (parentWrites ? PIPE_ACCESS_OUTBOUND : PIPE_ACCESS_INBOUND),
++        PIPE_TYPE_BYTE | PIPE_WAIT | PIPE_REJECT_REMOTE_CLIENTS,
++        1,
++        65536,
++        65536,
++        0,
++        nullptr));
++    if (parent.value == INVALID_HANDLE_VALUE)
++        return false;
++    SECURITY_ATTRIBUTES security{sizeof(security), nullptr, TRUE};
++    child.reset(CreateFileW(
++        name.c_str(),
++        parentWrites ? GENERIC_READ : GENERIC_WRITE,
++        0,
++        &security,
++        OPEN_EXISTING,
++        FILE_ATTRIBUTE_NORMAL,
++        nullptr));
++    return child.value != INVALID_HANDLE_VALUE;
++}
++
++IoStatus transfer(
++    HANDLE pipe,
++    HANDLE event,
++    void* data,
++    DWORD size,
++    DWORD& done,
++    Deadline deadline,
++    bool writing,
++    HANDLE peer = nullptr)
++{
++    OVERLAPPED operation{};
++    operation.hEvent = event;
++    ResetEvent(event);
++    BOOL ok = writing ? WriteFile(pipe, data, size, &done, &operation)
++                      : ReadFile(pipe, data, size, &done, &operation);
++    if (!ok && GetLastError() == ERROR_IO_PENDING)
++    {
++        DWORD wait;
++        do
++        {
++            auto left = std::chrono::ceil<std::chrono::milliseconds>(
++                            deadline - std::chrono::steady_clock::now())
++                            .count();
++            HANDLE handles[]{event, peer};
++            wait = WaitForMultipleObjects(
++                peer ? 2 : 1,
++                handles,
++                FALSE,
++                DWORD(std::clamp<int64_t>(left, 0, 100)));
++        } while (wait == WAIT_TIMEOUT && std::chrono::steady_clock::now() < deadline &&
++                 !cancellationRequested());
++        if (wait != WAIT_OBJECT_0)
++        {
++            // The OVERLAPPED structure and data must outlive cancellation completion.
++            CancelIoEx(pipe, &operation);
++            if (WaitForSingleObject(event, 5000) != WAIT_OBJECT_0)
++                std::terminate();
++            // A grandchild can retain stdout after the native peer dies. Watch the
++            // process as well as the pipe. A completed I/O event takes priority.
++            // A stderr read can also complete between its periodic timeout and
++            // CancelIoEx. Preserve those bytes before starting another read.
++            if ((wait == WAIT_OBJECT_0 + 1 || (!peer && wait == WAIT_TIMEOUT)) &&
++                GetOverlappedResult(pipe, &operation, &done, FALSE) && done)
++                return IoStatus::Ok;
++            if (wait == WAIT_OBJECT_0 + 1)
++                return IoStatus::Closed;
++            if (cancellationRequested())
++                return IoStatus::Cancelled;
++            return wait == WAIT_TIMEOUT ? IoStatus::TimedOut : IoStatus::Error;
++        }
++        ok = GetOverlappedResult(pipe, &operation, &done, FALSE);
++    }
++    if (ok)
++        return done ? IoStatus::Ok : IoStatus::Closed;
++    DWORD error = GetLastError();
++    return error == ERROR_BROKEN_PIPE || error == ERROR_NO_DATA || error == ERROR_PIPE_NOT_CONNECTED
++               ? IoStatus::Closed
++               : IoStatus::Error;
++}
++} // namespace
++
++struct WorkerProcess::State
++{
++    Handle job, process, input, output, error, event, errorEvent;
++    DWORD id = 0;
++    std::atomic_bool stopping{false};
++    std::thread drain;
++};
++
++WorkerProcess::WorkerProcess()
++    : m_state(new State)
++{
++}
++WorkerProcess::~WorkerProcess()
++{
++    stop();
++}
++
++bool WorkerProcess::start(const std::string& executable, std::string& diagnostic)
++{
++    auto& s = *m_state;
++    Handle input, output, error;
++    auto failed = [&](const char* stage)
++    {
++        diagnostic = std::string(stage) + " (Win32 " + std::to_string(GetLastError()) + ")";
++        return false;
++    };
++    if (!makePipe(s.input, input, true) || !makePipe(s.output, output, false) ||
++        !makePipe(s.error, error, false))
++        return failed("create worker pipes");
++    s.job.reset(CreateJobObjectW(nullptr, nullptr));
++    JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits{};
++    limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
++    if (!s.job.value || !SetInformationJobObject(
++                            s.job.value,
++                            JobObjectExtendedLimitInformation,
++                            &limits,
++                            sizeof(limits)))
++        return failed("create worker job");
++    s.event.reset(CreateEventW(nullptr, TRUE, FALSE, nullptr));
++    s.errorEvent.reset(CreateEventW(nullptr, TRUE, FALSE, nullptr));
++    if (!s.event.value || !s.errorEvent.value)
++        return failed("create I/O events");
++
++    // Install both the job and the exact handle allowlist atomically at process creation.
++    // Forced coordinator death is safe even between CreateProcess and the first RPC.
++    SIZE_T size = 0;
++    InitializeProcThreadAttributeList(nullptr, 2, 0, &size);
++    std::vector<unsigned char> storage(size);
++    auto attrs = reinterpret_cast<LPPROC_THREAD_ATTRIBUTE_LIST>(storage.data());
++    if (!InitializeProcThreadAttributeList(attrs, 2, 0, &size))
++        return failed("initialize process attributes");
++    HANDLE inherited[]{input.value, output.value, error.value};
++    STARTUPINFOEXW si{};
++    si.StartupInfo.cb = sizeof(si);
++    si.StartupInfo.dwFlags = STARTF_USESTDHANDLES;
++    si.StartupInfo.hStdInput = input.value;
++    si.StartupInfo.hStdOutput = output.value;
++    si.StartupInfo.hStdError = error.value;
++    si.lpAttributeList = attrs;
++    auto path = std::filesystem::u8path(executable).wstring();
++    std::wstring command = L"\"" + path + L"\"";
++    if (const char* script = std::getenv("SLANG_CPP_WORKER_SCRIPT"))
++    {
++        auto scriptPath = std::filesystem::u8path(script).wstring();
++        if (scriptPath.find(L'"') != std::wstring::npos)
++        {
++            DeleteProcThreadAttributeList(attrs);
++            diagnostic = "invalid worker script path";
++            return false;
++        }
++        command += L" \"" + scriptPath + L"\"";
++    }
++    command += L" -parent-pid " + std::to_wstring(GetCurrentProcessId());
++    if (!std::getenv("SLANG_CPP_WORKER") && !std::getenv("SLANG_CPP_WORKER_SCRIPT"))
++        command += L" -blocking-stdin";
++    PROCESS_INFORMATION process{};
++    bool ok = UpdateProcThreadAttribute(
++                  attrs,
++                  0,
++                  PROC_THREAD_ATTRIBUTE_HANDLE_LIST,
++                  inherited,
++                  sizeof(inherited),
++                  nullptr,
++                  nullptr) &&
++              UpdateProcThreadAttribute(
++                  attrs,
++                  0,
++                  PROC_THREAD_ATTRIBUTE_JOB_LIST,
++                  &s.job.value,
++                  sizeof(HANDLE),
++                  nullptr,
++                  nullptr) &&
++              CreateProcessW(
++                  path.c_str(),
++                  command.data(),
++                  nullptr,
++                  nullptr,
++                  TRUE,
++                  EXTENDED_STARTUPINFO_PRESENT | CREATE_NO_WINDOW,
++                  nullptr,
++                  nullptr,
++                  &si.StartupInfo,
++                  &process);
++    if (!ok)
++        failed("launch worker");
++    DeleteProcThreadAttributeList(attrs);
++    if (!ok)
++        return false;
++    s.process.reset(process.hProcess);
++    CloseHandle(process.hThread);
++    s.id = process.dwProcessId;
++    s.drain = std::thread(
++        [this, &s]
++        {
++            std::array<char, 4096> buf;
++            Deadline drainDeadline = Deadline::max();
++            for (;;)
++            {
++                if (s.stopping.load())
++                {
++                    if (drainDeadline == Deadline::max())
++                        drainDeadline = std::chrono::steady_clock::now() + std::chrono::seconds(1);
++                    DWORD available = 0;
++                    if (std::chrono::steady_clock::now() >= drainDeadline ||
++                        !PeekNamedPipe(s.error.value, nullptr, 0, nullptr, &available, nullptr) ||
++                        available == 0)
++                        break;
++                }
++                DWORD read = 0;
++                auto status = transfer(
++                    s.error.value,
++                    s.errorEvent.value,
++                    buf.data(),
++                    DWORD(buf.size()),
++                    read,
++                    std::chrono::steady_clock::now() + std::chrono::seconds(1),
++                    false);
++                if (status == IoStatus::TimedOut)
++                    continue;
++                if (status != IoStatus::Ok)
++                    break;
++                appendStderr(buf.data(), read);
++            }
++        });
++    return true;
++}
++
++IoStatus WorkerProcess::write(const char* data, size_t size, Deadline deadline)
++{
++    while (size)
++    {
++        if (std::chrono::steady_clock::now() >= deadline)
++            return IoStatus::TimedOut;
++        DWORD done = 0;
++        auto status = transfer(
++            m_state->input.value,
++            m_state->event.value,
++            const_cast<char*>(data),
++            DWORD(std::min<size_t>(size, 65536)),
++            done,
++            deadline,
++            true,
++            m_state->process.value);
++        if (status != IoStatus::Ok)
++            return status;
++        data += done;
++        size -= done;
++    }
++    return IoStatus::Ok;
++}
++
++IoStatus WorkerProcess::read(char* data, size_t capacity, size_t& count, Deadline deadline)
++{
++    DWORD used = 0;
++    auto status = transfer(
++        m_state->output.value,
++        m_state->event.value,
++        data,
++        DWORD(capacity),
++        used,
++        deadline,
++        false,
++        m_state->process.value);
++    count = used;
++    return status;
++}
++
++unsigned long WorkerProcess::pid() const
++{
++    return m_state->id;
++}
++
++std::string WorkerProcess::exitStatus()
++{
++    DWORD code;
++    if (m_state->process.value)
++        WaitForSingleObject(m_state->process.value, 100);
++    if (!m_state->process.value || !GetExitCodeProcess(m_state->process.value, &code))
++        return "unavailable";
++    return code == STILL_ACTIVE ? "running" : std::to_string(code);
++}
++
++void WorkerProcess::closeInput()
++{
++    m_state->input.reset();
++}
++
++bool WorkerProcess::finish(Deadline deadline)
++{
++    auto& s = *m_state;
++    auto left =
++        std::chrono::ceil<std::chrono::milliseconds>(deadline - std::chrono::steady_clock::now());
++    return WaitForSingleObject(s.process.value, DWORD(std::max<int64_t>(0, left.count()))) ==
++           WAIT_OBJECT_0;
++}
++
++void WorkerProcess::stop()
++{
++    auto& s = *m_state;
++    s.input.reset();
++    s.job.reset();
++    if (s.process.value && WaitForSingleObject(s.process.value, 5000) != WAIT_OBJECT_0)
++        std::terminate();
++    s.stopping = true;
++    if (s.drain.joinable())
++        s.drain.join();
++    reportStderr();
++    s.process.reset();
++}
++} // namespace SlangTrial
++#endif
+diff --git a/tools/slang-test-cpp/worker-process.h b/tools/slang-test-cpp/worker-process.h
+new file mode 100644
+index 000000000..bd83382e8
+--- /dev/null
++++ b/tools/slang-test-cpp/worker-process.h
+@@ -0,0 +1,47 @@
++#pragma once
++
++#include <chrono>
++#include <cstdint>
++#include <memory>
++#include <mutex>
++#include <string>
++
++namespace SlangTrial
++{
++using Deadline = std::chrono::steady_clock::time_point;
++enum class IoStatus
++{
++    Ok,
++    Closed,
++    TimedOut,
++    Cancelled,
++    Error
++};
++
++// One instance owns one native server generation and every process it creates.
++class WorkerProcess
++{
++public:
++    WorkerProcess();
++    ~WorkerProcess();
++    bool start(const std::string& executable, std::string& diagnostic);
++    IoStatus write(const char* data, size_t size, Deadline deadline);
++    IoStatus read(char* data, size_t capacity, size_t& count, Deadline deadline);
++    std::string stderrTail();
++    void reportStderr();
++    std::string exitStatus();
++    unsigned long pid() const;
++    void closeInput();
++    bool finish(Deadline deadline);
++    void stop();
++
++private:
++    void appendStderr(const char* data, size_t count);
++    std::mutex m_stderrMutex;
++    std::string m_stderrTail;
++    uint64_t m_unreportedBytes = 0;
++    struct State;
++    std::unique_ptr<State> m_state;
++};
++
++} // namespace SlangTrial
+diff --git a/tools/slang-test-cpp/worker.cpp b/tools/slang-test-cpp/worker.cpp
+new file mode 100644
+index 000000000..8b26d4d07
+--- /dev/null
++++ b/tools/slang-test-cpp/worker.cpp
+@@ -0,0 +1,598 @@
++#include "worker.h"
++
++#include "artifacts.h"
++#include "control.h"
++#include "core/slang-test-tool-util.h"
++#include "trace.h"
++#include "worker-process.h"
++
++#include <algorithm>
++#include <array>
++#include <atomic>
++#include <charconv>
++#include <chrono>
++#include <cstdio>
++#include <memory>
++#include <mutex>
++#include <thread>
++#include <unordered_set>
++#include <vector>
++
++using namespace Slang;
++extern thread_local int slangTestThreadIndex;
++
++namespace SlangTrial
++{
++void WorkerProcess::appendStderr(const char* data, size_t count)
++{
++    std::lock_guard lock(m_stderrMutex);
++    m_stderrTail.append(data, count);
++    if (m_stderrTail.size() > 4096)
++        m_stderrTail.erase(0, m_stderrTail.size() - 4096);
++    m_unreportedBytes += count;
++}
++
++std::string WorkerProcess::stderrTail()
++{
++    std::lock_guard lock(m_stderrMutex);
++    return m_stderrTail;
++}
++
++// Direct native stderr is independent of RPC framing. Identify the worker, since a
++// late write from an earlier request can arrive while a different case is running.
++void WorkerProcess::reportStderr()
++{
++    Json message;
++    {
++        std::lock_guard lock(m_stderrMutex);
++        if (!m_unreportedBytes)
++            return;
++        size_t retained = size_t(std::min<uint64_t>(m_unreportedBytes, m_stderrTail.size()));
++        message = {{"pid", pid()}, {"omitted_bytes", m_unreportedBytes - retained},
++                   {"text", m_stderrTail.substr(m_stderrTail.size() - retained)}};
++        m_unreportedBytes = 0;
++    }
++    auto line = message.dump(-1, ' ', false, Json::error_handler_t::replace);
++    std::fprintf(stderr, "test-server stderr %s\n", line.c_str());
++}
++
++namespace
++{
++constexpr size_t kMaxFrame = 64 * 1024 * 1024;
++constexpr size_t kMaxHeader = 8192;
++std::atomic_uint64_t nextRequest{0}, nextGeneration{0};
++
++enum class Fault
++{
++    None,
++    Spawn,
++    Lost,
++    Write,
++    Timeout,
++    Header,
++    Truncated,
++    Oversize,
++    Reply,
++    Stdout,
++    Cancelled
++};
++const char* description(Fault fault)
++{
++    switch (fault)
++    {
++    case Fault::Cancelled:
++        return "cancelled";
++    case Fault::None:
++        return "acknowledged";
++    case Fault::Spawn:
++        return "spawn failure";
++    case Fault::Lost:
++        return "worker or connection exited";
++    case Fault::Write:
++        return "request write failed";
++    case Fault::Timeout:
++        return "deadline expired";
++    case Fault::Header:
++        return "malformed frame header";
++    case Fault::Truncated:
++        return "truncated frame";
++    case Fault::Oversize:
++        return "frame exceeds size limit";
++    case Fault::Reply:
++        return "invalid or mismatched JSON-RPC result";
++    case Fault::Stdout:
++        return "unsolicited stdout";
++    }
++    return "unknown";
++}
++
++struct Slot
++{
++    std::unique_ptr<WorkerProcess> worker;
++    uint64_t generation = 0, ordinal = 0;
++    std::string previous;
++    std::chrono::milliseconds shutdownGrace{30000};
++};
++
++std::mutex quarantineMutex;
++std::unordered_set<std::string> quarantined;
++std::mutex slotsMutex;
++std::vector<std::unique_ptr<Slot>> slots;
++
++Slot& currentSlot()
++{
++    std::lock_guard lock(slotsMutex);
++    size_t i = size_t(slangTestThreadIndex);
++    if (i >= slots.size())
++        slots.resize(i + 1);
++    if (!slots[i])
++        slots[i] = std::make_unique<Slot>();
++    return *slots[i];
++}
++
++// A valid final reply commits its case, but the worker still owes the run an orderly
++// shutdown. Observe post-reply stdout and the native exit status before releasing its job.
++void retire(Slot& slot)
++{
++    if (!slot.worker)
++        return;
++    auto& worker = *slot.worker;
++    auto start = std::chrono::steady_clock::now();
++    auto deadline = start + slot.shutdownGrace;
++    auto body =
++        Json{
++            {"jsonrpc", "2.0"},
++            {"id", ++nextRequest},
++            {"method", "quit"},
++            {"params", Json::object()}}
++            .dump();
++    auto packet = "Content-Length: " + std::to_string(body.size()) + "\r\n\r\n" + body;
++    auto written = worker.write(packet.data(), packet.size(), deadline);
++    worker.closeInput();
++    std::array<char, 4096> buffer;
++    std::string excerpt;
++    uint64_t stdoutBytes = 0;
++    IoStatus status = IoStatus::TimedOut;
++    while (std::chrono::steady_clock::now() < deadline)
++    {
++        size_t count = 0;
++        status = worker.read(buffer.data(), buffer.size(), count, deadline);
++        stdoutBytes += count;
++        excerpt.append(buffer.data(), std::min(count, size_t(256) - excerpt.size()));
++        if (status != IoStatus::Ok || count == 0)
++            break;
++    }
++    bool exited = worker.finish(deadline);
++    auto exit = worker.exitStatus();
++    Json event = {
++        {"pid", worker.pid()},
++        {"generation", slot.generation},
++        {"ordinal", slot.ordinal},
++        {"last_acknowledged_case", slot.previous},
++        {"exited_before_deadline", exited},
++        {"shutdown_grace_ms", slot.shutdownGrace.count()},
++        {"shutdown_elapsed_us",
++         std::chrono::duration_cast<std::chrono::microseconds>(
++             std::chrono::steady_clock::now() - start)
++             .count()},
++        {"stdout_bytes", stdoutBytes},
++        {"exit", exit}};
++    const char* fault = nullptr;
++    if (stdoutBytes)
++        fault = "unsolicited stdout during shutdown";
++    else if (!exited)
++        fault = "shutdown deadline expired";
++    else if (exit != "0")
++        fault = "abnormal exit during shutdown";
++    else if (written != IoStatus::Ok || status != IoStatus::Closed)
++        fault = "shutdown transport failure";
++    if (fault)
++    {
++        infrastructureFailure();
++        event["fault"] = fault;
++        event["stdout_excerpt"] = excerpt;
++        event["stderr"] = worker.stderrTail();
++        trace("shutdown_fault", event);
++        std::fprintf(
++            stderr,
++            "test-server %lu: %s (exit %s, last case %s)\n",
++            worker.pid(),
++            fault,
++            exit.c_str(),
++            slot.previous.c_str());
++    }
++    trace("worker_stop", event);
++    slot.worker.reset();
++}
++
++struct WireTiming
++{
++    Deadline start, writeEnd, firstByte, readEnd, decodeEnd;
++    size_t readBytes = 0, writeBytes = 0;
++    Json fields() const
++    {
++        auto us = [](Deadline a, Deadline b) -> Json
++        {
++            if (a == Deadline{} || b == Deadline{})
++                return nullptr;
++            return std::chrono::duration_cast<std::chrono::microseconds>(b - a).count();
++        };
++        return {
++            {"write_bytes", writeBytes},
++            {"read_bytes", readBytes},
++            {"write_us", us(start, writeEnd)},
++            {"first_byte_after_write_us", us(writeEnd, firstByte)},
++            {"read_after_first_byte_us", us(firstByte, readEnd)},
++            {"decode_us", us(readEnd, decodeEnd)}};
++    }
++};
++
++Fault readFrame(
++    WorkerProcess& worker,
++    Deadline deadline,
++    std::string& body,
++    std::string& detail,
++    WireTiming& timing)
++{
++    std::array<char, 16384> buf;
++    size_t expected = 0;
++    bool header = true;
++    std::string prefix;
++    for (;;)
++    {
++        if (std::chrono::steady_clock::now() >= deadline)
++            return Fault::Timeout;
++        size_t count = 0;
++        auto status = worker.read(buf.data(), buf.size(), count, deadline);
++        if (status == IoStatus::Cancelled)
++            return Fault::Cancelled;
++        if (status == IoStatus::TimedOut)
++            return Fault::Timeout;
++        if (status != IoStatus::Ok)
++            return header && prefix.empty() ? Fault::Lost : Fault::Truncated;
++        if (!timing.readBytes)
++            timing.firstByte = std::chrono::steady_clock::now();
++        timing.readBytes += count;
++        if (header)
++        {
++            prefix.append(buf.data(), count);
++            size_t end = prefix.find("\r\n\r\n");
++            if (end == std::string::npos && prefix.size() <= kMaxHeader)
++                continue;
++            detail = prefix.substr(0, 256);
++            constexpr std::string_view key = "Content-Length:";
++            if (!prefix.starts_with(key))
++                return Fault::Stdout;
++            if (end == std::string::npos || end > kMaxHeader)
++                return Fault::Header;
++            size_t start = prefix.find_first_not_of(" \t", key.size());
++            if (start == std::string::npos || start >= end)
++                return Fault::Header;
++            const char* last = prefix.data() + end;
++            auto [ptr, error] = std::from_chars(prefix.data() + start, last, expected);
++            if (error == std::errc::result_out_of_range || expected > kMaxFrame)
++                return Fault::Oversize;
++            if (error != std::errc() || ptr != last || !expected)
++                return Fault::Header;
++            header = false;
++            body.reserve(expected);
++            body.assign(prefix, end + 4);
++        }
++        else
++            body.append(buf.data(), count);
++        if (body.size() > expected)
++            return Fault::Stdout;
++        if (body.size() == expected)
++            return Fault::None;
++    }
++}
++
++// Use the same byte-preserving JSON reader as the native coordinator. Diagnostics for
++// malformed input can contain bytes which a Unicode-only JSON library rejects.
++bool decode(const std::string& body, uint64_t id, ExecuteResult& output, std::string& detail)
++{
++    // The result schema is shallow. Bound recursive parser depth before processing an
++    // untrusted frame, including braces or quotes inside an escaped diagnostic string.
++    int depth = 0;
++    bool quoted = false, escaped = false;
++    for (char c : body)
++    {
++        if (quoted)
++        {
++            if (escaped)
++                escaped = false;
++            else if (c == '\\')
++                escaped = true;
++            else if (c == '"')
++                quoted = false;
++        }
++        else if (c == '"')
++            quoted = true;
++        else if ((c == '{' || c == '[') && ++depth > 32)
++            return false;
++        else if ((c == '}' || c == ']') && --depth < 0)
++            return false;
++    }
++    if (depth || quoted)
++        return false;
++    SourceManager source;
++    source.initialize(nullptr, nullptr);
++    DiagnosticSink sink;
++    sink.init(&source, nullptr);
++    JSONContainer container(&source);
++    JSONValue reply;
++    if (SLANG_FAILED(JSONRPCUtil::parseJSON(
++            UnownedStringSlice(body.data(), body.size()),
++            &container,
++            &sink,
++            reply)) ||
++        reply.getKind() != JSONValue::Kind::Object)
++        return false;
++    auto field = [&](const JSONValue& object, const char* key)
++    { return container.findObjectValue(object, container.getKey(UnownedStringSlice(key))); };
++    auto responseId = field(reply, "id");
++    auto result = field(reply, "result");
++    const auto version = field(reply, "jsonrpc");
++    if (responseId.getKind() != JSONValue::Kind::Integer ||
++        container.asInteger(responseId) != int64_t(id) ||
++        result.getKind() != JSONValue::Kind::Object ||
++        version.getKind() != JSONValue::Kind::String || container.getString(version) != "2.0" ||
++        field(reply, "error").getKind() != JSONValue::Kind::Invalid)
++        return false;
++    for (auto key : {"returnCode", "result"})
++    {
++        auto value = field(result, key);
++        if (value.getKind() != JSONValue::Kind::Integer)
++            return false;
++        int64_t number = container.asInteger(value);
++        if (number < INT32_MIN || number > INT32_MAX)
++            return false;
++    }
++    for (auto key : {"stdOut", "stdError", "debugLayer"})
++        if (field(result, key).getKind() != JSONValue::Kind::String)
++            return false;
++    auto nativeResult = SlangResult(container.asInteger(field(result, "result")));
++    auto returnCode = int(container.asInteger(field(result, "returnCode")));
++    if (returnCode != int(TestToolUtil::getReturnCode(nativeResult)))
++    {
++        detail = "inconsistent test-server result " + std::to_string(nativeResult) +
++                 " and returnCode " + std::to_string(returnCode);
++        return false;
++    }
++    output.resultCode = returnCode;
++    output.standardOutput = String(container.getString(field(result, "stdOut")));
++    output.standardError = String(container.getString(field(result, "stdError")));
++    output.debugLayer = String(container.getString(field(result, "debugLayer")));
++    return true;
++}
++
++Fault exchange(
++    WorkerProcess& worker,
++    Deadline deadline,
++    const std::string& packet,
++    uint64_t id,
++    ExecuteResult& output,
++    std::string& stage,
++    std::string& detail,
++    WireTiming& timing)
++{
++    stage = "write";
++    timing.writeBytes = packet.size();
++    timing.start = std::chrono::steady_clock::now();
++    auto status = worker.write(packet.data(), packet.size(), deadline);
++    timing.writeEnd = std::chrono::steady_clock::now();
++    if (status == IoStatus::Cancelled)
++        return Fault::Cancelled;
++    if (status == IoStatus::TimedOut)
++        return Fault::Timeout;
++    if (status != IoStatus::Ok)
++        return status == IoStatus::Closed ? Fault::Lost : Fault::Write;
++    stage = "read";
++    std::string body;
++    auto fault = readFrame(worker, deadline, body, detail, timing);
++    timing.readEnd = std::chrono::steady_clock::now();
++    if (fault != Fault::None)
++        return fault;
++    stage = "decode";
++    detail = body.substr(0, 256);
++    bool decoded = decode(body, id, output, detail);
++    timing.decodeEnd = std::chrono::steady_clock::now();
++    return decoded ? Fault::None : Fault::Reply;
++}
++
++SlangResult execute(
++    TestContext& context,
++    SpawnType mode,
++    const char* method,
++    Json params,
++    ExecuteResult& output)
++{
++    Slot& slot = currentSlot();
++    slot.shutdownGrace = std::min(
++        std::chrono::milliseconds(context.connectionTimeOutInMs),
++        std::chrono::milliseconds(30000));
++    auto* reporter = context.getTestReporter();
++    std::string name = reporter->currentTestName().getBuffer();
++    {
++        std::lock_guard lock(quarantineMutex);
++        if (quarantined.count(name))
++        {
++            trace("quarantined_retry", {{"case", name}});
++            reporter->message(
++                TestMessageType::RunError,
++                "case quarantined after persistent worker failure");
++            return SLANG_FAIL;
++        }
++    }
++    if (mode == SpawnType::UseFullyIsolatedTestServer)
++        retire(slot);
++
++    for (int replay = 0; replay < 2; ++replay)
++    {
++        uint64_t id = ++nextRequest;
++        auto timeout = std::chrono::milliseconds(context.connectionTimeOutInMs);
++        auto deadline = std::chrono::steady_clock::now() + timeout;
++        WireTiming timing{};
++        Fault fault = Fault::None;
++        std::string stage = "spawn", detail;
++        if (!slot.worker)
++        {
++            slot.generation = ++nextGeneration;
++            slot.ordinal = 0;
++            slot.previous.clear();
++            slot.worker = std::make_unique<WorkerProcess>();
++            String binary = Path::combine(
++                context.exeDirectoryPath,
++#if defined(_WIN32)
++                "test-server.exe"
++#else
++                "test-server"
++#endif
++            );
++            const char* overridePath = std::getenv("SLANG_CPP_WORKER");
++            if (!slot.worker->start(overridePath ? overridePath : binary.getBuffer(), detail))
++                fault = Fault::Spawn;
++        }
++        Json event = {
++            {"case", name},
++            {"attempt", context.isRetry ? 2 : 1},
++            {"replay", replay},
++            {"request", id},
++            {"generation", slot.generation},
++            {"ordinal", ++slot.ordinal},
++            {"pid", slot.worker->pid()},
++            {"slot", slangTestThreadIndex},
++            {"method", method}};
++        std::vector<OutputStamp> before;
++        // Multi-tool directives may only forward their declared output to one RPC.
++        std::vector<std::string> paths;
++        if (params.contains("toolName") && params["toolName"] == "slangc")
++        {
++            auto& args = params["args"];
++            for (size_t i = 0; i + 1 < args.size(); ++i)
++                if (args[i] == "-o" &&
++                    std::find(
++                        artifacts().outputs.begin(),
++                        artifacts().outputs.end(),
++                        args[i + 1].get<std::string>()) != artifacts().outputs.end())
++                    paths.push_back(args[i + 1].get<std::string>());
++        }
++        if (!inspectOutputs(paths, before))
++        {
++            infrastructureFailure();
++            reporter->message(
++                TestMessageType::RunError,
++                "unable to inspect declared output before dispatch");
++            return SLANG_FAIL;
++        }
++        if (fault == Fault::None)
++        {
++            auto body =
++                Json{{"jsonrpc", "2.0"}, {"id", id}, {"method", method}, {"params", params}}.dump();
++            if (body.size() <= kMaxFrame)
++            {
++                trace("dispatch", event);
++                std::string packet =
++                    "Content-Length: " + std::to_string(body.size()) + "\r\n\r\n" + body;
++                fault = exchange(*slot.worker, deadline, packet, id, output, stage, detail, timing);
++                slot.worker->reportStderr();
++                event.update(timing.fields());
++            }
++            else
++                fault = Fault::Oversize;
++        }
++        if (fault == Fault::None)
++        {
++            if (output.resultCode == 0 && !verifyOutputs(before, name))
++            {
++                infrastructureFailure();
++                trace("output_error", event);
++                reporter->message(
++                    TestMessageType::RunError,
++                    "worker acknowledged success without a fresh declared output");
++                return SLANG_FAIL;
++            }
++            slot.previous = name;
++            trace("ack", event);
++            const char* drop = std::getenv("SLANG_CPP_DROP_AFTER_ACK");
++            if (drop && name == drop)
++            {
++                slot.worker.reset();
++                trace("injected_loss_after_ack", event);
++            }
++            return SLANG_OK;
++        }
++        event.update(Json{
++            {"fault", description(fault)},
++            {"stage", stage},
++            {"detail", detail},
++            {"stderr", slot.worker->stderrTail()},
++            {"exit", slot.worker->exitStatus()},
++            {"last_acknowledged_case", slot.previous}});
++        trace("worker_fault", event);
++        reporter->messageFormat(
++            TestMessageType::RunError,
++            "%s",
++            event.dump(-1, ' ', false, Json::error_handler_t::replace).c_str());
++        slot.worker.reset();
++        if (fault == Fault::Cancelled)
++            context.stopSchedulingTests.store(true);
++        if (fault == Fault::Cancelled || fault == Fault::Timeout || fault == Fault::Write)
++            break;
++    }
++    {
++        std::lock_guard lock(quarantineMutex);
++        quarantined.insert(name);
++    }
++    // Drain unrelated cases. A native outer retry cannot turn a persistent transport failure green.
++    infrastructureFailure();
++    return SLANG_FAIL;
++}
++} // namespace
++
++SlangResult request(
++    TestContext& context,
++    SpawnType mode,
++    const TestServerProtocol::ExecuteToolTestArgs& args,
++    ExecuteResult& output)
++{
++    auto values = Json::array();
++    for (const auto& arg : args.args)
++        values.push_back(arg.getBuffer());
++    return execute(
++        context,
++        mode,
++        "tool",
++        {{"toolName", args.toolName.getBuffer()}, {"args", values}},
++        output);
++}
++
++SlangResult request(
++    TestContext& context,
++    SpawnType mode,
++    const TestServerProtocol::ExecuteUnitTestArgs& args,
++    ExecuteResult& output)
++{
++    return execute(
++        context,
++        mode,
++        "unitTest",
++        {{"moduleName", args.moduleName.getBuffer()},
++         {"testName", args.testName.getBuffer()},
++         {"enabledApis", args.enabledApis},
++         {"enableDebugLayers", args.enableDebugLayers}},
++        output);
++}
++
++void stopWorkers()
++{
++    std::lock_guard lock(slotsMutex);
++    std::vector<std::thread> retiring;
++    for (auto& slot : slots)
++        if (slot && slot->worker)
++            retiring.emplace_back([p = slot.get()] { retire(*p); });
++    for (auto& thread : retiring)
++        thread.join();
++    slots.clear();
++}
++} // namespace SlangTrial
+diff --git a/tools/slang-test-cpp/worker.h b/tools/slang-test-cpp/worker.h
+new file mode 100644
+index 000000000..342610aa2
+--- /dev/null
++++ b/tools/slang-test-cpp/worker.h
+@@ -0,0 +1,23 @@
++#pragma once
++
++#include "compiler-core/slang-test-server-protocol.h"
++#include "core/slang-process-util.h"
++#include "slang-test/test-context.h"
++
++namespace SlangTrial
++{
++SlangResult request(
++    TestContext&,
++    SpawnType,
++    const TestServerProtocol::ExecuteToolTestArgs&,
++    Slang::ExecuteResult&);
++SlangResult request(
++    TestContext&,
++    SpawnType,
++    const TestServerProtocol::ExecuteUnitTestArgs&,
++    Slang::ExecuteResult&);
++void stopWorkers();
++#ifdef __linux__
++int runWorkerGuardian(const char* executable, const char* owner);
++#endif
++} // namespace SlangTrial
+diff --git a/tools/slang-test/options.cpp b/tools/slang-test/options.cpp
+index fa2208475..273a33893 100644
+--- a/tools/slang-test/options.cpp
++++ b/tools/slang-test/options.cpp
+@@ -86,6 +86,12 @@ static bool _isSubCommand(const char* arg)
+         "  -synthesizedTestApi <expr>     Set APIs for synthesized tests (same <expr> as -api)\n"
+         "  -skip-api-detection            Skip API availability detection\n"
+         "  -only-api-detection            Only run API detection and print results, then exit\n"
++#ifdef SLANG_ENABLE_DEPENDENCY_SCHEDULER
++        "  -test-schedule-history <path>   Use dependency-safe scheduling with a JSON cost "
++        "history\n"
++        "  -dependency-safe-schedule      Use bounded source reads and supervised test-server "
++        "groups\n"
++#endif
+         "  -server-count <n>              Set number of test servers (default: 1)\n"
+ #if defined(_WIN32)
+         "  -blocking-test-server-input    Wake the Windows test-server when pipe input arrives\n"
+@@ -301,6 +307,22 @@ static bool _parseBoolOperand(const char* value)
+         {
+             optionsOut->blockingTestServerInput = true;
+         }
++#endif
++#ifdef SLANG_ENABLE_DEPENDENCY_SCHEDULER
++        else if (strcmp(arg, "-dependency-safe-schedule") == 0)
++        {
++            optionsOut->dependencySafeScheduling = true;
++        }
++        else if (strcmp(arg, "-test-schedule-history") == 0)
++        {
++            if (argCursor == argEnd || !(*argCursor)[0])
++            {
++                stdError.print("error: -test-schedule-history requires a JSON file path\n");
++                return SLANG_FAIL;
++            }
++            optionsOut->testScheduleHistory = *argCursor++;
++            optionsOut->dependencySafeScheduling = true;
++        }
+ #endif
+         else if (strcmp(arg, "-use-fully-isolated-test-server") == 0)
+         {
+diff --git a/tools/slang-test/options.h b/tools/slang-test/options.h
+index dcb83cfd5..a20b6dda4 100644
+--- a/tools/slang-test/options.h
++++ b/tools/slang-test/options.h
+@@ -135,6 +135,20 @@ struct Options
+     // Maximum number of test servers to run.
+     int serverCount = 1;
+     bool blockingTestServerInput = false;
++#ifdef SLANG_CPP_TRIAL
++    bool dependencySafeScheduling = true;
++#else
++    bool dependencySafeScheduling = false;
++#endif
++
++    Slang::String testScheduleHistory;
++
++    // Both execution policies apply the same native deferred file retry limit.
++#if _DEBUG
++    static constexpr int kFileRetryLimit = 100;
++#else
++    static constexpr int kFileRetryLimit = 16;
++#endif
+ 
+     // The slangc optimization-level argument injected for tests that do not specify their own
+     // optimization level. It can be set from "-O0" through "-O3" and defaults to "-O0".
+diff --git a/tools/slang-test/slang-test-main.cpp b/tools/slang-test/slang-test-main.cpp
+index 39871db69..2843277a9 100644
+--- a/tools/slang-test/slang-test-main.cpp
++++ b/tools/slang-test/slang-test-main.cpp
+@@ -53,6 +53,14 @@
+ #include <atomic>
+ #include <thread>
+ 
++#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
++#include "slang-test-cpp/artifacts.h"
++#include "slang-test-cpp/control.h"
++#include "slang-test-cpp/native-api.h"
++#include "slang-test-cpp/trace.h"
++#include "slang-test-cpp/worker.h"
++#endif
++
+ #if SLANG_UNIX_FAMILY
+ #include <signal.h>
+ #endif
+@@ -135,6 +143,10 @@ struct TestOptions
+ 
+ struct FileTestInfoImpl : public FileTestInfo
+ {
++#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
++    SlangTrial::Products prerequisites;
++    std::vector<std::string> outputs;
++#endif
+     String testName;
+     String filePath;
+     String outputStem;
+@@ -828,7 +840,8 @@ static SlangResult _gatherTestsForFile(
+     TestCategorySet* categorySet,
+     String filePath,
+     FileTestList* outTestList,
+-    TestContext* context = nullptr)
++    TestContext* context,
++    const String* source)
+ {
+     outTestList->tests.clear();
+ 
+@@ -840,7 +853,7 @@ static SlangResult _gatherTestsForFile(
+ 
+     // Try reading the file with retries on failure to handle intermittent I/O errors
+     // (commonly seen on macOS in CI environments)
+-    SlangResult readResult = SLANG_FAIL;
++    SlangResult readResult = source ? SLANG_OK : SLANG_FAIL;
+     for (int retryCount = 0; retryCount < 3 && SLANG_FAILED(readResult); ++retryCount)
+     {
+         if (retryCount)
+@@ -889,7 +902,7 @@ static SlangResult _gatherTestsForFile(
+     }
+ 
+     // Walk through the lines of the file, looking for test commands
+-    char const* cursor = fileContents.begin();
++    char const* cursor = source ? source->begin() : fileContents.begin();
+ 
+     // Options that are specified across all tests in the file.
+     TestOptions fileOptions;
+@@ -1823,6 +1836,10 @@ static Result _executeRPC(
+     const T* msg,
+     ExecuteResult& outRes)
+ {
++#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
++    if (context->options.dependencySafeScheduling)
++        return SlangTrial::request(*context, spawnType, *msg, outRes);
++#endif
+     return _executeRPC(context, spawnType, method, GetRttiInfo<T>::get(), (const void*)msg, outRes);
+ }
+ 
+@@ -7142,12 +7159,97 @@ static String _getTestOutputStem(
+     return stem.produceString();
+ }
+ 
+-static SlangResult _runTestsOnFile(TestContext* context, String filePath)
++static void executeFileCase(
++    TestContext* context,
++    const String& filePath,
++    const String& outputStem,
++    const String& testName,
++    TestDetails& testDetails,
++    bool fileHasRunnableApiTest,
++    const String& unusedExpectedFile)
++{
++    TestReporter::TestScope scope(context->getTestReporter(), testName);
++
++    TestResult testResult = TestResult::Fail;
++
++    // If this test can be ignored
++    if (_canIgnore(context, testDetails, fileHasRunnableApiTest))
++    {
++        testResult = TestResult::Ignored;
++        context->getTestReporter()->addResult(testResult);
++    }
++    else if (_hasBothFileCheckAndDiag(testDetails.options))
++    {
++        context->getTestReporter()->message(
++            TestMessageType::TestFailure,
++            "'filecheck=' and 'diag=' cannot be used on the same test line, because only "
++            "the 'diag=' check runs. Use one test line for each of them.\n");
++        context->getTestReporter()->addResult(TestResult::Fail);
++        context->reportTestFailure();
++    }
++    else if (unusedExpectedFile.getLength())
++    {
++        context->getTestReporter()->messageFormat(
++            TestMessageType::TestFailure,
++            "'%s' is never read, because this test line uses 'filecheck=' or 'diag='. "
++            "Remove the file, or remove 'filecheck=' or 'diag=' from the test line.\n",
++            unusedExpectedFile.getBuffer());
++        context->getTestReporter()->addResult(TestResult::Fail);
++        context->reportTestFailure();
++    }
++    else
++    {
++        testResult = runTest(context, filePath, outputStem, testName, testDetails.options);
++        if (testResult == TestResult::Fail && !context->options.disableRetries &&
++            !context->getTestReporter()->isExpectedFailure(testName))
++        {
++            RefPtr<FileTestInfoImpl> fileTestInfo = new FileTestInfoImpl();
++#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
++            if (context->options.dependencySafeScheduling)
++            {
++                fileTestInfo->prerequisites = SlangTrial::artifacts().products;
++                fileTestInfo->outputs = SlangTrial::artifacts().outputs;
++            }
++#endif
++            fileTestInfo->filePath = filePath;
++            fileTestInfo->testName = testName;
++            fileTestInfo->outputStem = outputStem;
++            fileTestInfo->options = testDetails.options;
++
++            std::lock_guard lock(context->mutexFailedTests);
++            context->failedFileTests.add(fileTestInfo);
++
++            // Mark test as pending retry - it won't be counted in statistics yet
++            context->getTestReporter()->addResult(TestResult::PendingRetry);
++        }
++        else
++        {
++            context->getTestReporter()->addResult(testResult);
++        }
++
++        // Track consecutive failures for early abort on systemic issues
++        if (testResult == TestResult::Fail || testResult == TestResult::PendingRetry)
++            context->reportTestFailure();
++        else if (testResult == TestResult::Pass)
++            context->reportTestPass();
++    }
++}
++
++static SlangResult _runTestsOnFile(
++    TestContext* context,
++    String filePath,
++    const String* source = nullptr
++#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
++    ,
++    SlangTrial::FileGroup* group = nullptr
++#endif
++)
+ {
+     // Gather a list of tests to run
+     FileTestList testList;
+ 
+-    SLANG_RETURN_ON_FAIL(_gatherTestsForFile(&context->categorySet, filePath, &testList, context));
++    SLANG_RETURN_ON_FAIL(
++        _gatherTestsForFile(&context->categorySet, filePath, &testList, context, source));
+ 
+     if (testList.tests.getCount() == 0)
+     {
+@@ -7276,7 +7378,11 @@ static SlangResult _runTestsOnFile(TestContext* context, String filePath)
+     for (Index orderIdx = 0; orderIdx < testOrder.getCount(); orderIdx++)
+     {
+         // Stop scheduling new tests if too many consecutive failures suggest a systemic issue.
+-        if (context->stopSchedulingTests.load())
++        if (context->stopSchedulingTests.load()
++#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
++            && !group
++#endif
++        )
+             return SLANG_OK;
+ 
+         Index subTestIndex = testOrder[orderIdx];
+@@ -7426,74 +7532,59 @@ static SlangResult _runTestsOnFile(TestContext* context, String filePath)
+             continue;
+         }
+ 
+-        // Report the test and run/ignore
+-        {
+-            TestReporter::TestScope scope(context->getTestReporter(), testName);
+-
+-            TestResult testResult = TestResult::Fail;
+-
+-            // A `.expected` file that the test line never reads is an error, so that
+-            // such files do not stay in the repository.
+-            const String unusedExpectedFile =
+-                (testDetails.options.isSynthesized || testDetails.options.target)
+-                    ? String()
+-                    : _findUnusedExpectedFile(filePath, subTestIndex, testList);
+-
+-            // If this test can be ignored
+-            if (_canIgnore(context, testDetails, fileHasRunnableApiTest))
+-            {
+-                testResult = TestResult::Ignored;
+-                context->getTestReporter()->addResult(testResult);
+-            }
+-            else if (_hasBothFileCheckAndDiag(testDetails.options))
+-            {
+-                context->getTestReporter()->message(
+-                    TestMessageType::TestFailure,
+-                    "'filecheck=' and 'diag=' cannot be used on the same test line, because only "
+-                    "the 'diag=' check runs. Use one test line for each of them.\n");
+-                context->getTestReporter()->addResult(TestResult::Fail);
+-                context->reportTestFailure();
+-            }
+-            else if (unusedExpectedFile.getLength())
+-            {
+-                context->getTestReporter()->messageFormat(
+-                    TestMessageType::TestFailure,
+-                    "'%s' is never read, because this test line uses 'filecheck=' or 'diag='. "
+-                    "Remove the file, or remove 'filecheck=' or 'diag=' from the test line.\n",
+-                    unusedExpectedFile.getBuffer());
+-                context->getTestReporter()->addResult(TestResult::Fail);
+-                context->reportTestFailure();
+-            }
+-            else
+-            {
+-                testResult = runTest(context, filePath, outputStem, testName, testDetails.options);
+-                if (testResult == TestResult::Fail && !context->options.disableRetries &&
+-                    !context->getTestReporter()->isExpectedFailure(testName))
+-                {
+-                    RefPtr<FileTestInfoImpl> fileTestInfo = new FileTestInfoImpl();
+-                    fileTestInfo->filePath = filePath;
+-                    fileTestInfo->testName = testName;
+-                    fileTestInfo->outputStem = outputStem;
+-                    fileTestInfo->options = testDetails.options;
+-
+-                    std::lock_guard lock(context->mutexFailedTests);
+-                    context->failedFileTests.add(fileTestInfo);
+-
+-                    // Mark test as pending retry - it won't be counted in statistics yet
+-                    context->getTestReporter()->addResult(TestResult::PendingRetry);
+-                }
+-                else
++        // A `.expected` file that the test line never reads is an error, so that
++        // such files do not stay in the repository.
++        const String unusedExpectedFile =
++            (testDetails.options.isSynthesized || testDetails.options.target)
++                ? String()
++                : _findUnusedExpectedFile(filePath, subTestIndex, testList);
++
++#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
++        if (group)
++        {
++            group->usesDevice |=
++                bool(requirements.usedRenderApiFlags & ~(RenderApiFlag::CPU | RenderApiFlag::LLVM));
++            const auto& args = testDetails.options.args;
++            for (Index n = 0; n + 1 < args.getCount(); ++n)
++                if ((args[n] == "-o" || args[n] == "-separate-debug-info-output") &&
++                    args[n + 1] != "-" && group->outputs.indexOf(args[n + 1]) < 0)
++                    group->outputs.add(args[n + 1]);
++            std::vector<std::string> outputs;
++            for (Index n = 0; n + 1 < args.getCount(); ++n)
++                if (args[n] == "-o" && args[n + 1] != "-")
++                    outputs.emplace_back(args[n + 1].getBuffer());
++            String name = testName.produceString();
++            group->cases.add(SlangTrial::Case{
++                name,
++                [context,
++                 filePath,
++                 outputStem,
++                 name,
++                 testDetails,
++                 fileHasRunnableApiTest,
++                 unusedExpectedFile]() mutable
+                 {
+-                    context->getTestReporter()->addResult(testResult);
+-                }
+-
+-                // Track consecutive failures for early abort on systemic issues
+-                if (testResult == TestResult::Fail || testResult == TestResult::PendingRetry)
+-                    context->reportTestFailure();
+-                else if (testResult == TestResult::Pass)
+-                    context->reportTestPass();
+-            }
++                    executeFileCase(
++                        context,
++                        filePath,
++                        outputStem,
++                        name,
++                        testDetails,
++                        fileHasRunnableApiTest,
++                        unusedExpectedFile);
++                },
++                std::move(outputs)});
++            continue;
+         }
++#endif
++        executeFileCase(
++            context,
++            filePath,
++            outputStem,
++            testName,
++            testDetails,
++            fileHasRunnableApiTest,
++            unusedExpectedFile);
+     }
+ 
+     return SLANG_OK;
+@@ -8007,6 +8098,24 @@ static SlangResult runUnitTestModule(
+         }
+     }
+ 
++#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
++    if (context->options.dependencySafeScheduling)
++    {
++        List<String> names;
++        List<RenderApiFlags> apis;
++        for (const auto& test : tests)
++        {
++            names.add(test.command);
++            apis.add(test.usedApis);
++        }
++        SlangTrial::dispatchUnits(
++            *context,
++            names,
++            apis,
++            [&](int index) { runUnitTest(tests[index]); });
++        return SLANG_OK;
++    }
++#endif
+     if (useMultiThread)
+     {
+         runTestsInParallel(
+@@ -8039,6 +8148,50 @@ static SlangResult runUnitTestModule(
+     return SLANG_OK;
+ }
+ 
++#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
++bool SlangTrial::accepts(TestContext& context, const String& path)
++{
++    return shouldRunTest(&context, path);
++}
++
++SlangResult SlangTrial::prepareFile(TestContext& context, FileGroup& group, const String* source)
++{
++    return _runTestsOnFile(&context, group.path, source, &group);
++}
++
++SlangResult SlangTrial::runModule(
++    TestContext& context,
++    const char* name,
++    TestCategory* unit,
++    TestCategory* smoke)
++{
++    TestOptions options;
++    options.categories.add(unit);
++    if (smoke)
++        options.categories.add(smoke);
++    return runUnitTestModule(&context, options, context.getFinalSpawnType(), name);
++}
++
++void SlangTrial::retryFile(TestContext& context, FileTestInfo* failure)
++{
++    auto file = static_cast<FileTestInfoImpl*>(failure);
++    auto reporter = context.getTestReporter();
++    TestReporter::TestScope scope(reporter, file->testName);
++    if (!restoreProducts(file->prerequisites) ||
++        !verifyProducts(file->prerequisites, file->testName.getBuffer()))
++    {
++        infrastructureFailure();
++        reporter->message(TestMessageType::RunError, "unable to restore module for deferred retry");
++        reporter->addResult(TestResult::Fail);
++        return;
++    }
++    artifacts().products = file->prerequisites;
++    artifacts().outputs = file->outputs;
++    reporter->addResult(
++        runTest(&context, file->filePath, file->outputStem, file->testName, file->options));
++}
++#endif
++
+ static void cleanupRenderTestDeviceCache(TestContext& context)
+ {
+     auto cleanFunc = context.getCleanDeviceCacheFunc("render-test");
+@@ -8194,7 +8347,25 @@ SlangResult innerMain(int argc, char** argv)
+         StdWriters::getOut().print("Supported backends:%s\n", supportedBackends.getBuffer());
+     }
+ 
+-    context.setMaxTestRunnerThreadCount(options.serverCount);
++    // The dependency scheduler prepares directives on a separate requirements and reporter slot.
++    context.setMaxTestRunnerThreadCount(
++        options.serverCount + int(options.dependencySafeScheduling));
++#ifdef SLANG_ENABLE_DEPENDENCY_SCHEDULER
++    if (options.dependencySafeScheduling)
++    {
++        if (options.defaultSpawnType != SpawnType::Default &&
++            options.defaultSpawnType != SpawnType::UseTestServer &&
++            options.defaultSpawnType != SpawnType::UseFullyIsolatedTestServer)
++        {
++            StdWriters::getError().print(
++                "dependency-safe scheduling requires a test-server spawn mode\n");
++            return SLANG_E_INVALID_ARG;
++        }
++        if (!SlangTrial::initializeSupervisor())
++            return SLANG_FAIL;
++        SlangTrial::trace("start");
++    }
++#endif
+ 
+     // Set up the prelude/s
+     TestToolUtil::setSessionDefaultPreludeFromExePath(argv[0], context.getSession());
+@@ -8312,6 +8483,22 @@ SlangResult innerMain(int argc, char** argv)
+ 
+         context.setTestReporter(&reporter);
+ 
++#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
++        if (options.dependencySafeScheduling)
++        {
++            const SlangResult suiteResult =
++                SlangTrial::runSuite(context, unitTestCategory, smokeTestCategory);
++            reporter.reconcilePendingRetries();
++            reporter.outputSummary();
++            cleanupRenderTestDeviceCache(context);
++            SlangTrial::stopWorkers();
++            SlangTrial::finishAccounting();
++            return (SLANG_SUCCEEDED(suiteResult) && !SlangTrial::infrastructureFailed() &&
++                    reporter.didAllSucceed() && !context.stopSchedulingTests.load())
++                       ? SLANG_OK
++                       : SLANG_FAIL;
++        }
++#endif
+         {
+             TestReporter::SuiteScope suiteScope(&reporter, "tests");
+             // Enumerate test files according to policy
+@@ -8388,12 +8575,7 @@ SlangResult innerMain(int argc, char** argv)
+ 
+         if (!context.options.disableRetries && !context.stopSchedulingTests.load())
+         {
+-#if _DEBUG
+-            static constexpr int kFailedTestLimitForRetry = 100;
+-#else
+-            static constexpr int kFailedTestLimitForRetry = 16;
+-#endif
+-            if (context.failedFileTests.getCount() <= kFailedTestLimitForRetry)
++            if (context.failedFileTests.getCount() <= Options::kFileRetryLimit)
+             {
+                 if (context.failedFileTests.getCount() > 0)
+                     printf(
+@@ -8454,6 +8636,10 @@ SlangResult innerMain(int argc, char** argv)
+ 
+ int main(int argc, char** argv)
+ {
++#if (defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)) && defined(__linux__)
++    if (argc == 4 && strcmp(argv[1], "--worker-guardian") == 0)
++        return SlangTrial::runWorkerGuardian(argv[2], argv[3]);
++#endif
+ #if SLANG_UNIX_FAMILY
+     // Ignore SIGPIPE so that writing to a broken pipe (e.g. a crashed test-server)
+     // returns EPIPE instead of killing this process (exit code 141).
+@@ -8464,6 +8650,11 @@ int main(int argc, char** argv)
+     Slang::TestToolUtil::suppressDebugDialogs();
+ 
+     // Fallback: run without cleanup if context initialization fails
++#ifdef SLANG_CPP_TRIAL
++    if (!SlangTrial::configureCommandLine(argc, argv))
++        return 2;
++    SlangTrial::trace("start");
++#endif
+     SlangResult res = innerMain(argc, argv);
+     slang::shutdown();
+     Slang::RttiInfo::deallocateAll();
+diff --git a/tools/slang-test/test-reporter.cpp b/tools/slang-test/test-reporter.cpp
+index 54418c561..a42ebe3cd 100644
+--- a/tools/slang-test/test-reporter.cpp
++++ b/tools/slang-test/test-reporter.cpp
+@@ -1,6 +1,10 @@
+ // test-reporter.cpp
+ #include "test-reporter.h"
+ 
++#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
++#include "slang-test-cpp/trace.h"
++#endif
++
+ #include "core/slang-process-util.h"
+ #include "core/slang-string-util.h"
+ #include "options.h"
+@@ -109,6 +113,7 @@ Result TestReporter::init(const Options& options, bool isSubReporter)
+     m_dumpOutputOnFailure = options.dumpOutputOnFailure;
+     m_verbosity = options.verbosity;
+     m_hideIgnored = options.hideIgnored;
++    m_dependencySafeScheduling = options.dependencySafeScheduling;
+ 
+     // Deep copy the expected failure list to avoid sharing ref-counted
+     // StringRepresentation objects across threads (RefObject::referenceCount
+@@ -415,6 +420,10 @@ void TestReporter::_addResult(TestInfo info)
+     // reconcilePendingRetries() can fail the test if that never happens.
+     if (info.testResult == TestResult::PendingRetry)
+     {
++#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
++        if (m_dependencySafeScheduling)
++            SlangTrial::trace("pending_retry", {{"case", info.name.getBuffer()}});
++#endif
+         m_pendingRetryTests.add(info.name);
+         if (!m_suppressConsoleOutput)
+         {
+@@ -444,10 +453,16 @@ void TestReporter::_addResult(TestInfo info)
+ 
+     if (info.testResult == TestResult::Ignored && m_hideIgnored)
+     {
++#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
++        SlangTrial::commitCase(info.name.getBuffer(), "disposition", int(info.testResult));
++#endif
+         return;
+     }
+ 
+     info.testResult = adjustResult(info.name.getUnownedSlice(), info.testResult);
++#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
++    SlangTrial::commitCase(info.name.getBuffer(), "disposition", int(info.testResult));
++#endif
+ 
+     m_totalTestCount++;
+ 
+diff --git a/tools/slang-test/test-reporter.h b/tools/slang-test/test-reporter.h
+index 0837fc8af..c8afb5f45 100644
+--- a/tools/slang-test/test-reporter.h
++++ b/tools/slang-test/test-reporter.h
+@@ -75,6 +75,8 @@ public:
+         TestReporter* m_reporter;
+     };
+ 
++    const Slang::String& currentTestName() const { return m_currentInfo.name; }
++
+     void startSuite(const Slang::String& name);
+     void endSuite();
+ 
+@@ -288,6 +290,7 @@ public:
+     bool m_suppressConsoleOutput = false;
+ 
+     bool m_hideIgnored = false;
++    bool m_dependencySafeScheduling = false;
+     bool m_isSubReporter = false;
+     Slang::HashSet<Slang::String> m_expectedFailureList;
+ 

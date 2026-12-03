@@ -1,0 +1,222 @@
+diff --git a/source/slang-record-replay/replay-context.cpp b/source/slang-record-replay/replay-context.cpp
+index e441e0256..2c484412f 100644
+--- a/source/slang-record-replay/replay-context.cpp
++++ b/source/slang-record-replay/replay-context.cpp
+@@ -12,6 +12,7 @@
+ #include <chrono>
+ #include <cinttypes>
+ #include <cstdio>
++#include <filesystem>
+ #include <mutex>
+ 
+ #ifdef _WIN32
+@@ -421,6 +422,38 @@ String ReplayContext::generateTimestampFolderName()
+     return String(buffer);
+ }
+ 
++// Creating the leaf is the claim. Multiple processes can choose the same millisecond.
++static String claimRecordingDirectory(const String& base, const String& timestamp)
++{
++    namespace fs = std::filesystem;
++    std::error_code error;
++#ifdef _WIN32
++    fs::path parent(base.toWString().begin());
++#else
++    fs::path parent(base.getBuffer());
++#endif
++    if (!parent.empty())
++    {
++        fs::create_directories(parent, error);
++        if (error)
++            return String();
++    }
++
++    String leaf = timestamp;
++    for (uint32_t suffix = 0;;)
++    {
++        if (fs::create_directory(parent / leaf.getBuffer(), error))
++            return Path::combine(base, leaf);
++        if ((error && error != std::errc::file_exists) || suffix == UINT32_MAX)
++            return String();
++
++        // Fixed-width suffixes keep findLatestReplayFolder's lexical ordering.
++        char extension[10];
++        snprintf(extension, sizeof(extension), "-%08" PRIx32, ++suffix);
++        leaf = timestamp + extension;
++    }
++}
++
+ void ReplayContext::setupRecordingMirror()
+ {
+     // Check for SLANG_RECORD_PATH environment variable for explicit path
+@@ -430,23 +463,19 @@ void ReplayContext::setupRecordingMirror()
+             envPath)) &&
+         envPath.getLength() > 0)
+     {
+-        // Use the explicit path directly
++        // An explicitly named mirror is owned by the caller and uses that exact path.
+         m_currentReplayPath = envPath.toString();
++        if (!Path::createDirectoryRecursive(m_currentReplayPath))
++            m_currentReplayPath = String();
+     }
+     else
+     {
+-        // Generate timestamped folder path
+-        String timestamp = generateTimestampFolderName();
+-        m_currentReplayPath = Path::combine(m_replayDirectory, timestamp);
++        m_currentReplayPath =
++            claimRecordingDirectory(m_replayDirectory, generateTimestampFolderName());
+     }
+ 
+-    // Create the directory structure
+-    if (!Path::createDirectoryRecursive(m_currentReplayPath))
+-    {
+-        // If we can't create the directory, just record without mirroring
+-        m_currentReplayPath = String();
++    if (!m_currentReplayPath.getLength())
+         return;
+-    }
+ 
+     // Set up mirror file for main stream
+     String streamPath = Path::combine(m_currentReplayPath, "stream.bin");
+diff --git a/source/slang/slang-emit.cpp b/source/slang/slang-emit.cpp
+index b9fae376e..6b66c8be4 100644
+--- a/source/slang/slang-emit.cpp
++++ b/source/slang/slang-emit.cpp
+@@ -3809,7 +3809,16 @@ static SlangResult createArtifactFromIR(
+                 // `diagnose()` aborts the compile by throwing; the abort unwinds to the
+                 // API-boundary guard that catches it. The `return SLANG_FAIL` below is reached
+                 // only if that severity is ever lowered below `Severity::Fatal`.
+-                compiler->disassemble((uint32_t*)spirv.getBuffer(), int(spirv.getCount() / 4));
++                String listing;
++                if (SLANG_SUCCEEDED(compiler->disassembleWithResult(
++                        (uint32_t*)spirv.getBuffer(),
++                        int(spirv.getCount() / 4),
++                        listing)))
++                {
++                    codeGenContext->getSink()->diagnoseRaw(
++                        Severity::Note,
++                        listing.getUnownedSlice());
++                }
+                 codeGenContext->getSink()->diagnose(Diagnostics::SpirvValidationFailed{});
+                 return SLANG_FAIL;
+             }
+diff --git a/tools/slang-unit-test/unit-test-obfuscation-with-debug.cpp b/tools/slang-unit-test/unit-test-obfuscation-with-debug.cpp
+index a99f97709..a36c47c88 100644
+--- a/tools/slang-unit-test/unit-test-obfuscation-with-debug.cpp
++++ b/tools/slang-unit-test/unit-test-obfuscation-with-debug.cpp
+@@ -6,18 +6,28 @@
+ // // Define this to enable verbose logging (disabled by default for CI)
+ // #define ENABLE_LOGGING
+ 
++#include "core/slang-string-util.h"
+ #include "slang-com-ptr.h"
+ #include "slang.h"
+ #include "unit-test/slang-unit-test.h"
+ 
+ #include <stdio.h>
+ 
++// Keep native diagnostics in the test result when this module runs in test-server.
++static void reportInfo(const char* format, ...)
++{
++    va_list args;
++    va_start(args, format);
++    Slang::StringBuilder message;
++    Slang::StringUtil::append(format, args, message);
++    va_end(args);
++    getTestReporter()->message(TestMessageType::Info, message.getBuffer());
++}
++
+ #ifdef ENABLE_LOGGING
+-#define LOG(fmt, ...)           \
+-    printf(fmt, ##__VA_ARGS__); \
+-    fflush(stdout);
++#define LOG(...) reportInfo(__VA_ARGS__)
+ #else
+-#define LOG(fmt, ...)
++#define LOG(...)
+ #endif
+ 
+ #ifdef ENABLE_DUMP_FILES
+@@ -299,19 +309,19 @@ static SlangResult verifySeparateDebugOutput(
+ {
+     if (!strippedSpirv || !debugSpirv)
+     {
+-        printf("ERROR: One or both SPIR-V blobs are NULL\n");
++        reportInfo("ERROR: One or both SPIR-V blobs are NULL\n");
+         return SLANG_FAIL;
+     }
+ 
+     if (!debugBuildIdentifier)
+     {
+-        printf("ERROR: Debug Build Identifier is NULL\n");
++        reportInfo("ERROR: Debug Build Identifier is NULL\n");
+         return SLANG_FAIL;
+     }
+ 
+-    printf("  Stripped SPIR-V size: %zu bytes\n", strippedSpirv->getBufferSize());
+-    printf("  Debug SPIR-V size: %zu bytes\n", debugSpirv->getBufferSize());
+-    printf("  Debug Build Identifier: %s\n", debugBuildIdentifier);
++    reportInfo("  Stripped SPIR-V size: %zu bytes\n", strippedSpirv->getBufferSize());
++    reportInfo("  Debug SPIR-V size: %zu bytes\n", debugSpirv->getBufferSize());
++    reportInfo("  Debug Build Identifier: %s\n", debugBuildIdentifier);
+ 
+     // Get SPIR-V assembly as strings
+     const char* strippedAsm = static_cast<const char*>(strippedSpirv->getBufferPointer());
+@@ -330,9 +340,9 @@ static SlangResult verifySeparateDebugOutput(
+     bool strippedHasDebugInstructions = spirvAsmContainsDebugInstructions(strippedAsm);
+     if (strippedHasDebugInstructions)
+     {
+-        printf("  ✗ FAIL: Stripped SPIR-V contains debug instructions (OpSource, OpName, "
+-               "DebugExpression, etc.)\n");
+-        printf("  This indicates debug info was not properly stripped!\n");
++        reportInfo("  ✗ FAIL: Stripped SPIR-V contains debug instructions (OpSource, OpName, "
++                   "DebugExpression, etc.)\n");
++        reportInfo("  This indicates debug info was not properly stripped!\n");
+         return SLANG_FAIL;
+     }
+     else
+@@ -348,8 +358,10 @@ static SlangResult verifySeparateDebugOutput(
+ 
+     if (strippedOpNameCount > 0)
+     {
+-        printf("  ✗ WARNING: Stripped SPIR-V has %d OpName instructions\n", strippedOpNameCount);
+-        printf("  Obfuscation may not have removed all names.\n");
++        reportInfo(
++            "  ✗ WARNING: Stripped SPIR-V has %d OpName instructions\n",
++            strippedOpNameCount);
++        reportInfo("  Obfuscation may not have removed all names.\n");
+     }
+     else
+     {
+@@ -371,13 +383,13 @@ static SlangResult verifySeparateDebugOutput(
+ 
+     if (!strippedHasDBI)
+     {
+-        printf("  ✗ FAIL: DBI not found in stripped SPIR-V\n");
++        reportInfo("  ✗ FAIL: DBI not found in stripped SPIR-V\n");
+         return SLANG_FAIL;
+     }
+ 
+     if (!debugHasDBI)
+     {
+-        printf("  ✗ FAIL: DBI not found in debug SPIR-V\n");
++        reportInfo("  ✗ FAIL: DBI not found in debug SPIR-V\n");
+         return SLANG_FAIL;
+     }
+ 
+@@ -504,9 +516,11 @@ SLANG_UNIT_TEST(obfuscationWithSeparateDebug, NoRenderApi)
+ 
+     if (!compileResult)
+     {
+-        printf("ERROR: getEntryPointCompileResult returned SLANG_OK but compileResult is NULL!\n");
+-        printf("This likely means EmitSeparateDebug is not properly enabled or supported for this "
+-               "target.\n");
++        reportInfo(
++            "ERROR: getEntryPointCompileResult returned SLANG_OK but compileResult is NULL!\n");
++        reportInfo(
++            "This likely means EmitSeparateDebug is not properly enabled or supported for this "
++            "target.\n");
+     }
+     SLANG_CHECK_ABORT(compileResult != nullptr);
+ 

@@ -1,0 +1,61 @@
+{
+  "base": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+  "source_commit": "203b39c74a222dedfea0d795d1e40c6f9b8c7792",
+  "series": [
+    {
+      "patch": "01-framed-diagnostics-and-replay.patch",
+      "sha256": "2c14c18f7a61d983b75c666ebe39879427c4bfc05f2c22b3c43f010f553b2309",
+      "expected_tree": "f50f72dff0cb7e15add5573d0664e8fa66243223",
+      "paths": [
+        "source/slang-record-replay/replay-context.cpp",
+        "source/slang/slang-emit.cpp",
+        "tools/slang-unit-test/unit-test-obfuscation-with-debug.cpp"
+      ]
+    },
+    {
+      "patch": "02-buffered-pipe-growth.patch",
+      "sha256": "89ba9c16fc77ee61487ba22a7637b5dc21772705c3c2e56542f9c76bcf62fdcf",
+      "expected_tree": "c1b8c3fb29b41c6a1a7a79a05c039b78df68fd4f",
+      "paths": [
+        "source/core/slang-stream.cpp"
+      ]
+    },
+    {
+      "patch": "03-blocking-worker-input.patch",
+      "sha256": "3c13be963b4ea0e8e5ab44f1c12c0df1ef73c428f114fe63115a1c4580f1d238",
+      "expected_tree": "66d26e3565b339cfe94e8e1870fb4b2f21780cc1",
+      "paths": [
+        "tools/slang-test/options.cpp",
+        "tools/slang-test/options.h",
+        "tools/slang-test/test-context.cpp",
+        "tools/test-server/test-server-main.cpp"
+      ]
+    },
+    {
+      "patch": "04-optional-stock-scheduler.patch",
+      "sha256": "4a2429003fb2dddae261e3208a288d1efdbcbcba645a80e8738909c9772941e8",
+      "expected_tree": "53e85c4d8bc93a6ced54d9614547f405198031d4",
+      "paths": [
+        "tools/CMakeLists.txt",
+        "tools/slang-test-cpp/artifacts.cpp",
+        "tools/slang-test-cpp/artifacts.h",
+        "tools/slang-test-cpp/control.cpp",
+        "tools/slang-test-cpp/control.h",
+        "tools/slang-test-cpp/coordinator.cpp",
+        "tools/slang-test-cpp/native-api.h",
+        "tools/slang-test-cpp/trace.cpp",
+        "tools/slang-test-cpp/trace.h",
+        "tools/slang-test-cpp/worker-process-linux.cpp",
+        "tools/slang-test-cpp/worker-process-win.cpp",
+        "tools/slang-test-cpp/worker-process.h",
+        "tools/slang-test-cpp/worker.cpp",
+        "tools/slang-test-cpp/worker.h",
+        "tools/slang-test/options.cpp",
+        "tools/slang-test/options.h",
+        "tools/slang-test/slang-test-main.cpp",
+        "tools/slang-test/test-reporter.cpp",
+        "tools/slang-test/test-reporter.h"
+      ]
+    }
+  ]
+}

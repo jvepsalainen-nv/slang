@@ -1,0 +1,145 @@
+diff --git a/tools/slang-test/options.cpp b/tools/slang-test/options.cpp
+index 828198cb7..fa2208475 100644
+--- a/tools/slang-test/options.cpp
++++ b/tools/slang-test/options.cpp
+@@ -87,6 +87,9 @@ static bool _isSubCommand(const char* arg)
+         "  -skip-api-detection            Skip API availability detection\n"
+         "  -only-api-detection            Only run API detection and print results, then exit\n"
+         "  -server-count <n>              Set number of test servers (default: 1)\n"
++#if defined(_WIN32)
++        "  -blocking-test-server-input    Wake the Windows test-server when pipe input arrives\n"
++#endif
+         "  -OX                            Set the default slangc optimization level for tests,\n"
+         "                                 where X is between 0 and 3\n"
+         "  -show-adapter-info             Show detailed adapter information\n"
+@@ -293,6 +296,12 @@ static bool _parseBoolOperand(const char* value)
+         {
+             optionsOut->defaultSpawnType = SpawnType::UseTestServer;
+         }
++#if defined(_WIN32)
++        else if (strcmp(arg, "-blocking-test-server-input") == 0)
++        {
++            optionsOut->blockingTestServerInput = true;
++        }
++#endif
+         else if (strcmp(arg, "-use-fully-isolated-test-server") == 0)
+         {
+             optionsOut->defaultSpawnType = SpawnType::UseFullyIsolatedTestServer;
+diff --git a/tools/slang-test/options.h b/tools/slang-test/options.h
+index 6f7baa4ff..dcb83cfd5 100644
+--- a/tools/slang-test/options.h
++++ b/tools/slang-test/options.h
+@@ -134,6 +134,7 @@ struct Options
+ 
+     // Maximum number of test servers to run.
+     int serverCount = 1;
++    bool blockingTestServerInput = false;
+ 
+     // The slangc optimization-level argument injected for tests that do not specify their own
+     // optimization level. It can be set from "-O0" through "-O3" and defaults to "-O0".
+diff --git a/tools/slang-test/test-context.cpp b/tools/slang-test/test-context.cpp
+index cd7d9c0cb..b37199182 100644
+--- a/tools/slang-test/test-context.cpp
++++ b/tools/slang-test/test-context.cpp
+@@ -239,6 +239,8 @@ SlangResult TestContext::_createJSONRPCConnection(RefPtr<JSONRPCConnection>& out
+         cmdLine.addArg(String(Process::getId()));
+ 
+ #if defined(_WIN32)
++        if (options.blockingTestServerInput)
++            cmdLine.addArg("-blocking-stdin");
+         // Hidden integration-test hook. stdout is the JSON-RPC channel, so the test-server parent
+         // monitor test uses a named event instead of emitting a sentinel line.
+         StringBuilder parentMonitorReadyEventName;
+diff --git a/tools/test-server/test-server-main.cpp b/tools/test-server/test-server-main.cpp
+index ffb9b937c..590fc16d9 100644
+--- a/tools/test-server/test-server-main.cpp
++++ b/tools/test-server/test-server-main.cpp
+@@ -39,6 +39,37 @@ namespace TestServer
+ using namespace Slang;
+ 
+ #if defined(_WIN32)
++// Only the server's indefinitely waiting stdin path may block. The ordinary
++// packet update still examines buffered frames before asking for more bytes.
++class ServerPipeBuffer : public BufferedReadStream
++{
++public:
++    ServerPipeBuffer(Stream* stream, HANDLE input)
++        : BufferedReadStream(stream), m_input(input)
++    {
++    }
++
++    SlangResult waitForInput()
++    {
++        Byte bytes[4096];
++        DWORD count = 0;
++        if (!::ReadFile(m_input, bytes, sizeof(bytes), &count, nullptr))
++        {
++            const auto error = GetLastError();
++            if (error != ERROR_BROKEN_PIPE && error != ERROR_PIPE_NOT_CONNECTED &&
++                error != ERROR_HANDLE_EOF)
++                return SLANG_FAIL;
++            m_stream->close();
++        }
++        else
++            m_buffer.addRange(bytes, count);
++        return SLANG_OK;
++    }
++
++private:
++    HANDLE m_input;
++};
++
+ static const UINT kParentMonitorFailedExitCode = 1;
+ 
+ // This monitor is Windows-only because issue #10109 is specifically about orphaned test-server
+@@ -204,6 +235,9 @@ protected:
+     String m_exePath;      ///< Path to executable (including exe name)
+     String m_exeDirectory; ///< The directory that holds the exe
+ 
++#if defined(_WIN32)
++    RefPtr<ServerPipeBuffer> m_pipeInput;
++#endif
+     RefPtr<JSONRPCConnection> m_connection; ///< RPC connection, recieves calls to execute and
+                                             ///< returns results via JSON-RPC
+ };
+@@ -320,6 +354,21 @@ SlangResult TestServer::init(int argc, const char* const* argv)
+     }
+ 
+     m_connection = new JSONRPCConnection;
++#if defined(_WIN32)
++    const HANDLE pipe = GetStdHandle(STD_INPUT_HANDLE);
++    for (int i = 1; i < argc; ++i)
++    {
++        if (strcmp(argv[i], "-blocking-stdin") == 0 && GetFileType(pipe) == FILE_TYPE_PIPE)
++        {
++            RefPtr<Stream> input, output;
++            SLANG_RETURN_ON_FAIL(Process::getStdStream(StdStreamType::In, input));
++            SLANG_RETURN_ON_FAIL(Process::getStdStream(StdStreamType::Out, output));
++            m_pipeInput = new ServerPipeBuffer(input, pipe);
++            RefPtr<HTTPPacketConnection> packets = new HTTPPacketConnection(m_pipeInput, output);
++            return m_connection->init(packets);
++        }
++    }
++#endif
+     SLANG_RETURN_ON_FAIL(m_connection->initWithStdStreams());
+     return SLANG_OK;
+ }
+@@ -454,6 +503,18 @@ TestServer::InnerMainFunc TestServer::getToolFunction(const String& name, Diagno
+ 
+ SlangResult TestServer::_executeSingle()
+ {
++#if defined(_WIN32)
++    if (m_pipeInput)
++    {
++        auto* packets = m_connection->getUnderlyingConnection();
++        while (packets->isActive() && !packets->hasContent())
++        {
++            if (SLANG_FAILED(packets->update()) || !packets->isActive() || packets->hasContent())
++                break;
++            SLANG_RETURN_ON_FAIL(m_pipeInput->waitForInput());
++        }
++    }
++#endif
+     // Block waiting for content (or error/closed)
+     SLANG_RETURN_ON_FAIL(m_connection->waitForResult());
+ 
