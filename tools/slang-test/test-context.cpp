@@ -239,6 +239,8 @@ SlangResult TestContext::_createJSONRPCConnection(RefPtr<JSONRPCConnection>& out
         cmdLine.addArg(String(Process::getId()));
 
 #if defined(_WIN32)
+        if (options.blockingTestServerInput)
+            cmdLine.addArg("-blocking-stdin");
         // Hidden integration-test hook. stdout is the JSON-RPC channel, so the test-server parent
         // monitor test uses a named event instead of emitting a sentinel line.
         StringBuilder parentMonitorReadyEventName;

@@ -87,6 +87,9 @@ static bool _isSubCommand(const char* arg)
         "  -skip-api-detection            Skip API availability detection\n"
         "  -only-api-detection            Only run API detection and print results, then exit\n"
         "  -server-count <n>              Set number of test servers (default: 1)\n"
+#if defined(_WIN32)
+        "  -blocking-test-server-input    Wake the Windows test-server when pipe input arrives\n"
+#endif
         "  -OX                            Set the default slangc optimization level for tests,\n"
         "                                 where X is between 0 and 3\n"
         "  -show-adapter-info             Show detailed adapter information\n"
@@ -293,6 +296,12 @@ static bool _parseBoolOperand(const char* value)
         {
             optionsOut->defaultSpawnType = SpawnType::UseTestServer;
         }
+#if defined(_WIN32)
+        else if (strcmp(arg, "-blocking-test-server-input") == 0)
+        {
+            optionsOut->blockingTestServerInput = true;
+        }
+#endif
         else if (strcmp(arg, "-use-fully-isolated-test-server") == 0)
         {
             optionsOut->defaultSpawnType = SpawnType::UseFullyIsolatedTestServer;

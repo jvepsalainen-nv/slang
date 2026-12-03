@@ -134,6 +134,7 @@ struct Options
 
     // Maximum number of test servers to run.
     int serverCount = 1;
+    bool blockingTestServerInput = false;
 
     // The slangc optimization-level argument injected for tests that do not specify their own
     // optimization level. It can be set from "-O0" through "-O3" and defaults to "-O0".
