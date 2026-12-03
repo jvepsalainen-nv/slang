@@ -1,0 +1,1779 @@
+{
+  "runs": {
+    "16s-r1-fixed": {
+      "mode": "fixed",
+      "servers": 16,
+      "rep": 1,
+      "wall_s": 53.182197199959774,
+      "mean_cores": 2.3824349438517713,
+      "tree_peak_gib": 12.931388854980469,
+      "vram": {
+        "sample_count": 24,
+        "peak_gib": 4.472240447998047,
+        "above_sampled_t4_capacity": 0
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [
+        0,
+        1
+      ],
+      "gpu_worker_pids": [
+        6180,
+        20168
+      ],
+      "graphics_pids_outside_device_groups": [],
+      "cache": {
+        "graphics_pids": [
+          6180,
+          20168
+        ],
+        "peak_graphics_entries": 18,
+        "counts": {
+          "clear": 17,
+          "create": 82,
+          "graphics_create": 70,
+          "hit": 1081,
+          "graphics_hit": 772,
+          "evict": 62,
+          "failed": 1
+        },
+        "failures": [
+          {
+            "pid": 20168,
+            "api": 5,
+            "status": -2113929209
+          }
+        ],
+        "last_observed_entries": 0
+      },
+      "schedule": {
+        "admitted_groups": 913,
+        "max_queued": 128,
+        "max_active_groups": 16,
+        "max_device_groups": 2,
+        "distinct_reserved_paths": 22,
+        "paths_reserved_by_multiple_groups": 2,
+        "verified_module_inputs": 17,
+        "selected": 2618,
+        "final": 2618,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "16s-r1-floating": {
+      "mode": "floating",
+      "servers": 16,
+      "rep": 1,
+      "wall_s": 65.91134589997819,
+      "mean_cores": 2.1724256733778424,
+      "tree_peak_gib": 33.436641693115234,
+      "vram": {
+        "sample_count": 30,
+        "peak_gib": 13.863346099853516,
+        "above_sampled_t4_capacity": 0
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "gpu_worker_pids": [
+        2304,
+        4436,
+        8292,
+        8328,
+        17624,
+        17672,
+        18088,
+        28816,
+        29892,
+        35296,
+        36484,
+        40012,
+        41244,
+        42012,
+        44472,
+        45028
+      ],
+      "graphics_pids_outside_device_groups": [],
+      "cache": {
+        "graphics_pids": [
+          2304,
+          4436,
+          8292,
+          8328,
+          17624,
+          17672,
+          18088,
+          28816,
+          29892,
+          35296,
+          36484,
+          40012,
+          41244,
+          42012,
+          44472,
+          45028
+        ],
+        "peak_graphics_entries": 108,
+        "counts": {
+          "clear": 17,
+          "create": 142,
+          "graphics_create": 122,
+          "hit": 1022,
+          "graphics_hit": 720,
+          "evict": 18
+        },
+        "failures": [],
+        "last_observed_entries": 0
+      },
+      "schedule": {
+        "admitted_groups": 913,
+        "max_queued": 128,
+        "max_active_groups": 16,
+        "max_device_groups": 2,
+        "distinct_reserved_paths": 22,
+        "paths_reserved_by_multiple_groups": 2,
+        "verified_module_inputs": 17,
+        "selected": 2618,
+        "final": 2618,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "16s-r1-reference": {
+      "mode": "reference",
+      "servers": 16,
+      "rep": 1,
+      "wall_s": 35.78032640001038,
+      "mean_cores": 4.7603848856993825,
+      "tree_peak_gib": 42.16175079345703,
+      "vram": {
+        "sample_count": 16,
+        "peak_gib": 18.900588989257812,
+        "above_sampled_t4_capacity": 4
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [],
+      "gpu_worker_pids": [],
+      "graphics_pids_outside_device_groups": null,
+      "cache": null,
+      "schedule": null,
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "16s-r1-stock": {
+      "mode": "stock",
+      "servers": 16,
+      "rep": 1,
+      "wall_s": 35.537871399952564,
+      "mean_cores": 4.830234429860341,
+      "tree_peak_gib": 46.50562286376953,
+      "vram": {
+        "sample_count": 16,
+        "peak_gib": 23.432342529296875,
+        "above_sampled_t4_capacity": 6
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [],
+      "gpu_worker_pids": [],
+      "graphics_pids_outside_device_groups": null,
+      "cache": {
+        "graphics_pids": [
+          11012,
+          11756,
+          12356,
+          13044,
+          18896,
+          20300,
+          21748,
+          25376,
+          33092,
+          38028,
+          38840,
+          39792,
+          40548,
+          43580,
+          44168,
+          44272
+        ],
+        "peak_graphics_entries": 111,
+        "counts": {
+          "create": 150,
+          "graphics_create": 130,
+          "hit": 1014,
+          "graphics_hit": 712,
+          "clear": 17,
+          "evict": 25
+        },
+        "failures": [],
+        "last_observed_entries": 0
+      },
+      "schedule": null,
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "16s-r1-unrestricted": {
+      "mode": "unrestricted",
+      "servers": 16,
+      "rep": 1,
+      "wall_s": 28.673021499998868,
+      "mean_cores": 5.652635003953329,
+      "tree_peak_gib": 47.44346237182617,
+      "vram": {
+        "sample_count": 13,
+        "peak_gib": 22.095497131347656,
+        "above_sampled_t4_capacity": 4
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "gpu_worker_pids": [
+        3908,
+        6588,
+        7512,
+        12820,
+        14144,
+        20728,
+        30768,
+        31304,
+        32980,
+        33440,
+        36524,
+        36660,
+        37244,
+        41200,
+        43236,
+        44520
+      ],
+      "graphics_pids_outside_device_groups": [],
+      "cache": {
+        "graphics_pids": [
+          3908,
+          6588,
+          7512,
+          12820,
+          14144,
+          20728,
+          30768,
+          31304,
+          32980,
+          33440,
+          36524,
+          36660,
+          37244,
+          41200,
+          43236,
+          44520
+        ],
+        "peak_graphics_entries": 107,
+        "counts": {
+          "create": 137,
+          "hit": 1027,
+          "graphics_hit": 724,
+          "graphics_create": 118,
+          "clear": 17,
+          "evict": 14
+        },
+        "failures": [],
+        "last_observed_entries": 0
+      },
+      "schedule": {
+        "admitted_groups": 913,
+        "max_queued": 128,
+        "max_active_groups": 16,
+        "max_device_groups": 16,
+        "distinct_reserved_paths": 22,
+        "paths_reserved_by_multiple_groups": 2,
+        "verified_module_inputs": 17,
+        "selected": 2618,
+        "final": 2618,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "16s-r2-fixed": {
+      "mode": "fixed",
+      "servers": 16,
+      "rep": 2,
+      "wall_s": 55.28025709994836,
+      "mean_cores": 2.2979496960429056,
+      "tree_peak_gib": 12.936199188232422,
+      "vram": {
+        "sample_count": 25,
+        "peak_gib": 4.8008575439453125,
+        "above_sampled_t4_capacity": 0
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [
+        0,
+        1
+      ],
+      "gpu_worker_pids": [
+        27060,
+        38584
+      ],
+      "graphics_pids_outside_device_groups": [],
+      "cache": {
+        "graphics_pids": [
+          27060,
+          38584
+        ],
+        "peak_graphics_entries": 18,
+        "counts": {
+          "clear": 17,
+          "create": 78,
+          "graphics_create": 66,
+          "hit": 1085,
+          "graphics_hit": 776,
+          "evict": 58,
+          "failed": 1
+        },
+        "failures": [
+          {
+            "pid": 38584,
+            "api": 5,
+            "status": -2113929209
+          }
+        ],
+        "last_observed_entries": 0
+      },
+      "schedule": {
+        "admitted_groups": 913,
+        "max_queued": 128,
+        "max_active_groups": 16,
+        "max_device_groups": 2,
+        "distinct_reserved_paths": 22,
+        "paths_reserved_by_multiple_groups": 2,
+        "verified_module_inputs": 17,
+        "selected": 2618,
+        "final": 2618,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "16s-r2-floating": {
+      "mode": "floating",
+      "servers": 16,
+      "rep": 2,
+      "wall_s": 65.8360485000303,
+      "mean_cores": 2.213595413460043,
+      "tree_peak_gib": 33.92532730102539,
+      "vram": {
+        "sample_count": 30,
+        "peak_gib": 14.52701187133789,
+        "above_sampled_t4_capacity": 0
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "gpu_worker_pids": [
+        2824,
+        3000,
+        12012,
+        15332,
+        17672,
+        23868,
+        25412,
+        28824,
+        30168,
+        30600,
+        31596,
+        39628,
+        39780,
+        40344,
+        44196,
+        44304
+      ],
+      "graphics_pids_outside_device_groups": [],
+      "cache": {
+        "graphics_pids": [
+          2824,
+          3000,
+          12012,
+          15332,
+          17672,
+          23868,
+          25412,
+          28824,
+          30168,
+          30600,
+          31596,
+          39628,
+          39780,
+          40344,
+          44196,
+          44304
+        ],
+        "peak_graphics_entries": 109,
+        "counts": {
+          "failed": 1,
+          "create": 140,
+          "hit": 1023,
+          "graphics_hit": 722,
+          "graphics_create": 120,
+          "clear": 17,
+          "evict": 15
+        },
+        "failures": [
+          {
+            "pid": 12012,
+            "api": 5,
+            "status": -2113929209
+          }
+        ],
+        "last_observed_entries": 0
+      },
+      "schedule": {
+        "admitted_groups": 913,
+        "max_queued": 128,
+        "max_active_groups": 16,
+        "max_device_groups": 2,
+        "distinct_reserved_paths": 22,
+        "paths_reserved_by_multiple_groups": 2,
+        "verified_module_inputs": 17,
+        "selected": 2618,
+        "final": 2618,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "16s-r2-stock": {
+      "mode": "stock",
+      "servers": 16,
+      "rep": 2,
+      "wall_s": 35.09970369999064,
+      "mean_cores": 4.746745910565747,
+      "tree_peak_gib": 41.85545349121094,
+      "vram": {
+        "sample_count": 16,
+        "peak_gib": 19.473751068115234,
+        "above_sampled_t4_capacity": 4
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [],
+      "gpu_worker_pids": [],
+      "graphics_pids_outside_device_groups": null,
+      "cache": {
+        "graphics_pids": [
+          2228,
+          12088,
+          18176,
+          21444,
+          26472,
+          29944,
+          36736,
+          36840,
+          39132,
+          39628,
+          40748,
+          41116,
+          41144,
+          41500,
+          41524,
+          43704
+        ],
+        "peak_graphics_entries": 109,
+        "counts": {
+          "create": 144,
+          "graphics_create": 124,
+          "hit": 1020,
+          "graphics_hit": 718,
+          "clear": 17,
+          "evict": 20
+        },
+        "failures": [],
+        "last_observed_entries": 0
+      },
+      "schedule": null,
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "16s-r2-unrestricted": {
+      "mode": "unrestricted",
+      "servers": 16,
+      "rep": 2,
+      "wall_s": 29.293135399988387,
+      "mean_cores": 5.472698562683172,
+      "tree_peak_gib": 44.992671966552734,
+      "vram": {
+        "sample_count": 13,
+        "peak_gib": 20.662029266357422,
+        "above_sampled_t4_capacity": 5
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "gpu_worker_pids": [
+        1240,
+        5968,
+        6404,
+        6564,
+        18916,
+        19520,
+        20740,
+        22432,
+        24652,
+        24932,
+        25052,
+        33248,
+        33688,
+        33812,
+        37008,
+        42304
+      ],
+      "graphics_pids_outside_device_groups": [],
+      "cache": {
+        "graphics_pids": [
+          1240,
+          5968,
+          6404,
+          6564,
+          18916,
+          19520,
+          20740,
+          22432,
+          24652,
+          24932,
+          25052,
+          33248,
+          33688,
+          33812,
+          37008,
+          42304
+        ],
+        "peak_graphics_entries": 105,
+        "counts": {
+          "create": 139,
+          "graphics_create": 120,
+          "hit": 1025,
+          "graphics_hit": 722,
+          "evict": 18,
+          "clear": 17
+        },
+        "failures": [],
+        "last_observed_entries": 0
+      },
+      "schedule": {
+        "admitted_groups": 913,
+        "max_queued": 128,
+        "max_active_groups": 16,
+        "max_device_groups": 16,
+        "distinct_reserved_paths": 22,
+        "paths_reserved_by_multiple_groups": 2,
+        "verified_module_inputs": 17,
+        "selected": 2618,
+        "final": 2618,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "8s-r1-fixed": {
+      "mode": "fixed",
+      "servers": 8,
+      "rep": 1,
+      "wall_s": 60.25929449999239,
+      "mean_cores": 2.1158561688772526,
+      "tree_peak_gib": 10.171527862548828,
+      "vram": {
+        "sample_count": 28,
+        "peak_gib": 4.4699859619140625,
+        "above_sampled_t4_capacity": 0
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [
+        0,
+        1
+      ],
+      "gpu_worker_pids": [
+        8224,
+        32136
+      ],
+      "graphics_pids_outside_device_groups": [],
+      "cache": {
+        "graphics_pids": [
+          8224,
+          32136
+        ],
+        "peak_graphics_entries": 18,
+        "counts": {
+          "create": 70,
+          "clear": 9,
+          "graphics_create": 59,
+          "hit": 1093,
+          "graphics_hit": 783,
+          "evict": 50,
+          "failed": 1
+        },
+        "failures": [
+          {
+            "pid": 32136,
+            "api": 5,
+            "status": -2113929209
+          }
+        ],
+        "last_observed_entries": 0
+      },
+      "schedule": {
+        "admitted_groups": 913,
+        "max_queued": 64,
+        "max_active_groups": 8,
+        "max_device_groups": 2,
+        "distinct_reserved_paths": 22,
+        "paths_reserved_by_multiple_groups": 2,
+        "verified_module_inputs": 17,
+        "selected": 2618,
+        "final": 2618,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "8s-r1-floating": {
+      "mode": "floating",
+      "servers": 8,
+      "rep": 1,
+      "wall_s": 58.88265449996106,
+      "mean_cores": 2.182306505901241,
+      "tree_peak_gib": 19.86370849609375,
+      "vram": {
+        "sample_count": 27,
+        "peak_gib": 9.560302734375,
+        "above_sampled_t4_capacity": 0
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "gpu_worker_pids": [
+        12196,
+        19588,
+        30372,
+        30696,
+        33012,
+        34168,
+        39028,
+        41376
+      ],
+      "graphics_pids_outside_device_groups": [],
+      "cache": {
+        "graphics_pids": [
+          12196,
+          19588,
+          30372,
+          30696,
+          33012,
+          34168,
+          39028,
+          41376
+        ],
+        "peak_graphics_entries": 62,
+        "counts": {
+          "create": 110,
+          "graphics_create": 95,
+          "hit": 1054,
+          "graphics_hit": 747,
+          "clear": 9,
+          "evict": 41
+        },
+        "failures": [],
+        "last_observed_entries": 0
+      },
+      "schedule": {
+        "admitted_groups": 913,
+        "max_queued": 64,
+        "max_active_groups": 8,
+        "max_device_groups": 2,
+        "distinct_reserved_paths": 22,
+        "paths_reserved_by_multiple_groups": 2,
+        "verified_module_inputs": 17,
+        "selected": 2618,
+        "final": 2618,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "8s-r1-reference": {
+      "mode": "reference",
+      "servers": 8,
+      "rep": 1,
+      "wall_s": 38.21004679996986,
+      "mean_cores": 3.5302397221901964,
+      "tree_peak_gib": 22.02387237548828,
+      "vram": {
+        "sample_count": 17,
+        "peak_gib": 10.325050354003906,
+        "above_sampled_t4_capacity": 0
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [],
+      "gpu_worker_pids": [],
+      "graphics_pids_outside_device_groups": null,
+      "cache": null,
+      "schedule": null,
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "8s-r1-stock": {
+      "mode": "stock",
+      "servers": 8,
+      "rep": 1,
+      "wall_s": 38.22790659999009,
+      "mean_cores": 3.525320557313356,
+      "tree_peak_gib": 23.727127075195312,
+      "vram": {
+        "sample_count": 17,
+        "peak_gib": 11.011974334716797,
+        "above_sampled_t4_capacity": 0
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [],
+      "gpu_worker_pids": [],
+      "graphics_pids_outside_device_groups": null,
+      "cache": {
+        "graphics_pids": [
+          8008,
+          18328,
+          37044,
+          37180,
+          37700,
+          40404,
+          41128,
+          41996
+        ],
+        "peak_graphics_entries": 63,
+        "counts": {
+          "create": 124,
+          "graphics_create": 108,
+          "hit": 1040,
+          "graphics_hit": 734,
+          "evict": 55,
+          "clear": 9
+        },
+        "failures": [],
+        "last_observed_entries": 0
+      },
+      "schedule": null,
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "8s-r1-unrestricted": {
+      "mode": "unrestricted",
+      "servers": 8,
+      "rep": 1,
+      "wall_s": 27.13570530002471,
+      "mean_cores": 5.074034320378421,
+      "tree_peak_gib": 23.40130615234375,
+      "vram": {
+        "sample_count": 12,
+        "peak_gib": 10.86618423461914,
+        "above_sampled_t4_capacity": 0
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "gpu_worker_pids": [
+        11880,
+        21760,
+        26152,
+        28164,
+        28280,
+        29824,
+        44620,
+        44808
+      ],
+      "graphics_pids_outside_device_groups": [],
+      "cache": {
+        "graphics_pids": [
+          11880,
+          21760,
+          26152,
+          28164,
+          28280,
+          29824,
+          44620,
+          44808
+        ],
+        "peak_graphics_entries": 59,
+        "counts": {
+          "create": 93,
+          "graphics_create": 81,
+          "hit": 1071,
+          "graphics_hit": 761,
+          "clear": 9,
+          "evict": 26
+        },
+        "failures": [],
+        "last_observed_entries": 0
+      },
+      "schedule": {
+        "admitted_groups": 913,
+        "max_queued": 64,
+        "max_active_groups": 8,
+        "max_device_groups": 8,
+        "distinct_reserved_paths": 22,
+        "paths_reserved_by_multiple_groups": 2,
+        "verified_module_inputs": 17,
+        "selected": 2618,
+        "final": 2618,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "8s-r2-fixed": {
+      "mode": "fixed",
+      "servers": 8,
+      "rep": 2,
+      "wall_s": 58.37852289999137,
+      "mean_cores": 2.167428083385418,
+      "tree_peak_gib": 10.161201477050781,
+      "vram": {
+        "sample_count": 27,
+        "peak_gib": 4.892463684082031,
+        "above_sampled_t4_capacity": 0
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [
+        0,
+        1
+      ],
+      "gpu_worker_pids": [
+        28464,
+        43644
+      ],
+      "graphics_pids_outside_device_groups": [],
+      "cache": {
+        "graphics_pids": [
+          28464,
+          43644
+        ],
+        "peak_graphics_entries": 18,
+        "counts": {
+          "clear": 9,
+          "create": 67,
+          "hit": 1096,
+          "graphics_hit": 786,
+          "graphics_create": 56,
+          "evict": 47,
+          "failed": 1
+        },
+        "failures": [
+          {
+            "pid": 43644,
+            "api": 5,
+            "status": -2113929209
+          }
+        ],
+        "last_observed_entries": 0
+      },
+      "schedule": {
+        "admitted_groups": 913,
+        "max_queued": 64,
+        "max_active_groups": 8,
+        "max_device_groups": 2,
+        "distinct_reserved_paths": 22,
+        "paths_reserved_by_multiple_groups": 2,
+        "verified_module_inputs": 17,
+        "selected": 2618,
+        "final": 2618,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "8s-r2-floating": {
+      "mode": "floating",
+      "servers": 8,
+      "rep": 2,
+      "wall_s": 56.859613300010096,
+      "mean_cores": 2.2448380773630294,
+      "tree_peak_gib": 20.484935760498047,
+      "vram": {
+        "sample_count": 26,
+        "peak_gib": 9.213871002197266,
+        "above_sampled_t4_capacity": 0
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "gpu_worker_pids": [
+        6520,
+        7560,
+        8880,
+        18188,
+        37668,
+        39272,
+        41108,
+        43144
+      ],
+      "graphics_pids_outside_device_groups": [],
+      "cache": {
+        "graphics_pids": [
+          6520,
+          7560,
+          8880,
+          18188,
+          37668,
+          39272,
+          41108,
+          43144
+        ],
+        "peak_graphics_entries": 62,
+        "counts": {
+          "create": 95,
+          "graphics_create": 83,
+          "hit": 1069,
+          "graphics_hit": 759,
+          "clear": 9,
+          "evict": 26
+        },
+        "failures": [],
+        "last_observed_entries": 0
+      },
+      "schedule": {
+        "admitted_groups": 913,
+        "max_queued": 64,
+        "max_active_groups": 8,
+        "max_device_groups": 2,
+        "distinct_reserved_paths": 22,
+        "paths_reserved_by_multiple_groups": 2,
+        "verified_module_inputs": 17,
+        "selected": 2618,
+        "final": 2618,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "8s-r2-stock": {
+      "mode": "stock",
+      "servers": 8,
+      "rep": 2,
+      "wall_s": 34.75336130004143,
+      "mean_cores": 4.066603048259148,
+      "tree_peak_gib": 22.611610412597656,
+      "vram": {
+        "sample_count": 16,
+        "peak_gib": 9.313716888427734,
+        "above_sampled_t4_capacity": 0
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [],
+      "gpu_worker_pids": [],
+      "graphics_pids_outside_device_groups": null,
+      "cache": {
+        "graphics_pids": [
+          3252,
+          6828,
+          21980,
+          28364,
+          30196,
+          32948,
+          37596,
+          42956
+        ],
+        "peak_graphics_entries": 61,
+        "counts": {
+          "create": 121,
+          "graphics_create": 105,
+          "hit": 1043,
+          "graphics_hit": 737,
+          "clear": 9,
+          "evict": 53
+        },
+        "failures": [],
+        "last_observed_entries": 0
+      },
+      "schedule": null,
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    },
+    "8s-r2-unrestricted": {
+      "mode": "unrestricted",
+      "servers": 8,
+      "rep": 2,
+      "wall_s": 27.55069960001856,
+      "mean_cores": 5.105927509728473,
+      "tree_peak_gib": 24.299636840820312,
+      "vram": {
+        "sample_count": 12,
+        "peak_gib": 11.608264923095703,
+        "above_sampled_t4_capacity": 0
+      },
+      "cases": {
+        "unique": 2618,
+        "final_counts": {
+          "pass": 2573,
+          "ignored": 43,
+          "fail": 2
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "selection": {
+        "missing": [],
+        "unexpected": []
+      },
+      "gpu_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "gpu_worker_pids": [
+        11932,
+        22352,
+        29300,
+        39928,
+        40092,
+        42088,
+        42420,
+        43164
+      ],
+      "graphics_pids_outside_device_groups": [],
+      "cache": {
+        "graphics_pids": [
+          11932,
+          22352,
+          29300,
+          39928,
+          40092,
+          42088,
+          42420,
+          43164
+        ],
+        "peak_graphics_entries": 60,
+        "counts": {
+          "create": 106,
+          "graphics_create": 92,
+          "hit": 1058,
+          "graphics_hit": 750,
+          "clear": 9,
+          "evict": 39
+        },
+        "failures": [],
+        "last_observed_entries": 0
+      },
+      "schedule": {
+        "admitted_groups": 913,
+        "max_queued": 64,
+        "max_active_groups": 8,
+        "max_device_groups": 8,
+        "distinct_reserved_paths": 22,
+        "paths_reserved_by_multiple_groups": 2,
+        "verified_module_inputs": 17,
+        "selected": 2618,
+        "final": 2618,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [],
+      "exit": 1,
+      "grace": {
+        "processes": 0,
+        "sampled": []
+      },
+      "remaining": 0,
+      "stock_rpc": []
+    }
+  },
+  "checks": {
+    "8s-r1-stock": {
+      "case_differences": 0,
+      "changed_methods": null
+    },
+    "8s-r1-unrestricted": {
+      "case_differences": 0,
+      "changed_methods": 0
+    },
+    "8s-r1-floating": {
+      "case_differences": 0,
+      "changed_methods": 0
+    },
+    "8s-r1-fixed": {
+      "case_differences": 0,
+      "changed_methods": 0
+    },
+    "8s-r2-stock": {
+      "case_differences": 0,
+      "changed_methods": null
+    },
+    "8s-r2-unrestricted": {
+      "case_differences": 0,
+      "changed_methods": 0
+    },
+    "8s-r2-floating": {
+      "case_differences": 0,
+      "changed_methods": 0
+    },
+    "8s-r2-fixed": {
+      "case_differences": 0,
+      "changed_methods": 0
+    },
+    "16s-r1-stock": {
+      "case_differences": 0,
+      "changed_methods": null
+    },
+    "16s-r1-unrestricted": {
+      "case_differences": 0,
+      "changed_methods": 0
+    },
+    "16s-r1-floating": {
+      "case_differences": 0,
+      "changed_methods": 0
+    },
+    "16s-r1-fixed": {
+      "case_differences": 0,
+      "changed_methods": 0
+    },
+    "16s-r2-stock": {
+      "case_differences": 0,
+      "changed_methods": null
+    },
+    "16s-r2-unrestricted": {
+      "case_differences": 0,
+      "changed_methods": 0
+    },
+    "16s-r2-floating": {
+      "case_differences": 0,
+      "changed_methods": 0
+    },
+    "16s-r2-fixed": {
+      "case_differences": 0,
+      "changed_methods": 0
+    }
+  },
+  "archives": [
+    {
+      "bundle": "16s-r1-fixed.zip",
+      "files": 26,
+      "bytes": 276097,
+      "sha256": "b93e4852129702eff864c6ee58522e71f4eec5995f88e652bfd2722d0c2846ff"
+    },
+    {
+      "bundle": "16s-r1-floating.zip",
+      "files": 26,
+      "bytes": 279214,
+      "sha256": "375f1c81563a2ecf9fd9d5306cfe4057b679544202b49cd97822cbe7fec2dac6"
+    },
+    {
+      "bundle": "16s-r1-reference.zip",
+      "files": 8,
+      "bytes": 42870,
+      "sha256": "e5ce91c3d76384eafebfd5346b60413173d18d939eb15f1e37a06ac9a46efaf9"
+    },
+    {
+      "bundle": "16s-r1-stock.zip",
+      "files": 25,
+      "bytes": 55388,
+      "sha256": "c39008c48c95b4721d1c7135480633edf6e664153c11409911f90b3bac11f25b"
+    },
+    {
+      "bundle": "16s-r1-unrestricted.zip",
+      "files": 26,
+      "bytes": 286714,
+      "sha256": "7829de567c735b527f3afceef21814295e9854f540ada1e380ff6ea59b150d33"
+    },
+    {
+      "bundle": "16s-r2-fixed.zip",
+      "files": 26,
+      "bytes": 276044,
+      "sha256": "2295823b7658ac57589c34b9e93e13ff56b33fe18299b0c2b7db7d1560f7628b"
+    },
+    {
+      "bundle": "16s-r2-floating.zip",
+      "files": 26,
+      "bytes": 279897,
+      "sha256": "466194b48a4a2548ba09884e7f4c54c676c46f6e7cd619600dbb742d3d33e6f1"
+    },
+    {
+      "bundle": "16s-r2-stock.zip",
+      "files": 25,
+      "bytes": 55243,
+      "sha256": "571e865c3983c5d9f34ffdceaeedff4acd8d765fdb61266428935c6c0596ec76"
+    },
+    {
+      "bundle": "16s-r2-unrestricted.zip",
+      "files": 26,
+      "bytes": 287323,
+      "sha256": "d8e8af3a6d5458825a50f2812ef386d8ee3499ee2b505988a6989480aaa88976"
+    },
+    {
+      "bundle": "8s-r1-fixed.zip",
+      "files": 18,
+      "bytes": 274478,
+      "sha256": "034aebfa01f54e6125c9e4f4bee7a5d2ab4b5e6fb75fc430ea6ecd97ee403873"
+    },
+    {
+      "bundle": "8s-r1-floating.zip",
+      "files": 18,
+      "bytes": 275750,
+      "sha256": "84cf878d8c6b3e57bece7d001c166a025659d94541e1b004648f5771fc5d8692"
+    },
+    {
+      "bundle": "8s-r1-reference.zip",
+      "files": 8,
+      "bytes": 41826,
+      "sha256": "161994fc368e950f8937496a1e064721eb3e40c4de00b5b9e7c07132906844fd"
+    },
+    {
+      "bundle": "8s-r1-stock.zip",
+      "files": 17,
+      "bytes": 52634,
+      "sha256": "17b2683d0395da745c14c0b32fbc2222dd1e88484cc357e5113464add3ecae58"
+    },
+    {
+      "bundle": "8s-r1-unrestricted.zip",
+      "files": 18,
+      "bytes": 281387,
+      "sha256": "838e25ca2b59317f42ec039090e281ea3e4222d90779d28c4c2337d3ec118616"
+    },
+    {
+      "bundle": "8s-r2-fixed.zip",
+      "files": 18,
+      "bytes": 273023,
+      "sha256": "aaafb85cccfc6f95a72df1fa50447c74a14d6e331fec8c7b7f27e74cc1a64308"
+    },
+    {
+      "bundle": "8s-r2-floating.zip",
+      "files": 18,
+      "bytes": 274666,
+      "sha256": "5a88db3f016098564c42d1989140f89609acb1983d27076a13b3f097c2bfefe1"
+    },
+    {
+      "bundle": "8s-r2-stock.zip",
+      "files": 17,
+      "bytes": 52042,
+      "sha256": "8fce1499eeca86a8d1d8777a2ba7651da85c2f4edf1c8232daeca94b7274c3f4"
+    },
+    {
+      "bundle": "8s-r2-unrestricted.zip",
+      "files": 18,
+      "bytes": 279373,
+      "sha256": "86f1adb936e090e0f8c8fd2e5011986d82b2d5d307443c6993fa89c40e1acf4a"
+    }
+  ],
+  "intervals": [
+    [
+      1796295790176728200,
+      1796295828386940900,
+      "8s-r1-reference"
+    ],
+    [
+      1796295838255485000,
+      1796295876483435500,
+      "8s-r1-stock"
+    ],
+    [
+      1796295887693271400,
+      1796295914829033600,
+      "8s-r1-unrestricted"
+    ],
+    [
+      1796295925027556600,
+      1796295983910250700,
+      "8s-r1-floating"
+    ],
+    [
+      1796295993989222900,
+      1796296054248536700,
+      "8s-r1-fixed"
+    ],
+    [
+      1796296215524133200,
+      1796296251304561300,
+      "16s-r1-reference"
+    ],
+    [
+      1796296261394018400,
+      1796296296931922400,
+      "16s-r1-stock"
+    ],
+    [
+      1796296307194335300,
+      1796296335867387200,
+      "16s-r1-unrestricted"
+    ],
+    [
+      1796296346129149700,
+      1796296412040529400,
+      "16s-r1-floating"
+    ],
+    [
+      1796296422240067200,
+      1796296475422296600,
+      "16s-r1-fixed"
+    ],
+    [
+      1796296533041194200,
+      1796296588321464000,
+      "16s-r2-fixed"
+    ],
+    [
+      1796296598473965800,
+      1796296664310095200,
+      "16s-r2-floating"
+    ],
+    [
+      1796296674570784700,
+      1796296703863951500,
+      "16s-r2-unrestricted"
+    ],
+    [
+      1796296714100957700,
+      1796296749251041000,
+      "16s-r2-stock"
+    ],
+    [
+      1796296759461718700,
+      1796296817840278000,
+      "8s-r2-fixed"
+    ],
+    [
+      1796296828038379700,
+      1796296884898029300,
+      "8s-r2-floating"
+    ],
+    [
+      1796296895191668000,
+      1796296922742410200,
+      "8s-r2-unrestricted"
+    ],
+    [
+      1796296932832583200,
+      1796296967585983100,
+      "8s-r2-stock"
+    ]
+  ]
+}

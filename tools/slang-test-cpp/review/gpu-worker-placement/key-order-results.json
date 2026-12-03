@@ -1,0 +1,258 @@
+[
+  {
+    "name": "one-four-r1-cyclic",
+    "condition": "one-four",
+    "ordering": "cyclic",
+    "reverse": false,
+    "calls": 12,
+    "cache_events": {
+      "create": 12,
+      "evict": 11,
+      "clear": 1
+    },
+    "peak_cached": 1,
+    "render_wall_s": 4.205040399974678,
+    "job_wall_s": 5.20213240000885,
+    "failed": [],
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "remaining": 0,
+    "different_requests_or_results": []
+  },
+  {
+    "name": "one-four-r1-grouped",
+    "condition": "one-four",
+    "ordering": "grouped",
+    "reverse": false,
+    "calls": 12,
+    "cache_events": {
+      "create": 4,
+      "hit": 8,
+      "evict": 3,
+      "clear": 1
+    },
+    "peak_cached": 1,
+    "render_wall_s": 1.5431994999526069,
+    "job_wall_s": 1.7968077999539673,
+    "failed": [],
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "remaining": 0,
+    "different_requests_or_results": []
+  },
+  {
+    "name": "ten-four-r1-cyclic",
+    "condition": "ten-four",
+    "ordering": "cyclic",
+    "reverse": false,
+    "calls": 12,
+    "cache_events": {
+      "create": 4,
+      "hit": 8,
+      "clear": 1
+    },
+    "peak_cached": 4,
+    "render_wall_s": 1.6179489999776706,
+    "job_wall_s": 2.6547708000289276,
+    "failed": [],
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "remaining": 0,
+    "different_requests_or_results": []
+  },
+  {
+    "name": "ten-four-r1-grouped",
+    "condition": "ten-four",
+    "ordering": "grouped",
+    "reverse": false,
+    "calls": 12,
+    "cache_events": {
+      "create": 4,
+      "hit": 8,
+      "clear": 1
+    },
+    "peak_cached": 4,
+    "render_wall_s": 1.4029896999709308,
+    "job_wall_s": 1.7240444999770261,
+    "failed": [],
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "remaining": 0,
+    "different_requests_or_results": []
+  },
+  {
+    "name": "ten-fourteen-r1-cyclic",
+    "condition": "ten-fourteen",
+    "ordering": "cyclic",
+    "reverse": false,
+    "calls": 42,
+    "cache_events": {
+      "create": 42,
+      "evict": 32,
+      "clear": 1
+    },
+    "peak_cached": 10,
+    "render_wall_s": 7.827855399984401,
+    "job_wall_s": 8.35482680000132,
+    "failed": [],
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "remaining": 0,
+    "different_requests_or_results": []
+  },
+  {
+    "name": "ten-fourteen-r1-grouped",
+    "condition": "ten-fourteen",
+    "ordering": "grouped",
+    "reverse": false,
+    "calls": 42,
+    "cache_events": {
+      "create": 14,
+      "hit": 28,
+      "evict": 5,
+      "clear": 1
+    },
+    "peak_cached": 10,
+    "render_wall_s": 3.0660479000071064,
+    "job_wall_s": 3.5745529000414535,
+    "failed": [],
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "remaining": 0,
+    "different_requests_or_results": []
+  },
+  {
+    "name": "ten-fourteen-r2-grouped",
+    "condition": "ten-fourteen",
+    "ordering": "grouped",
+    "reverse": true,
+    "calls": 42,
+    "cache_events": {
+      "create": 14,
+      "hit": 28,
+      "evict": 5,
+      "clear": 1
+    },
+    "peak_cached": 10,
+    "render_wall_s": 3.2084545000107028,
+    "job_wall_s": 3.6218827000120655,
+    "failed": [],
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "remaining": 0,
+    "different_requests_or_results": []
+  },
+  {
+    "name": "ten-fourteen-r2-cyclic",
+    "condition": "ten-fourteen",
+    "ordering": "cyclic",
+    "reverse": true,
+    "calls": 42,
+    "cache_events": {
+      "create": 42,
+      "evict": 32,
+      "clear": 1
+    },
+    "peak_cached": 10,
+    "render_wall_s": 8.285558699979447,
+    "job_wall_s": 8.742018299992196,
+    "failed": [],
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "remaining": 0,
+    "different_requests_or_results": []
+  },
+  {
+    "name": "ten-four-r2-grouped",
+    "condition": "ten-four",
+    "ordering": "grouped",
+    "reverse": true,
+    "calls": 12,
+    "cache_events": {
+      "create": 4,
+      "hit": 8,
+      "clear": 1
+    },
+    "peak_cached": 4,
+    "render_wall_s": 1.3093063000123948,
+    "job_wall_s": 1.7284354000003077,
+    "failed": [],
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "remaining": 0,
+    "different_requests_or_results": []
+  },
+  {
+    "name": "ten-four-r2-cyclic",
+    "condition": "ten-four",
+    "ordering": "cyclic",
+    "reverse": true,
+    "calls": 12,
+    "cache_events": {
+      "create": 4,
+      "hit": 8,
+      "clear": 1
+    },
+    "peak_cached": 4,
+    "render_wall_s": 1.2740706000477076,
+    "job_wall_s": 1.6578172000008635,
+    "failed": [],
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "remaining": 0,
+    "different_requests_or_results": []
+  },
+  {
+    "name": "one-four-r2-grouped",
+    "condition": "one-four",
+    "ordering": "grouped",
+    "reverse": true,
+    "calls": 12,
+    "cache_events": {
+      "create": 4,
+      "hit": 8,
+      "evict": 3,
+      "clear": 1
+    },
+    "peak_cached": 1,
+    "render_wall_s": 1.7143578000250272,
+    "job_wall_s": 1.9189378000446595,
+    "failed": [],
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "remaining": 0,
+    "different_requests_or_results": []
+  },
+  {
+    "name": "one-four-r2-cyclic",
+    "condition": "one-four",
+    "ordering": "cyclic",
+    "reverse": true,
+    "calls": 12,
+    "cache_events": {
+      "create": 12,
+      "evict": 11,
+      "clear": 1
+    },
+    "peak_cached": 1,
+    "render_wall_s": 3.917805200035218,
+    "job_wall_s": 4.12990900001023,
+    "failed": [],
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "remaining": 0,
+    "different_requests_or_results": []
+  }
+]

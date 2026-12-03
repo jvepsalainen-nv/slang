@@ -1,0 +1,260 @@
+[
+  {
+    "round": "round-1-on",
+    "failures": [],
+    "signatures": {
+      "D3D12CreateDevice failed": 0,
+      "E_OUTOFMEMORY|0x8007000e": 0,
+      "Unable to create renderer": 0
+    },
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "driver": "610.88",
+    "snapshots": {
+      "baseline": {
+        "board_mib": 1665.09765625,
+        "a_dedicated_mib": null,
+        "a_committed_mib": null,
+        "wddm_error": "",
+        "a_wddm_instances": 0
+      },
+      "A-idle": {
+        "board_mib": 2325.40625,
+        "a_dedicated_mib": 661.65625,
+        "a_committed_mib": 929.5078125,
+        "wddm_error": "",
+        "a_wddm_instances": 2
+      },
+      "B-probed": {
+        "board_mib": 2323.03125,
+        "a_dedicated_mib": 661.65625,
+        "a_committed_mib": 929.5078125,
+        "wddm_error": "",
+        "a_wddm_instances": 2
+      },
+      "A-exited": {
+        "board_mib": 1662.91015625,
+        "a_dedicated_mib": null,
+        "a_committed_mib": null,
+        "wddm_error": "",
+        "a_wddm_instances": 0
+      }
+    }
+  },
+  {
+    "round": "round-2-off",
+    "failures": [],
+    "signatures": {
+      "D3D12CreateDevice failed": 0,
+      "E_OUTOFMEMORY|0x8007000e": 0,
+      "Unable to create renderer": 0
+    },
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "driver": "610.88",
+    "snapshots": {
+      "baseline": {
+        "board_mib": 1658.91015625,
+        "a_dedicated_mib": null,
+        "a_committed_mib": null,
+        "wddm_error": "",
+        "a_wddm_instances": 0
+      },
+      "A-idle": {
+        "board_mib": 1658.91015625,
+        "a_dedicated_mib": 0.0234375,
+        "a_committed_mib": 0.0859375,
+        "wddm_error": "",
+        "a_wddm_instances": 2
+      },
+      "B-probed": {
+        "board_mib": 1658.91015625,
+        "a_dedicated_mib": 0.0234375,
+        "a_committed_mib": 0.0859375,
+        "wddm_error": "",
+        "a_wddm_instances": 2
+      },
+      "A-exited": {
+        "board_mib": 1658.91015625,
+        "a_dedicated_mib": null,
+        "a_committed_mib": null,
+        "wddm_error": "",
+        "a_wddm_instances": 0
+      }
+    }
+  },
+  {
+    "round": "round-3-off",
+    "failures": [],
+    "signatures": {
+      "D3D12CreateDevice failed": 0,
+      "E_OUTOFMEMORY|0x8007000e": 0,
+      "Unable to create renderer": 0
+    },
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "driver": "610.88",
+    "snapshots": {
+      "baseline": {
+        "board_mib": 1665.97265625,
+        "a_dedicated_mib": null,
+        "a_committed_mib": null,
+        "wddm_error": "",
+        "a_wddm_instances": 0
+      },
+      "A-idle": {
+        "board_mib": 1658.78515625,
+        "a_dedicated_mib": 0.0234375,
+        "a_committed_mib": 0.0859375,
+        "wddm_error": "",
+        "a_wddm_instances": 2
+      },
+      "B-probed": {
+        "board_mib": 1658.78515625,
+        "a_dedicated_mib": 0.0234375,
+        "a_committed_mib": 0.0859375,
+        "wddm_error": "",
+        "a_wddm_instances": 2
+      },
+      "A-exited": {
+        "board_mib": 1672.59765625,
+        "a_dedicated_mib": null,
+        "a_committed_mib": null,
+        "wddm_error": "",
+        "a_wddm_instances": 0
+      }
+    }
+  },
+  {
+    "round": "round-4-on",
+    "failures": [],
+    "signatures": {
+      "D3D12CreateDevice failed": 0,
+      "E_OUTOFMEMORY|0x8007000e": 0,
+      "Unable to create renderer": 0
+    },
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "driver": "610.88",
+    "snapshots": {
+      "baseline": {
+        "board_mib": 1664.84765625,
+        "a_dedicated_mib": null,
+        "a_committed_mib": null,
+        "wddm_error": "",
+        "a_wddm_instances": 0
+      },
+      "A-idle": {
+        "board_mib": 2328.65625,
+        "a_dedicated_mib": 661.65625,
+        "a_committed_mib": 929.5078125,
+        "wddm_error": "",
+        "a_wddm_instances": 2
+      },
+      "B-probed": {
+        "board_mib": 2325.34375,
+        "a_dedicated_mib": 661.65625,
+        "a_committed_mib": 929.5078125,
+        "wddm_error": "",
+        "a_wddm_instances": 2
+      },
+      "A-exited": {
+        "board_mib": 1668.22265625,
+        "a_dedicated_mib": null,
+        "a_committed_mib": null,
+        "wddm_error": "",
+        "a_wddm_instances": 0
+      }
+    }
+  },
+  {
+    "round": "round-5-on",
+    "failures": [],
+    "signatures": {
+      "D3D12CreateDevice failed": 0,
+      "E_OUTOFMEMORY|0x8007000e": 0,
+      "Unable to create renderer": 0
+    },
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "driver": "610.88",
+    "snapshots": {
+      "baseline": {
+        "board_mib": 1668.03515625,
+        "a_dedicated_mib": null,
+        "a_committed_mib": null,
+        "wddm_error": "",
+        "a_wddm_instances": 0
+      },
+      "A-idle": {
+        "board_mib": 2326.09375,
+        "a_dedicated_mib": 661.65234375,
+        "a_committed_mib": 929.50390625,
+        "wddm_error": "",
+        "a_wddm_instances": 2
+      },
+      "B-probed": {
+        "board_mib": 2324.15625,
+        "a_dedicated_mib": 661.65234375,
+        "a_committed_mib": 929.50390625,
+        "wddm_error": "",
+        "a_wddm_instances": 2
+      },
+      "A-exited": {
+        "board_mib": 1664.03515625,
+        "a_dedicated_mib": null,
+        "a_committed_mib": null,
+        "wddm_error": "",
+        "a_wddm_instances": 0
+      }
+    }
+  },
+  {
+    "round": "round-6-off",
+    "failures": [],
+    "signatures": {
+      "D3D12CreateDevice failed": 0,
+      "E_OUTOFMEMORY|0x8007000e": 0,
+      "Unable to create renderer": 0
+    },
+    "adapter_names": [
+      "NVIDIA GeForce RTX 4090"
+    ],
+    "driver": "610.88",
+    "snapshots": {
+      "baseline": {
+        "board_mib": 1656.91015625,
+        "a_dedicated_mib": null,
+        "a_committed_mib": null,
+        "wddm_error": "",
+        "a_wddm_instances": 0
+      },
+      "A-idle": {
+        "board_mib": 1656.91015625,
+        "a_dedicated_mib": 0.0234375,
+        "a_committed_mib": 0.0859375,
+        "wddm_error": "",
+        "a_wddm_instances": 2
+      },
+      "B-probed": {
+        "board_mib": 1656.91015625,
+        "a_dedicated_mib": 0.0234375,
+        "a_committed_mib": 0.0859375,
+        "wddm_error": "",
+        "a_wddm_instances": 2
+      },
+      "A-exited": {
+        "board_mib": 1656.91015625,
+        "a_dedicated_mib": null,
+        "a_committed_mib": null,
+        "wddm_error": "",
+        "a_wddm_instances": 0
+      }
+    }
+  }
+]

@@ -1,5 +1,18 @@
 # Does concentrating GPU work in a few Slang test servers help on Windows?
 
+**Grouping requests by device key saved time when the keys exceeded cache capacity. Fixing GPU work to two servers reduced peak residency at both server counts.** On this Windows RTX 4090, the runtime effect of fixed placement depended on the number of servers. These measurements used the Release build.
+
+| Comparison | Graphics device creations per run | Peak live graphics cache entries | Wall time |
+|---|---:|---:|---|
+| Key order, cyclic → grouped, 14 keys and 10 entries | 42 → 14 | 10 → 10 | 7.83 → 3.07 s and 8.29 → 3.21 s |
+| Key order, cyclic → grouped, 4 keys and 1 entry | 12 → 4 | 1 → 1 | 4.21 → 1.54 s and 3.92 → 1.71 s |
+| Floating → fixed GPU owners, 8 servers on 8 cores | 83–95 → 56–59 | 62 → 18 | 57.87 → 59.32 s, two-run mean |
+| Floating → fixed GPU owners, 16 servers on the same 8 cores | 120–122 → 66–70 | 108–109 → 18 | 65.87 → 54.23 s, two-run mean |
+
+With four keys and ten cache entries, both orders made four devices and neither order won both timings. Across the two placement settings, fixed owners kept peak sampled adapter VRAM between 4.47 and 4.89 GiB. Floating permits peaked at 9.21–9.56 GiB with eight servers and 13.86–14.53 GiB with sixteen.
+
+For CI, keep two fixed owners as an opt-in way to bound memory. The unrestricted port completed the same compute and diagnostics selection in about half the time of either two-permit configuration on this machine. Key-aware ordering merits a full-suite comparison among ready file groups, particularly where a worker cycles through more keys than it can retain. The key-order timings cover controlled render requests. The two-worker probe confirmed idle GPU memory residency and completed every second-worker render successfully. The reported driver failure threshold remains unknown. [Device-key ordering](key-order.md) · [Placement timings, case comparisons and cache traces](measurements.md) · [Two-worker memory probe](two-worker-cache.md) · [Evidence verification](verification.json)
+
 The [source investigation](../stock-ports/gpu-device-cache.md) found that a server retains render-test devices after a request finishes. A coordinator can limit concurrent GPU groups to two while allowing every worker to retain a cache. This experiment separates the effect of limiting concurrency from the effect of keeping GPU work on the same workers.
 
 ## Scheduling experiment
@@ -43,6 +56,10 @@ if ($LASTEXITCODE) { throw 'Placement comparison failed' }
 python -B "$tools/gpu_cache_probe.py" "$out/cache-probe" $corrected ../slang $helpers
 if ($LASTEXITCODE) { throw 'Two-worker cache probe failed' }
 python -B "$tools/gpu_placement_build.py" "$out/active-key" $corrected $helpers --active-key
+if ($LASTEXITCODE) { throw 'One-entry renderer build failed' }
+python -B "$tools/gpu_key_order.py" "$out/key-order" $corrected ../slang $helpers
+if ($LASTEXITCODE) { throw 'Device-key ordering experiment failed' }
+python -B "$tools/gpu_placement_review.py" $out "$out/review" $helpers
 ```
 
 [Experimental native source delta](placement-and-telemetry.patch) · [Frozen stock patches](../stock-ports/README.md) · [Separate default-suite 1–16 core sweep](../stock-ports-default-core-sweep/README.md)
