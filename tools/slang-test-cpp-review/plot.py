@@ -39,7 +39,7 @@ def plot(root, suite, output, reference="stock", slots_to_plot=(4, 8, 16), match
     draw(data, panels, output, subtitle, names, legends, ci_cpu=ci_cpu, matched_cores=matched_cores)
 
 
-def draw(data, panels, output, subtitle, arm_names, legends, *, ci_cpu=False, matched_cores=False):
+def draw(data, panels, output, subtitle, arm_names, legends, *, ci_cpu=False, matched_cores=False, panel_times=False):
     width,height=10+500*len(panels),735
     drawing=Drawing(width,height)
     drawing.add(Rect(0,0,width,height,fillColor=HexColor("#ffffff"),strokeColor=None))
@@ -47,9 +47,10 @@ def draw(data, panels, output, subtitle, arm_names, legends, *, ci_cpu=False, ma
         drawing.add(String(x,y,s,fontName="Helvetica-Bold" if bold else "Helvetica",fontSize=size,fillColor=HexColor(color)))
     label(45,698,"CPU utilization during the Slang test suite",25,True)
     label(45,675,subtitle,12)
-    colors={"A":"#326498","B":"#be572b"}
-    names = dict(zip(("A","B"), arm_names))
-    for i,(arm,s) in enumerate(zip(("A","B"), legends)):
+    colors={"A":"#326498","B":"#be572b","C":"#268064"}
+    arm_keys = sorted({r["arm"] for r in data.values()})
+    names = dict(zip(arm_keys, arm_names, strict=True))
+    for i,(arm,s) in enumerate(zip(arm_keys, legends, strict=True)):
         x=45+i*190;drawing.add(Line(x,648,x+24,648,strokeColor=HexColor(colors[arm]),strokeWidth=2.4))
         label(x+30,644,s.replace("’","'"),11)
     rows=[("cores","CPU core-equivalents used",4 if ci_cpu else 8),
@@ -65,6 +66,11 @@ def draw(data, panels, output, subtitle, arm_names, legends, *, ci_cpu=False, ma
         ci_core_max = max(4.0, max(b["cores"] for run in data.values() for b in run["bins"]))
     for column,(limit,keys,custom_title) in enumerate(panels):
         if not keys:continue
+        if panel_times:
+            longest = max(data[k]["elapsed_s"] for k in keys)
+            step = 10**math.floor(math.log10(longest/7))
+            xtick = min((n*step for n in (1,2,5,10)),key=lambda tick:abs(longest/tick-7))
+            xmax = xtick*math.ceil(longest/xtick)
         x=57+column*500
         title = f"{limit} worker slot" + ("s" if limit != 1 else "")
         if matched_cores:

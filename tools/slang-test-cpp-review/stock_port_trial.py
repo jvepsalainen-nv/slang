@@ -21,10 +21,29 @@ from trial_sampler import measure
 from verify_schedule import ScheduleAudit
 
 
-def run_arm(root, corrected, source, cfg, suite, mode, rep, stage, performance_cores):
-    cores = 4 if suite == "cpu" else 8
+def run_arm(
+    root,
+    corrected,
+    source,
+    cfg,
+    suite,
+    mode,
+    rep,
+    stage,
+    performance_cores,
+    *,
+    matched_count=None,
+    builds=None,
+):
+    if builds is None:
+        builds = root
+    cores = matched_count if matched_count is not None else (4 if suite == "cpu" else 8)
     slots = cores
-    name = f"{cfg.lower()}-{suite}-{mode}-r{rep}"
+    name = (
+        f"{cfg.lower()}-{suite}-{cores}c-{slots}s-{mode}"
+        if matched_count is not None
+        else f"{cfg.lower()}-{suite}-{mode}-r{rep}"
+    )
     arm = root / "arms" / name
     arm.mkdir(exist_ok=True, parents=True)
     if (arm / "summary.json").exists():
@@ -58,14 +77,28 @@ def run_arm(root, corrected, source, cfg, suite, mode, rep, stage, performance_c
     }
     sdk = root / "sdks" / name / cfg / "bin"
     shutil.copytree(official.parent, sdk.parent, ignore=shutil.ignore_patterns(*products))
-    if mode != "stock":
+    exe_name = "slang-test-cpp.exe" if mode == "prototype" else "slang-test.exe"
+    identities = read(corrected / cfg / "binaries.json")
+    worker_side = "stock" if mode == "stock" else "build"
+    if mode == "prototype":
+        shutil.copyfile(candidate / exe_name, sdk / exe_name)
+        expected_runner = identities["build"][exe_name]
+    elif mode == "stock":
+        expected_runner = identities["stock"][exe_name]
+    else:
         variant = "matched-control" if mode == "control" else "ported"
-        shutil.copyfile(root / cfg / variant / "slang-test.exe", sdk / "slang-test.exe")
+        shutil.copyfile(builds / cfg / variant / exe_name, sdk / exe_name)
+        expected_runner = read(builds / cfg / "binaries.json")[variant]
+    if mode != "stock":
         shutil.copyfile(candidate / "test-server.exe", sdk / "test-server.exe")
-        assert digest(sdk / "slang-test.exe") == read(root / cfg / "binaries.json")[variant]
+    if (
+        digest(sdk / exe_name) != expected_runner
+        or digest(sdk / "test-server.exe") != identities[worker_side]["test-server.exe"]
+    ):
+        raise ValueError(f"Different {cfg} {mode} runner or worker")
     fixture = Path(tempfile.mkdtemp(prefix="slang-stock-port-")) / "suite"
     stage(source, fixture)
-    _, logical = performance_cores(cores)
+    topology, logical = performance_cores(cores)
     mask = sum(1 << cpu for cpu in logical)
     flags = (
         ci_args("nogpu", cfg.lower(), slots, False)
@@ -90,20 +123,29 @@ def run_arm(root, corrected, source, cfg, suite, mode, rep, stage, performance_c
             env["VK_INSTANCE_LAYERS"] = "VK_LAYER_KHRONOS_validation"
     if mode == "blocking":
         flags.append("-blocking-test-server-input")
-    scheduled = mode in ("scheduled", "compatible")
+    scheduled = mode in ("scheduled", "compatible", "prototype")
     if scheduled:
         env["SLANG_CPP_EVENTS"] = str(arm / "events.jsonl")
-        if mode == "scheduled":
+        if mode in ("scheduled", "prototype"):
             history = (
                 corrected.parent
                 / "production-trial/v3"
                 / ("resources-generated-8" if suite == "generated" else "resources-default-8")
                 / "history.json"
             )
-            flags += ["-test-schedule-history", str(history)]
+            expected = read(corrected / "fixed/matrix.json")["history"][
+                "generated" if suite == "generated" else "default"
+            ]
+            if digest(history) != expected:
+                raise ValueError(f"Unmatched history at {history}")
+            flags += (
+                ["--cpp-schedule", "history", "--cpp-history", str(history)]
+                if mode == "prototype"
+                else ["-test-schedule-history", str(history)]
+            )
         else:
             flags += ["-dependency-safe-schedule"]
-    command = [str(sdk / "slang-test.exe"), *flags]
+    command = [str(sdk / exe_name), *flags]
     protocol = dict(
         command=command,
         env=env,
@@ -118,10 +160,11 @@ def run_arm(root, corrected, source, cfg, suite, mode, rep, stage, performance_c
         revision=subprocess.check_output(
             ["git", "-C", str(source), "rev-parse", "HEAD"], text=True
         ).strip(),
+        topology=topology,
         runtime_binaries={
             n: digest(sdk / n)
             for n in (
-                "slang-test.exe",
+                exe_name,
                 "test-server.exe",
                 "slang-compiler.dll",
                 "slang-unit-test-tool.dll",
@@ -143,7 +186,13 @@ def run_arm(root, corrected, source, cfg, suite, mode, rep, stage, performance_c
         os.environ.update(env)
         os.environ["PATH"] = str(sdk) + os.pathsep + previous["PATH"]
         print("Starting", name, flush=True)
-        measure(fixture, arm / "run", command, affinity=mask, deadline_s=5400)
+        measure(
+            fixture,
+            arm / "run",
+            command,
+            affinity=mask,
+            deadline_s=21600 if matched_count is not None else 5400,
+        )
     finally:
         os.environ.clear()
         os.environ.update(previous)

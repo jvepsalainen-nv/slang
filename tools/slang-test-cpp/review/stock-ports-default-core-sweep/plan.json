@@ -1,0 +1,315 @@
+{
+  "suite": "default",
+  "plan": [
+    {
+      "cfg": "Release",
+      "cores": 8,
+      "sides": [
+        "stock",
+        "scheduled",
+        "prototype"
+      ]
+    },
+    {
+      "cfg": "Debug",
+      "cores": 8,
+      "sides": [
+        "stock",
+        "prototype",
+        "scheduled"
+      ]
+    },
+    {
+      "cfg": "Release",
+      "cores": 16,
+      "sides": [
+        "scheduled",
+        "stock",
+        "prototype"
+      ]
+    },
+    {
+      "cfg": "Debug",
+      "cores": 16,
+      "sides": [
+        "scheduled",
+        "prototype",
+        "stock"
+      ]
+    },
+    {
+      "cfg": "Release",
+      "cores": 4,
+      "sides": [
+        "prototype",
+        "stock",
+        "scheduled"
+      ]
+    },
+    {
+      "cfg": "Debug",
+      "cores": 4,
+      "sides": [
+        "prototype",
+        "scheduled",
+        "stock"
+      ]
+    },
+    {
+      "cfg": "Release",
+      "cores": 2,
+      "sides": [
+        "stock",
+        "scheduled",
+        "prototype"
+      ]
+    },
+    {
+      "cfg": "Debug",
+      "cores": 2,
+      "sides": [
+        "stock",
+        "prototype",
+        "scheduled"
+      ]
+    },
+    {
+      "cfg": "Release",
+      "cores": 1,
+      "sides": [
+        "scheduled",
+        "stock",
+        "prototype"
+      ]
+    },
+    {
+      "cfg": "Debug",
+      "cores": 1,
+      "sides": [
+        "scheduled",
+        "prototype",
+        "stock"
+      ]
+    }
+  ],
+  "logical": {
+    "8": [
+      0,
+      1,
+      10,
+      11,
+      12,
+      13,
+      22,
+      23
+    ],
+    "16": [
+      0,
+      1,
+      10,
+      11,
+      12,
+      13,
+      22,
+      23,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "4": [
+      0,
+      1,
+      10,
+      11
+    ],
+    "2": [
+      0,
+      1
+    ],
+    "1": [
+      0
+    ]
+  },
+  "topology": [
+    {
+      "group": 0,
+      "logical": 0,
+      "core": 0,
+      "efficiency": 1
+    },
+    {
+      "group": 0,
+      "logical": 1,
+      "core": 1,
+      "efficiency": 1
+    },
+    {
+      "group": 0,
+      "logical": 2,
+      "core": 2,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 3,
+      "core": 3,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 4,
+      "core": 4,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 5,
+      "core": 5,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 6,
+      "core": 6,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 7,
+      "core": 7,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 8,
+      "core": 8,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 9,
+      "core": 9,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 10,
+      "core": 10,
+      "efficiency": 1
+    },
+    {
+      "group": 0,
+      "logical": 11,
+      "core": 11,
+      "efficiency": 1
+    },
+    {
+      "group": 0,
+      "logical": 12,
+      "core": 12,
+      "efficiency": 1
+    },
+    {
+      "group": 0,
+      "logical": 13,
+      "core": 13,
+      "efficiency": 1
+    },
+    {
+      "group": 0,
+      "logical": 14,
+      "core": 14,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 15,
+      "core": 15,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 16,
+      "core": 16,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 17,
+      "core": 17,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 18,
+      "core": 18,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 19,
+      "core": 19,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 20,
+      "core": 20,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 21,
+      "core": 21,
+      "efficiency": 0
+    },
+    {
+      "group": 0,
+      "logical": 22,
+      "core": 22,
+      "efficiency": 1
+    },
+    {
+      "group": 0,
+      "logical": 23,
+      "core": 23,
+      "efficiency": 1
+    }
+  ],
+  "inputs": {
+    "Release": {
+      "stock": {
+        "slang-compiler.dll": "f2fe63bb7963f0829b6758f0629677e38c41195b9fa1b8e2dd2c656848f8ed66",
+        "slang-unit-test-tool.dll": "0a0a849a5a9738916853f47502f785bc0a5c4e9edda00c453f979a0ced896b73",
+        "test-server.exe": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25",
+        "slang-test.exe": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf"
+      },
+      "build": {
+        "slang-compiler.dll": "f2fe63bb7963f0829b6758f0629677e38c41195b9fa1b8e2dd2c656848f8ed66",
+        "slang-unit-test-tool.dll": "0a0a849a5a9738916853f47502f785bc0a5c4e9edda00c453f979a0ced896b73",
+        "test-server.exe": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0",
+        "slang-test-cpp.exe": "56a51ae7f76bfe2a2b7b30ea15d1fb7cf68b9f8e3f782de2a4891254e0eee602"
+      }
+    },
+    "Debug": {
+      "stock": {
+        "slang-compiler.dll": "b6191dc04858557aedd4b0286ee2a46ff3a43313e5e391227bcd3e8870c845a9",
+        "slang-unit-test-tool.dll": "17f5933325fa4f7612f2ec61413adb031b357b4944f16880cbd8e6520ecca723",
+        "test-server.exe": "bfe50737a4ec611cae76fd438e725384309930696cfe45db4cf121bbc16e8b67",
+        "slang-test.exe": "8176839d7bafb7d4f81b0c92bc122320dea8cf805ea58d982facf700cbee1480"
+      },
+      "build": {
+        "slang-compiler.dll": "b6191dc04858557aedd4b0286ee2a46ff3a43313e5e391227bcd3e8870c845a9",
+        "slang-unit-test-tool.dll": "17f5933325fa4f7612f2ec61413adb031b357b4944f16880cbd8e6520ecca723",
+        "test-server.exe": "20521eb1ebb71923554d6089c08728ecf5c0ffe28dd75236ba79f481ecb01ab0",
+        "slang-test-cpp.exe": "43f4599b0c7468445713b92b7185fdc9dc456ec6f6122d1b8ffc47833050b111"
+      }
+    }
+  },
+  "history_sha256": "0572e645055f72c1a7946e025dcbfa9b19cde8ea0f07cb4eb17888d6d54e4650"
+}

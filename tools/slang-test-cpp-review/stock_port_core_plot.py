@@ -1,0 +1,71 @@
+"""Draw the three-runner comparison at five matched core counts and verify independent suite intervals."""
+
+import argparse
+from pathlib import Path
+
+from plot import draw
+from profile_run import cpu_bins
+from replay_trial_review import read, save
+from stock_port_core_review import SIDES, directories
+
+
+def run(root, ports, corrected, dest):
+    manifest = read(root / "plan.json")
+    intervals = []
+    for base, pattern in ((root, "*/run.json"), (ports, "*/run.json"), (corrected, "*/*/run.json")):
+        for path in (base / "arms").glob(pattern):
+            r = read(path)
+            if r["remaining_after_cleanup"] or r["verified_tree_empty_s"] is None:
+                raise ValueError(f"Unverified process-tree cleanup at {path}")
+            intervals.append(
+                dict(
+                    arm=str(path.parent.relative_to(base.parent)),
+                    launch_ns=r["launch_utc_ns"],
+                    empty_ns=r["launch_utc_ns"] + round(r["verified_tree_empty_s"] * 1e9),
+                )
+            )
+    intervals.sort(key=lambda i: i["launch_ns"])
+    gap = min((b["launch_ns"] - a["empty_ns"]) / 1e9 for a, b in zip(intervals, intervals[1:]))
+    if gap <= 0:
+        raise ValueError(f"Concurrent timing intervals, gap {gap}s")
+    save(dest / "exclusive-intervals.json", dict(minimum_gap_s=gap, runs=intervals))
+    for cfg in ("Release", "Debug"):
+        data, panels = {}, []
+        for n in (1, 2, 4, 8, 16):
+            keys = []
+            for arm, side in zip("ABC", SIDES, strict=True):
+                directory = directories(root, cfg, n)[side]
+                metric, protocol = read(directory / "run.json"), read(directory / "protocol.json")
+                if (
+                    protocol["logical"] != manifest["logical"][str(n)]
+                    or protocol["server_limit"] != n
+                ):
+                    raise ValueError(directory)
+                key = arm + str(n)
+                keys.append(key)
+                data[key] = dict(
+                    arm=arm,
+                    workers=n,
+                    elapsed_s=metric["parent_wall_s"],
+                    bins=cpu_bins(read(directory / "run.activity.json"), metric),
+                )
+            panels.append((n, keys, None))
+        subtitle = f"Windows {cfg} full default suite  /  matching physical cores and servers  /  five-second averages  /  time axis scaled per panel"
+        draw(
+            data,
+            panels,
+            dest / (cfg.lower() + "-utilization.png"),
+            subtitle,
+            ("Stock", "Prototype", "Port"),
+            ("Stock C++", "Independent C++ prototype", "Ported stock C++"),
+            matched_cores=True,
+            panel_times=True,
+        )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("root", "ports", "corrected", "dest"):
+        p.add_argument(name, type=lambda s: Path(s).resolve())
+    a = p.parse_args()
+    run(a.root, a.ports, a.corrected, a.dest)

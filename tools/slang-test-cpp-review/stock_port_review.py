@@ -55,7 +55,7 @@ def workload_args(protocol):
     args = iter(protocol["command"][1:])
     result = []
     for arg in args:
-        if arg == "-test-schedule-history":
+        if arg in ("-test-schedule-history", "--cpp-schedule", "--cpp-history"):
             next(args)
         elif arg not in ("-dependency-safe-schedule", "-blocking-test-server-input"):
             result.append(arg)
@@ -104,7 +104,11 @@ def compare(left, right, stream):
             raise ValueError(f"{key} differs between {left} and {right}")
     if workload_args(source) != workload_args(target):
         raise ValueError(f"Different selection between {left} and {right}")
-    if source["env"] != {k: v for k, v in target["env"].items() if k != "SLANG_CPP_EVENTS"}:
+    environments = [
+        {k: v for k, v in control["env"].items() if k != "SLANG_CPP_EVENTS"}
+        for control in (source, target)
+    ]
+    if environments[0] != environments[1]:
         raise ValueError(f"Different test environment at {right}")
     sdk = Path(source["command"][0]).parent
     left_dlls = source.get("runtime_binaries") or {name: digest(sdk / name) for name in DLLS}

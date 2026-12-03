@@ -1,0 +1,34 @@
+# Default-suite comparison of stock, the independent prototype and the port
+
+The matrix comprises 30 local full default-suite invocations. Each of the two build configurations has five matched settings and three runners. Each invocation uses the normal file and unit selections and retries. The only stock arguments for selection and worker allocation are `-use-test-server -server-count N`. The two scheduled implementations use the same frozen default-suite cost history, the same native worker, and their native event ledger. The port runs as `slang-test.exe -test-schedule-history <path>`. The independent prototype uses `slang-test-cpp.exe --cpp-schedule history --cpp-history <path>`. The stock reference uses its original coordinator and worker. All three load the same corrected compiler and native unit module within each build configuration.
+
+| Physical cores | Test servers | Workstation allocation |
+|---:|---:|---|
+| 1 | 1 | 1 performance core |
+| 2 | 2 | 2 performance cores |
+| 4 | 4 | 4 performance cores |
+| 8 | 8 | 8 performance cores |
+| 16 | 16 | 8 performance cores and 8 efficiency cores |
+
+The Win32 Job Object constrains the whole process tree. Each arm uses a fresh source fixture and private SDK. Its coordinator affinity and inherited job mask are recorded and checked. The experiment mutex is shared with builds, controls and all other local runner timings. Launch order rotates between conditions. The preselected 8-core group runs first. This matrix uses one invocation per runner and setting. Small timing differences require repeat measurements to establish their direction. A change in the executed cases or their retries can also change runtime.
+
+The independent executable is frozen from the corrected CI prototype trial. The integrated port also contains the stock Debug file-retry threshold correction. The per-case and recording comparisons check the effect of this difference on the workload. Release and Debug use their respective pinned source and module revisions. Hardware T4 and hosted CI runs are outside this local workstation comparison.
+
+[Binary identities, CPU topology, logical processor selections and arm order](plan.json) · [Stock port and patch series](../stock-ports/README.md) · [Independent prototype](../rollout-corrections/README.md)
+
+## Reproduction
+
+After building the [stock port and the corrected SDKs](../stock-ports/reproduction.md), run the following from the review checkout. Each suite arm includes the process-tree CPU, peak commit and cleanup measurements. The audit compares first and final signals, all intervening reports, executable products and every native recorder-session member with its multiplicity. It audits the retained files across the staged suite fixture. The three-way utilization charts use the same five-second bins and worker measurements as the original review.
+
+```powershell
+$helpers = 'tools/slang-test-cpp-review'
+$harness = '../slang-rust-trial/tools/slang-test-rs/trial'
+$corrected = '../output/cpp-runner/rollout-corrections'
+$ports = '../output/cpp-runner/stock-ports'
+$out = '../output/cpp-runner/stock-ports-default-core-sweep-reproduction'
+python -B "$helpers/stock_port_core_sweep.py" $out $ports $corrected $harness
+if ($LASTEXITCODE) { throw 'Matrix arm failed to complete' }
+python -B "$helpers/stock_port_core_review.py" $out $ports $corrected "$out/review" $harness
+if ($LASTEXITCODE) { throw 'Outcome audit failed' }
+python -B "$helpers/stock_port_core_plot.py" $out $ports $corrected "$out/review"
+```
