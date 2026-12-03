@@ -1,0 +1,8 @@
+{
+  "debug-nogpu-4c-4s-stock/primary": {},
+  "debug-nogpu-4c-8s-stock/primary": {},
+  "release-nogpu-4c-4s-stock/primary": {},
+  "release-nogpu-4c-8s-stock/primary": {},
+  "release-t4-8c-8s-stock/primary": {},
+  "release-t4-8c-8s-stock/t4-only": {}
+}

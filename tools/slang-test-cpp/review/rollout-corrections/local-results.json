@@ -1,0 +1,3117 @@
+{
+  "arms": {
+    "debug-nogpu-4c-4s-prototype": {
+      "passes": {
+        "primary": {
+          "part": "primary",
+          "wall_s": 859.1382059999742,
+          "tree_cpu_s": 3308.765625,
+          "coordinator_cpu_s": 382.765625,
+          "job_processes": 2574,
+          "user_s": 2546.875,
+          "kernel_s": 761.890625,
+          "mean_cores": 3.8512611846295886,
+          "cpu_percent_of_allocation": 96.28152961573971,
+          "peak_commit_gib": 8.282970428466797,
+          "exit": 1,
+          "survivors_at_grace": {
+            "processes": 0,
+            "sampled": []
+          },
+          "remaining": 0,
+          "supervisor": null,
+          "cases": {
+            "unique": 11684,
+            "final_counts": {
+              "ignored": 836,
+              "pass": 10808,
+              "fail": 40
+            },
+            "missing_final": 0,
+            "repeated_final": 0
+          },
+          "schedule": {
+            "admitted_groups": 6086,
+            "max_queued": 64,
+            "max_active_groups": 4,
+            "max_device_groups": 2,
+            "distinct_reserved_paths": 164,
+            "paths_reserved_by_multiple_groups": 6,
+            "verified_module_inputs": 67,
+            "selected": 11684,
+            "final": 11684,
+            "errors": {},
+            "examples": []
+          },
+          "phases": {
+            "files": {
+              "groups": 5281,
+              "admitted_span_s": 746.699805,
+              "group_seconds": 2953.310715,
+              "mean_occupied_slots": 3.9551513141214762,
+              "longest_groups": [
+                {
+                  "group": "tests/glsl-intrinsic/intrinsic-texture.slang",
+                  "begin_s": 77.853866,
+                  "end_s": 166.15824,
+                  "seconds": 88.304374
+                },
+                {
+                  "group": "tests/bugs/interface-lvalue.slang",
+                  "begin_s": 97.343791,
+                  "end_s": 171.707422,
+                  "seconds": 74.363631
+                },
+                {
+                  "group": "tests/cpp-compiler/c-compile.c",
+                  "begin_s": 100.539387,
+                  "end_s": 171.064937,
+                  "seconds": 70.52555
+                },
+                {
+                  "group": "tests/diagnostics/local-line.slang",
+                  "begin_s": 225.589026,
+                  "end_s": 289.039345,
+                  "seconds": 63.450319
+                },
+                {
+                  "group": "tests/numerics/interfaces-builtins.slang",
+                  "begin_s": 283.564495,
+                  "end_s": 346.897461,
+                  "seconds": 63.332966
+                },
+                {
+                  "group": "tests/cpp-compiler/simple-c-compile.c",
+                  "begin_s": 110.534479,
+                  "end_s": 172.238464,
+                  "seconds": 61.703985
+                },
+                {
+                  "group": "tests/cpp-compiler/c-compile-error.c",
+                  "begin_s": 200.448706,
+                  "end_s": 259.040294,
+                  "seconds": 58.591588
+                },
+                {
+                  "group": "tests/numerics/codegen.slang",
+                  "begin_s": 278.808955,
+                  "end_s": 334.059593,
+                  "seconds": 55.250638
+                },
+                {
+                  "group": "tests/diagnostics/syntax-error-intrinsic.slang",
+                  "begin_s": 190.502619,
+                  "end_s": 235.642704,
+                  "seconds": 45.140085
+                },
+                {
+                  "group": "tests/neural/outerproduct-accumulate-tiled-test-arbitrary-size.slang",
+                  "begin_s": 4.131834,
+                  "end_s": 38.820876,
+                  "seconds": 34.689042
+                },
+                {
+                  "group": "tests/numerics/custom-integer.slang",
+                  "begin_s": 296.951687,
+                  "end_s": 329.382307,
+                  "seconds": 32.43062
+                },
+                {
+                  "group": "tests/glsl-intrinsic/intrinsic-basic-vector.slang",
+                  "begin_s": 214.638781,
+                  "end_s": 245.571268,
+                  "seconds": 30.932487
+                }
+              ]
+            },
+            "slang-unit-test-tool": {
+              "groups": 727,
+              "admitted_span_s": 104.76274599999999,
+              "group_seconds": 418.967603,
+              "mean_occupied_slots": 3.999204096845648,
+              "longest_groups": [
+                {
+                  "group": "slang-unit-test-tool/libraryUnloadReleasesMemory.internal",
+                  "begin_s": 752.212758,
+                  "end_s": 789.655282,
+                  "seconds": 37.442524
+                },
+                {
+                  "group": "slang-unit-test-tool/coverageCpuRuntimeDispatch.internal",
+                  "begin_s": 752.212318,
+                  "end_s": 783.939367,
+                  "seconds": 31.727049
+                },
+                {
+                  "group": "slang-unit-test-tool/compileBenchmark.internal",
+                  "begin_s": 779.372119,
+                  "end_s": 803.465554,
+                  "seconds": 24.093435
+                },
+                {
+                  "group": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+                  "begin_s": 752.212099,
+                  "end_s": 767.915449,
+                  "seconds": 15.70335
+                },
+                {
+                  "group": "slang-unit-test-tool/coverageCpuRuntimeExpressionBranches.internal",
+                  "begin_s": 757.091469,
+                  "end_s": 770.81634,
+                  "seconds": 13.724871
+                },
+                {
+                  "group": "slang-unit-test-tool/coverageTracingInvalidCounterWidthFailsCodegen.internal",
+                  "begin_s": 783.939417,
+                  "end_s": 795.66394,
+                  "seconds": 11.724523
+                },
+                {
+                  "group": "slang-unit-test-tool/parallelGenericEntryPointCompile.internal",
+                  "begin_s": 780.937966,
+                  "end_s": 792.530589,
+                  "seconds": 11.592623
+                },
+                {
+                  "group": "slang-unit-test-tool/replayContextLockIfActiveResolvesEnvOnFirstCall.internal",
+                  "begin_s": 770.816397,
+                  "end_s": 779.372068,
+                  "seconds": 8.555671
+                },
+                {
+                  "group": "slang-unit-test-tool/comHostCallable.internal",
+                  "begin_s": 767.915502,
+                  "end_s": 776.051693,
+                  "seconds": 8.136191
+                },
+                {
+                  "group": "slang-unit-test-tool/defaultValueBlobReflection.internal",
+                  "begin_s": 789.655338,
+                  "end_s": 795.875398,
+                  "seconds": 6.22006
+                },
+                {
+                  "group": "slang-unit-test-tool/persistentCacheStress.internal",
+                  "begin_s": 752.212419,
+                  "end_s": 757.090877,
+                  "seconds": 4.878458
+                },
+                {
+                  "group": "slang-unit-test-tool/cooperativeVectorMixedTrainingAndNonTrainingMetadata.internal",
+                  "begin_s": 795.875448,
+                  "end_s": 799.643591,
+                  "seconds": 3.768143
+                }
+              ]
+            },
+            "gfx-unit-test-tool": {
+              "groups": 78,
+              "admitted_span_s": 0.013805000000047585,
+              "group_seconds": 0.018971000000000002,
+              "mean_occupied_slots": 1.374212241936589,
+              "longest_groups": [
+                {
+                  "group": "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal",
+                  "begin_s": 856.98937,
+                  "end_s": 856.992893,
+                  "seconds": 0.003523
+                },
+                {
+                  "group": "gfx-unit-test-tool/scopedCoreDebugCallbackClearsBridgeOnException.internal",
+                  "begin_s": 856.989969,
+                  "end_s": 856.992022,
+                  "seconds": 0.002053
+                },
+                {
+                  "group": "gfx-unit-test-tool/scopedCoreDebugCallbackSeparatesRetainedBridgeScopes.internal",
+                  "begin_s": 856.989543,
+                  "end_s": 856.99137,
+                  "seconds": 0.001827
+                },
+                {
+                  "group": "gfx-unit-test-tool/coreDebugCallbackGetStringReturnsIndependentStorage.internal",
+                  "begin_s": 856.989728,
+                  "end_s": 856.99141,
+                  "seconds": 0.001682
+                },
+                {
+                  "group": "gfx-unit-test-tool/deviceCacheReusesDebugBridgeAcrossInvocations.internal",
+                  "begin_s": 856.992062,
+                  "end_s": 856.993285,
+                  "seconds": 0.001223
+                },
+                {
+                  "group": "gfx-unit-test-tool/scopedCoreDebugCallbackClearsBridgeOnExit.internal",
+                  "begin_s": 856.992126,
+                  "end_s": 856.992719,
+                  "seconds": 0.000593
+                },
+                {
+                  "group": "gfx-unit-test-tool/scopedCoreDebugCallbackDoesNotLeakAcrossScopes.internal",
+                  "begin_s": 856.992287,
+                  "end_s": 856.992866,
+                  "seconds": 0.000579
+                },
+                {
+                  "group": "gfx-unit-test-tool/rootShaderParameterVulkan.internal",
+                  "begin_s": 856.983139,
+                  "end_s": 856.983331,
+                  "seconds": 0.000192
+                },
+                {
+                  "group": "gfx-unit-test-tool/linkTimeTypeGenericD3D12.internal",
+                  "begin_s": 856.988884,
+                  "end_s": 856.989067,
+                  "seconds": 0.000183
+                },
+                {
+                  "group": "gfx-unit-test-tool/linkTimeTypeLayout.internal",
+                  "begin_s": 856.982691,
+                  "end_s": 856.982864,
+                  "seconds": 0.000173
+                },
+                {
+                  "group": "gfx-unit-test-tool/computeTrivialVulkan.internal",
+                  "begin_s": 856.980427,
+                  "end_s": 856.980599,
+                  "seconds": 0.000172
+                },
+                {
+                  "group": "gfx-unit-test-tool/pointerInParamBlockRoundtripMetal.internal",
+                  "begin_s": 856.99154,
+                  "end_s": 856.991705,
+                  "seconds": 0.000165
+                }
+              ]
+            }
+          },
+          "file_retry": {
+            "console_retried": [],
+            "console_declined": [],
+            "deferred_files": 40,
+            "second_attempt_rpc_cases": []
+          },
+          "transport_replays": 0,
+          "faults": [],
+          "gpu_samples": 401,
+          "gpu_median_percent": 0,
+          "gpu_peak_percent": 12,
+          "device_memory": {
+            "sample_count": 401,
+            "peak_gib": 1.87689208984375,
+            "above_sampled_t4_capacity": 0
+          },
+          "runner": "43f4599b0c7468445713b92b7185fdc9dc456ec6f6122d1b8ffc47833050b111",
+          "worker": "20521eb1ebb71923554d6089c08728ecf5c0ffe28dd75236ba79f481ecb01ab0",
+          "revision": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+          "launch_ns": 1796288464441511400,
+          "empty_ns": 1796289323579778100
+        }
+      },
+      "wall_s": 859.1382059999742,
+      "mean_cores": 3.8512611846295886,
+      "final_fixture_recordings": 142,
+      "recording_issues": [],
+      "peak_commit_gib": 8.282970428466797
+    },
+    "debug-nogpu-4c-4s-stock": {
+      "passes": {
+        "primary": {
+          "part": "primary",
+          "wall_s": 920.4170913000125,
+          "tree_cpu_s": 3033.140625,
+          "coordinator_cpu_s": 178.78125,
+          "job_processes": 2575,
+          "user_s": 2517.984375,
+          "kernel_s": 515.15625,
+          "mean_cores": 3.2953979817084247,
+          "cpu_percent_of_allocation": 82.38494954271061,
+          "peak_commit_gib": 8.523818969726562,
+          "exit": 1,
+          "survivors_at_grace": {
+            "processes": 1,
+            "sampled": [
+              {
+                "pid": 32108,
+                "name": "mspdbsrv.exe",
+                "private_bytes": 11407360
+              }
+            ]
+          },
+          "remaining": 0,
+          "supervisor": null,
+          "cases": {
+            "unique": 11684,
+            "final_counts": {
+              "ignored": 836,
+              "pass": 10808,
+              "fail": 40
+            },
+            "missing_final": 0,
+            "repeated_final": 0
+          },
+          "schedule": null,
+          "phases": {},
+          "file_retry": {
+            "console_retried": [
+              40
+            ],
+            "console_declined": [],
+            "deferred_files": 40,
+            "second_attempt_rpc_cases": null
+          },
+          "transport_replays": null,
+          "faults": [],
+          "gpu_samples": 440,
+          "gpu_median_percent": 0.0,
+          "gpu_peak_percent": 17,
+          "device_memory": {
+            "sample_count": 440,
+            "peak_gib": 1.7313423156738281,
+            "above_sampled_t4_capacity": 0
+          },
+          "runner": "8176839d7bafb7d4f81b0c92bc122320dea8cf805ea58d982facf700cbee1480",
+          "worker": "bfe50737a4ec611cae76fd438e725384309930696cfe45db4cf121bbc16e8b67",
+          "revision": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+          "launch_ns": 1796286440702616000,
+          "empty_ns": 1796287376128919800
+        }
+      },
+      "wall_s": 920.4170913000125,
+      "mean_cores": 3.2953979817084247,
+      "final_fixture_recordings": 142,
+      "recording_issues": [],
+      "peak_commit_gib": 8.523818969726562
+    },
+    "debug-nogpu-4c-8s-prototype": {
+      "passes": {
+        "primary": {
+          "part": "primary",
+          "wall_s": 894.3013127000304,
+          "tree_cpu_s": 3477.265625,
+          "coordinator_cpu_s": 477.578125,
+          "job_processes": 2592,
+          "user_s": 2582.0625,
+          "kernel_s": 895.203125,
+          "mean_cores": 3.8882483740313556,
+          "cpu_percent_of_allocation": 97.2062093507839,
+          "peak_commit_gib": 12.006210327148438,
+          "exit": 1,
+          "survivors_at_grace": {
+            "processes": 0,
+            "sampled": []
+          },
+          "remaining": 0,
+          "supervisor": null,
+          "cases": {
+            "unique": 11684,
+            "final_counts": {
+              "ignored": 836,
+              "pass": 10808,
+              "fail": 40
+            },
+            "missing_final": 0,
+            "repeated_final": 0
+          },
+          "schedule": {
+            "admitted_groups": 6087,
+            "max_queued": 64,
+            "max_active_groups": 8,
+            "max_device_groups": 3,
+            "distinct_reserved_paths": 164,
+            "paths_reserved_by_multiple_groups": 6,
+            "verified_module_inputs": 67,
+            "selected": 11684,
+            "final": 11684,
+            "errors": {},
+            "examples": []
+          },
+          "phases": {
+            "files": {
+              "groups": 5281,
+              "admitted_span_s": 764.1018280000001,
+              "group_seconds": 5560.696375,
+              "mean_occupied_slots": 7.277428441121332,
+              "longest_groups": [
+                {
+                  "group": "tests/numerics/codegen.slang",
+                  "begin_s": 270.073803,
+                  "end_s": 392.222078,
+                  "seconds": 122.148275
+                },
+                {
+                  "group": "tests/diagnostics/local-line.slang",
+                  "begin_s": 211.808145,
+                  "end_s": 327.723254,
+                  "seconds": 115.915109
+                },
+                {
+                  "group": "tests/numerics/interfaces-builtins.slang",
+                  "begin_s": 270.601284,
+                  "end_s": 378.082386,
+                  "seconds": 107.481102
+                },
+                {
+                  "group": "tests/glsl-intrinsic/intrinsic-texture.slang",
+                  "begin_s": 83.411517,
+                  "end_s": 177.697829,
+                  "seconds": 94.286312
+                },
+                {
+                  "group": "tests/diagnostics/syntax-error-intrinsic.slang",
+                  "begin_s": 192.404044,
+                  "end_s": 267.318425,
+                  "seconds": 74.914381
+                },
+                {
+                  "group": "tests/glsl-intrinsic/intrinsic-basic-vector.slang",
+                  "begin_s": 209.236987,
+                  "end_s": 281.654234,
+                  "seconds": 72.417247
+                },
+                {
+                  "group": "tests/metal/math-vector.slang",
+                  "begin_s": 264.729363,
+                  "end_s": 330.954422,
+                  "seconds": 66.225059
+                },
+                {
+                  "group": "tests/cpp-compiler/c-compile-error.c",
+                  "begin_s": 201.36259,
+                  "end_s": 266.960144,
+                  "seconds": 65.597554
+                },
+                {
+                  "group": "tests/cpu-program/class.slang",
+                  "begin_s": 2.255496,
+                  "end_s": 63.202381,
+                  "seconds": 60.946885
+                },
+                {
+                  "group": "tests/front-end/raw-string-literal.slang",
+                  "begin_s": 83.414453,
+                  "end_s": 144.217437,
+                  "seconds": 60.802984
+                },
+                {
+                  "group": "tests/cpp-compiler/cpp-compile.cpp",
+                  "begin_s": 83.411851,
+                  "end_s": 144.032904,
+                  "seconds": 60.621053
+                },
+                {
+                  "group": "tests/cpu-program/string-passing.slang",
+                  "begin_s": 1.970942,
+                  "end_s": 58.990249,
+                  "seconds": 57.019307
+                }
+              ]
+            },
+            "slang-unit-test-tool": {
+              "groups": 728,
+              "admitted_span_s": 126.47061299999996,
+              "group_seconds": 988.800963,
+              "mean_occupied_slots": 7.818424688113122,
+              "longest_groups": [
+                {
+                  "group": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+                  "begin_s": 765.504367,
+                  "end_s": 889.090547,
+                  "seconds": 123.58618
+                },
+                {
+                  "group": "slang-unit-test-tool/coverageCpuRuntimeDispatch.internal",
+                  "begin_s": 765.50382,
+                  "end_s": 840.008798,
+                  "seconds": 74.504978
+                },
+                {
+                  "group": "slang-unit-test-tool/libraryUnloadReleasesMemory.internal",
+                  "begin_s": 765.504673,
+                  "end_s": 819.006416,
+                  "seconds": 53.501743
+                },
+                {
+                  "group": "slang-unit-test-tool/comHostCallable.internal",
+                  "begin_s": 765.506464,
+                  "end_s": 802.169711,
+                  "seconds": 36.663247
+                },
+                {
+                  "group": "slang-unit-test-tool/TestServerParentMonitorIntegration.internal",
+                  "begin_s": 765.538195,
+                  "end_s": 800.100667,
+                  "seconds": 34.562472
+                },
+                {
+                  "group": "slang-unit-test-tool/parallelGenericEntryPointCompile.internal",
+                  "begin_s": 793.257913,
+                  "end_s": 827.24984,
+                  "seconds": 33.991927
+                },
+                {
+                  "group": "slang-unit-test-tool/coverageCpuRuntimeExpressionBranches.internal",
+                  "begin_s": 765.504933,
+                  "end_s": 799.113411,
+                  "seconds": 33.608478
+                },
+                {
+                  "group": "slang-unit-test-tool/compileBenchmark.internal",
+                  "begin_s": 770.519862,
+                  "end_s": 799.889188,
+                  "seconds": 29.369326
+                },
+                {
+                  "group": "slang-unit-test-tool/replayContextLockIfActiveResolvesEnvOnFirstCall.internal",
+                  "begin_s": 765.537634,
+                  "end_s": 790.457598,
+                  "seconds": 24.919964
+                },
+                {
+                  "group": "slang-unit-test-tool/getResultAsFileSystemSharedArtifact.internal",
+                  "begin_s": 827.249889,
+                  "end_s": 836.298573,
+                  "seconds": 9.048684
+                },
+                {
+                  "group": "slang-unit-test-tool/defaultValueBlobReflection.internal",
+                  "begin_s": 799.889237,
+                  "end_s": 808.777974,
+                  "seconds": 8.888737
+                },
+                {
+                  "group": "slang-unit-test-tool/coverageTracingInvalidCounterWidthFailsCodegen.internal",
+                  "begin_s": 799.113464,
+                  "end_s": 807.526683,
+                  "seconds": 8.413219
+                }
+              ]
+            },
+            "gfx-unit-test-tool": {
+              "groups": 78,
+              "admitted_span_s": 0.016340999999897576,
+              "group_seconds": 0.027015,
+              "mean_occupied_slots": 1.653203598321359,
+              "longest_groups": [
+                {
+                  "group": "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal",
+                  "begin_s": 889.10683,
+                  "end_s": 889.111919,
+                  "seconds": 0.005089
+                },
+                {
+                  "group": "gfx-unit-test-tool/deviceCacheReusesDebugBridgeAcrossInvocations.internal",
+                  "begin_s": 889.107828,
+                  "end_s": 889.110895,
+                  "seconds": 0.003067
+                },
+                {
+                  "group": "gfx-unit-test-tool/coreDebugCallbackGetStringReturnsIndependentStorage.internal",
+                  "begin_s": 889.10725,
+                  "end_s": 889.109952,
+                  "seconds": 0.002702
+                },
+                {
+                  "group": "gfx-unit-test-tool/scopedCoreDebugCallbackClearsBridgeOnException.internal",
+                  "begin_s": 889.107568,
+                  "end_s": 889.110195,
+                  "seconds": 0.002627
+                },
+                {
+                  "group": "gfx-unit-test-tool/scopedCoreDebugCallbackSeparatesRetainedBridgeScopes.internal",
+                  "begin_s": 889.107041,
+                  "end_s": 889.109191,
+                  "seconds": 0.00215
+                },
+                {
+                  "group": "gfx-unit-test-tool/scopedCoreDebugCallbackClearsBridgeOnExit.internal",
+                  "begin_s": 889.108392,
+                  "end_s": 889.110473,
+                  "seconds": 0.002081
+                },
+                {
+                  "group": "gfx-unit-test-tool/scopedCoreDebugCallbackDoesNotLeakAcrossScopes.internal",
+                  "begin_s": 889.109278,
+                  "end_s": 889.111259,
+                  "seconds": 0.001981
+                },
+                {
+                  "group": "gfx-unit-test-tool/neuralSlangNetworkConverterMetal.internal",
+                  "begin_s": 889.108969,
+                  "end_s": 889.110019,
+                  "seconds": 0.00105
+                },
+                {
+                  "group": "gfx-unit-test-tool/pointerInParamBlockRoundtripVulkan.internal",
+                  "begin_s": 889.101874,
+                  "end_s": 889.102096,
+                  "seconds": 0.000222
+                },
+                {
+                  "group": "gfx-unit-test-tool/existingDeviceHandleVulkan.internal",
+                  "begin_s": 889.096504,
+                  "end_s": 889.096717,
+                  "seconds": 0.000213
+                },
+                {
+                  "group": "gfx-unit-test-tool/computeSmokeD3D12.internal",
+                  "begin_s": 889.101738,
+                  "end_s": 889.10193,
+                  "seconds": 0.000192
+                },
+                {
+                  "group": "gfx-unit-test-tool/neuralSlangNetworkConverterCUDA.internal",
+                  "begin_s": 889.095578,
+                  "end_s": 889.09575,
+                  "seconds": 0.000172
+                }
+              ]
+            }
+          },
+          "file_retry": {
+            "console_retried": [],
+            "console_declined": [],
+            "deferred_files": 40,
+            "second_attempt_rpc_cases": []
+          },
+          "transport_replays": 0,
+          "faults": [],
+          "gpu_samples": 432,
+          "gpu_median_percent": 0.0,
+          "gpu_peak_percent": 6,
+          "device_memory": {
+            "sample_count": 432,
+            "peak_gib": 1.6743965148925781,
+            "above_sampled_t4_capacity": 0
+          },
+          "runner": "43f4599b0c7468445713b92b7185fdc9dc456ec6f6122d1b8ffc47833050b111",
+          "worker": "20521eb1ebb71923554d6089c08728ecf5c0ffe28dd75236ba79f481ecb01ab0",
+          "revision": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+          "launch_ns": 1796289705288352100,
+          "empty_ns": 1796290599589706900
+        }
+      },
+      "wall_s": 894.3013127000304,
+      "mean_cores": 3.8882483740313556,
+      "final_fixture_recordings": 142,
+      "recording_issues": [],
+      "peak_commit_gib": 12.006210327148438
+    },
+    "debug-nogpu-4c-8s-stock": {
+      "passes": {
+        "primary": {
+          "part": "primary",
+          "wall_s": 903.3522801999934,
+          "tree_cpu_s": 3301.4375,
+          "coordinator_cpu_s": 203.078125,
+          "job_processes": 2591,
+          "user_s": 2605.03125,
+          "kernel_s": 696.40625,
+          "mean_cores": 3.6546512056947416,
+          "cpu_percent_of_allocation": 91.36628014236854,
+          "peak_commit_gib": 12.18320083618164,
+          "exit": 1,
+          "survivors_at_grace": {
+            "processes": 1,
+            "sampled": [
+              {
+                "pid": 40680,
+                "name": "mspdbsrv.exe",
+                "private_bytes": 15994880
+              }
+            ]
+          },
+          "remaining": 0,
+          "supervisor": null,
+          "cases": {
+            "unique": 11684,
+            "final_counts": {
+              "ignored": 836,
+              "pass": 10808,
+              "fail": 40
+            },
+            "missing_final": 0,
+            "repeated_final": 0
+          },
+          "schedule": null,
+          "phases": {},
+          "file_retry": {
+            "console_retried": [
+              40
+            ],
+            "console_declined": [],
+            "deferred_files": 40,
+            "second_attempt_rpc_cases": null
+          },
+          "transport_replays": null,
+          "faults": [],
+          "gpu_samples": 428,
+          "gpu_median_percent": 0.0,
+          "gpu_peak_percent": 5,
+          "device_memory": {
+            "sample_count": 428,
+            "peak_gib": 1.6127052307128906,
+            "above_sampled_t4_capacity": 0
+          },
+          "runner": "8176839d7bafb7d4f81b0c92bc122320dea8cf805ea58d982facf700cbee1480",
+          "worker": "bfe50737a4ec611cae76fd438e725384309930696cfe45db4cf121bbc16e8b67",
+          "revision": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+          "launch_ns": 1796285348820292500,
+          "empty_ns": 1796286267221991000
+        }
+      },
+      "wall_s": 903.3522801999934,
+      "mean_cores": 3.6546512056947416,
+      "final_fixture_recordings": 142,
+      "recording_issues": [],
+      "peak_commit_gib": 12.18320083618164
+    },
+    "release-nogpu-4c-4s-prototype": {
+      "passes": {
+        "primary": {
+          "part": "primary",
+          "wall_s": 197.97711189999245,
+          "tree_cpu_s": 695.34375,
+          "coordinator_cpu_s": 112.5,
+          "job_processes": 3152,
+          "user_s": 312.984375,
+          "kernel_s": 382.359375,
+          "mean_cores": 3.51224312410038,
+          "cpu_percent_of_allocation": 87.8060781025095,
+          "peak_commit_gib": 7.679088592529297,
+          "exit": 1,
+          "survivors_at_grace": {
+            "processes": 0,
+            "sampled": []
+          },
+          "remaining": 0,
+          "supervisor": null,
+          "cases": {
+            "unique": 11697,
+            "final_counts": {
+              "ignored": 838,
+              "pass": 10819,
+              "fail": 40
+            },
+            "missing_final": 0,
+            "repeated_final": 0
+          },
+          "schedule": {
+            "admitted_groups": 6099,
+            "max_queued": 64,
+            "max_active_groups": 4,
+            "max_device_groups": 4,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 67,
+            "selected": 11697,
+            "final": 11697,
+            "errors": {},
+            "examples": []
+          },
+          "phases": {
+            "files": {
+              "groups": 5282,
+              "admitted_span_s": 143.479824,
+              "group_seconds": 569.117256,
+              "mean_occupied_slots": 3.9665316009866305,
+              "longest_groups": [
+                {
+                  "group": "tests/language-feature/extensions/ptr-extension.slang",
+                  "begin_s": 20.469104,
+                  "end_s": 41.344709,
+                  "seconds": 20.875605
+                },
+                {
+                  "group": "tests/cpu-program/cpu-hello-world-test.slang",
+                  "begin_s": 11.350706,
+                  "end_s": 29.023749,
+                  "seconds": 17.673043
+                },
+                {
+                  "group": "tests/bugs/interface-lvalue.slang",
+                  "begin_s": 41.853373,
+                  "end_s": 59.372395,
+                  "seconds": 17.519022
+                },
+                {
+                  "group": "tests/cpu-program/pointer-basics.slang",
+                  "begin_s": 3.437362,
+                  "end_s": 20.469091,
+                  "seconds": 17.031729
+                },
+                {
+                  "group": "tests/cpp-compiler/simple-c-compile.c",
+                  "begin_s": 48.646048,
+                  "end_s": 65.513071,
+                  "seconds": 16.867023
+                },
+                {
+                  "group": "tests/interop/type-prelude.slang",
+                  "begin_s": 20.606045,
+                  "end_s": 37.346561,
+                  "seconds": 16.740516
+                },
+                {
+                  "group": "tests/diagnostics/local-line.slang",
+                  "begin_s": 79.298878,
+                  "end_s": 95.028213,
+                  "seconds": 15.729335
+                },
+                {
+                  "group": "tests/cpu-program/class-com.slang",
+                  "begin_s": 37.346572,
+                  "end_s": 52.797794,
+                  "seconds": 15.451222
+                },
+                {
+                  "group": "tests/cpp-compiler/cpp-compile.cpp",
+                  "begin_s": 32.734359,
+                  "end_s": 47.192716,
+                  "seconds": 14.458357
+                },
+                {
+                  "group": "tests/front-end/raw-string-literal.slang",
+                  "begin_s": 34.396024,
+                  "end_s": 48.185837,
+                  "seconds": 13.789813
+                },
+                {
+                  "group": "tests/cpu-program/string-passing.slang",
+                  "begin_s": 0.346969,
+                  "end_s": 14.056308,
+                  "seconds": 13.709339
+                },
+                {
+                  "group": "tests/cpp-compiler/c-compile.c",
+                  "begin_s": 47.192727,
+                  "end_s": 58.949981,
+                  "seconds": 11.757254
+                }
+              ]
+            },
+            "slang-unit-test-tool": {
+              "groups": 739,
+              "admitted_span_s": 52.461668,
+              "group_seconds": 206.750757,
+              "mean_occupied_slots": 3.9409871031931347,
+              "longest_groups": [
+                {
+                  "group": "slang-unit-test-tool/coverageCpuRuntimeDispatch.internal",
+                  "begin_s": 144.149103,
+                  "end_s": 166.476773,
+                  "seconds": 22.32767
+                },
+                {
+                  "group": "slang-unit-test-tool/testServerProtocolErrorPersistentGarbleFailsTheRun.internal",
+                  "begin_s": 144.148954,
+                  "end_s": 165.114216,
+                  "seconds": 20.965262
+                },
+                {
+                  "group": "slang-unit-test-tool/testServerProtocolErrorInnocentTestIsNotBlamed.internal",
+                  "begin_s": 144.149003,
+                  "end_s": 164.657534,
+                  "seconds": 20.508531
+                },
+                {
+                  "group": "slang-unit-test-tool/testServerLossInnocentTestIsNotBlamed.internal",
+                  "begin_s": 144.149071,
+                  "end_s": 163.97254,
+                  "seconds": 19.823469
+                },
+                {
+                  "group": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+                  "begin_s": 163.972555,
+                  "end_s": 181.877002,
+                  "seconds": 17.904447
+                },
+                {
+                  "group": "slang-unit-test-tool/comHostCallable.internal",
+                  "begin_s": 181.651774,
+                  "end_s": 192.391744,
+                  "seconds": 10.73997
+                },
+                {
+                  "group": "slang-unit-test-tool/testServerLossPersistentKillerFailsTheRun.internal",
+                  "begin_s": 171.927022,
+                  "end_s": 182.096434,
+                  "seconds": 10.169412
+                },
+                {
+                  "group": "slang-unit-test-tool/coverageCpuRuntimeExpressionBranches.internal",
+                  "begin_s": 177.233046,
+                  "end_s": 186.932549,
+                  "seconds": 9.699503
+                },
+                {
+                  "group": "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+                  "begin_s": 164.657703,
+                  "end_s": 172.368727,
+                  "seconds": 7.711024
+                },
+                {
+                  "group": "slang-unit-test-tool/testServerLossHealthyRunIsUnaffected.internal",
+                  "begin_s": 170.096484,
+                  "end_s": 176.650031,
+                  "seconds": 6.553547
+                },
+                {
+                  "group": "slang-unit-test-tool/SlangcReadFromStdin.internal",
+                  "begin_s": 166.476786,
+                  "end_s": 171.92701,
+                  "seconds": 5.450224
+                },
+                {
+                  "group": "slang-unit-test-tool/libraryUnloadReleasesMemory.internal",
+                  "begin_s": 176.650043,
+                  "end_s": 181.651764,
+                  "seconds": 5.001721
+                }
+              ]
+            },
+            "gfx-unit-test-tool": {
+              "groups": 78,
+              "admitted_span_s": 0.007824999999996862,
+              "group_seconds": 0.011896,
+              "mean_occupied_slots": 1.5202555910549227,
+              "longest_groups": [
+                {
+                  "group": "gfx-unit-test-tool/deviceCacheReusesDebugBridgeAcrossInvocations.internal",
+                  "begin_s": 196.618736,
+                  "end_s": 196.622261,
+                  "seconds": 0.003525
+                },
+                {
+                  "group": "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal",
+                  "begin_s": 196.617679,
+                  "end_s": 196.619653,
+                  "seconds": 0.001974
+                },
+                {
+                  "group": "gfx-unit-test-tool/coreDebugCallbackGetStringReturnsIndependentStorage.internal",
+                  "begin_s": 196.617754,
+                  "end_s": 196.618864,
+                  "seconds": 0.00111
+                },
+                {
+                  "group": "gfx-unit-test-tool/scopedCoreDebugCallbackSeparatesRetainedBridgeScopes.internal",
+                  "begin_s": 196.617696,
+                  "end_s": 196.618731,
+                  "seconds": 0.001035
+                },
+                {
+                  "group": "gfx-unit-test-tool/scopedCoreDebugCallbackClearsBridgeOnException.internal",
+                  "begin_s": 196.617971,
+                  "end_s": 196.618955,
+                  "seconds": 0.000984
+                },
+                {
+                  "group": "gfx-unit-test-tool/computeTrivialVulkan.internal",
+                  "begin_s": 196.614712,
+                  "end_s": 196.615005,
+                  "seconds": 0.000293
+                },
+                {
+                  "group": "gfx-unit-test-tool/scopedCoreDebugCallbackClearsBridgeOnExit.internal",
+                  "begin_s": 196.618869,
+                  "end_s": 196.618995,
+                  "seconds": 0.000126
+                },
+                {
+                  "group": "gfx-unit-test-tool/getCmdQueueHandleVulkan.internal",
+                  "begin_s": 196.614807,
+                  "end_s": 196.614911,
+                  "seconds": 0.000104
+                },
+                {
+                  "group": "gfx-unit-test-tool/linkTimeTypeMultiUseVulkan.internal",
+                  "begin_s": 196.615203,
+                  "end_s": 196.615306,
+                  "seconds": 0.000103
+                },
+                {
+                  "group": "gfx-unit-test-tool/existingDeviceHandleD3D12.internal",
+                  "begin_s": 196.616003,
+                  "end_s": 196.616105,
+                  "seconds": 0.000102
+                },
+                {
+                  "group": "gfx-unit-test-tool/existingDeviceHandleCUDA.internal",
+                  "begin_s": 196.614758,
+                  "end_s": 196.614855,
+                  "seconds": 9.7e-05
+                },
+                {
+                  "group": "gfx-unit-test-tool/existingDeviceHandleVulkan.internal",
+                  "begin_s": 196.61466,
+                  "end_s": 196.614749,
+                  "seconds": 8.9e-05
+                }
+              ]
+            }
+          },
+          "file_retry": {
+            "console_retried": [],
+            "console_declined": [],
+            "deferred_files": 40,
+            "second_attempt_rpc_cases": []
+          },
+          "transport_replays": 0,
+          "faults": [],
+          "gpu_samples": 92,
+          "gpu_median_percent": 0.0,
+          "gpu_peak_percent": 10,
+          "device_memory": {
+            "sample_count": 92,
+            "peak_gib": 1.823333740234375,
+            "above_sampled_t4_capacity": 0
+          },
+          "runner": "56a51ae7f76bfe2a2b7b30ea15d1fb7cf68b9f8e3f782de2a4891254e0eee602",
+          "worker": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0",
+          "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+          "launch_ns": 1796284389405428000,
+          "empty_ns": 1796284587382585700
+        }
+      },
+      "wall_s": 197.97711189999245,
+      "mean_cores": 3.51224312410038,
+      "final_fixture_recordings": 142,
+      "recording_issues": [],
+      "peak_commit_gib": 7.679088592529297
+    },
+    "release-nogpu-4c-4s-stock": {
+      "passes": {
+        "primary": {
+          "part": "primary",
+          "wall_s": 281.3232514000265,
+          "tree_cpu_s": 706.640625,
+          "coordinator_cpu_s": 104.078125,
+          "job_processes": 3152,
+          "user_s": 323.875,
+          "kernel_s": 382.765625,
+          "mean_cores": 2.5118457912147303,
+          "cpu_percent_of_allocation": 62.79614478036825,
+          "peak_commit_gib": 8.890083312988281,
+          "exit": 1,
+          "survivors_at_grace": {
+            "processes": 1,
+            "sampled": [
+              {
+                "pid": 9792,
+                "name": "mspdbsrv.exe",
+                "private_bytes": 18182144
+              }
+            ]
+          },
+          "remaining": 0,
+          "supervisor": null,
+          "cases": {
+            "unique": 11697,
+            "final_counts": {
+              "ignored": 838,
+              "pass": 10819,
+              "fail": 40
+            },
+            "missing_final": 0,
+            "repeated_final": 0
+          },
+          "schedule": null,
+          "phases": {},
+          "file_retry": {
+            "console_retried": [],
+            "console_declined": [
+              40
+            ],
+            "deferred_files": 40,
+            "second_attempt_rpc_cases": null
+          },
+          "transport_replays": null,
+          "faults": [],
+          "gpu_samples": 132,
+          "gpu_median_percent": 0.0,
+          "gpu_peak_percent": 14,
+          "device_memory": {
+            "sample_count": 132,
+            "peak_gib": 1.8880348205566406,
+            "above_sampled_t4_capacity": 0
+          },
+          "runner": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+          "worker": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25",
+          "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+          "launch_ns": 1796284602690637000,
+          "empty_ns": 1796284899035497600
+        }
+      },
+      "wall_s": 281.3232514000265,
+      "mean_cores": 2.5118457912147303,
+      "final_fixture_recordings": 142,
+      "recording_issues": [],
+      "peak_commit_gib": 8.890083312988281
+    },
+    "release-nogpu-4c-8s-prototype": {
+      "passes": {
+        "primary": {
+          "part": "primary",
+          "wall_s": 203.97280789999058,
+          "tree_cpu_s": 727.03125,
+          "coordinator_cpu_s": 147.09375,
+          "job_processes": 3166,
+          "user_s": 323.4375,
+          "kernel_s": 403.59375,
+          "mean_cores": 3.56435378561082,
+          "cpu_percent_of_allocation": 89.1088446402705,
+          "peak_commit_gib": 11.33200454711914,
+          "exit": 1,
+          "survivors_at_grace": {
+            "processes": 0,
+            "sampled": []
+          },
+          "remaining": 0,
+          "supervisor": null,
+          "cases": {
+            "unique": 11697,
+            "final_counts": {
+              "ignored": 838,
+              "pass": 10819,
+              "fail": 40
+            },
+            "missing_final": 0,
+            "repeated_final": 0
+          },
+          "schedule": {
+            "admitted_groups": 6099,
+            "max_queued": 64,
+            "max_active_groups": 8,
+            "max_device_groups": 4,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 67,
+            "selected": 11697,
+            "final": 11697,
+            "errors": {},
+            "examples": []
+          },
+          "phases": {
+            "files": {
+              "groups": 5282,
+              "admitted_span_s": 149.706299,
+              "group_seconds": 1077.553625,
+              "mean_occupied_slots": 7.197784142669908,
+              "longest_groups": [
+                {
+                  "group": "tests/language-feature/extensions/ptr-extension.slang",
+                  "begin_s": 13.061542,
+                  "end_s": 53.138007,
+                  "seconds": 40.076465
+                },
+                {
+                  "group": "tests/cpp-compiler/c-compile-pass-through-shared-library.c",
+                  "begin_s": 57.086218,
+                  "end_s": 96.032849,
+                  "seconds": 38.946631
+                },
+                {
+                  "group": "tests/bugs/interface-lvalue.slang",
+                  "begin_s": 26.388565,
+                  "end_s": 57.086198,
+                  "seconds": 30.697633
+                },
+                {
+                  "group": "tests/cpp-compiler/c-compile-error.c",
+                  "begin_s": 71.960235,
+                  "end_s": 102.379853,
+                  "seconds": 30.419618
+                },
+                {
+                  "group": "tests/bugs/gh-7499.slang",
+                  "begin_s": 13.50374,
+                  "end_s": 43.470945,
+                  "seconds": 29.967205
+                },
+                {
+                  "group": "tests/cpu-program/class-com.slang",
+                  "begin_s": 21.889296,
+                  "end_s": 51.221339,
+                  "seconds": 29.332043
+                },
+                {
+                  "group": "tests/cpu-program/class-new-single-arg.slang",
+                  "begin_s": 6.269323,
+                  "end_s": 35.570255,
+                  "seconds": 29.300932
+                },
+                {
+                  "group": "tests/diagnostics/local-line.slang",
+                  "begin_s": 74.098345,
+                  "end_s": 102.802645,
+                  "seconds": 28.7043
+                },
+                {
+                  "group": "tests/cpp-compiler/c-compile-shared-library.c",
+                  "begin_s": 68.725136,
+                  "end_s": 95.659984,
+                  "seconds": 26.934848
+                },
+                {
+                  "group": "tests/diagnostics/syntax-error-op-line-2.slang",
+                  "begin_s": 68.613271,
+                  "end_s": 95.351051,
+                  "seconds": 26.73778
+                },
+                {
+                  "group": "tests/diagnostics/syntax-error-intrinsic.slang",
+                  "begin_s": 70.062396,
+                  "end_s": 96.457209,
+                  "seconds": 26.394813
+                },
+                {
+                  "group": "tests/cpu-program/pointer-basics.slang",
+                  "begin_s": 0.779918,
+                  "end_s": 25.73301,
+                  "seconds": 24.953092
+                }
+              ]
+            },
+            "slang-unit-test-tool": {
+              "groups": 739,
+              "admitted_span_s": 51.56052600000001,
+              "group_seconds": 406.926199,
+              "mean_occupied_slots": 7.892204183487188,
+              "longest_groups": [
+                {
+                  "group": "slang-unit-test-tool/coverageCpuRuntimeDispatch.internal",
+                  "begin_s": 150.713238,
+                  "end_s": 196.157713,
+                  "seconds": 45.444475
+                },
+                {
+                  "group": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+                  "begin_s": 150.713149,
+                  "end_s": 195.859027,
+                  "seconds": 45.145878
+                },
+                {
+                  "group": "slang-unit-test-tool/testServerProtocolErrorPersistentGarbleFailsTheRun.internal",
+                  "begin_s": 150.712819,
+                  "end_s": 188.649877,
+                  "seconds": 37.937058
+                },
+                {
+                  "group": "slang-unit-test-tool/testServerProtocolErrorInnocentTestIsNotBlamed.internal",
+                  "begin_s": 150.712923,
+                  "end_s": 187.081946,
+                  "seconds": 36.369023
+                },
+                {
+                  "group": "slang-unit-test-tool/testServerLossInnocentTestIsNotBlamed.internal",
+                  "begin_s": 150.712991,
+                  "end_s": 183.994581,
+                  "seconds": 33.28159
+                },
+                {
+                  "group": "slang-unit-test-tool/testServerLossPersistentKillerFailsTheRun.internal",
+                  "begin_s": 160.298527,
+                  "end_s": 185.508699,
+                  "seconds": 25.210172
+                },
+                {
+                  "group": "slang-unit-test-tool/comHostCallable.internal",
+                  "begin_s": 182.079355,
+                  "end_s": 201.724283,
+                  "seconds": 19.644928
+                },
+                {
+                  "group": "slang-unit-test-tool/testServerLossHealthyRunIsUnaffected.internal",
+                  "begin_s": 155.60788,
+                  "end_s": 173.590165,
+                  "seconds": 17.982285
+                },
+                {
+                  "group": "slang-unit-test-tool/SlangcSeparateDebugInfoOutput.internal",
+                  "begin_s": 150.713291,
+                  "end_s": 164.9963,
+                  "seconds": 14.283009
+                },
+                {
+                  "group": "slang-unit-test-tool/coverageCpuRuntimeExpressionBranches.internal",
+                  "begin_s": 173.961849,
+                  "end_s": 187.6853,
+                  "seconds": 13.723451
+                },
+                {
+                  "group": "slang-unit-test-tool/SlangcReadFromStdin.internal",
+                  "begin_s": 150.713342,
+                  "end_s": 160.298514,
+                  "seconds": 9.585172
+                },
+                {
+                  "group": "slang-unit-test-tool/replayContextLockIfActiveResolvesEnvOnFirstCall.internal",
+                  "begin_s": 185.508712,
+                  "end_s": 194.675665,
+                  "seconds": 9.166953
+                }
+              ]
+            },
+            "gfx-unit-test-tool": {
+              "groups": 78,
+              "admitted_span_s": 0.11627500000000168,
+              "group_seconds": 0.128877,
+              "mean_occupied_slots": 1.1083809933347506,
+              "longest_groups": [
+                {
+                  "group": "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal",
+                  "begin_s": 202.280172,
+                  "end_s": 202.39322,
+                  "seconds": 0.113048
+                },
+                {
+                  "group": "gfx-unit-test-tool/deviceCacheReusesDebugBridgeAcrossInvocations.internal",
+                  "begin_s": 202.280502,
+                  "end_s": 202.282768,
+                  "seconds": 0.002266
+                },
+                {
+                  "group": "gfx-unit-test-tool/scopedCoreDebugCallbackClearsBridgeOnExit.internal",
+                  "begin_s": 202.280561,
+                  "end_s": 202.282673,
+                  "seconds": 0.002112
+                },
+                {
+                  "group": "gfx-unit-test-tool/scopedCoreDebugCallbackDoesNotLeakAcrossScopes.internal",
+                  "begin_s": 202.280653,
+                  "end_s": 202.282635,
+                  "seconds": 0.001982
+                },
+                {
+                  "group": "gfx-unit-test-tool/scopedCoreDebugCallbackSeparatesRetainedBridgeScopes.internal",
+                  "begin_s": 202.280233,
+                  "end_s": 202.282013,
+                  "seconds": 0.00178
+                },
+                {
+                  "group": "gfx-unit-test-tool/coreDebugCallbackGetStringReturnsIndependentStorage.internal",
+                  "begin_s": 202.280309,
+                  "end_s": 202.281881,
+                  "seconds": 0.001572
+                },
+                {
+                  "group": "gfx-unit-test-tool/scopedCoreDebugCallbackClearsBridgeOnException.internal",
+                  "begin_s": 202.280482,
+                  "end_s": 202.282054,
+                  "seconds": 0.001572
+                },
+                {
+                  "group": "gfx-unit-test-tool/existingDeviceHandleVulkan.internal",
+                  "begin_s": 202.277464,
+                  "end_s": 202.277777,
+                  "seconds": 0.000313
+                },
+                {
+                  "group": "gfx-unit-test-tool/computeSmokeVulkan.internal",
+                  "begin_s": 202.277321,
+                  "end_s": 202.277614,
+                  "seconds": 0.000293
+                },
+                {
+                  "group": "gfx-unit-test-tool/precompiledModuleD3D12.internal",
+                  "begin_s": 202.279939,
+                  "end_s": 202.280187,
+                  "seconds": 0.000248
+                },
+                {
+                  "group": "gfx-unit-test-tool/linkTimeDefaultVulkan.internal",
+                  "begin_s": 202.279052,
+                  "end_s": 202.279243,
+                  "seconds": 0.000191
+                },
+                {
+                  "group": "gfx-unit-test-tool/uint16BufferTestD3D12.internal",
+                  "begin_s": 202.279786,
+                  "end_s": 202.279949,
+                  "seconds": 0.000163
+                }
+              ]
+            }
+          },
+          "file_retry": {
+            "console_retried": [],
+            "console_declined": [],
+            "deferred_files": 40,
+            "second_attempt_rpc_cases": []
+          },
+          "transport_replays": 0,
+          "faults": [],
+          "gpu_samples": 96,
+          "gpu_median_percent": 0.0,
+          "gpu_peak_percent": 18,
+          "device_memory": {
+            "sample_count": 96,
+            "peak_gib": 1.8777847290039062,
+            "above_sampled_t4_capacity": 0
+          },
+          "runner": "56a51ae7f76bfe2a2b7b30ea15d1fb7cf68b9f8e3f782de2a4891254e0eee602",
+          "worker": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0",
+          "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+          "launch_ns": 1796284173358507400,
+          "empty_ns": 1796284377331364300
+        }
+      },
+      "wall_s": 203.97280789999058,
+      "mean_cores": 3.56435378561082,
+      "final_fixture_recordings": 142,
+      "recording_issues": [],
+      "peak_commit_gib": 11.33200454711914
+    },
+    "release-nogpu-4c-8s-stock": {
+      "passes": {
+        "primary": {
+          "part": "primary",
+          "wall_s": 236.23826409998583,
+          "tree_cpu_s": 744.421875,
+          "coordinator_cpu_s": 103.328125,
+          "job_processes": 3169,
+          "user_s": 327.46875,
+          "kernel_s": 416.953125,
+          "mean_cores": 3.1511485992164663,
+          "cpu_percent_of_allocation": 78.77871498041166,
+          "peak_commit_gib": 12.206985473632812,
+          "exit": 1,
+          "survivors_at_grace": {
+            "processes": 2,
+            "sampled": [
+              {
+                "pid": 45024,
+                "name": "mspdbsrv.exe",
+                "private_bytes": 20164608
+              },
+              {
+                "pid": 33032,
+                "name": "test-process.exe",
+                "private_bytes": 430080
+              }
+            ]
+          },
+          "remaining": 0,
+          "supervisor": null,
+          "cases": {
+            "unique": 11697,
+            "final_counts": {
+              "ignored": 838,
+              "pass": 10819,
+              "fail": 40
+            },
+            "missing_final": 0,
+            "repeated_final": 0
+          },
+          "schedule": null,
+          "phases": {},
+          "file_retry": {
+            "console_retried": [],
+            "console_declined": [
+              40
+            ],
+            "deferred_files": 40,
+            "second_attempt_rpc_cases": null
+          },
+          "transport_replays": null,
+          "faults": [],
+          "gpu_samples": 113,
+          "gpu_median_percent": 0,
+          "gpu_peak_percent": 9,
+          "device_memory": {
+            "sample_count": 113,
+            "peak_gib": 1.6452217102050781,
+            "above_sampled_t4_capacity": 0
+          },
+          "runner": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+          "worker": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25",
+          "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+          "launch_ns": 1796283911679666600,
+          "empty_ns": 1796284162962889900
+        }
+      },
+      "wall_s": 236.23826409998583,
+      "mean_cores": 3.1511485992164663,
+      "final_fixture_recordings": 142,
+      "recording_issues": [],
+      "peak_commit_gib": 12.206985473632812
+    },
+    "release-t4-8c-8s-prototype": {
+      "passes": {
+        "primary": {
+          "part": "primary",
+          "wall_s": 191.64247479999904,
+          "tree_cpu_s": 951.046875,
+          "coordinator_cpu_s": 15.90625,
+          "job_processes": 169,
+          "user_s": 592.171875,
+          "kernel_s": 358.875,
+          "mean_cores": 4.962610068527485,
+          "cpu_percent_of_allocation": 62.03262585659356,
+          "peak_commit_gib": 38.94419479370117,
+          "exit": 1,
+          "survivors_at_grace": {
+            "processes": 0,
+            "sampled": []
+          },
+          "remaining": 0,
+          "supervisor": null,
+          "cases": {
+            "unique": 18034,
+            "final_counts": {
+              "pass": 9509,
+              "ignored": 8502,
+              "fail": 23
+            },
+            "missing_final": 0,
+            "repeated_final": 0
+          },
+          "schedule": {
+            "admitted_groups": 6225,
+            "max_queued": 64,
+            "max_active_groups": 8,
+            "max_device_groups": 8,
+            "distinct_reserved_paths": 165,
+            "paths_reserved_by_multiple_groups": 7,
+            "verified_module_inputs": 31,
+            "selected": 18034,
+            "final": 18034,
+            "errors": {},
+            "examples": []
+          },
+          "phases": {
+            "files": {
+              "groups": 5407,
+              "admitted_span_s": 176.583143,
+              "group_seconds": 1371.79899,
+              "mean_occupied_slots": 7.768572734034981,
+              "longest_groups": [
+                {
+                  "group": "tests/numerics/differentiable-select.slang",
+                  "begin_s": 3.520946,
+                  "end_s": 31.667752,
+                  "seconds": 28.146806
+                },
+                {
+                  "group": "tests/autodiff/was/warped-sampling-1d.slang",
+                  "begin_s": 3.521242,
+                  "end_s": 27.770369,
+                  "seconds": 24.249127
+                },
+                {
+                  "group": "tests/autodiff/reverse-loop-nested-maxiters-unequal-bounds.slang",
+                  "begin_s": 3.537455,
+                  "end_s": 11.314223,
+                  "seconds": 7.776768
+                },
+                {
+                  "group": "tests/autodiff/custom-fwd-derivative-through-interface-requirement.slang",
+                  "begin_s": 3.529049,
+                  "end_s": 10.601904,
+                  "seconds": 7.072855
+                },
+                {
+                  "group": "tests/serialization/std-lib-serialize.slang",
+                  "begin_s": 3.52828,
+                  "end_s": 10.224496,
+                  "seconds": 6.696216
+                },
+                {
+                  "group": "tests/autodiff/custom-bwd-derivative-through-interface-requirement.slang",
+                  "begin_s": 3.535911,
+                  "end_s": 9.664181,
+                  "seconds": 6.12827
+                },
+                {
+                  "group": "tests/hlsl-intrinsic/wave-multi/wave-multi-prefix-sum-product.slang",
+                  "begin_s": 3.528417,
+                  "end_s": 9.620132,
+                  "seconds": 6.091715
+                },
+                {
+                  "group": "tests/numerics/differentiable-matrix-extrema.slang",
+                  "begin_s": 3.535263,
+                  "end_s": 9.262538,
+                  "seconds": 5.727275
+                },
+                {
+                  "group": "tests/numerics/runtime-values.slang",
+                  "begin_s": 10.601961,
+                  "end_s": 15.270954,
+                  "seconds": 4.668993
+                },
+                {
+                  "group": "tests/autodiff-dstdlib/dstdlib-sqrt.slang",
+                  "begin_s": 41.893853,
+                  "end_s": 46.151887,
+                  "seconds": 4.258034
+                },
+                {
+                  "group": "tests/glsl-intrinsic/shader-subgroup/shader-subgroup-arithmetic_Exclusive.slang",
+                  "begin_s": 9.664226,
+                  "end_s": 13.81103,
+                  "seconds": 4.146804
+                },
+                {
+                  "group": "tests/hlsl-intrinsic/wave-multi/wave-multi-prefix-min.slang",
+                  "begin_s": 18.665727,
+                  "end_s": 22.795208,
+                  "seconds": 4.129481
+                }
+              ]
+            },
+            "slang-unit-test-tool": {
+              "groups": 740,
+              "admitted_span_s": 11.474401999999998,
+              "group_seconds": 8.678754,
+              "mean_occupied_slots": 0.7563578476682272,
+              "longest_groups": [
+                {
+                  "group": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+                  "begin_s": 177.43052,
+                  "end_s": 184.857045,
+                  "seconds": 7.426525
+                },
+                {
+                  "group": "slang-unit-test-tool/nvrtcDownstreamArgsComposeAcrossLevels.internal",
+                  "begin_s": 177.431559,
+                  "end_s": 177.814071,
+                  "seconds": 0.382512
+                },
+                {
+                  "group": "slang-unit-test-tool/coverageCudaRuntimeDispatch.internal",
+                  "begin_s": 177.432046,
+                  "end_s": 177.770615,
+                  "seconds": 0.338569
+                },
+                {
+                  "group": "slang-unit-test-tool/cudaCodeGenBug.internal",
+                  "begin_s": 177.433974,
+                  "end_s": 177.599694,
+                  "seconds": 0.16572
+                },
+                {
+                  "group": "slang-unit-test-tool/optixMultipleDefinition.internal",
+                  "begin_s": 177.440823,
+                  "end_s": 177.540084,
+                  "seconds": 0.099261
+                },
+                {
+                  "group": "slang-unit-test-tool/nvrtcPrecompiledHeader.internal",
+                  "begin_s": 177.441074,
+                  "end_s": 177.524854,
+                  "seconds": 0.08378
+                },
+                {
+                  "group": "slang-unit-test-tool/optixMultipleDefinition.internal",
+                  "begin_s": 188.822484,
+                  "end_s": 188.904439,
+                  "seconds": 0.081955
+                },
+                {
+                  "group": "slang-unit-test-tool/getDownstreamCompilerPath.internal",
+                  "begin_s": 177.448905,
+                  "end_s": 177.52476,
+                  "seconds": 0.075855
+                },
+                {
+                  "group": "slang-unit-test-tool/nvrtcPrecompiledHeaderInvalidation.internal",
+                  "begin_s": 177.448852,
+                  "end_s": 177.45009,
+                  "seconds": 0.001238
+                },
+                {
+                  "group": "slang-unit-test-tool/bindlessSpaceMetadataHLSLSamplerHandle.internal",
+                  "begin_s": 177.434858,
+                  "end_s": 177.435294,
+                  "seconds": 0.000436
+                },
+                {
+                  "group": "slang-unit-test-tool/replayContextOrphanNoteCancelledByReplayedRelease.internal",
+                  "begin_s": 177.432168,
+                  "end_s": 177.4325,
+                  "seconds": 0.000332
+                },
+                {
+                  "group": "slang-unit-test-tool/commandOptionsAddValuesViaPairs.internal",
+                  "begin_s": 177.443565,
+                  "end_s": 177.443852,
+                  "seconds": 0.000287
+                }
+              ]
+            },
+            "gfx-unit-test-tool": {
+              "groups": 78,
+              "admitted_span_s": 3.932555000000008,
+              "group_seconds": 31.076221,
+              "mean_occupied_slots": 7.902297869959845,
+              "longest_groups": [
+                {
+                  "group": "gfx-unit-test-tool/neuralSlangNetworkConverterCUDA.internal",
+                  "begin_s": 184.888175,
+                  "end_s": 185.995729,
+                  "seconds": 1.107554
+                },
+                {
+                  "group": "gfx-unit-test-tool/sharedBufferVulkanToCUDA.internal",
+                  "begin_s": 184.888401,
+                  "end_s": 185.873317,
+                  "seconds": 0.984916
+                },
+                {
+                  "group": "gfx-unit-test-tool/neuralTensorViewAddressCUDA.internal",
+                  "begin_s": 184.888285,
+                  "end_s": 185.678047,
+                  "seconds": 0.789762
+                },
+                {
+                  "group": "gfx-unit-test-tool/linkTimeConstantArraySizeVulkan.internal",
+                  "begin_s": 185.396513,
+                  "end_s": 186.153192,
+                  "seconds": 0.756679
+                },
+                {
+                  "group": "gfx-unit-test-tool/createBufferFromHandleVulkan.internal",
+                  "begin_s": 185.995738,
+                  "end_s": 186.740116,
+                  "seconds": 0.744378
+                },
+                {
+                  "group": "gfx-unit-test-tool/neuralSlangNetworkConverterVulkan.internal",
+                  "begin_s": 185.56634,
+                  "end_s": 186.292106,
+                  "seconds": 0.725766
+                },
+                {
+                  "group": "gfx-unit-test-tool/linkTimeConstantStructOffsetsVulkan.internal",
+                  "begin_s": 186.024048,
+                  "end_s": 186.739237,
+                  "seconds": 0.715189
+                },
+                {
+                  "group": "gfx-unit-test-tool/uint16BufferTestVulkan.internal",
+                  "begin_s": 187.598499,
+                  "end_s": 188.30333,
+                  "seconds": 0.704831
+                },
+                {
+                  "group": "gfx-unit-test-tool/computeTrivialVulkan.internal",
+                  "begin_s": 184.888786,
+                  "end_s": 185.58192,
+                  "seconds": 0.693134
+                },
+                {
+                  "group": "gfx-unit-test-tool/bufferBarrierVulkan.internal",
+                  "begin_s": 184.888639,
+                  "end_s": 185.577865,
+                  "seconds": 0.689226
+                },
+                {
+                  "group": "gfx-unit-test-tool/linkTimeDefaultVulkan.internal",
+                  "begin_s": 187.426964,
+                  "end_s": 188.107871,
+                  "seconds": 0.680907
+                },
+                {
+                  "group": "gfx-unit-test-tool/computeSmokeVulkan.internal",
+                  "begin_s": 184.888489,
+                  "end_s": 185.566331,
+                  "seconds": 0.677842
+                }
+              ]
+            }
+          },
+          "file_retry": {
+            "console_retried": [],
+            "console_declined": [],
+            "deferred_files": 22,
+            "second_attempt_rpc_cases": []
+          },
+          "transport_replays": 0,
+          "faults": [],
+          "gpu_samples": 89,
+          "gpu_median_percent": 35,
+          "gpu_peak_percent": 80,
+          "device_memory": {
+            "sample_count": 89,
+            "peak_gib": 22.81938934326172,
+            "above_sampled_t4_capacity": 12
+          },
+          "runner": "56a51ae7f76bfe2a2b7b30ea15d1fb7cf68b9f8e3f782de2a4891254e0eee602",
+          "worker": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0",
+          "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+          "launch_ns": 1796284913190967500,
+          "empty_ns": 1796285104833472200
+        },
+        "t4-only": {
+          "part": "t4-only",
+          "wall_s": 9.650683699990623,
+          "tree_cpu_s": 14.921875,
+          "coordinator_cpu_s": 7.203125,
+          "job_processes": 83,
+          "user_s": 3.21875,
+          "kernel_s": 11.703125,
+          "mean_cores": 1.5461987423766153,
+          "cpu_percent_of_allocation": 19.32748427970769,
+          "peak_commit_gib": 0.9986152648925781,
+          "exit": 0,
+          "survivors_at_grace": {
+            "processes": 0,
+            "sampled": []
+          },
+          "remaining": 0,
+          "supervisor": null,
+          "cases": {
+            "unique": 1,
+            "final_counts": {
+              "pass": 1
+            },
+            "missing_final": 0,
+            "repeated_final": 0
+          },
+          "schedule": {
+            "admitted_groups": 1,
+            "max_queued": 1,
+            "max_active_groups": 1,
+            "max_device_groups": 0,
+            "distinct_reserved_paths": 0,
+            "paths_reserved_by_multiple_groups": 0,
+            "verified_module_inputs": 0,
+            "selected": 1,
+            "final": 1,
+            "errors": {},
+            "examples": []
+          },
+          "phases": {
+            "files": {
+              "groups": 1,
+              "admitted_span_s": 9.162172,
+              "group_seconds": 9.162172,
+              "mean_occupied_slots": 1.0,
+              "longest_groups": [
+                {
+                  "group": "tests/cpu-program/gfx-smoke.slang",
+                  "begin_s": 0.366947,
+                  "end_s": 9.529119,
+                  "seconds": 9.162172
+                }
+              ]
+            }
+          },
+          "file_retry": {
+            "console_retried": [],
+            "console_declined": [],
+            "deferred_files": 0,
+            "second_attempt_rpc_cases": []
+          },
+          "transport_replays": 0,
+          "faults": [],
+          "gpu_samples": 4,
+          "gpu_median_percent": 0.0,
+          "gpu_peak_percent": 0,
+          "device_memory": {
+            "sample_count": 4,
+            "peak_gib": 1.5557899475097656,
+            "above_sampled_t4_capacity": 0
+          },
+          "runner": "56a51ae7f76bfe2a2b7b30ea15d1fb7cf68b9f8e3f782de2a4891254e0eee602",
+          "worker": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0",
+          "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+          "launch_ns": 1796285104952168900,
+          "empty_ns": 1796285114602889400
+        }
+      },
+      "wall_s": 201.29315849998966,
+      "mean_cores": 4.7988156040586425,
+      "final_fixture_recordings": 0,
+      "recording_issues": [],
+      "peak_commit_gib": 38.94419479370117
+    },
+    "release-t4-8c-8s-stock": {
+      "passes": {
+        "primary": {
+          "part": "primary",
+          "wall_s": 204.5871508999844,
+          "tree_cpu_s": 901.734375,
+          "coordinator_cpu_s": 13.875,
+          "job_processes": 169,
+          "user_s": 555.671875,
+          "kernel_s": 346.0625,
+          "mean_cores": 4.407580686437277,
+          "cpu_percent_of_allocation": 55.09475858046596,
+          "peak_commit_gib": 33.67006301879883,
+          "exit": 1,
+          "survivors_at_grace": {
+            "processes": 0,
+            "sampled": []
+          },
+          "remaining": 0,
+          "supervisor": null,
+          "cases": {
+            "unique": 18034,
+            "final_counts": {
+              "pass": 9509,
+              "ignored": 8502,
+              "fail": 23
+            },
+            "missing_final": 0,
+            "repeated_final": 0
+          },
+          "schedule": null,
+          "phases": {},
+          "file_retry": {
+            "console_retried": [],
+            "console_declined": [
+              22
+            ],
+            "deferred_files": 22,
+            "second_attempt_rpc_cases": null
+          },
+          "transport_replays": null,
+          "faults": [],
+          "gpu_samples": 96,
+          "gpu_median_percent": 33.0,
+          "gpu_peak_percent": 70,
+          "device_memory": {
+            "sample_count": 96,
+            "peak_gib": 19.414974212646484,
+            "above_sampled_t4_capacity": 4
+          },
+          "runner": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+          "worker": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25",
+          "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+          "launch_ns": 1796285124104975800,
+          "empty_ns": 1796285328692167400
+        },
+        "t4-only": {
+          "part": "t4-only",
+          "wall_s": 9.45658540003933,
+          "tree_cpu_s": 14.984375,
+          "coordinator_cpu_s": 7.28125,
+          "job_processes": 99,
+          "user_s": 2.78125,
+          "kernel_s": 12.203125,
+          "mean_cores": 1.584543930617671,
+          "cpu_percent_of_allocation": 19.806799132720887,
+          "peak_commit_gib": 1.5309104919433594,
+          "exit": 0,
+          "survivors_at_grace": {
+            "processes": 0,
+            "sampled": []
+          },
+          "remaining": 0,
+          "supervisor": null,
+          "cases": {
+            "unique": 1,
+            "final_counts": {
+              "pass": 1
+            },
+            "missing_final": 0,
+            "repeated_final": 0
+          },
+          "schedule": null,
+          "phases": {},
+          "file_retry": {
+            "console_retried": [],
+            "console_declined": [],
+            "deferred_files": 0,
+            "second_attempt_rpc_cases": null
+          },
+          "transport_replays": null,
+          "faults": [],
+          "gpu_samples": 4,
+          "gpu_median_percent": 0.0,
+          "gpu_peak_percent": 2,
+          "device_memory": {
+            "sample_count": 4,
+            "peak_gib": 1.5463294982910156,
+            "above_sampled_t4_capacity": 0
+          },
+          "runner": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+          "worker": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25",
+          "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+          "launch_ns": 1796285328815733800,
+          "empty_ns": 1796285338272357500
+        }
+      },
+      "wall_s": 214.04373630002374,
+      "mean_cores": 4.282857166700927,
+      "final_fixture_recordings": 0,
+      "recording_issues": [],
+      "peak_commit_gib": 33.67006301879883
+    }
+  },
+  "comparisons": [
+    {
+      "left": "release-nogpu-4c-4s-stock",
+      "right": "release-nogpu-4c-4s-prototype",
+      "saved_s": 83.34613950003404,
+      "replay_counts": [
+        142,
+        142
+      ],
+      "matched_replays": 142,
+      "reduction_percent": 29.626466737198456,
+      "parts": {
+        "primary": {
+          "differences": {},
+          "programs": {
+            "counts": [
+              12,
+              12
+            ],
+            "changed": [
+              {
+                "name": "class-com.exe",
+                "sha256": [
+                  "1ad446aac28da24bd9600b3abf36f6163735fca7efc83ab70553268cc735bd81",
+                  "a2e2fef1bd8e329b8b83a13f07f46bff51fb5866ba8d6483675fb358255ad205"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "class-new-single-arg.exe",
+                "sha256": [
+                  "fe1dfdd9535fc0feed5b6e809a53912b21e43306a6991b70901f95de7ed167e9",
+                  "b690d23065b1a9676a409239b6dbdbfb92972227b029305f4cec2533e4a28260"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "class.exe",
+                "sha256": [
+                  "f1aa15b3deba35dc09078d236faf27a641fc810fe1ec61125bb0f6941b58d215",
+                  "06b2b8ec49786e75480d30642f65bce3dceeeed652b98568945240e8a2fbef2d"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "cpu-hello-world-test.exe",
+                "sha256": [
+                  "c97355a1a88a8704d8f1492ec126651d44b9ee89d46af6a82c351eb992415869",
+                  "eb570c9e640d5827052583e8129852c3028bd1ea8f8ff2f2dffa4915693818ac"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "gh-7499.exe",
+                "sha256": [
+                  "affe5f299393206c8fd34f4e6b4782844b8a3bcb812b16c86d78c87a848dcdb5",
+                  "4c3fad5a2efce2bd2b413877bd211c36ab6b589cc6e95a2c50bbba39043aa83f"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "interface-lvalue.exe",
+                "sha256": [
+                  "1cb65957e9ddd670a37f8313700351c833c8254ffbf4b0fb7e372767b4b44fa4",
+                  "62f25264bad85e3208cf4c6a8ed23d7efdf2e7c6cc405b9ac08309036178fa3b"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "pointer-basics.exe",
+                "sha256": [
+                  "e00900831c90a3172380389cf82d28927633f0b26e93b567f10cdadec57cff90",
+                  "eb9c6ecb13d31e5d3c7997b67dbc4363c727e6f40771d2ada7897ef214691b68"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "pointer-deref.exe",
+                "sha256": [
+                  "ecdaabdb3d02b1ee4ec53944d2ea78d59b5e99887fb459e15f0f85f9e5aa3757",
+                  "3c9c7e500c502c6d7f9ab48745f6c84c9e15c18db3520fced842f944d4461b39"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "ptr-extension.exe",
+                "sha256": [
+                  "9845d5b1fc31e0453d255250114eb9a4ad5d1579d71058f7a8c43eb749abfae1",
+                  "048540ebbb68ebca05e18276e19129bcda29befd17953bd5515d05e3f53b6a1a"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "raw-string-literal.exe",
+                "sha256": [
+                  "ff9313c17d9855fec2fc9e3815c4378f5b4eb7d65153cb9254f0a5f812cd4bc7",
+                  "ee2c498a533411f86d97815ccae32619f601ecfd72a5644580f71c1e7ba3cdf8"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "string-passing.exe",
+                "sha256": [
+                  "47f0f0ffb777ca7ac18539e3628c25d965cc05988997ff3017cb2ce26a027166",
+                  "e94b8f138aa2f0429473701929c12ed704ba096b6a6a4dbd8b2cd76041f98149"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "type-prelude.exe",
+                "sha256": [
+                  "66f65abb6a402be0e820ba2b51688f598da991c5510dd97e4792e182929011c6",
+                  "e13f5bfa5128699af95205a888d3a5c35757726aaf2566d06d34b28e6630aa4a"
+                ],
+                "equivalent": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "left": "release-nogpu-4c-8s-stock",
+      "right": "release-nogpu-4c-8s-prototype",
+      "saved_s": 32.26545619999524,
+      "replay_counts": [
+        142,
+        142
+      ],
+      "matched_replays": 142,
+      "reduction_percent": 13.658014430015944,
+      "parts": {
+        "primary": {
+          "differences": {},
+          "programs": {
+            "counts": [
+              12,
+              12
+            ],
+            "changed": [
+              {
+                "name": "class-com.exe",
+                "sha256": [
+                  "463d68a68c961506b082c134a643dce59bc6b6722bbdb86b394452702c8ca5d7",
+                  "1016549c2720a9e8af0ae66c822fad00f12d0d6a7ccbf559e3ac2c22d5449f09"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "class-new-single-arg.exe",
+                "sha256": [
+                  "1667608cc2acbe11f2e423997b287febce425afa6c7274349103857e7b16af1b",
+                  "8741d5ee07a435646842af18c3be8387c2cd81c282b8bd51094bc7b0396b9fe0"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "class.exe",
+                "sha256": [
+                  "270fe022a1099ff1e96bee51e78820f017170324ea15e43a217bba1c41b0f54b",
+                  "4b561d8c493f3aaa979d283f7c07c37cdea35c98b2c67bcb2f363c0a22241f02"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "cpu-hello-world-test.exe",
+                "sha256": [
+                  "bf245b8132707a347c278c9875046e082278b1689d6c7f3ed839e2497e570b22",
+                  "690d95bbfb448378968a898e6e23d5dfb792a143291597bc49e84b02ab50cfd7"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "gh-7499.exe",
+                "sha256": [
+                  "bbad7da56ab34a7e3c0878f27548892b10637f746bc5941037146dce05469b32",
+                  "41c50bc95014183085a72e75df1bc566808b67dbe19ea08df9e3e3c847b0a9cb"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "interface-lvalue.exe",
+                "sha256": [
+                  "183f0028563e0eed44dc60b56b1a88506a56707a0d79da9b4b579ff7334d9280",
+                  "3923a5d8c62c6307f9b4931c46786fc8ee0d89e5122ba7536fe0bb3e60c90614"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "pointer-basics.exe",
+                "sha256": [
+                  "bb8f5ca63d74f6927044d1364c404d6eac69a5b90c24b3aee28b2ed883db4199",
+                  "a0f4265cbc95cca90071eddb887c8c22594dbf8b8c6afd6f1e71f49df8ce9775"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "pointer-deref.exe",
+                "sha256": [
+                  "2aa0c27eece4c7c9aa00f02095ca417979bce3f9713c2bdfa3a8449aabdf9004",
+                  "80d58ed72ce1031712d0404ca88b04771c4dba2262b62d68b946ee99976dafc9"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "ptr-extension.exe",
+                "sha256": [
+                  "96cdbd3c9888442d49a117e363942ca48c742542bb05e7b4f009bcff49e02133",
+                  "e1010e08fe40d7a60143a31dfa0d959fb951214e50f2fca54a25df8e299c3a94"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "raw-string-literal.exe",
+                "sha256": [
+                  "3bc459bb43aef896e2ecf1d70a7b8718161f08588e1194f367c8bbd04629a13c",
+                  "8424b5c92121b0bff3285bb975a5938197f7259cc7be379716803f5d866da3b8"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "string-passing.exe",
+                "sha256": [
+                  "fa792b15ea5187830a6c09423e2c7af28ee7e3772bb372b6f6d03bffd78fc666",
+                  "db5937b8f8583b91a38afb20456795e41766d425f853f25bbd1c4914307678c0"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "type-prelude.exe",
+                "sha256": [
+                  "f393e38338a1e282d3006ce3194e5c1089942c50dbe1e3b2a8c3f9c98b4eb8be",
+                  "810b3eecbddf39661acfea93bd3d3bb9cc60a18574706de4bb65baee8e6732a7"
+                ],
+                "equivalent": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "left": "release-nogpu-4c-8s-stock",
+      "right": "release-nogpu-4c-4s-stock",
+      "saved_s": -45.084987300040666,
+      "replay_counts": [
+        142,
+        142
+      ],
+      "matched_replays": 142,
+      "reduction_percent": -19.084540547148123,
+      "parts": {
+        "primary": {
+          "differences": {},
+          "programs": {
+            "counts": [
+              12,
+              12
+            ],
+            "changed": [
+              {
+                "name": "class-com.exe",
+                "sha256": [
+                  "463d68a68c961506b082c134a643dce59bc6b6722bbdb86b394452702c8ca5d7",
+                  "1ad446aac28da24bd9600b3abf36f6163735fca7efc83ab70553268cc735bd81"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "class-new-single-arg.exe",
+                "sha256": [
+                  "1667608cc2acbe11f2e423997b287febce425afa6c7274349103857e7b16af1b",
+                  "fe1dfdd9535fc0feed5b6e809a53912b21e43306a6991b70901f95de7ed167e9"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "class.exe",
+                "sha256": [
+                  "270fe022a1099ff1e96bee51e78820f017170324ea15e43a217bba1c41b0f54b",
+                  "f1aa15b3deba35dc09078d236faf27a641fc810fe1ec61125bb0f6941b58d215"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "cpu-hello-world-test.exe",
+                "sha256": [
+                  "bf245b8132707a347c278c9875046e082278b1689d6c7f3ed839e2497e570b22",
+                  "c97355a1a88a8704d8f1492ec126651d44b9ee89d46af6a82c351eb992415869"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "gh-7499.exe",
+                "sha256": [
+                  "bbad7da56ab34a7e3c0878f27548892b10637f746bc5941037146dce05469b32",
+                  "affe5f299393206c8fd34f4e6b4782844b8a3bcb812b16c86d78c87a848dcdb5"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "interface-lvalue.exe",
+                "sha256": [
+                  "183f0028563e0eed44dc60b56b1a88506a56707a0d79da9b4b579ff7334d9280",
+                  "1cb65957e9ddd670a37f8313700351c833c8254ffbf4b0fb7e372767b4b44fa4"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "pointer-basics.exe",
+                "sha256": [
+                  "bb8f5ca63d74f6927044d1364c404d6eac69a5b90c24b3aee28b2ed883db4199",
+                  "e00900831c90a3172380389cf82d28927633f0b26e93b567f10cdadec57cff90"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "pointer-deref.exe",
+                "sha256": [
+                  "2aa0c27eece4c7c9aa00f02095ca417979bce3f9713c2bdfa3a8449aabdf9004",
+                  "ecdaabdb3d02b1ee4ec53944d2ea78d59b5e99887fb459e15f0f85f9e5aa3757"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "ptr-extension.exe",
+                "sha256": [
+                  "96cdbd3c9888442d49a117e363942ca48c742542bb05e7b4f009bcff49e02133",
+                  "9845d5b1fc31e0453d255250114eb9a4ad5d1579d71058f7a8c43eb749abfae1"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "raw-string-literal.exe",
+                "sha256": [
+                  "3bc459bb43aef896e2ecf1d70a7b8718161f08588e1194f367c8bbd04629a13c",
+                  "ff9313c17d9855fec2fc9e3815c4378f5b4eb7d65153cb9254f0a5f812cd4bc7"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "string-passing.exe",
+                "sha256": [
+                  "fa792b15ea5187830a6c09423e2c7af28ee7e3772bb372b6f6d03bffd78fc666",
+                  "47f0f0ffb777ca7ac18539e3628c25d965cc05988997ff3017cb2ce26a027166"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "type-prelude.exe",
+                "sha256": [
+                  "f393e38338a1e282d3006ce3194e5c1089942c50dbe1e3b2a8c3f9c98b4eb8be",
+                  "66f65abb6a402be0e820ba2b51688f598da991c5510dd97e4792e182929011c6"
+                ],
+                "equivalent": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "left": "release-nogpu-4c-8s-prototype",
+      "right": "release-nogpu-4c-4s-prototype",
+      "saved_s": 5.995695999998134,
+      "replay_counts": [
+        142,
+        142
+      ],
+      "matched_replays": 142,
+      "reduction_percent": 2.9394584806313344,
+      "parts": {
+        "primary": {
+          "differences": {},
+          "programs": {
+            "counts": [
+              12,
+              12
+            ],
+            "changed": [
+              {
+                "name": "class-com.exe",
+                "sha256": [
+                  "1016549c2720a9e8af0ae66c822fad00f12d0d6a7ccbf559e3ac2c22d5449f09",
+                  "a2e2fef1bd8e329b8b83a13f07f46bff51fb5866ba8d6483675fb358255ad205"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "class-new-single-arg.exe",
+                "sha256": [
+                  "8741d5ee07a435646842af18c3be8387c2cd81c282b8bd51094bc7b0396b9fe0",
+                  "b690d23065b1a9676a409239b6dbdbfb92972227b029305f4cec2533e4a28260"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "class.exe",
+                "sha256": [
+                  "4b561d8c493f3aaa979d283f7c07c37cdea35c98b2c67bcb2f363c0a22241f02",
+                  "06b2b8ec49786e75480d30642f65bce3dceeeed652b98568945240e8a2fbef2d"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "cpu-hello-world-test.exe",
+                "sha256": [
+                  "690d95bbfb448378968a898e6e23d5dfb792a143291597bc49e84b02ab50cfd7",
+                  "eb570c9e640d5827052583e8129852c3028bd1ea8f8ff2f2dffa4915693818ac"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "gh-7499.exe",
+                "sha256": [
+                  "41c50bc95014183085a72e75df1bc566808b67dbe19ea08df9e3e3c847b0a9cb",
+                  "4c3fad5a2efce2bd2b413877bd211c36ab6b589cc6e95a2c50bbba39043aa83f"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "interface-lvalue.exe",
+                "sha256": [
+                  "3923a5d8c62c6307f9b4931c46786fc8ee0d89e5122ba7536fe0bb3e60c90614",
+                  "62f25264bad85e3208cf4c6a8ed23d7efdf2e7c6cc405b9ac08309036178fa3b"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "pointer-basics.exe",
+                "sha256": [
+                  "a0f4265cbc95cca90071eddb887c8c22594dbf8b8c6afd6f1e71f49df8ce9775",
+                  "eb9c6ecb13d31e5d3c7997b67dbc4363c727e6f40771d2ada7897ef214691b68"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "pointer-deref.exe",
+                "sha256": [
+                  "80d58ed72ce1031712d0404ca88b04771c4dba2262b62d68b946ee99976dafc9",
+                  "3c9c7e500c502c6d7f9ab48745f6c84c9e15c18db3520fced842f944d4461b39"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "ptr-extension.exe",
+                "sha256": [
+                  "e1010e08fe40d7a60143a31dfa0d959fb951214e50f2fca54a25df8e299c3a94",
+                  "048540ebbb68ebca05e18276e19129bcda29befd17953bd5515d05e3f53b6a1a"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "raw-string-literal.exe",
+                "sha256": [
+                  "8424b5c92121b0bff3285bb975a5938197f7259cc7be379716803f5d866da3b8",
+                  "ee2c498a533411f86d97815ccae32619f601ecfd72a5644580f71c1e7ba3cdf8"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "string-passing.exe",
+                "sha256": [
+                  "db5937b8f8583b91a38afb20456795e41766d425f853f25bbd1c4914307678c0",
+                  "e94b8f138aa2f0429473701929c12ed704ba096b6a6a4dbd8b2cd76041f98149"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "type-prelude.exe",
+                "sha256": [
+                  "810b3eecbddf39661acfea93bd3d3bb9cc60a18574706de4bb65baee8e6732a7",
+                  "e13f5bfa5128699af95205a888d3a5c35757726aaf2566d06d34b28e6630aa4a"
+                ],
+                "equivalent": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "left": "debug-nogpu-4c-4s-stock",
+      "right": "debug-nogpu-4c-4s-prototype",
+      "saved_s": 61.27888530003838,
+      "replay_counts": [
+        142,
+        142
+      ],
+      "matched_replays": 142,
+      "reduction_percent": 6.657730052957519,
+      "parts": {
+        "primary": {
+          "differences": {},
+          "programs": {
+            "counts": [
+              12,
+              12
+            ],
+            "changed": [
+              {
+                "name": "class-com.exe",
+                "sha256": [
+                  "943f17b172d6a1f4781df176340234ef65454d737180d573fda7772f4101a976",
+                  "f927e2a470ba36f9be1c0c50fbfce975c63636d0fadbd322e984f2daa8c2d6e6"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "class-new-single-arg.exe",
+                "sha256": [
+                  "8592f22560e772afda544ffdab364b762ff3bccbc720ace5f0a044570b3ef06d",
+                  "9349ad92d90466d29f1b15d6590e865206dbb3d31c6a51f7b41a94defebbc7e6"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "class.exe",
+                "sha256": [
+                  "69c2c498ab43c104a5bc9d694c9336a98ee0abe0b244443fb5b538b834c5aa0c",
+                  "a7e7e4ed5b83b6084326da58eb081f7a0741bca65ae59b2ebd0c4ff33c016210"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "cpu-hello-world-test.exe",
+                "sha256": [
+                  "a75387285cfeab6d60c54dde638df76dd809bb43f4b3ec7a2c1ddb08ea337c45",
+                  "c3a1c6e14c73ed1812d0df43f0ed1b84b847d217c0f394b84572898c80960999"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "gh-7499.exe",
+                "sha256": [
+                  "8932ba284a037e791dcbdecaed4827e549a8670fdbe039d13ba243c387267657",
+                  "3caeca0d74e31632279fb8eb380b67b18fb3b0a33e4f2be572fd5d3ae624da91"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "interface-lvalue.exe",
+                "sha256": [
+                  "946f5ada547350a580288386eac5125a203922b2f5948ff5c881d0bf9441f2ff",
+                  "98559724427b7c2059803b1bd3d8f77e8427085fc6bc3bb0aced9c4acae13042"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "pointer-basics.exe",
+                "sha256": [
+                  "6e509b1c3096e976e8f6d435b180c73155cf958755841b9ae2e5f3709ad31ace",
+                  "6167ac131e937b301be4e71b457ba5287d20e26a46669b3c9f125a9d7cae55b9"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "pointer-deref.exe",
+                "sha256": [
+                  "a878ac1050e1cae23ee22e68955594863060f3e9fda9279135820d1ff5346775",
+                  "b8a255d1309846e62f27a215af0ab17a7a603a463fa862cc05d62603158d628d"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "ptr-extension.exe",
+                "sha256": [
+                  "ca75ea8faac9f3cd16c0febc90e70fbf2c514b053ad838e75de430e0ab20d87c",
+                  "8227a270aa7edf00d2152963b5a824e658fb5073f1a1fceb0003000dd5a47160"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "raw-string-literal.exe",
+                "sha256": [
+                  "e765e145b20622fbd4588d94f242c2a3a6c206ef3c1b9a0e29febb7ef8692cd7",
+                  "3b90b364582ded5110cfbd93103916a70122ba0f6d0fd2c50d1903b4131c2aec"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "string-passing.exe",
+                "sha256": [
+                  "7c901dd8ed288fa92b5f65449f39f299d024da4b5f51fa89f9142b4621dc2685",
+                  "9ed47050ae862c950ec846fb615bbcb31bddb154cd67a79c182a88a2ec4021aa"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "type-prelude.exe",
+                "sha256": [
+                  "77e87a13e9f8028715cf5b78af97498157aa9afb560f15716f8ec853677c4f90",
+                  "c7956d5c86965550fb406c9b6d9766b543f0c104b8db20a6c5abbc136c303182"
+                ],
+                "equivalent": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "left": "debug-nogpu-4c-8s-stock",
+      "right": "debug-nogpu-4c-8s-prototype",
+      "saved_s": 9.050967499963008,
+      "replay_counts": [
+        142,
+        142
+      ],
+      "matched_replays": 142,
+      "reduction_percent": 1.0019311068721952,
+      "parts": {
+        "primary": {
+          "differences": {
+            "first": 1,
+            "reports": 1
+          },
+          "programs": {
+            "counts": [
+              12,
+              12
+            ],
+            "changed": [
+              {
+                "name": "class-com.exe",
+                "sha256": [
+                  "c03df46133d6e86793d6cb70062d858887ddeb7e00ed620089ba750f76da1699",
+                  "665d95f2c4bc2d9a7bc6f599c267977023423b40c3ff0b81602dad0dd461e08b"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "class-new-single-arg.exe",
+                "sha256": [
+                  "43ed110e614036bc88445230cd78e9e313f1113f87f1d0c05dcce7a2ab9d7152",
+                  "1edf404fbbb64dcfc7182f04d67b592ac9e4d6b55e1a3c16e7b7637dab816e6d"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "class.exe",
+                "sha256": [
+                  "6d497bfbb72b226343b1f94c047b29e0f3dfaeb3294a87deb43145ddf27d3e37",
+                  "ee51fba4cada91da2e20d02e8b02e84314deca7067235d67b04e97ef0131b441"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "cpu-hello-world-test.exe",
+                "sha256": [
+                  "80923de25940d103741999b0a63dbdbf1154fc498d823d819ae60b39aba5ad60",
+                  "19194b8ea5d066feee1e179257634c1c1b401499dcd70b9a4c6d8b80d4d2896d"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "gh-7499.exe",
+                "sha256": [
+                  "b16c6c804069a72a96238cb12f23d97101a4adef8cf3ba2a2c38680a16e66b9e",
+                  "46d69470a5b574968abc880c7496306a15eb9f34c04089c978acdac0bbba096b"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "interface-lvalue.exe",
+                "sha256": [
+                  "40cff2dc08ee0a44445f0a70105993983e3f6c71defd36665d57265ccefcec29",
+                  "fc6284099e00c665753a5c56caf1b9b430d93f9e1752478a4d685e2a22f15aa8"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "pointer-basics.exe",
+                "sha256": [
+                  "acb6eea1f2d43c7d14cea16f6ab05140df7dce1a5b3a06077858f8eb61b7dbdb",
+                  "b91cd84974553082eee69d5189b23c71b672140e641e80c5795c9e941c31002c"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "pointer-deref.exe",
+                "sha256": [
+                  "c1016b6d91586f127739160335d1bd97cc5ae9d52cfb586d7b2ad3bf911a4776",
+                  "8f3c6c768282ad73f7abe70d030943a78a3565995d38611b7a74eff6d32520fb"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "ptr-extension.exe",
+                "sha256": [
+                  "d04e4320b09ef7c3f54de67befb08c8a719dd5f28a6fd936d7ce0fcaa5161dad",
+                  "6102f72604aa8a3408ab1d4fa3cc819bf5836db0ad6069aebf40fdf282191df9"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "raw-string-literal.exe",
+                "sha256": [
+                  "892aea640c2eaae828874812c82a2aa7b4bdeace7708601707be2d79888db75b",
+                  "4349fbfd742ec8e7ed748fae91169ef9bb9a50b28c28466b23ade14ecc1d27fb"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "string-passing.exe",
+                "sha256": [
+                  "f4fe7067210150f44987eafacc1abdec2db925e033c7e4619ac142dca464ea12",
+                  "b67b5384fe7ca37b7ba4cf8a1cc1519c0e8472fc92faaf6b94abd8a5a9f1a398"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "type-prelude.exe",
+                "sha256": [
+                  "fe0c797ba147e15ce7c259e02f5c03f345055d0fe5a29091d4b93da47c376b4b",
+                  "9ad527720f9ea45af0706ae2c65b09dd7b805f5b1215215c0ba8dd636df69c43"
+                ],
+                "equivalent": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "left": "debug-nogpu-4c-8s-stock",
+      "right": "debug-nogpu-4c-4s-stock",
+      "saved_s": -17.064811100019142,
+      "replay_counts": [
+        142,
+        142
+      ],
+      "matched_replays": 142,
+      "reduction_percent": -1.8890538579524212,
+      "parts": {
+        "primary": {
+          "differences": {},
+          "programs": {
+            "counts": [
+              12,
+              12
+            ],
+            "changed": [
+              {
+                "name": "class-com.exe",
+                "sha256": [
+                  "c03df46133d6e86793d6cb70062d858887ddeb7e00ed620089ba750f76da1699",
+                  "943f17b172d6a1f4781df176340234ef65454d737180d573fda7772f4101a976"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "class-new-single-arg.exe",
+                "sha256": [
+                  "43ed110e614036bc88445230cd78e9e313f1113f87f1d0c05dcce7a2ab9d7152",
+                  "8592f22560e772afda544ffdab364b762ff3bccbc720ace5f0a044570b3ef06d"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "class.exe",
+                "sha256": [
+                  "6d497bfbb72b226343b1f94c047b29e0f3dfaeb3294a87deb43145ddf27d3e37",
+                  "69c2c498ab43c104a5bc9d694c9336a98ee0abe0b244443fb5b538b834c5aa0c"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "cpu-hello-world-test.exe",
+                "sha256": [
+                  "80923de25940d103741999b0a63dbdbf1154fc498d823d819ae60b39aba5ad60",
+                  "a75387285cfeab6d60c54dde638df76dd809bb43f4b3ec7a2c1ddb08ea337c45"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "gh-7499.exe",
+                "sha256": [
+                  "b16c6c804069a72a96238cb12f23d97101a4adef8cf3ba2a2c38680a16e66b9e",
+                  "8932ba284a037e791dcbdecaed4827e549a8670fdbe039d13ba243c387267657"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "interface-lvalue.exe",
+                "sha256": [
+                  "40cff2dc08ee0a44445f0a70105993983e3f6c71defd36665d57265ccefcec29",
+                  "946f5ada547350a580288386eac5125a203922b2f5948ff5c881d0bf9441f2ff"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "pointer-basics.exe",
+                "sha256": [
+                  "acb6eea1f2d43c7d14cea16f6ab05140df7dce1a5b3a06077858f8eb61b7dbdb",
+                  "6e509b1c3096e976e8f6d435b180c73155cf958755841b9ae2e5f3709ad31ace"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "pointer-deref.exe",
+                "sha256": [
+                  "c1016b6d91586f127739160335d1bd97cc5ae9d52cfb586d7b2ad3bf911a4776",
+                  "a878ac1050e1cae23ee22e68955594863060f3e9fda9279135820d1ff5346775"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "ptr-extension.exe",
+                "sha256": [
+                  "d04e4320b09ef7c3f54de67befb08c8a719dd5f28a6fd936d7ce0fcaa5161dad",
+                  "ca75ea8faac9f3cd16c0febc90e70fbf2c514b053ad838e75de430e0ab20d87c"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "raw-string-literal.exe",
+                "sha256": [
+                  "892aea640c2eaae828874812c82a2aa7b4bdeace7708601707be2d79888db75b",
+                  "e765e145b20622fbd4588d94f242c2a3a6c206ef3c1b9a0e29febb7ef8692cd7"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "string-passing.exe",
+                "sha256": [
+                  "f4fe7067210150f44987eafacc1abdec2db925e033c7e4619ac142dca464ea12",
+                  "7c901dd8ed288fa92b5f65449f39f299d024da4b5f51fa89f9142b4621dc2685"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "type-prelude.exe",
+                "sha256": [
+                  "fe0c797ba147e15ce7c259e02f5c03f345055d0fe5a29091d4b93da47c376b4b",
+                  "77e87a13e9f8028715cf5b78af97498157aa9afb560f15716f8ec853677c4f90"
+                ],
+                "equivalent": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "left": "debug-nogpu-4c-8s-prototype",
+      "right": "debug-nogpu-4c-4s-prototype",
+      "saved_s": 35.16310670005623,
+      "replay_counts": [
+        142,
+        142
+      ],
+      "matched_replays": 142,
+      "reduction_percent": 3.9319082059595236,
+      "parts": {
+        "primary": {
+          "differences": {
+            "first": 1,
+            "reports": 1
+          },
+          "programs": {
+            "counts": [
+              12,
+              12
+            ],
+            "changed": [
+              {
+                "name": "class-com.exe",
+                "sha256": [
+                  "665d95f2c4bc2d9a7bc6f599c267977023423b40c3ff0b81602dad0dd461e08b",
+                  "f927e2a470ba36f9be1c0c50fbfce975c63636d0fadbd322e984f2daa8c2d6e6"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "class-new-single-arg.exe",
+                "sha256": [
+                  "1edf404fbbb64dcfc7182f04d67b592ac9e4d6b55e1a3c16e7b7637dab816e6d",
+                  "9349ad92d90466d29f1b15d6590e865206dbb3d31c6a51f7b41a94defebbc7e6"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "class.exe",
+                "sha256": [
+                  "ee51fba4cada91da2e20d02e8b02e84314deca7067235d67b04e97ef0131b441",
+                  "a7e7e4ed5b83b6084326da58eb081f7a0741bca65ae59b2ebd0c4ff33c016210"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "cpu-hello-world-test.exe",
+                "sha256": [
+                  "19194b8ea5d066feee1e179257634c1c1b401499dcd70b9a4c6d8b80d4d2896d",
+                  "c3a1c6e14c73ed1812d0df43f0ed1b84b847d217c0f394b84572898c80960999"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "gh-7499.exe",
+                "sha256": [
+                  "46d69470a5b574968abc880c7496306a15eb9f34c04089c978acdac0bbba096b",
+                  "3caeca0d74e31632279fb8eb380b67b18fb3b0a33e4f2be572fd5d3ae624da91"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "interface-lvalue.exe",
+                "sha256": [
+                  "fc6284099e00c665753a5c56caf1b9b430d93f9e1752478a4d685e2a22f15aa8",
+                  "98559724427b7c2059803b1bd3d8f77e8427085fc6bc3bb0aced9c4acae13042"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "pointer-basics.exe",
+                "sha256": [
+                  "b91cd84974553082eee69d5189b23c71b672140e641e80c5795c9e941c31002c",
+                  "6167ac131e937b301be4e71b457ba5287d20e26a46669b3c9f125a9d7cae55b9"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "pointer-deref.exe",
+                "sha256": [
+                  "8f3c6c768282ad73f7abe70d030943a78a3565995d38611b7a74eff6d32520fb",
+                  "b8a255d1309846e62f27a215af0ab17a7a603a463fa862cc05d62603158d628d"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "ptr-extension.exe",
+                "sha256": [
+                  "6102f72604aa8a3408ab1d4fa3cc819bf5836db0ad6069aebf40fdf282191df9",
+                  "8227a270aa7edf00d2152963b5a824e658fb5073f1a1fceb0003000dd5a47160"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "raw-string-literal.exe",
+                "sha256": [
+                  "4349fbfd742ec8e7ed748fae91169ef9bb9a50b28c28466b23ade14ecc1d27fb",
+                  "3b90b364582ded5110cfbd93103916a70122ba0f6d0fd2c50d1903b4131c2aec"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "string-passing.exe",
+                "sha256": [
+                  "b67b5384fe7ca37b7ba4cf8a1cc1519c0e8472fc92faaf6b94abd8a5a9f1a398",
+                  "9ed47050ae862c950ec846fb615bbcb31bddb154cd67a79c182a88a2ec4021aa"
+                ],
+                "equivalent": true
+              },
+              {
+                "name": "type-prelude.exe",
+                "sha256": [
+                  "9ad527720f9ea45af0706ae2c65b09dd7b805f5b1215215c0ba8dd636df69c43",
+                  "c7956d5c86965550fb406c9b6d9766b543f0c104b8db20a6c5abbc136c303182"
+                ],
+                "equivalent": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "left": "release-t4-8c-8s-stock",
+      "right": "release-t4-8c-8s-prototype",
+      "saved_s": 12.75057780003408,
+      "replay_counts": [
+        0,
+        0
+      ],
+      "matched_replays": 0,
+      "reduction_percent": 5.956996462705022,
+      "parts": {
+        "primary": {
+          "differences": {},
+          "programs": {
+            "counts": [
+              0,
+              0
+            ],
+            "changed": []
+          }
+        },
+        "t4-only": {
+          "differences": {},
+          "programs": {
+            "counts": [
+              1,
+              1
+            ],
+            "changed": [
+              {
+                "name": "gfx-smoke.exe",
+                "sha256": [
+                  "06cd14f35c6d74616977031d308bbaea3006a9eaced17dcc8bcc66ff3815dd7f",
+                  "5f3d341eafbb0d9bba98d396e7afba0be10a9bc600399ba307cf5359329ad22f"
+                ],
+                "equivalent": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "archives": [
+    {
+      "bundle": "debug-nogpu-4c-4s-prototype.zip",
+      "files": 23,
+      "bytes": 2419660,
+      "sha256": "61ae1bbcac3505d0c740670a38c53e45fe947b168694d78689b134ad6dfff437"
+    },
+    {
+      "bundle": "debug-nogpu-4c-4s-stock.zip",
+      "files": 22,
+      "bytes": 1207243,
+      "sha256": "ad384345ec67c5afdb3c6e96a93e27df455d86bd88b1ebe5bb9231b11083f543"
+    },
+    {
+      "bundle": "debug-nogpu-4c-8s-prototype.zip",
+      "files": 23,
+      "bytes": 2451084,
+      "sha256": "8f349097eb51b6d263a745784a62754688a8b2ae8890c5f783c3eedc34277a93"
+    },
+    {
+      "bundle": "debug-nogpu-4c-8s-stock.zip",
+      "files": 22,
+      "bytes": 1217203,
+      "sha256": "67e3348b858852fbe63fdeea5a0a2d1a4a8d84d609d235d1693c47667fa0a923"
+    },
+    {
+      "bundle": "release-nogpu-4c-4s-prototype.zip",
+      "files": 23,
+      "bytes": 2299406,
+      "sha256": "c61a0ebfe9161a0f6fe39c647cd0d385ed9d7f601bed9afb9fb452358b4ac8e2"
+    },
+    {
+      "bundle": "release-nogpu-4c-4s-stock.zip",
+      "files": 22,
+      "bytes": 1151883,
+      "sha256": "762fe5a9d8ab87058892451f310dfaf9f5f00b8f13574336e4744fb501413592"
+    },
+    {
+      "bundle": "release-nogpu-4c-8s-prototype.zip",
+      "files": 23,
+      "bytes": 2298940,
+      "sha256": "24e53abc4766e027370be03fa15e34557148f6cdac3fb3f04897ae504a4e6d2f"
+    },
+    {
+      "bundle": "release-nogpu-4c-8s-stock.zip",
+      "files": 22,
+      "bytes": 1152299,
+      "sha256": "29c886de479eef52438e94afbc0434b756f7f1a556b05f0afa9fa965ccd35f8e"
+    },
+    {
+      "bundle": "release-t4-8c-8s-prototype.zip",
+      "files": 21,
+      "bytes": 1533416,
+      "sha256": "a94fd4a7c9be5b8fb67ad990649b64f3f767e0f7afc76f0102cb72391fa6471b"
+    },
+    {
+      "bundle": "release-t4-8c-8s-stock.zip",
+      "files": 19,
+      "bytes": 344332,
+      "sha256": "f399e0b972a6db72944d453c77ab1b6e4ee438a5d20c25a540e4858e43241929"
+    }
+  ]
+}

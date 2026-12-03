@@ -1,5 +1,7 @@
 # Worker scheduling, framed output and Debug replay isolation
 
+[Corrected Release and Debug CI selections against stock, runtime, utilization and rollout decision](ci-results.md)
+
 On eight physical cores with eight servers, the saved default suite averaged 7.89 occupied slots and 6.39 cores across the median of five measurements. Reordering groups with their measured service times and existing phase barriers could save at most a median 4.76 s in a 347.35 s run. The corresponding generated-suite ceiling was 1.97 s in 54.37 s. The median share of unused core-seconds occurring with every slot assigned was 93.4% on default and 79.8% on generated. Reducing the time an assigned group spends waiting or repeating expensive work can improve both bounds. [Tables, assumptions and timelines](scheduling/README.md)
 
 ## Focused correctness checks

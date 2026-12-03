@@ -1,5 +1,7 @@
 # Where runner work can shorten Slang CI
 
+[Corrected SDK rerun, replay parity and rollout decision](../../rollout-corrections/ci-results.md)
+
 **Target the Windows Debug CPU and T4 jobs together.** Since the current tier split, nine of twelve substantial successful first-attempt PR or merge-group workflows waited last for an ordinary Windows Debug test job. The ARM64 CPU job finished last five times, x64 T4 three times and x64 CPU once. Linux sanitizer finished last twice and the separate Windows RHI job once. Across the twelve workflows, the three Windows Debug `Test Slang` steps accounted for 53.7% of ordinary suite time. [All twelve gate timelines and linked jobs](gate-cohort.json)
 
 Shortening those three steps by 20% would have advanced the last required job in nine workflows, with a **6 min 57 s median saving across all twelve**, including zero savings. Shortening x64 Debug CPU alone by 20% would have advanced only one workflow, by 247 s. These estimates hold job start times and other step durations fixed. The cohort covers twelve distinct revisions and excludes failed attempts. [Per-revision dependencies, elapsed times and model](gate-cohort.json) · [Detailed timings for the latest three workflows](ci-step-times.json)
