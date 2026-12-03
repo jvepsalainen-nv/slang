@@ -173,29 +173,31 @@ def run_arm(
         },
     )
     save(arm / "protocol.json", protocol)
-    previous = os.environ.copy()
-    try:
-        for key in list(os.environ):
-            if key.startswith(("SLANG_CPP_", "SLANG_FAULT_")) or key in (
-                "SLANG_RUN_SPIRV_VALIDATION",
-                "SLANG_USE_SPV_SOURCE_LANGUAGE_UNKNOWN",
-                "SLANG_DISABLE_AVX512",
-                "VK_INSTANCE_LAYERS",
-            ):
-                del os.environ[key]
-        os.environ.update(env)
-        os.environ["PATH"] = str(sdk) + os.pathsep + previous["PATH"]
-        print("Starting", name, flush=True)
-        measure(
-            fixture,
-            arm / "run",
-            command,
-            affinity=mask,
-            deadline_s=21600 if matched_count is not None else 5400,
+    # Build a child-only environment. Clearing and rebuilding os.environ on Windows
+    # can discard inherited empty-value entries used by Git on the next fixture.
+    child_env = {
+        key: value
+        for key, value in os.environ.items()
+        if not key.startswith(("SLANG_CPP_", "SLANG_FAULT_"))
+        and key
+        not in (
+            "SLANG_RUN_SPIRV_VALIDATION",
+            "SLANG_USE_SPV_SOURCE_LANGUAGE_UNKNOWN",
+            "SLANG_DISABLE_AVX512",
+            "VK_INSTANCE_LAYERS",
         )
-    finally:
-        os.environ.clear()
-        os.environ.update(previous)
+    }
+    child_env.update(env)
+    child_env["PATH"] = str(sdk) + os.pathsep + os.environ["PATH"]
+    print("Starting", name, flush=True)
+    measure(
+        fixture,
+        arm / "run",
+        command,
+        affinity=mask,
+        deadline_s=21600 if matched_count is not None else 5400,
+        env=child_env,
+    )
     r = read(arm / "run.json")
     if (
         r["remaining_after_cleanup"]

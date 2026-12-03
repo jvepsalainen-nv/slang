@@ -45,7 +45,7 @@ def sample(k,job,include_all=False):
         finally:k.CloseHandle(handle)
     return dict(processes=ids.assigned,sampled=rows)
 
-def measure(cwd, path, command, affinity=None, samples_enabled=True, deadline_s=2400):
+def measure(cwd, path, command, affinity=None, samples_enabled=True, deadline_s=2400, env=None):
     import _winapi
     k = C.WinDLL("kernel32", use_last_error=True)
     k.CreateJobObjectW.restype = W.HANDLE
@@ -85,7 +85,7 @@ def measure(cwd, path, command, affinity=None, samples_enabled=True, deadline_s=
             start = time.perf_counter()
             hp, ht, pid, _ = _winapi.CreateProcess(None, subprocess.list2cmdline(command), None, None,
                 True, 4 | subprocess.CREATE_NO_WINDOW,
-                None, str(cwd), si)
+                env, str(cwd), si)
             try:
                 check(k.AssignProcessToJobObject(job, W.HANDLE(hp)))
                 if affinity is not None:
