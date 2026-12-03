@@ -1,6 +1,6 @@
 # Independent C++ test coordinator
 
-The stock integration exposes the pipe and scheduling changes through the existing `slang-test` executable. The matched-core experiment compares that port with frozen stock and the independent prototype on the full default suite in Release and Debug. [Four production patches and controls](review/stock-ports/README.md) · [Three-runner core sweep](review/stock-ports-default-core-sweep/README.md)
+The stock integration exposes the pipe and scheduling changes through the existing `slang-test` executable. The matched-core experiment compares that port with frozen stock and the independent prototype on the full default suite in Release and Debug. [Four production patches and controls](review/stock-ports/README.md) · [Three-runner core sweep](review/stock-ports-default-core-sweep/README.md) · [Full-suite device-key ordering on upstream and the four patches](review/tot-device-order/README.md)
 
 The blocking-read review includes every 1/2/4/8/16-server full-suite comparison on eight physical cores, the exit-status reproduction and the rollout decision. [Current Windows trial](review/blocking-default/README.md) · [CI configurations](review/blocking-default/ci/README.md)
 
