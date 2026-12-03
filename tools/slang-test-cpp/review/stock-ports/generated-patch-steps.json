@@ -1,0 +1,937 @@
+{
+  "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+  "selection": [
+    "-use-test-server",
+    "-server-count",
+    "8",
+    "-test-dir",
+    "docs/generated/tests",
+    "-expected-failure-list",
+    "docs/generated/tests/_meta/expected-failures.txt"
+  ],
+  "cpu_mask": "0xc03c03",
+  "arms": {
+    "release-generated-stock-r1": {
+      "wall_s": 82.1267150999629,
+      "mean_cores": 4.52140481386632,
+      "peak_gib": 13.246700286865234,
+      "exit": 1,
+      "grace": 1,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 6880,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "native_faults": [],
+      "stock_rpc_diagnostics": [
+        {
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "316",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "644",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        }
+      ],
+      "faults_by_case": {
+        "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang": 2,
+        "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang": 2
+      },
+      "runner": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "worker": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25"
+    },
+    "release-generated-control-r1": {
+      "wall_s": 81.17197159997886,
+      "mean_cores": 4.5751629864328285,
+      "peak_gib": 13.597305297851562,
+      "exit": 1,
+      "grace": 1,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 6880,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "native_faults": [],
+      "stock_rpc_diagnostics": [
+        {
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "299",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "662",
+          "detail": "the server closed the connection, server process still running"
+        },
+        {
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        }
+      ],
+      "faults_by_case": {
+        "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang": 2,
+        "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang": 2
+      },
+      "runner": "1de2d3f1c0d109c9152c3d56e81792d13e453118682d4cedaa9de1a4995c134d",
+      "worker": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0"
+    },
+    "release-generated-buffer-r1": {
+      "wall_s": 79.40694820001954,
+      "mean_cores": 4.544430722750168,
+      "peak_gib": 14.221946716308594,
+      "exit": 1,
+      "grace": 1,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 6880,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "native_faults": [],
+      "stock_rpc_diagnostics": [
+        {
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "341",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "650",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        }
+      ],
+      "faults_by_case": {
+        "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang": 2,
+        "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang": 2
+      },
+      "runner": "e2e2e274ba9596623344139cece47771123c2c1e10e977a12bd2930c177a1134",
+      "worker": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0"
+    },
+    "release-generated-blocking-r1": {
+      "wall_s": 71.6610138999531,
+      "mean_cores": 5.128747557397322,
+      "peak_gib": 13.717140197753906,
+      "exit": 1,
+      "grace": 2,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 6880,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "native_faults": [],
+      "stock_rpc_diagnostics": [
+        {
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "296",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "272",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        }
+      ],
+      "faults_by_case": {
+        "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang": 2,
+        "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang": 2
+      },
+      "runner": "e2e2e274ba9596623344139cece47771123c2c1e10e977a12bd2930c177a1134",
+      "worker": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0"
+    },
+    "release-generated-compatible-r1": {
+      "wall_s": 61.363981800037436,
+      "mean_cores": 6.0089708031263225,
+      "peak_gib": 14.368247985839844,
+      "exit": 1,
+      "grace": 0,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 6880,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "native_faults": [
+        {
+          "event": "worker_fault",
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "fault": "worker or connection exited",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "fault": "worker or connection exited",
+          "replay": 1,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "fault": "worker or connection exited",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "fault": "worker or connection exited",
+          "replay": 1,
+          "stage": "read"
+        }
+      ],
+      "stock_rpc_diagnostics": [],
+      "faults_by_case": {
+        "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang": 2,
+        "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang": 2
+      },
+      "runner": "e2e2e274ba9596623344139cece47771123c2c1e10e977a12bd2930c177a1134",
+      "worker": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0"
+    },
+    "release-generated-scheduled-r1": {
+      "wall_s": 59.47501910000574,
+      "mean_cores": 5.907679901862631,
+      "peak_gib": 12.220111846923828,
+      "exit": 1,
+      "grace": 0,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 6880,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "native_faults": [
+        {
+          "event": "worker_fault",
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "fault": "worker or connection exited",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "fault": "worker or connection exited",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "fault": "worker or connection exited",
+          "replay": 1,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "fault": "worker or connection exited",
+          "replay": 1,
+          "stage": "read"
+        }
+      ],
+      "stock_rpc_diagnostics": [],
+      "faults_by_case": {
+        "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang": 2,
+        "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang": 2
+      },
+      "runner": "e2e2e274ba9596623344139cece47771123c2c1e10e977a12bd2930c177a1134",
+      "worker": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0"
+    },
+    "release-generated-scheduled-r2": {
+      "wall_s": 56.87254240002949,
+      "mean_cores": 6.201092128419023,
+      "peak_gib": 12.459091186523438,
+      "exit": 1,
+      "grace": 0,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 6880,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "native_faults": [
+        {
+          "event": "worker_fault",
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "fault": "worker or connection exited",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "fault": "worker or connection exited",
+          "replay": 1,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "fault": "worker or connection exited",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "fault": "worker or connection exited",
+          "replay": 1,
+          "stage": "read"
+        }
+      ],
+      "stock_rpc_diagnostics": [],
+      "faults_by_case": {
+        "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang": 2,
+        "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang": 2
+      },
+      "runner": "e2e2e274ba9596623344139cece47771123c2c1e10e977a12bd2930c177a1134",
+      "worker": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0"
+    },
+    "release-generated-compatible-r2": {
+      "wall_s": 61.71702930005267,
+      "mean_cores": 6.02649713082808,
+      "peak_gib": 14.935626983642578,
+      "exit": 1,
+      "grace": 0,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 6880,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "native_faults": [
+        {
+          "event": "worker_fault",
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "fault": "worker or connection exited",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "fault": "worker or connection exited",
+          "replay": 1,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "fault": "worker or connection exited",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "fault": "worker or connection exited",
+          "replay": 1,
+          "stage": "read"
+        }
+      ],
+      "stock_rpc_diagnostics": [],
+      "faults_by_case": {
+        "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang": 2,
+        "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang": 2
+      },
+      "runner": "e2e2e274ba9596623344139cece47771123c2c1e10e977a12bd2930c177a1134",
+      "worker": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0"
+    },
+    "release-generated-blocking-r2": {
+      "wall_s": 70.79214839998167,
+      "mean_cores": 5.215311773192288,
+      "peak_gib": 14.507808685302734,
+      "exit": 1,
+      "grace": 2,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 6880,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "native_faults": [],
+      "stock_rpc_diagnostics": [
+        {
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "335",
+          "detail": "the server closed the connection, server process still running"
+        },
+        {
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "619",
+          "detail": "the server closed the connection, server process still running"
+        },
+        {
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        }
+      ],
+      "faults_by_case": {
+        "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang": 2,
+        "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang": 2
+      },
+      "runner": "e2e2e274ba9596623344139cece47771123c2c1e10e977a12bd2930c177a1134",
+      "worker": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0"
+    },
+    "release-generated-buffer-r2": {
+      "wall_s": 82.78458089998458,
+      "mean_cores": 4.313340976279153,
+      "peak_gib": 13.016742706298828,
+      "exit": 1,
+      "grace": 2,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 6880,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "native_faults": [],
+      "stock_rpc_diagnostics": [
+        {
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "334",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "656",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        }
+      ],
+      "faults_by_case": {
+        "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang": 2,
+        "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang": 2
+      },
+      "runner": "e2e2e274ba9596623344139cece47771123c2c1e10e977a12bd2930c177a1134",
+      "worker": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0"
+    },
+    "release-generated-control-r2": {
+      "wall_s": 82.82267660007346,
+      "mean_cores": 4.601887316929116,
+      "peak_gib": 15.26436996459961,
+      "exit": 1,
+      "grace": 1,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 6880,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "native_faults": [],
+      "stock_rpc_diagnostics": [
+        {
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "312",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "634",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        }
+      ],
+      "faults_by_case": {
+        "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang": 2,
+        "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang": 2
+      },
+      "runner": "1de2d3f1c0d109c9152c3d56e81792d13e453118682d4cedaa9de1a4995c134d",
+      "worker": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0"
+    },
+    "release-generated-stock-r2": {
+      "wall_s": 82.34655939997174,
+      "mean_cores": 4.632100026757534,
+      "peak_gib": 14.081443786621094,
+      "exit": 1,
+      "grace": 1,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 6880,
+        "final_counts": {
+          "pass": 6603,
+          "fail": 192,
+          "expected-fail": 67,
+          "ignored": 18
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "native_faults": [],
+      "stock_rpc_diagnostics": [
+        {
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "324",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "682",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        },
+        {
+          "case": "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        }
+      ],
+      "faults_by_case": {
+        "docs/generated/tests/design/cross-cutting/diagnostics-catalog/52002-pass-through-compiler-not-found.slang": 2,
+        "docs/generated/tests/design/pipeline/overview/torch-ordinary-entry-with-param-has-nothing-to-bind.slang": 2
+      },
+      "runner": "dfd2c582ec5cebd9d65ae15d7cffc1533790879182e4cf9c2c993fc7f7b62dcf",
+      "worker": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25"
+    }
+  },
+  "steps": [
+    {
+      "before": "stock",
+      "after": "control",
+      "rep": 1,
+      "wall_change_s": -0.9547434999840334,
+      "case_differences": [],
+      "changed_programs": [],
+      "changed_fault_counts": {},
+      "recordings": [
+        142,
+        142,
+        142
+      ],
+      "changed_native_requests": null
+    },
+    {
+      "before": "control",
+      "after": "buffer",
+      "rep": 1,
+      "wall_change_s": -1.7650233999593183,
+      "case_differences": [],
+      "changed_programs": [],
+      "changed_fault_counts": {},
+      "recordings": [
+        142,
+        142,
+        142
+      ],
+      "changed_native_requests": null
+    },
+    {
+      "before": "buffer",
+      "after": "blocking",
+      "rep": 1,
+      "wall_change_s": -7.745934300066438,
+      "case_differences": [],
+      "changed_programs": [],
+      "changed_fault_counts": {},
+      "recordings": [
+        142,
+        142,
+        142
+      ],
+      "changed_native_requests": null
+    },
+    {
+      "before": "blocking",
+      "after": "compatible",
+      "rep": 1,
+      "wall_change_s": -10.297032099915668,
+      "case_differences": [],
+      "changed_programs": [],
+      "changed_fault_counts": {},
+      "recordings": [
+        142,
+        142,
+        142
+      ],
+      "changed_native_requests": null
+    },
+    {
+      "before": "compatible",
+      "after": "scheduled",
+      "rep": 1,
+      "wall_change_s": -1.8889627000316978,
+      "case_differences": [],
+      "changed_programs": [],
+      "changed_fault_counts": {},
+      "recordings": [
+        142,
+        142,
+        142
+      ],
+      "changed_native_requests": {}
+    },
+    {
+      "before": "stock",
+      "after": "control",
+      "rep": 2,
+      "wall_change_s": 0.47611720010172576,
+      "case_differences": [
+        {
+          "arm": "release-generated-control-r2",
+          "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+          "stock": {
+            "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+            "first": "fail",
+            "final": "pass",
+            "reports": [
+              "pending-failure",
+              "pass"
+            ],
+            "final_reports": 1
+          },
+          "port": {
+            "case": "slang-unit-test-tool/replayContextLoadLatestReplay.internal",
+            "first": "pass",
+            "final": "pass",
+            "reports": [
+              "pass"
+            ],
+            "final_reports": 1
+          }
+        }
+      ],
+      "changed_programs": [],
+      "changed_fault_counts": {},
+      "recordings": [
+        135,
+        143,
+        142
+      ],
+      "changed_native_requests": null
+    },
+    {
+      "before": "control",
+      "after": "buffer",
+      "rep": 2,
+      "wall_change_s": -0.03809570008888841,
+      "case_differences": [],
+      "changed_programs": [],
+      "changed_fault_counts": {},
+      "recordings": [
+        142,
+        142,
+        142
+      ],
+      "changed_native_requests": null
+    },
+    {
+      "before": "buffer",
+      "after": "blocking",
+      "rep": 2,
+      "wall_change_s": -11.992432500002906,
+      "case_differences": [],
+      "changed_programs": [],
+      "changed_fault_counts": {},
+      "recordings": [
+        142,
+        142,
+        142
+      ],
+      "changed_native_requests": null
+    },
+    {
+      "before": "blocking",
+      "after": "compatible",
+      "rep": 2,
+      "wall_change_s": -9.075119099928997,
+      "case_differences": [],
+      "changed_programs": [],
+      "changed_fault_counts": {},
+      "recordings": [
+        142,
+        142,
+        142
+      ],
+      "changed_native_requests": null
+    },
+    {
+      "before": "compatible",
+      "after": "scheduled",
+      "rep": 2,
+      "wall_change_s": -4.844486900023185,
+      "case_differences": [],
+      "changed_programs": [],
+      "changed_fault_counts": {},
+      "recordings": [
+        142,
+        142,
+        142
+      ],
+      "changed_native_requests": {}
+    }
+  ],
+  "intervals": [
+    {
+      "arm": "release-generated-stock-r1",
+      "start_ns": 1796287795992339700,
+      "empty_ns": 1796287893165883700
+    },
+    {
+      "arm": "release-generated-control-r1",
+      "start_ns": 1796290609193182700,
+      "empty_ns": 1796290705376242700
+    },
+    {
+      "arm": "release-generated-buffer-r1",
+      "start_ns": 1796291091334466500,
+      "empty_ns": 1796291185754234600
+    },
+    {
+      "arm": "release-generated-blocking-r1",
+      "start_ns": 1796293194505219800,
+      "empty_ns": 1796293281214387300
+    },
+    {
+      "arm": "release-generated-compatible-r1",
+      "start_ns": 1796295705379288000,
+      "empty_ns": 1796295766743306000
+    },
+    {
+      "arm": "release-generated-scheduled-r1",
+      "start_ns": 1796308795348598800,
+      "empty_ns": 1796308854823675400
+    },
+    {
+      "arm": "release-generated-scheduled-r2",
+      "start_ns": 1796310641645151300,
+      "empty_ns": 1796310698517747400
+    },
+    {
+      "arm": "release-generated-compatible-r2",
+      "start_ns": 1796311922536283300,
+      "empty_ns": 1796311984253345900
+    },
+    {
+      "arm": "release-generated-blocking-r2",
+      "start_ns": 1796313124135449000,
+      "empty_ns": 1796313209960030800
+    },
+    {
+      "arm": "release-generated-buffer-r2",
+      "start_ns": 1796314367988808400,
+      "empty_ns": 1796314465775408700
+    },
+    {
+      "arm": "release-generated-control-r2",
+      "start_ns": 1796319176964730200,
+      "empty_ns": 1796319274808090800
+    },
+    {
+      "arm": "release-generated-stock-r2",
+      "start_ns": 1796319489759239500,
+      "empty_ns": 1796319587126627600
+    }
+  ]
+}

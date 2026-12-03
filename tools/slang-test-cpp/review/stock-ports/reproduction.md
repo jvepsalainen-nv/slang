@@ -26,6 +26,8 @@ function Invoke-PortSelection($config, $suite, $rep, $modes) {
 }
 Invoke-PortSelection Release generated 1 @('stock','control','buffer','blocking','compatible','scheduled')
 Invoke-PortSelection Release generated 2 @('scheduled','compatible','blocking','buffer','control','stock')
+python -B "$helpers/generated_port_steps.py" $out $corrected "$out/generated-step-review" $harness
+if ($LASTEXITCODE) { throw 'Generated-suite patch comparison failed' }
 Invoke-PortSelection Release cpu 1 @('blocking','buffer','compatible','scheduled','control')
 Invoke-PortSelection Debug cpu 1 @('blocking','scheduled')
 Invoke-PortSelection Release default 1 @('stock','blocking','scheduled')
