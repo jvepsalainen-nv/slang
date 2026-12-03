@@ -37,6 +37,12 @@ With a configured Slang build, add `-DSLANG_ENABLE_EXPERIMENTAL_TEST_SCHEDULER=O
 & $slangTest -use-test-server -server-count 8 -test-schedule-history $historyFile
 ```
 
+## Focused validation
+
+The portable series was applied to the pinned stock sources. The Release build linked both `slang-test` and `test-server` with the scheduler enabled and disabled. All six selection checks produced the expected result, including rejection of the scheduler switch in the disabled build. Its compile commands list zero scheduler source files when disabled and seven when enabled.
+
+All nine Release unit selections passed across ordinary, blocking-input and scheduled modes. The scheduled stock runner passed 87 injected worker controls with zero discrepancies and zero surviving injected PIDs. Its read-ahead control reported both locked files once, consumed a source edited after its speculative read, and selected both updated directives in the correct order. Nine replay-isolation controls exercised sequential, shared-resource and independent-directory execution. The 17-failure boundary control preserved every stock report across the four modes. [Focused Release checks and portable build results](focused-release.json)
+
 ## Experiment design
 
 The Release source pin is the stock revision above. The Debug Windows SDK uses `d1e043f56df51cbc5b8d574eaf590c74e8326f26` and its matching source fixture. Each pair uses the same compiler, native unit modules, selection options, affinity and normal retry policy. Original stock coordinator and worker binaries supply the reference. All arms use the corrected compiler and native unit module for framed output and replay-directory allocation. This design holds patch 1 fixed when measuring patches 2–4.

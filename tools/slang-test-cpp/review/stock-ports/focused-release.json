@@ -1,0 +1,841 @@
+{
+  "controls": [
+    {
+      "mode": "default",
+      "case": "slang-unit-test-tool/utf8Decode.internal",
+      "exit": 0
+    },
+    {
+      "mode": "default",
+      "case": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+      "exit": 0
+    },
+    {
+      "mode": "default",
+      "case": "slang-unit-test-tool/obfuscationWithSeparateDebug.internal",
+      "exit": 0
+    },
+    {
+      "mode": "blocking",
+      "case": "slang-unit-test-tool/utf8Decode.internal",
+      "exit": 0
+    },
+    {
+      "mode": "blocking",
+      "case": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+      "exit": 0
+    },
+    {
+      "mode": "blocking",
+      "case": "slang-unit-test-tool/obfuscationWithSeparateDebug.internal",
+      "exit": 0
+    },
+    {
+      "mode": "scheduled",
+      "case": "slang-unit-test-tool/utf8Decode.internal",
+      "exit": 0
+    },
+    {
+      "mode": "scheduled",
+      "case": "slang-unit-test-tool/ValidateWithDownstreamCompiler.internal",
+      "exit": 0
+    },
+    {
+      "mode": "scheduled",
+      "case": "slang-unit-test-tool/obfuscationWithSeparateDebug.internal",
+      "exit": 0
+    }
+  ],
+  "fault_count": 87,
+  "fault_modes": [
+    "after-ack",
+    "bad-shutdown",
+    "bulk-late-noise",
+    "cancel",
+    "contradictory-once",
+    "contradictory-pass",
+    "contradictory-skip",
+    "death",
+    "expected",
+    "hang",
+    "isolated",
+    "late-noise",
+    "loss",
+    "malformed",
+    "noise",
+    "orphan",
+    "oversize",
+    "repeat-loss",
+    "shutdown-hang",
+    "skip",
+    "slow-shutdown",
+    "spawn",
+    "stderr",
+    "stderr-burst-late",
+    "stderr-failed",
+    "stderr-sequence",
+    "truncated",
+    "write",
+    "wrong-id"
+  ],
+  "fault_errors": 0,
+  "observed_survivors": 0,
+  "retry_boundary": [
+    {
+      "mode": "stock",
+      "exit": 1,
+      "reports": {
+        "tests/failure-00.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-01.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-02.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-03.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-04.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-05.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-06.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-07.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-08.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-09.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-10.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-11.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-12.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-13.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-14.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-15.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-16.slang": [
+          "pending-failure",
+          "fail"
+        ]
+      }
+    },
+    {
+      "mode": "buffer",
+      "exit": 1,
+      "reports": {
+        "tests/failure-00.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-01.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-02.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-03.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-04.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-05.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-06.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-07.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-08.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-09.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-10.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-11.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-12.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-13.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-14.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-15.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-16.slang": [
+          "pending-failure",
+          "fail"
+        ]
+      }
+    },
+    {
+      "mode": "blocking",
+      "exit": 1,
+      "reports": {
+        "tests/failure-00.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-01.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-02.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-03.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-04.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-05.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-06.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-07.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-08.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-09.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-10.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-11.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-12.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-13.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-14.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-15.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-16.slang": [
+          "pending-failure",
+          "fail"
+        ]
+      }
+    },
+    {
+      "mode": "scheduled",
+      "exit": 1,
+      "reports": {
+        "tests/failure-00.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-01.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-02.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-03.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-04.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-05.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-06.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-07.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-08.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-09.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-10.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-11.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-12.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-13.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-14.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-15.slang": [
+          "pending-failure",
+          "fail"
+        ],
+        "tests/failure-16.slang": [
+          "pending-failure",
+          "fail"
+        ]
+      }
+    }
+  ],
+  "locked_and_updated_source": {
+    "command": [
+      "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\controls\\Release\\Release\\bin\\slang-test.exe",
+      "-dependency-safe-schedule",
+      "-use-test-server",
+      "-server-count",
+      "4",
+      "-skip-api-detection",
+      "-disable-retries",
+      "-v",
+      "verbose",
+      "-dry-run",
+      "tests/00.slang",
+      "tests/01.slang",
+      "tests/02.slang",
+      "tests/03.slang"
+    ],
+    "locked_failures": [
+      "tests/00.slang",
+      "tests/01.slang"
+    ],
+    "updated_and_sibling_directives": [
+      "tests/02.slang.0",
+      "tests/02.slang.1",
+      "tests/03.slang"
+    ],
+    "exit": 1
+  },
+  "rollback_and_stale_outputs": [
+    {
+      "case": "slang-unit-test-tool/utf8Decode.internal",
+      "command": [
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\controls\\Release\\Release\\bin\\slang-test.exe",
+        "-dependency-safe-schedule",
+        "-use-test-server",
+        "-server-count",
+        "1",
+        "-skip-api-detection",
+        "-disable-retries",
+        "slang-unit-test-tool/utf8Decode.internal"
+      ],
+      "exit": 0,
+      "marker": "passed test: 'slang-unit-test-tool/utf8Decode.internal'",
+      "input_sha256": "21aef26f4be956ddb79be52d0e37cf3be0e43baf88503ac3d207ad2475834259"
+    },
+    {
+      "case": "tests/wrong.slang",
+      "command": [
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\controls\\Release\\Release\\bin\\slang-test.exe",
+        "-dependency-safe-schedule",
+        "-use-test-server",
+        "-server-count",
+        "1",
+        "-skip-api-detection",
+        "-disable-retries",
+        "tests/wrong.slang"
+      ],
+      "exit": 1,
+      "marker": "FAILED test: 'tests/wrong.slang'",
+      "input_sha256": "21aef26f4be956ddb79be52d0e37cf3be0e43baf88503ac3d207ad2475834259"
+    },
+    {
+      "case": "slang-unit-test-tool/utf8Decode.internal",
+      "command": [
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\rollout-corrections\\fixed\\stock\\Release\\bin\\slang-test.exe",
+        "-use-test-server",
+        "-server-count",
+        "1",
+        "-skip-api-detection",
+        "-disable-retries",
+        "slang-unit-test-tool/utf8Decode.internal"
+      ],
+      "exit": 0,
+      "marker": "passed test: 'slang-unit-test-tool/utf8Decode.internal'",
+      "input_sha256": "21aef26f4be956ddb79be52d0e37cf3be0e43baf88503ac3d207ad2475834259"
+    },
+    {
+      "case": "tests/wrong.slang",
+      "command": [
+        "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\rollout-corrections\\fixed\\stock\\Release\\bin\\slang-test.exe",
+        "-use-test-server",
+        "-server-count",
+        "1",
+        "-skip-api-detection",
+        "-disable-retries",
+        "tests/wrong.slang"
+      ],
+      "exit": 1,
+      "marker": "FAILED test: 'tests/wrong.slang'",
+      "input_sha256": "21aef26f4be956ddb79be52d0e37cf3be0e43baf88503ac3d207ad2475834259"
+    },
+    {
+      "injection": "missing",
+      "exit": 1,
+      "errors": [
+        {
+          "attempt": 1,
+          "case": "tests/stamp.slang",
+          "decode_us": 56,
+          "event": "output_error",
+          "first_byte_after_write_us": 58861,
+          "generation": 1,
+          "method": "tool",
+          "ordinal": 1,
+          "pid": 42732,
+          "read_after_first_byte_us": 5,
+          "read_bytes": 140,
+          "replay": 0,
+          "request": 1,
+          "run": 1796287724347419200,
+          "slot": 0,
+          "us": 72653,
+          "write_bytes": 132,
+          "write_us": 3
+        }
+      ]
+    },
+    {
+      "injection": "stale",
+      "exit": 1,
+      "errors": [
+        {
+          "attempt": 1,
+          "case": "tests/stamp.slang",
+          "decode_us": 53,
+          "event": "output_error",
+          "first_byte_after_write_us": 39786,
+          "generation": 1,
+          "method": "tool",
+          "ordinal": 1,
+          "pid": 41216,
+          "read_after_first_byte_us": 4,
+          "read_bytes": 140,
+          "replay": 0,
+          "request": 1,
+          "run": 1796287724664951300,
+          "slot": 0,
+          "us": 56386,
+          "write_bytes": 132,
+          "write_us": 7
+        }
+      ]
+    }
+  ],
+  "replay_isolation": [
+    {
+      "rep": 0,
+      "mode": "sequential-shared",
+      "exit_codes": [
+        0
+      ],
+      "admission_windows_epoch_ns": {
+        "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+          1796287724970800800,
+          1796287725108696800
+        ],
+        "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+          1796287725108704800,
+          1796287725110702800
+        ],
+        "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+          1796287725110713800,
+          1796287725121314800
+        ]
+      },
+      "overlapped": false
+    },
+    {
+      "rep": 0,
+      "mode": "protected-shared",
+      "exit_codes": [
+        0
+      ],
+      "admission_windows_epoch_ns": {
+        "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+          1796287725406660700,
+          1796287725552276700
+        ],
+        "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+          1796287725552290700,
+          1796287725554196700
+        ],
+        "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+          1796287725554207700,
+          1796287725566764700
+        ]
+      },
+      "overlapped": false
+    },
+    {
+      "rep": 0,
+      "mode": "parallel-isolated",
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "admission_windows_epoch_ns": {
+        "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+          1796287725850849700,
+          1796287726006482700
+        ],
+        "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+          1796287725850715700,
+          1796287726007603700
+        ],
+        "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+          1796287725850683200,
+          1796287726012537200
+        ]
+      },
+      "overlapped": true
+    },
+    {
+      "rep": 1,
+      "mode": "sequential-shared",
+      "exit_codes": [
+        0
+      ],
+      "admission_windows_epoch_ns": {
+        "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+          1796287726306640000,
+          1796287726445883000
+        ],
+        "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+          1796287726445892000,
+          1796287726447830000
+        ],
+        "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+          1796287726447836000,
+          1796287726456676000
+        ]
+      },
+      "overlapped": false
+    },
+    {
+      "rep": 1,
+      "mode": "protected-shared",
+      "exit_codes": [
+        0
+      ],
+      "admission_windows_epoch_ns": {
+        "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+          1796287726716823300,
+          1796287726848082300
+        ],
+        "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+          1796287726848097300,
+          1796287726850230300
+        ],
+        "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+          1796287726850241300,
+          1796287726871148300
+        ]
+      },
+      "overlapped": false
+    },
+    {
+      "rep": 1,
+      "mode": "parallel-isolated",
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "admission_windows_epoch_ns": {
+        "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+          1796287727152167900,
+          1796287727315384900
+        ],
+        "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+          1796287727151977500,
+          1796287727331083500
+        ],
+        "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+          1796287727151629500,
+          1796287727314623500
+        ]
+      },
+      "overlapped": true
+    },
+    {
+      "rep": 2,
+      "mode": "sequential-shared",
+      "exit_codes": [
+        0
+      ],
+      "admission_windows_epoch_ns": {
+        "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+          1796287727612701900,
+          1796287727748976900
+        ],
+        "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+          1796287727748984900,
+          1796287727750824900
+        ],
+        "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+          1796287727750831900,
+          1796287727761030900
+        ]
+      },
+      "overlapped": false
+    },
+    {
+      "rep": 2,
+      "mode": "protected-shared",
+      "exit_codes": [
+        0
+      ],
+      "admission_windows_epoch_ns": {
+        "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+          1796287728010751800,
+          1796287728160113800
+        ],
+        "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+          1796287728160131800,
+          1796287728162261800
+        ],
+        "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+          1796287728162272800,
+          1796287728175793800
+        ]
+      },
+      "overlapped": false
+    },
+    {
+      "rep": 2,
+      "mode": "parallel-isolated",
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "admission_windows_epoch_ns": {
+        "slang-unit-test-tool/replayContextFindLatestFolder.internal": [
+          1796287728456706700,
+          1796287728622188700
+        ],
+        "slang-unit-test-tool/replayContextMirrorFileCreation.internal": [
+          1796287728457023400,
+          1796287728617700400
+        ],
+        "slang-unit-test-tool/replayContextLoadLatestReplay.internal": [
+          1796287728457064400,
+          1796287728619160400
+        ]
+      },
+      "overlapped": true
+    }
+  ],
+  "applied_series": {
+    "base": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+    "patched_files": {
+      "source/core/slang-stream.cpp": "5dc3e65dc78e2648ebc6fd06a59e644d8dc59ba27a03a879729b04e924f85782",
+      "source/slang-record-replay/replay-context.cpp": "02b785619ee5663144a333a4c55a9cd699a536c9c627f1901fdeef64cbe43b43",
+      "source/slang/slang-emit.cpp": "f001ccd3bf778a1507a7297c0dbe6468706e7b1629d14cdfa596e02794bc324e",
+      "tools/CMakeLists.txt": "48305a43c8ee3a881c37051e21711e851344b1ac97b8a374ef6902417d2a44c5",
+      "tools/slang-test-cpp/artifacts.cpp": "f0653ba109d1e4cab3f33a9ecb7889df651d240bfaa4c1945b58d4b7fb02cb7f",
+      "tools/slang-test-cpp/artifacts.h": "cdb6ce3597fa3020d67b914e21ef2149967ac916cbafed662c7cce02904ecf4f",
+      "tools/slang-test-cpp/control.cpp": "8632b9b10b4c556679dfc3af4703c8e8579d5162d607a72f49f38bff4d0fb3f6",
+      "tools/slang-test-cpp/control.h": "63287386483fe356af552de7fc7e691d68d77ac45c7a2ef23634ae2a7f332030",
+      "tools/slang-test-cpp/coordinator.cpp": "7ee21d0eff2c3161912022982fed2e28016fdb73fafe092a247a742ed621ad77",
+      "tools/slang-test-cpp/native-api.h": "98d7e8a9041870d59fb5d532021b583e768e0d7abd6118dbb944b21403722cf3",
+      "tools/slang-test-cpp/trace.cpp": "cc7f93b5a67faa7d71c69e8fa014ed4140e5b91852bb937372bd2d9393f5977f",
+      "tools/slang-test-cpp/trace.h": "6f13630086eac6285f7790165e95800d1736a70646ea0043b61a637541e22ad5",
+      "tools/slang-test-cpp/worker-process-linux.cpp": "7fc3622972d4c933771a06156146249d628c3d0586240a12c8c3b52c61e52cc5",
+      "tools/slang-test-cpp/worker-process-win.cpp": "5040945a96628879064c6fc9a96291eb5b213ccfe8f0a0ff284f8ea84eeacc61",
+      "tools/slang-test-cpp/worker-process.h": "23aebd229bce278ea9d6bb7d37bc3f2335ce68434dbb7611b8238e05875ae31b",
+      "tools/slang-test-cpp/worker.cpp": "555597e231f7e6aa6feaa359810e296d05a56c72a1c64ce3a8f5712fd9321cfb",
+      "tools/slang-test-cpp/worker.h": "121b05e09493ca661c58afef490d5a23bd81e85c8e4727ccf11e52e35af8fdaf",
+      "tools/slang-test/options.cpp": "c28ea732665913d0aa7baa1cd1a3f39b5623087eb41cad39d4e428d90443cd7c",
+      "tools/slang-test/options.h": "c93e99aea1667c38b99b0541d0c8b1cbf4a69402dc8d02bb8e47f593445ec2df",
+      "tools/slang-test/slang-test-main.cpp": "8aeedb06803740a2e01a73a91435b7c680a0a0973378b0ea7ce89ef044dc86a5",
+      "tools/slang-test/test-context.cpp": "952088e2b6462a36ff974b3af85476e093c5617ab7912c36865157391b88ce89",
+      "tools/slang-test/test-reporter.cpp": "4c1e9241739f29b4d1410d26e977a6f555e02e6fbfb4cfa2644c9426c2f2c233",
+      "tools/slang-test/test-reporter.h": "7ca375039207f06e5869eb60ef68344b30b06b89f45d3bf4cdd9a855aec195a8",
+      "tools/slang-unit-test/unit-test-obfuscation-with-debug.cpp": "8d4ac44473860039074db41f4b06502facfc1ff8404b66b806e0259fd90b23cb",
+      "tools/test-server/test-server-main.cpp": "adaa9922f2ebdffb4f98b6efd983b2b2006b6804a80bb0f48a7d8e3d7b787edb"
+    },
+    "tests": [
+      {
+        "feature": "ON",
+        "invocation": "default",
+        "exit": 0,
+        "positive": true,
+        "scheduler_sources": [
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/artifacts.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/control.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/coordinator.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/trace.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/worker.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/worker-process-linux.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/worker-process-win.cpp"
+        ],
+        "runner": "e2e2e274ba9596623344139cece47771123c2c1e10e977a12bd2930c177a1134",
+        "worker": "f0a665ba30c42c0e6485af2ca9070a387ab8f09d5301491b6ec0147dedc09ed3"
+      },
+      {
+        "feature": "ON",
+        "invocation": "blocking-test-server-input",
+        "exit": 0,
+        "positive": true,
+        "scheduler_sources": [
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/artifacts.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/control.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/coordinator.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/trace.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/worker.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/worker-process-linux.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/worker-process-win.cpp"
+        ],
+        "runner": "e2e2e274ba9596623344139cece47771123c2c1e10e977a12bd2930c177a1134",
+        "worker": "f0a665ba30c42c0e6485af2ca9070a387ab8f09d5301491b6ec0147dedc09ed3"
+      },
+      {
+        "feature": "ON",
+        "invocation": "dependency-safe-schedule",
+        "exit": 0,
+        "positive": true,
+        "scheduler_sources": [
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/artifacts.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/control.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/coordinator.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/trace.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/worker.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/worker-process-linux.cpp",
+          "C:/Users/jvepsalainen/github/prototypes/output/cpp-runner/stock-ports/Release/src/tools/slang-test-cpp/worker-process-win.cpp"
+        ],
+        "runner": "e2e2e274ba9596623344139cece47771123c2c1e10e977a12bd2930c177a1134",
+        "worker": "f0a665ba30c42c0e6485af2ca9070a387ab8f09d5301491b6ec0147dedc09ed3"
+      },
+      {
+        "feature": "OFF",
+        "invocation": "default",
+        "exit": 0,
+        "positive": true,
+        "scheduler_sources": [],
+        "runner": "52b9b9abf8e610ad77bc6fabfd568e3e6e18d4f912a45e864b3260b5fd911c73",
+        "worker": "f0a665ba30c42c0e6485af2ca9070a387ab8f09d5301491b6ec0147dedc09ed3"
+      },
+      {
+        "feature": "OFF",
+        "invocation": "blocking-test-server-input",
+        "exit": 0,
+        "positive": true,
+        "scheduler_sources": [],
+        "runner": "52b9b9abf8e610ad77bc6fabfd568e3e6e18d4f912a45e864b3260b5fd911c73",
+        "worker": "f0a665ba30c42c0e6485af2ca9070a387ab8f09d5301491b6ec0147dedc09ed3"
+      },
+      {
+        "feature": "OFF",
+        "invocation": "dependency-safe-schedule",
+        "exit": 1,
+        "positive": false,
+        "scheduler_sources": [],
+        "runner": "52b9b9abf8e610ad77bc6fabfd568e3e6e18d4f912a45e864b3260b5fd911c73",
+        "worker": "f0a665ba30c42c0e6485af2ca9070a387ab8f09d5301491b6ec0147dedc09ed3"
+      }
+    ]
+  }
+}
