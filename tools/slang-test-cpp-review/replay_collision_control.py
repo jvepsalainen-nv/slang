@@ -37,7 +37,7 @@ def signature(folder):
     return tuple(hashlib.sha256((folder / name).read_bytes()).hexdigest() for name in ("stream.bin", "index.bin"))
 
 
-def check(server, out):
+def check(server, out, window_ms=1000):
     expected = Counter()
     for case in CASES:
         ref = out / "reference" / case
@@ -51,9 +51,9 @@ def check(server, out):
     root = shared / ".slang-replays"
     root.mkdir(parents=True)
     # Force pre-existing timestamp collisions without changing the recorder or host clock.
-    first_ms = int(time.time() * 1000) + 3000
+    first_ms = int(time.time() * 1000) + max(3000, 3 * window_ms)
     reserved = set()
-    for ms in range(first_ms, first_ms + 1000):
+    for ms in range(first_ms, first_ms + window_ms):
         name = datetime.fromtimestamp(ms // 1000).strftime("%Y-%m-%d_%H-%M-%S-") + f"{ms % 1000:03d}"
         folder = root / name
         folder.mkdir()
@@ -83,12 +83,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("stock","fixed","out","harness"):
         parser.add_argument(key, type=lambda s: Path(s).resolve())
+    parser.add_argument("--window-ms", type=int, default=1000,
+                        help="Reserve a longer timestamp interval for slower Debug startup")
     args = parser.parse_args()
+    if args.window_ms <= 0:
+        parser.error("--window-ms must be positive")
     sys.path.append(str(args.harness))
     from host_lock import local_experiment
     with local_experiment():
         args.out.mkdir(parents=True, exist_ok=False)
-        rows = {name: check(server, args.out/name) for name,server in (("stock",args.stock),("fixed",args.fixed))}
+        rows = {name: check(server, args.out/name, args.window_ms)
+                for name,server in (("stock",args.stock),("fixed",args.fixed))}
         (args.out/"summary.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
         if not rows["stock"]["changed_reservations"]:
             raise RuntimeError("Stock did not reproduce the overwrite")

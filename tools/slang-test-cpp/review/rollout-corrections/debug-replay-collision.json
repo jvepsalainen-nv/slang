@@ -1,0 +1,57 @@
+{
+  "stock": {
+    "cases": [
+      "replayFileSystemProxyGetPathType",
+      "replayContextFullRoundTrip",
+      "replayContextDtorLeavesSingletonClean",
+      "replayContextRecordStaticCallSkipsLockWhenIdle"
+    ],
+    "reserved": 3000,
+    "changed_reservations": [
+      "2026-12-03_09-44-36-202",
+      "2026-12-03_09-44-36-208"
+    ],
+    "expected_sessions": 4,
+    "fresh_sessions": 0,
+    "known_collision_claims": [],
+    "missing_session_signatures": [
+      [
+        "13b91f00907b7a597805c624519a1989e917c3abd00855443c7721f1670bf405",
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ],
+      [
+        "9f46dd3630cadcadbc3578c776f91fe8e74d15fc8818eb24868ff402b6280578",
+        "a2b7733ca5ed41e8a25b7d20484b4bb3664a2220f51491924ba2eee0f698f218"
+      ],
+      [
+        "e798e86ebb1a99d123ff3cfd90c1c0881beaad1d76a97695aad2a3ea365d91af",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      [
+        "bc63a53c1085c0a17edb0d8efc34a1d39bb6924991010d4fea3c375d2a15c249",
+        "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+      ]
+    ],
+    "unexpected_session_signatures": []
+  },
+  "fixed": {
+    "cases": [
+      "replayFileSystemProxyGetPathType",
+      "replayContextFullRoundTrip",
+      "replayContextDtorLeavesSingletonClean",
+      "replayContextRecordStaticCallSkipsLockWhenIdle"
+    ],
+    "reserved": 3000,
+    "changed_reservations": [],
+    "expected_sessions": 4,
+    "fresh_sessions": 4,
+    "known_collision_claims": [
+      "2026-12-03_09-44-56-241-00000001",
+      "2026-12-03_09-44-56-242-00000001",
+      "2026-12-03_09-44-56-244-00000001",
+      "2026-12-03_09-44-56-247-00000001"
+    ],
+    "missing_session_signatures": [],
+    "unexpected_session_signatures": []
+  }
+}

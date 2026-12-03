@@ -3809,7 +3809,16 @@ static SlangResult createArtifactFromIR(
                 // `diagnose()` aborts the compile by throwing; the abort unwinds to the
                 // API-boundary guard that catches it. The `return SLANG_FAIL` below is reached
                 // only if that severity is ever lowered below `Severity::Fatal`.
-                compiler->disassemble((uint32_t*)spirv.getBuffer(), int(spirv.getCount() / 4));
+                String listing;
+                if (SLANG_SUCCEEDED(compiler->disassembleWithResult(
+                        (uint32_t*)spirv.getBuffer(),
+                        int(spirv.getCount() / 4),
+                        listing)))
+                {
+                    codeGenContext->getSink()->diagnoseRaw(
+                        Severity::Note,
+                        listing.getUnownedSlice());
+                }
                 codeGenContext->getSink()->diagnose(Diagnostics::SpirvValidationFailed{});
                 return SLANG_FAIL;
             }

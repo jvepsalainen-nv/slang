@@ -6,18 +6,28 @@
 // // Define this to enable verbose logging (disabled by default for CI)
 // #define ENABLE_LOGGING
 
+#include "core/slang-string-util.h"
 #include "slang-com-ptr.h"
 #include "slang.h"
 #include "unit-test/slang-unit-test.h"
 
 #include <stdio.h>
 
+// Keep native diagnostics in the test result when this module runs in test-server.
+static void reportInfo(const char* format, ...)
+{
+    va_list args;
+    va_start(args, format);
+    Slang::StringBuilder message;
+    Slang::StringUtil::append(format, args, message);
+    va_end(args);
+    getTestReporter()->message(TestMessageType::Info, message.getBuffer());
+}
+
 #ifdef ENABLE_LOGGING
-#define LOG(fmt, ...)           \
-    printf(fmt, ##__VA_ARGS__); \
-    fflush(stdout);
+#define LOG(...) reportInfo(__VA_ARGS__)
 #else
-#define LOG(fmt, ...)
+#define LOG(...)
 #endif
 
 #ifdef ENABLE_DUMP_FILES
@@ -299,19 +309,19 @@ static SlangResult verifySeparateDebugOutput(
 {
     if (!strippedSpirv || !debugSpirv)
     {
-        printf("ERROR: One or both SPIR-V blobs are NULL\n");
+        reportInfo("ERROR: One or both SPIR-V blobs are NULL\n");
         return SLANG_FAIL;
     }
 
     if (!debugBuildIdentifier)
     {
-        printf("ERROR: Debug Build Identifier is NULL\n");
+        reportInfo("ERROR: Debug Build Identifier is NULL\n");
         return SLANG_FAIL;
     }
 
-    printf("  Stripped SPIR-V size: %zu bytes\n", strippedSpirv->getBufferSize());
-    printf("  Debug SPIR-V size: %zu bytes\n", debugSpirv->getBufferSize());
-    printf("  Debug Build Identifier: %s\n", debugBuildIdentifier);
+    reportInfo("  Stripped SPIR-V size: %zu bytes\n", strippedSpirv->getBufferSize());
+    reportInfo("  Debug SPIR-V size: %zu bytes\n", debugSpirv->getBufferSize());
+    reportInfo("  Debug Build Identifier: %s\n", debugBuildIdentifier);
 
     // Get SPIR-V assembly as strings
     const char* strippedAsm = static_cast<const char*>(strippedSpirv->getBufferPointer());
@@ -330,9 +340,9 @@ static SlangResult verifySeparateDebugOutput(
     bool strippedHasDebugInstructions = spirvAsmContainsDebugInstructions(strippedAsm);
     if (strippedHasDebugInstructions)
     {
-        printf("  ✗ FAIL: Stripped SPIR-V contains debug instructions (OpSource, OpName, "
-               "DebugExpression, etc.)\n");
-        printf("  This indicates debug info was not properly stripped!\n");
+        reportInfo("  ✗ FAIL: Stripped SPIR-V contains debug instructions (OpSource, OpName, "
+                   "DebugExpression, etc.)\n");
+        reportInfo("  This indicates debug info was not properly stripped!\n");
         return SLANG_FAIL;
     }
     else
@@ -348,8 +358,10 @@ static SlangResult verifySeparateDebugOutput(
 
     if (strippedOpNameCount > 0)
     {
-        printf("  ✗ WARNING: Stripped SPIR-V has %d OpName instructions\n", strippedOpNameCount);
-        printf("  Obfuscation may not have removed all names.\n");
+        reportInfo(
+            "  ✗ WARNING: Stripped SPIR-V has %d OpName instructions\n",
+            strippedOpNameCount);
+        reportInfo("  Obfuscation may not have removed all names.\n");
     }
     else
     {
@@ -371,13 +383,13 @@ static SlangResult verifySeparateDebugOutput(
 
     if (!strippedHasDBI)
     {
-        printf("  ✗ FAIL: DBI not found in stripped SPIR-V\n");
+        reportInfo("  ✗ FAIL: DBI not found in stripped SPIR-V\n");
         return SLANG_FAIL;
     }
 
     if (!debugHasDBI)
     {
-        printf("  ✗ FAIL: DBI not found in debug SPIR-V\n");
+        reportInfo("  ✗ FAIL: DBI not found in debug SPIR-V\n");
         return SLANG_FAIL;
     }
 
@@ -504,9 +516,11 @@ SLANG_UNIT_TEST(obfuscationWithSeparateDebug, NoRenderApi)
 
     if (!compileResult)
     {
-        printf("ERROR: getEntryPointCompileResult returned SLANG_OK but compileResult is NULL!\n");
-        printf("This likely means EmitSeparateDebug is not properly enabled or supported for this "
-               "target.\n");
+        reportInfo(
+            "ERROR: getEntryPointCompileResult returned SLANG_OK but compileResult is NULL!\n");
+        reportInfo(
+            "This likely means EmitSeparateDebug is not properly enabled or supported for this "
+            "target.\n");
     }
     SLANG_CHECK_ABORT(compileResult != nullptr);
 

@@ -1,0 +1,64 @@
+{
+  "stock": {
+    "fragmented": {
+      "exit": 0,
+      "frames": [
+        [
+          1,
+          12638187200555641996
+        ],
+        [
+          98894,
+          9914206941932500379
+        ],
+        [
+          3,
+          14046730643414667274
+        ]
+      ]
+    },
+    "truncated": {
+      "exit": 2,
+      "frames": []
+    },
+    "truncated-header": {
+      "exit": 2,
+      "frames": []
+    },
+    "empty": {
+      "exit": 3,
+      "frames": []
+    }
+  },
+  "changed": {
+    "fragmented": {
+      "exit": 0,
+      "frames": [
+        [
+          1,
+          12638187200555641996
+        ],
+        [
+          98894,
+          9914206941932500379
+        ],
+        [
+          3,
+          14046730643414667274
+        ]
+      ]
+    },
+    "truncated": {
+      "exit": 2,
+      "frames": []
+    },
+    "truncated-header": {
+      "exit": 2,
+      "frames": []
+    },
+    "empty": {
+      "exit": 3,
+      "frames": []
+    }
+  }
+}

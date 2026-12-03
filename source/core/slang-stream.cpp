@@ -5,6 +5,7 @@
 #include "slang-io.h"
 #include "slang-process.h"
 
+#include <limits>
 #include <stdio.h>
 #include <thread>
 
@@ -557,52 +558,36 @@ SlangResult BufferedReadStream::update()
         return SLANG_OK;
     }
 
-    // Repeat until we have enough space
-    for (;;)
+    // Small messages need little storage. As a frame accumulates, request larger
+    // chunks without trusting its advertised length or allocating it up front.
+    const Index chunk =
+        Index(Math::Max(m_defaultReadSize, Math::Min(getCount(), size_t(64 * 1024))));
+    Index count = m_buffer.getCount();
+    const Index capacity = m_buffer.getCapacity();
+    if (chunk > capacity - count && m_startIndex)
     {
-        // How much buffer space do we have. We need at least m_defaultReadSize
-        const size_t remainingCount = size_t(m_buffer.getCapacity() - m_buffer.getCount());
-
-        if (remainingCount >= m_defaultReadSize)
-        {
-            break;
-        }
-
-        // If there is anything in the buffer shift it all down
-        if (m_startIndex > 0)
-        {
-            Byte* buffer = m_buffer.getBuffer();
-            const Index count = getCount();
-            if (count > 0)
-            {
-                ::memmove(buffer, buffer + m_startIndex, count);
-            }
-
-            m_buffer.setCount(count);
-            m_startIndex = 0;
-        }
-        else
-        {
-            // Make sure we have the space
-            const Index prevCount = m_buffer.getCount();
-            m_buffer.setCount(prevCount + m_defaultReadSize);
-            m_buffer.setCount(prevCount);
-        }
+        count -= m_startIndex;
+        if (count)
+            ::memmove(m_buffer.getBuffer(), getBuffer(), size_t(count));
+        m_buffer.setCount(count);
+        m_startIndex = 0;
     }
-
+    const Index limit = (std::numeric_limits<Index>::max)();
+    if (count > limit - chunk)
+        return SLANG_E_OUT_OF_MEMORY;
+    if (chunk > capacity - count)
     {
-        const Index prevCount = m_buffer.getCount();
-        m_buffer.setCount(prevCount + m_defaultReadSize);
-
-        size_t readBytes = 0;
-
-        const SlangResult res =
-            m_stream->read(m_buffer.getBuffer() + prevCount, m_defaultReadSize, readBytes);
-
-        m_buffer.setCount(prevCount + Index(readBytes));
-
-        return res;
+        // List::setCount reserves exactly the requested count. Reserve geometrically
+        // so fragmented input does not recopy the accumulated frame on every read.
+        const Index grown = capacity <= limit / 2 ? capacity * 2 : count + chunk;
+        m_buffer.reserve(Math::Max(count + chunk, grown));
     }
+    m_buffer.setCount(count + chunk);
+    size_t readBytes = 0;
+    const SlangResult result =
+        m_stream->read(m_buffer.getBuffer() + count, size_t(chunk), readBytes);
+    m_buffer.setCount(count + Index(readBytes));
+    return result;
 }
 
 SlangResult BufferedReadStream::readUntilContains(size_t size)

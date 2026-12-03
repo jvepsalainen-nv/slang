@@ -92,6 +92,10 @@ def main():
             shutil.copytree(original.parent, dest, dirs_exist_ok=True, copy_function=shutil.copy2,
                             ignore=shutil.ignore_patterns(*product_names))
             sdks[side] = dest/original.name
+            shared = provenance if config == "debug" else frozen
+            for name, expected in shared.get("shared_products", {}).items():
+                if digest(sdks[side] / name) != expected:
+                    raise ValueError(f"{config} {side} uses a different shared {name}")
             if config == "release":
                 runner, worker = ("stock","stock_worker") if side=="stock" else ("candidate","worker")
                 exe = "slang-test.exe" if side=="stock" else "slang-test-cpp.exe"

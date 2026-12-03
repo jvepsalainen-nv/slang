@@ -1,0 +1,137 @@
+{
+  "wire_bytes": 7314465,
+  "payload_bytes": 7314406,
+  "two_frame_signatures": [
+    [
+      7314406,
+      12712348214466850558
+    ],
+    [
+      10,
+      17018295272563442085
+    ]
+  ],
+  "rows": [
+    {
+      "mode": "stock",
+      "iteration": 0,
+      "nonempty_reads": 7144,
+      "max_read_request": 1024,
+      "capacity_grows": 7144,
+      "retained_bytes_at_growth": 26126958243,
+      "writer_s": 5.015065399988089,
+      "elapsed_s": 5.840034799999557
+    },
+    {
+      "mode": "changed",
+      "iteration": 0,
+      "nonempty_reads": 118,
+      "max_read_request": 65536,
+      "capacity_grows": 14,
+      "retained_bytes_at_growth": 8375488,
+      "writer_s": 0.011483300011605024,
+      "elapsed_s": 0.7417526000062935
+    },
+    {
+      "mode": "changed",
+      "iteration": 1,
+      "nonempty_reads": 118,
+      "max_read_request": 65536,
+      "capacity_grows": 14,
+      "retained_bytes_at_growth": 8375488,
+      "writer_s": 0.009424199990462512,
+      "elapsed_s": 0.02051429997663945
+    },
+    {
+      "mode": "stock",
+      "iteration": 1,
+      "nonempty_reads": 7144,
+      "max_read_request": 1024,
+      "capacity_grows": 7144,
+      "retained_bytes_at_growth": 26126958243,
+      "writer_s": 5.074036899954081,
+      "elapsed_s": 5.092099200002849
+    },
+    {
+      "mode": "stock",
+      "iteration": 2,
+      "nonempty_reads": 7144,
+      "max_read_request": 1024,
+      "capacity_grows": 7144,
+      "retained_bytes_at_growth": 26126958243,
+      "writer_s": 5.178780799964443,
+      "elapsed_s": 5.197312300035264
+    },
+    {
+      "mode": "changed",
+      "iteration": 2,
+      "nonempty_reads": 118,
+      "max_read_request": 65536,
+      "capacity_grows": 14,
+      "retained_bytes_at_growth": 8375488,
+      "writer_s": 0.00956820003921166,
+      "elapsed_s": 0.029981200001202524
+    },
+    {
+      "mode": "changed",
+      "iteration": 3,
+      "nonempty_reads": 118,
+      "max_read_request": 65536,
+      "capacity_grows": 14,
+      "retained_bytes_at_growth": 8375488,
+      "writer_s": 0.009446899988688529,
+      "elapsed_s": 0.020915400004014373
+    },
+    {
+      "mode": "stock",
+      "iteration": 3,
+      "nonempty_reads": 7144,
+      "max_read_request": 1024,
+      "capacity_grows": 7144,
+      "retained_bytes_at_growth": 26126958243,
+      "writer_s": 5.138408599945251,
+      "elapsed_s": 5.168287199980114
+    },
+    {
+      "mode": "stock",
+      "iteration": 4,
+      "nonempty_reads": 7144,
+      "max_read_request": 1024,
+      "capacity_grows": 7144,
+      "retained_bytes_at_growth": 26126958243,
+      "writer_s": 4.977427599951625,
+      "elapsed_s": 4.996343599981628
+    },
+    {
+      "mode": "changed",
+      "iteration": 4,
+      "nonempty_reads": 118,
+      "max_read_request": 65536,
+      "capacity_grows": 14,
+      "retained_bytes_at_growth": 8375488,
+      "writer_s": 0.01022749999538064,
+      "elapsed_s": 0.02225939999334514
+    },
+    {
+      "mode": "changed",
+      "iteration": 5,
+      "nonempty_reads": 118,
+      "max_read_request": 65536,
+      "capacity_grows": 14,
+      "retained_bytes_at_growth": 8375488,
+      "writer_s": 0.009871200018096715,
+      "elapsed_s": 0.021629300026688725
+    },
+    {
+      "mode": "stock",
+      "iteration": 5,
+      "nonempty_reads": 7144,
+      "max_read_request": 1024,
+      "capacity_grows": 7144,
+      "retained_bytes_at_growth": 26126958243,
+      "writer_s": 4.9647654999862425,
+      "elapsed_s": 4.9823975000181235
+    }
+  ],
+  "warmup_iteration": 0
+}

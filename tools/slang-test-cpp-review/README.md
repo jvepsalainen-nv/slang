@@ -9,6 +9,7 @@ This directory contains the external benchmark harness, fixture and fault contro
 | Pair each server count with the same number of physical cores | [matched_core_sweep.py](matched_core_sweep.py) |
 | Run the Windows CI CPU and T4 selections locally with fixed SDKs | [ci_config_trial.py](ci_config_trial.py) |
 | Audit CI selections, case sequences, outputs, phase occupancy and process lifetimes | [ci_config_review.py](ci_config_review.py) |
+| Join assignment events to process-tree CPU samples and bound possible scheduling gains | [schedule_headroom.py](schedule_headroom.py) · [Report and chart](headroom_report.py) |
 | Compare case ledgers, fixture changes, native outputs and replay files | [blocking_review.py](blocking_review.py) |
 | Exercise worker loss, malformed replies, timeouts and descendant cleanup | [faults.py](faults.py) |
 | Verify published archive hashes without running the native suite | [verify_archives.py](verify_archives.py) |
