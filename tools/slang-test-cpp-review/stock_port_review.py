@@ -10,6 +10,7 @@ from statistics import median
 
 from archive_evidence import bundle, digest
 from ci_config_review import cases, compare_programs
+from stock_port_fixtures import inventory, compare_fixture
 from replay_trial_review import read, save
 
 # Generated timings run twice in opposite order. Other selections have one local pair per mode.
@@ -144,6 +145,13 @@ def report(root, corrected, dest, ci):
     records, comparisons, archives = {}, {}, []
     groups = defaultdict(list)
     intervals = list(read(ci / "local-intervals.json")["runs"])
+    from output_audit import staged_blobs
+
+    fixtures, fixtures_checked, tracked = {}, {}, {}
+    manifests = root / "fixture-audit"
+    manifests.mkdir(exist_ok=True)
+    original_review = Path(__file__).resolve().parents[1] / "slang-test-cpp/review"
+    producers = read(original_review / "outputs/default-control/single-writers.json")
     with gzip.open(dest / "case-differences.jsonl.gz", "wt", encoding="utf-8") as stream:
         for (cfg, suite), modes in MODES.items():
             for rep in range(1, 3 if suite == "generated" else 2):
@@ -180,6 +188,33 @@ def report(root, corrected, dest, ci):
                     groups[(cfg, suite, mode)].append((records[stock_key], records[key]))
                     if mode != "stock":
                         comparisons[key] = compare(left, directory, stream)
+                        if cfg not in tracked:
+                            revision = protocol["revision"]
+                            repo = (
+                                Path(__file__).resolve().parents[3] / "slang"
+                                if cfg == "Release"
+                                else corrected.parent / "ci-configurations/debug-fixture"
+                            )
+                            tracked[cfg] = {
+                                p: v
+                                for p, v in staged_blobs(repo, revision, ".").items()
+                                if p != "external" and not p.startswith("external/")
+                            }
+                        for arm, name in ((left, stock_key), (directory, key)):
+                            if arm not in fixtures:
+                                fixtures[arm] = inventory(
+                                    arm, tracked[cfg], manifests / (name + ".jsonl.gz")
+                                )
+                        repeat = None
+                        if suite == "generated":
+                            repeat = root / "arms" / (prefix + f"stock-r{3 - rep}")
+                        elif suite == "cpu":
+                            repeat = (
+                                corrected / "arms" / f"{cfg.lower()}-nogpu-4c-8s-stock" / "primary"
+                            )
+                        fixtures_checked[key] = compare_fixture(
+                            left, directory, repeat, fixtures, manifests / key, producers
+                        )
                     intervals.append(
                         dict(
                             arm=key,
@@ -210,6 +245,11 @@ def report(root, corrected, dest, ci):
             if p.is_file() and p.relative_to(directory).parts[0] != cfg
         ]
         archives.append(bundle(dest / (cfg.lower() + "-controls.zip"), files, directory))
+    fixture_files = list(manifests.glob("*.jsonl.gz")) + list(
+        manifests.glob("*/output-triage.json")
+    )
+    archives.append(bundle(dest / "fixture-outputs.zip", fixture_files, manifests))
+    save(dest / "fixture-comparisons.json", fixtures_checked)
     patch_control = root / "patch-control"
     patch_results = read(patch_control / "results.json")
     if len(patch_results["tests"]) != 6:
@@ -289,6 +329,14 @@ def report(root, corrected, dest, ci):
         "",
         "[All measurements, supervisor events and comparisons](results.json) · "
         "[Every differing case history](case-differences.jsonl.gz) · [Measured intervals](intervals.json)",
+        "",
+    ]
+    lines += [
+        "## Retained fixture outputs",
+        "",
+        "Every staged fixture was compared with the tracked inputs from its source revision. The audit covers created, modified and missing files across the suite. Automatically named recordings are matched separately by their complete payloads. Residual classifications retain differences in numeric shader output and shared writer order for review.",
+        "",
+        "[Comparison by arm and path](fixture-comparisons.json) · [Raw fixture change inventories and native metadata checks](fixture-outputs.zip)",
         "",
     ]
     (dest / "measurements.md").write_text("\n".join(lines), encoding="utf-8")

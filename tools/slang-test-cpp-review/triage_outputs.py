@@ -101,7 +101,7 @@ def dll_byte_dump(text):
 
 
 def analyze(args):
-    protocols=[json.loads((p/"protocol.json").read_text()) for p in (args.left,args.right,args.repeat)]
+    protocols=[json.loads((p/"protocol.json").read_text()) for p in (args.left,args.right,args.repeat) if p is not None]
     fixtures=[Path(p["fixture"]) for p in protocols]
     roots=[[(f,b"<FIXTURE>"),(Path(p["command"][0]).parent,b"<SDK_BIN>")] for p,f in zip(protocols,fixtures)]
     compiler=Path(protocols[0]["command"][0]).with_name("slangc.exe")
@@ -110,12 +110,13 @@ def analyze(args):
     for diff in audit["differences"]:
         path=diff["path"]
         files=[f/path for f in fixtures]
-        if not all(f.is_file() for f in files):
+        if not all(f.is_file() for f in files[:2]):
             rows.append(dict(path=path,classification="presence difference",present=[f.is_file() for f in files]))
             continue
+        files=[f for f in files if f.is_file()]
         data=[f.read_bytes() for f in files]
-        a,b,c=data
-        row=dict(path=path,raw_sha256=[sha(x) for x in data],bytes=list(map(len,data)),stock_repeats_differ=a!=c)
+        a,b=data[:2]
+        row=dict(path=path,raw_sha256=[sha(x) for x in data],bytes=list(map(len,data)),stock_repeats_differ=a!=data[2] if len(data)>2 else None)
         classified="unresolved"
         if path in ("tests/serialization/slang-glsl-module-generated.actual",
                     "tests/cpp-compiler/c-compile-pass-through-shared-library.c.actual"):
@@ -156,11 +157,11 @@ def analyze(args):
                 x,y=[v.decode("utf-8",errors="replace").splitlines() for v in normalized[:2]]
                 # Limit diagnostic samples. Large compiler messages can occupy one line.
                 row["sample_diff"]=[line[:300] for line in list(difflib.unified_diff(x,y,n=0))[:12]]
-        if classified=="unresolved" and b==c:
+        if classified=="unresolved" and len(data)>2 and b==data[2]:
             classified="matches independent stock bytes"
         row["classification"]=classified
         rows.append(row)
-    summary=dict(arms=[p.name for p in (args.left,args.right,args.repeat)],counts=dict(Counter(r["classification"] for r in rows)),rows=rows)
+    summary=dict(arms=[p.name for p in (args.left,args.right,args.repeat) if p is not None],counts=dict(Counter(r["classification"] for r in rows)),rows=rows)
     (args.out/"summary.json").write_text(json.dumps(summary,indent=2))
 
 

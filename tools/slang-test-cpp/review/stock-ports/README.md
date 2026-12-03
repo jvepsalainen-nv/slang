@@ -47,4 +47,4 @@ Generated-suite arms use eight physical performance cores and eight servers, wit
 
 The file retry boundary also needs a targeted test. Stock uses a threshold of 16 failed files in Release and 100 in Debug. The original independent prototype hard-coded 16. The port shares stock's configuration-dependent constant across both execution paths. Seventeen deliberately failing files distinguish the two policies with a short, deterministic test.
 
-[Build driver](../../../slang-test-cpp-review/stock_port_build.py) · [Native controls](../../../slang-test-cpp-review/stock_port_controls.py) · [Timed runs](../../../slang-test-cpp-review/stock_port_trial.py) · [Outcome and isolation audit](../../../slang-test-cpp-review/stock_port_review.py)
+[Reproduce the complete local matrix](reproduction.md) · [Build driver](../../../slang-test-cpp-review/stock_port_build.py) · [Native controls](../../../slang-test-cpp-review/stock_port_controls.py) · [Timed runs](../../../slang-test-cpp-review/stock_port_trial.py) · [Outcome and isolation audit](../../../slang-test-cpp-review/stock_port_review.py)
