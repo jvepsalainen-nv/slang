@@ -302,16 +302,39 @@ def report(root, corrected, dest, ci):
         "divided by elapsed seconds. Memory is the Windows Job Object peak committed memory. Each process tree ran alone "
         "on the workstation with one physical performance core per server.",
         "",
-        "| Selection | Servers / cores | Stock configuration under test | Frozen stock s | Measured s | Time reduction | Mean cores | Peak GiB |",
+        "A percentage requires matching reported case histories, exit codes, native executables and recording inventories "
+        "in every repetition. The fixture audit below covers the remaining retained outputs.",
+        "",
+        "| Selection | Servers / cores | Stock configuration under test | Frozen stock s | Measured s | Observed wall-time reduction | Mean cores | Peak GiB |",
         "|---|---:|---|---:|---:|---:|---:|---:|",
     ]
     for (cfg, suite, mode), pairs in groups.items():
         lhs, rhs = zip(*pairs)
         a, b = [median(r["wall_s"] for r in arm) for arm in (lhs, rhs)]
         n = 4 if suite == "cpu" else 8
+        reduction = "Reference"
+        if mode != "stock":
+            checks = [
+                comparisons[f"{cfg.lower()}-{suite}-{mode}-r{rep}"]
+                for rep in range(1, len(pairs) + 1)
+            ]
+            if any(c["case_differences"] for c in checks) or any(
+                x["exit"] != y["exit"] for x, y in pairs
+            ):
+                reduction = "Different case history or exit"
+            elif any(
+                c["different_products"]
+                or not (
+                    c["matched_sessions"] == c["stock_sessions"] == c["port_sessions"]
+                )
+                for c in checks
+            ):
+                reduction = "Different executables or recordings"
+            else:
+                reduction = f"{100 * (1 - b / a):.1f}%"
         lines.append(
             f"| {cfg} {suite} | {n}/{n} | {LABELS[mode]} | {a:.2f} | {b:.2f} | "
-            f"{100 * (1 - b / a):.1f}% | {median(r['mean_cores'] for r in rhs):.2f} | {median(r['peak_gib'] for r in rhs):.2f} |"
+            f"{reduction} | {median(r['mean_cores'] for r in rhs):.2f} | {median(r['peak_gib'] for r in rhs):.2f} |"
         )
     lines += [
         "",

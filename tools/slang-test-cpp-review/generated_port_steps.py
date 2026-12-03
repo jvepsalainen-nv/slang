@@ -149,6 +149,10 @@ def report(root, corrected, dest):
             intervals=intervals,
         ),
     )
+    write_measurements(dest, modes, arms, steps)
+
+
+def write_measurements(dest, modes, arms, steps):
     titles = (
         "Rebuilt control and native worker",
         "Adaptive buffer",
@@ -200,6 +204,33 @@ def report(root, corrected, dest):
             + " | ".join([mode, *cells, " / ".join(str(len(r[key])) for r in pair)])
             + " |"
         )
+    lines += ["", "## Workload differences", ""]
+    for step in steps:
+        matched, left, right = step["recordings"]
+        details = []
+        if matched != left or matched != right:
+            details.append(
+                f"{matched} normalized recordings matched out of {left} and {right}, respectively."
+            )
+        if step["changed_programs"]:
+            details.append(
+                "Native executable differences occurred in "
+                + ", ".join(step["changed_programs"])
+                + "."
+            )
+        for item in step["case_differences"]:
+            a, b = item["stock"], item["port"]
+            left_reports = ", ".join(a["reports"]) if a else "absent"
+            right_reports = ", ".join(b["reports"]) if b else "absent"
+            details.append(
+                f"The reports for `{item['case']}` were `{left_reports}` and `{right_reports}`."
+            )
+        if details:
+            lines += [
+                f"{step['before']} → {step['after']} in R{step['rep']}. "
+                + " ".join(details),
+                "",
+            ]
     history = [s for s in steps if s["after"] == "scheduled"]
     lines += [
         "",

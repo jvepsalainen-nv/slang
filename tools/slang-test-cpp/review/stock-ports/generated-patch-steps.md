@@ -23,6 +23,11 @@ Stock, control, buffer and blocking use the stock coordinator's console diagnost
 | compatible | 61.36 / 61.72 | 6.01 / 6.03 | 14.37 / 14.94 | 4 / 4 |
 | scheduled | 59.48 / 56.87 | 5.91 / 6.20 | 12.22 / 12.46 | 4 / 4 |
 
+## Workload differences
+
+stock → control in R2. 135 normalized recordings matched out of 143 and 142, respectively. The reports for `slang-unit-test-tool/replayContextLoadLatestReplay.internal` were `pending-failure, pass` and `pass`.
+
+
 Compatible and history order differed in per-case native request sequences for 0 cases in R1 and 0 in R2. Each sequence includes the native method, attempt and transport replay. The execution-time observations include any failed requests and recovery. The aggregate worker-fault count alone cannot establish equal work.
 
 [Binary identities, per-run measurements, direct case and output comparisons, and measured intervals](generated-patch-steps.json)
