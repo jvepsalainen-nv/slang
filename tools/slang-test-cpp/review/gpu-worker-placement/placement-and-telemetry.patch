@@ -1,0 +1,145 @@
+--- a/tools/slang-test-cpp/coordinator.cpp
++++ b/tools/slang-test-cpp/coordinator.cpp
+@@ -13,6 +13,7 @@
+ #include <optional>
+ #include <random>
+ #include <set>
++#include <string_view>
+ #include <thread>
+ #include <unordered_map>
+ 
+@@ -31,6 +32,7 @@
+ Policy policy = Policy::Compatible;
+ std::unordered_map<std::string, double> costs;
+ int deviceLimit = 0;
++bool pinDeviceWorkers = false;
+ 
+ SlangResult discover(TestContext& context, const String& directory, List<String>& files)
+ {
+@@ -205,17 +207,18 @@
+     int devices = 0;
+     bool complete = false;
+ 
+-    auto eligible = [&](const Work& w)
+-    {
+-        if (w.group.usesDevice && devices >= deviceLimit)
+-            return false;
+-        return std::none_of(
+-            w.reservations.begin(),
+-            w.reservations.end(),
+-            [&](const auto& key) { return owned.count(key); });
+-    };
+     auto worker = [&](int slot)
+     {
++        auto eligible = [&](const Work& w)
++        {
++            if (w.group.usesDevice &&
++                (devices >= deviceLimit || (pinDeviceWorkers && slot >= deviceLimit)))
++                return false;
++            return std::none_of(
++                w.reservations.begin(),
++                w.reservations.end(),
++                [&](const auto& key) { return owned.count(key); });
++        };
+         ArtifactContext artifactContext;
+         context.setThreadIndex(slot);
+         auto* reporter = reporters[slot].get();
+@@ -384,6 +387,12 @@
+     }
+     else if (mode != "compatible")
+         return SLANG_E_INVALID_ARG;
++    if (const char* pin = std::getenv("SLANG_CPP_PIN_DEVICE_WORKERS"))
++    {
++        if (std::string_view(pin) != "0" && std::string_view(pin) != "1")
++            return SLANG_E_INVALID_ARG;
++        pinDeviceWorkers = std::string_view(pin) == "1";
++    }
+     deviceLimit = slots;
+     if (auto limit = std::getenv("SLANG_CPP_DEVICE_PERMITS"))
+     {
+--- a/tools/render-test/slang-test-device-cache.cpp
++++ b/tools/render-test/slang-test-device-cache.cpp
+@@ -1,6 +1,41 @@
+ #include "slang-test-device-cache.h"
+ 
+ #include <algorithm>
++
++#ifdef _WIN32
++#include <chrono>
++#include <cstdlib>
++#include <filesystem>
++#include <fstream>
++#include <process.h>
++#endif
++
++namespace
++{
++// Called under the cache mutex. Each library instance gets a separate file.
++void traceCache(const char* operation, rhi::DeviceType api, uint64_t id, size_t size, SlangResult status = SLANG_OK)
++{
++#ifdef _WIN32
++    using Clock = std::chrono::steady_clock;
++    static std::ofstream stream = []
++    {
++        const wchar_t* directory = _wgetenv(L"SLANG_GPU_CACHE_TRACE_DIR");
++        if (!directory || !*directory)
++            return std::ofstream{};
++        auto name = std::to_string(_getpid()) + "-" +
++                    std::to_string(Clock::now().time_since_epoch().count()) + ".csv";
++        return std::ofstream(std::filesystem::path(directory) / name);
++    }();
++    if (stream.is_open())
++    {
++        const auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
++                            Clock::now().time_since_epoch()).count();
++        stream << ns << ',' << operation << ',' << int(api) << ',' << id << ',' << size
++               << ',' << status << std::endl;
++    }
++#endif
++}
++} // namespace
+ 
+ // Static member accessor functions (Meyer's singleton pattern)
+ // This ensures proper destruction order - function-local statics are destroyed
+@@ -81,7 +116,10 @@
+     // Remove the oldest device - ComPtr will handle the actual device release
+     if (oldestIt != deviceCache.end())
+     {
++        const auto api = oldestIt->first.deviceType;
++        const auto id = oldestIt->second.creationOrder;
+         deviceCache.erase(oldestIt);
++        traceCache("evict", api, id, deviceCache.size());
+     }
+ }
+ 
+@@ -137,6 +175,7 @@
+         *outDevice = it->second.device.get();
+         (*outDevice)->addRef();
+         *outBridge = it->second.bridge;
++        traceCache("hit", key.deviceType, it->second.creationOrder, deviceCache.size());
+         return SLANG_OK;
+     }
+ 
+@@ -151,6 +190,7 @@
+     SlangResult result = rhi::getRHI()->createDevice(localDesc, device.writeRef());
+     if (SLANG_FAILED(result))
+     {
++        traceCache("failed", key.deviceType, 0, deviceCache.size(), result);
+         return result;
+     }
+ 
+@@ -159,6 +199,7 @@
+     cached.device = device;
+     cached.bridge = bridge;
+     cached.creationOrder = nextCreationOrder++;
++    traceCache("create", key.deviceType, cached.creationOrder, deviceCache.size());
+ 
+     // Return the device with proper reference counting
+     *outDevice = device.get();
+@@ -178,4 +219,5 @@
+     // Bridges stay alive via the process-global retained list, so a late message from a released
+     // device still hits a live (cleared) bridge, not freed storage.
+     getDeviceCache().clear();
+-}
++    traceCache("clear", rhi::DeviceType::Default, 0, 0);
++}
