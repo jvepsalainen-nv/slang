@@ -53,7 +53,7 @@
 #include <atomic>
 #include <thread>
 
-#ifdef SLANG_CPP_TRIAL
+#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
 #include "slang-test-cpp/artifacts.h"
 #include "slang-test-cpp/control.h"
 #include "slang-test-cpp/native-api.h"
@@ -143,7 +143,7 @@ struct TestOptions
 
 struct FileTestInfoImpl : public FileTestInfo
 {
-#ifdef SLANG_CPP_TRIAL
+#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
     SlangTrial::Products prerequisites;
     std::vector<std::string> outputs;
 #endif
@@ -1836,11 +1836,11 @@ static Result _executeRPC(
     const T* msg,
     ExecuteResult& outRes)
 {
-#ifdef SLANG_CPP_TRIAL
-    return SlangTrial::request(*context, spawnType, *msg, outRes);
-#else
-    return _executeRPC(context, spawnType, method, GetRttiInfo<T>::get(), (const void*)msg, outRes);
+#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
+    if (context->options.dependencySafeScheduling)
+        return SlangTrial::request(*context, spawnType, *msg, outRes);
 #endif
+    return _executeRPC(context, spawnType, method, GetRttiInfo<T>::get(), (const void*)msg, outRes);
 }
 
 Result spawnAndWaitTestServer(
@@ -7204,9 +7204,12 @@ static void executeFileCase(
             !context->getTestReporter()->isExpectedFailure(testName))
         {
             RefPtr<FileTestInfoImpl> fileTestInfo = new FileTestInfoImpl();
-#ifdef SLANG_CPP_TRIAL
-            fileTestInfo->prerequisites = SlangTrial::artifacts().products;
-            fileTestInfo->outputs = SlangTrial::artifacts().outputs;
+#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
+            if (context->options.dependencySafeScheduling)
+            {
+                fileTestInfo->prerequisites = SlangTrial::artifacts().products;
+                fileTestInfo->outputs = SlangTrial::artifacts().outputs;
+            }
 #endif
             fileTestInfo->filePath = filePath;
             fileTestInfo->testName = testName;
@@ -7236,7 +7239,7 @@ static SlangResult _runTestsOnFile(
     TestContext* context,
     String filePath,
     const String* source = nullptr
-#ifdef SLANG_CPP_TRIAL
+#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
     ,
     SlangTrial::FileGroup* group = nullptr
 #endif
@@ -7376,7 +7379,7 @@ static SlangResult _runTestsOnFile(
     {
         // Stop scheduling new tests if too many consecutive failures suggest a systemic issue.
         if (context->stopSchedulingTests.load()
-#ifdef SLANG_CPP_TRIAL
+#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
             && !group
 #endif
         )
@@ -7536,7 +7539,7 @@ static SlangResult _runTestsOnFile(
                 ? String()
                 : _findUnusedExpectedFile(filePath, subTestIndex, testList);
 
-#ifdef SLANG_CPP_TRIAL
+#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
         if (group)
         {
             group->usesDevice |=
@@ -8095,7 +8098,8 @@ static SlangResult runUnitTestModule(
         }
     }
 
-#ifdef SLANG_CPP_TRIAL
+#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
+    if (context->options.dependencySafeScheduling)
     {
         List<String> names;
         List<RenderApiFlags> apis;
@@ -8109,8 +8113,9 @@ static SlangResult runUnitTestModule(
             names,
             apis,
             [&](int index) { runUnitTest(tests[index]); });
+        return SLANG_OK;
     }
-#else
+#endif
     if (useMultiThread)
     {
         runTestsInParallel(
@@ -8128,8 +8133,6 @@ static SlangResult runUnitTestModule(
             runUnitTest(t);
     }
 
-#endif
-
     // Note `testModule->destroy()` is deliberately not called here. The registry it would empty has
     // process lifetime and is filled in once, by the module's load-time static constructors, so
     // this function must leave it intact for the retry pass to enumerate. (The test server, which
@@ -8145,7 +8148,7 @@ static SlangResult runUnitTestModule(
     return SLANG_OK;
 }
 
-#ifdef SLANG_CPP_TRIAL
+#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
 bool SlangTrial::accepts(TestContext& context, const String& path)
 {
     return shouldRunTest(&context, path);
@@ -8344,11 +8347,24 @@ SlangResult innerMain(int argc, char** argv)
         StdWriters::getOut().print("Supported backends:%s\n", supportedBackends.getBuffer());
     }
 
-#ifdef SLANG_CPP_TRIAL
-    // Directive discovery overlaps dispatch and needs its own native requirements/reporter slot.
-    context.setMaxTestRunnerThreadCount(options.serverCount + 1);
-#else
-    context.setMaxTestRunnerThreadCount(options.serverCount);
+    // The dependency scheduler prepares directives on a separate requirements and reporter slot.
+    context.setMaxTestRunnerThreadCount(
+        options.serverCount + int(options.dependencySafeScheduling));
+#ifdef SLANG_ENABLE_DEPENDENCY_SCHEDULER
+    if (options.dependencySafeScheduling)
+    {
+        if (options.defaultSpawnType != SpawnType::Default &&
+            options.defaultSpawnType != SpawnType::UseTestServer &&
+            options.defaultSpawnType != SpawnType::UseFullyIsolatedTestServer)
+        {
+            StdWriters::getError().print(
+                "dependency-safe scheduling requires a test-server spawn mode\n");
+            return SLANG_E_INVALID_ARG;
+        }
+        if (!SlangTrial::initializeSupervisor())
+            return SLANG_FAIL;
+        SlangTrial::trace("start");
+    }
 #endif
 
     // Set up the prelude/s
@@ -8467,19 +8483,22 @@ SlangResult innerMain(int argc, char** argv)
 
         context.setTestReporter(&reporter);
 
-#ifdef SLANG_CPP_TRIAL
-        const SlangResult suiteResult =
-            SlangTrial::runSuite(context, unitTestCategory, smokeTestCategory);
-        reporter.reconcilePendingRetries();
-        reporter.outputSummary();
-        cleanupRenderTestDeviceCache(context);
-        SlangTrial::stopWorkers();
-        SlangTrial::finishAccounting();
-        return (SLANG_SUCCEEDED(suiteResult) && !SlangTrial::infrastructureFailed() &&
-                reporter.didAllSucceed() && !context.stopSchedulingTests.load())
-                   ? SLANG_OK
-                   : SLANG_FAIL;
-#else
+#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
+        if (options.dependencySafeScheduling)
+        {
+            const SlangResult suiteResult =
+                SlangTrial::runSuite(context, unitTestCategory, smokeTestCategory);
+            reporter.reconcilePendingRetries();
+            reporter.outputSummary();
+            cleanupRenderTestDeviceCache(context);
+            SlangTrial::stopWorkers();
+            SlangTrial::finishAccounting();
+            return (SLANG_SUCCEEDED(suiteResult) && !SlangTrial::infrastructureFailed() &&
+                    reporter.didAllSucceed() && !context.stopSchedulingTests.load())
+                       ? SLANG_OK
+                       : SLANG_FAIL;
+        }
+#endif
         {
             TestReporter::SuiteScope suiteScope(&reporter, "tests");
             // Enumerate test files according to policy
@@ -8556,12 +8575,7 @@ SlangResult innerMain(int argc, char** argv)
 
         if (!context.options.disableRetries && !context.stopSchedulingTests.load())
         {
-#if _DEBUG
-            static constexpr int kFailedTestLimitForRetry = 100;
-#else
-            static constexpr int kFailedTestLimitForRetry = 16;
-#endif
-            if (context.failedFileTests.getCount() <= kFailedTestLimitForRetry)
+            if (context.failedFileTests.getCount() <= Options::kFileRetryLimit)
             {
                 if (context.failedFileTests.getCount() > 0)
                     printf(
@@ -8617,13 +8631,12 @@ SlangResult innerMain(int argc, char** argv)
         // exit-0 hole this PR exists to close, and this term is what would still catch it.
         const bool aborted = context.stopSchedulingTests.load();
         return (reporter.didAllSucceed() && !aborted) ? SLANG_OK : SLANG_FAIL;
-#endif
     }
 }
 
 int main(int argc, char** argv)
 {
-#if defined(SLANG_CPP_TRIAL) && defined(__linux__)
+#if (defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)) && defined(__linux__)
     if (argc == 4 && strcmp(argv[1], "--worker-guardian") == 0)
         return SlangTrial::runWorkerGuardian(argv[2], argv[3]);
 #endif

@@ -364,6 +364,20 @@ if(SLANG_ENABLE_TESTS AND SLANG_ENABLE_SLANG_RHI)
         DEBUG_DIR ${slang_SOURCE_DIR}
     )
     if(WIN32 OR CMAKE_SYSTEM_NAME STREQUAL "Linux")
+        option(SLANG_ENABLE_EXPERIMENTAL_TEST_SCHEDULER
+            "Include dependency-safe scheduling and worker supervision in slang-test" OFF)
+        if(SLANG_ENABLE_EXPERIMENTAL_TEST_SCHEDULER)
+            target_sources(slang-test PRIVATE
+                slang-test-cpp/artifacts.cpp
+                slang-test-cpp/control.cpp
+                slang-test-cpp/coordinator.cpp
+                slang-test-cpp/trace.cpp
+                slang-test-cpp/worker.cpp
+                slang-test-cpp/worker-process-linux.cpp
+                slang-test-cpp/worker-process-win.cpp)
+            target_compile_definitions(slang-test PRIVATE SLANG_ENABLE_DEPENDENCY_SCHEDULER=1)
+            target_include_directories(slang-test PRIVATE "${slang_SOURCE_DIR}/external/nlohmann-json/include")
+        endif()
         slang_add_target(
             slang-test-cpp
             EXECUTABLE

@@ -354,19 +354,24 @@ void dispatch(TestContext& context, const Produce& produce)
         parent->consolidateWith(reporter.get());
 }
 
-SlangResult configure(int slots)
+SlangResult configure(const Options& options)
 {
+    const int slots = options.serverCount;
     std::string mode =
         std::getenv("SLANG_CPP_SCHEDULE") ? std::getenv("SLANG_CPP_SCHEDULE") : "compatible";
+    if (options.testScheduleHistory.getLength())
+        mode = "history";
     if (mode == "resources")
         policy = Policy::Resources;
     else if (mode == "history")
     {
         policy = Policy::History;
-        auto path = std::getenv("SLANG_CPP_HISTORY");
+        auto path = options.testScheduleHistory.getLength()
+                        ? options.testScheduleHistory.getBuffer()
+                        : std::getenv("SLANG_CPP_HISTORY");
         if (!path)
             return SLANG_E_INVALID_ARG;
-        std::ifstream in(path);
+        std::ifstream in(std::filesystem::u8path(path));
         auto history = Json::parse(in, nullptr, false);
         if (!history.is_object())
             return SLANG_E_INVALID_ARG;
@@ -439,7 +444,7 @@ SlangResult runSuite(TestContext& context, TestCategory* unit, TestCategory* smo
         (options.defaultSpawnType != SpawnType::UseTestServer &&
          options.defaultSpawnType != SpawnType::UseFullyIsolatedTestServer))
         return SLANG_E_INVALID_ARG;
-    SLANG_RETURN_ON_FAIL(configure(options.serverCount));
+    SLANG_RETURN_ON_FAIL(configure(options));
     auto* reporter = context.getTestReporter();
     context.setThreadIndex(options.serverCount);
     context.setTestReporter(reporter);
@@ -533,7 +538,8 @@ SlangResult runSuite(TestContext& context, TestCategory* unit, TestCategory* smo
             SLANG_RETURN_ON_FAIL(runModule(context, "gfx-unit-test-tool", unit, nullptr));
         }
     }
-    if (!stopped(context) && !options.disableRetries && context.failedFileTests.getCount() <= 16)
+    if (!stopped(context) && !options.disableRetries &&
+        context.failedFileTests.getCount() <= Options::kFileRetryLimit)
     {
         TestReporter::SuiteScope suite(reporter, "tests");
         context.isRetry = true;

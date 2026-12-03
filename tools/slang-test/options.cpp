@@ -86,6 +86,12 @@ static bool _isSubCommand(const char* arg)
         "  -synthesizedTestApi <expr>     Set APIs for synthesized tests (same <expr> as -api)\n"
         "  -skip-api-detection            Skip API availability detection\n"
         "  -only-api-detection            Only run API detection and print results, then exit\n"
+#ifdef SLANG_ENABLE_DEPENDENCY_SCHEDULER
+        "  -test-schedule-history <path>   Use dependency-safe scheduling with a JSON cost "
+        "history\n"
+        "  -dependency-safe-schedule      Use bounded source reads and supervised test-server "
+        "groups\n"
+#endif
         "  -server-count <n>              Set number of test servers (default: 1)\n"
 #if defined(_WIN32)
         "  -blocking-test-server-input    Wake the Windows test-server when pipe input arrives\n"
@@ -300,6 +306,22 @@ static bool _parseBoolOperand(const char* value)
         else if (strcmp(arg, "-blocking-test-server-input") == 0)
         {
             optionsOut->blockingTestServerInput = true;
+        }
+#endif
+#ifdef SLANG_ENABLE_DEPENDENCY_SCHEDULER
+        else if (strcmp(arg, "-dependency-safe-schedule") == 0)
+        {
+            optionsOut->dependencySafeScheduling = true;
+        }
+        else if (strcmp(arg, "-test-schedule-history") == 0)
+        {
+            if (argCursor == argEnd || !(*argCursor)[0])
+            {
+                stdError.print("error: -test-schedule-history requires a JSON file path\n");
+                return SLANG_FAIL;
+            }
+            optionsOut->testScheduleHistory = *argCursor++;
+            optionsOut->dependencySafeScheduling = true;
         }
 #endif
         else if (strcmp(arg, "-use-fully-isolated-test-server") == 0)

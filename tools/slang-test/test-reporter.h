@@ -290,6 +290,7 @@ public:
     bool m_suppressConsoleOutput = false;
 
     bool m_hideIgnored = false;
+    bool m_dependencySafeScheduling = false;
     bool m_isSubReporter = false;
     Slang::HashSet<Slang::String> m_expectedFailureList;
 

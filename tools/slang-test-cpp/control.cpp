@@ -73,6 +73,11 @@ bool configureCommandLine(int& argc, char** argv)
     }
     argc = used;
     argv[used] = nullptr;
+    return initializeSupervisor();
+}
+
+bool initializeSupervisor()
+{
     cancelFile = std::getenv("SLANG_CPP_CANCEL_FILE");
 #ifdef _WIN32
     // Native expectation handlers and capability probes can launch helpers outside an RPC

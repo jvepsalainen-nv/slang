@@ -1,7 +1,7 @@
 // test-reporter.cpp
 #include "test-reporter.h"
 
-#ifdef SLANG_CPP_TRIAL
+#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
 #include "slang-test-cpp/trace.h"
 #endif
 
@@ -113,6 +113,7 @@ Result TestReporter::init(const Options& options, bool isSubReporter)
     m_dumpOutputOnFailure = options.dumpOutputOnFailure;
     m_verbosity = options.verbosity;
     m_hideIgnored = options.hideIgnored;
+    m_dependencySafeScheduling = options.dependencySafeScheduling;
 
     // Deep copy the expected failure list to avoid sharing ref-counted
     // StringRepresentation objects across threads (RefObject::referenceCount
@@ -419,8 +420,9 @@ void TestReporter::_addResult(TestInfo info)
     // reconcilePendingRetries() can fail the test if that never happens.
     if (info.testResult == TestResult::PendingRetry)
     {
-#ifdef SLANG_CPP_TRIAL
-        SlangTrial::trace("pending_retry", {{"case", info.name.getBuffer()}});
+#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
+        if (m_dependencySafeScheduling)
+            SlangTrial::trace("pending_retry", {{"case", info.name.getBuffer()}});
 #endif
         m_pendingRetryTests.add(info.name);
         if (!m_suppressConsoleOutput)
@@ -451,14 +453,14 @@ void TestReporter::_addResult(TestInfo info)
 
     if (info.testResult == TestResult::Ignored && m_hideIgnored)
     {
-#ifdef SLANG_CPP_TRIAL
+#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
         SlangTrial::commitCase(info.name.getBuffer(), "disposition", int(info.testResult));
 #endif
         return;
     }
 
     info.testResult = adjustResult(info.name.getUnownedSlice(), info.testResult);
-#ifdef SLANG_CPP_TRIAL
+#if defined(SLANG_CPP_TRIAL) || defined(SLANG_ENABLE_DEPENDENCY_SCHEDULER)
     SlangTrial::commitCase(info.name.getBuffer(), "disposition", int(info.testResult));
 #endif
 

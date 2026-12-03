@@ -135,6 +135,20 @@ struct Options
     // Maximum number of test servers to run.
     int serverCount = 1;
     bool blockingTestServerInput = false;
+#ifdef SLANG_CPP_TRIAL
+    bool dependencySafeScheduling = true;
+#else
+    bool dependencySafeScheduling = false;
+#endif
+
+    Slang::String testScheduleHistory;
+
+    // Both execution policies apply the same native deferred file retry limit.
+#if _DEBUG
+    static constexpr int kFileRetryLimit = 100;
+#else
+    static constexpr int kFileRetryLimit = 16;
+#endif
 
     // The slangc optimization-level argument injected for tests that do not specify their own
     // optimization level. It can be set from "-O0" through "-O3" and defaults to "-O0".
