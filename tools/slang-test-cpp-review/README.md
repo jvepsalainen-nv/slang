@@ -4,6 +4,8 @@ This directory contains the external benchmark harness, fixture and fault contro
 
 | Task | Entry point |
 |---|---|
+| Reproduce the stock-only patch series and its focused controls | [Porting and validation](../slang-test-cpp/review/stock-ports/reproduction.md) |
+| Compare stock, the prototype and the port on the full default suite at 1–16 physical cores in Release and Debug | [Three-way sweep](stock_port_core_sweep.py) · [Case and native workload audit](stock_port_core_review.py) |
 | Build the native Windows candidate against the pinned Release SDK | [build.py](build.py) |
 | Run both full suites on the fixed eight-core allocation at 1, 2, 4, 8 and 16 servers | [blocking_matrix.py](blocking_matrix.py) |
 | Pair each server count with the same number of physical cores | [matched_core_sweep.py](matched_core_sweep.py) |
