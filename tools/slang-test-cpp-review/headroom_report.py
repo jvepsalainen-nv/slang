@@ -48,7 +48,7 @@ def chart(rows, target):
         page.close()
 
 
-def report(rows, out, labels, cohort, repeats=None):
+def report(rows, out, labels, cohort, repeats=None, scaling=None):
     out.mkdir(parents=True, exist_ok=True)
     lines = ["# Scheduling headroom on the Windows workstation", "", cohort, "",
              "The clock runs from coordinator launch to parent exit. Worker occupancy counts admitted groups "
@@ -73,6 +73,25 @@ def report(rows, out, labels, cohort, repeats=None):
                     "## Server sweeps and CI selections", ""]
         lines[6:6]=primary
         (out/"eight-core-repeats.json").write_text(json.dumps(repeats,indent=2),encoding="utf-8")
+    if scaling:
+        primary = ["## Scaling from one physical core", "",
+                   "The linear reference is the measured one-core, one-server wall time divided by eight. "
+                   "It assumes all work scales evenly and parallel execution incurs zero overhead. "
+                   "The eight-core observation is the preselected first pair. It can miss that reference even when "
+                   "the dispatcher continually has work assigned.", "",
+                   "| Suite | One core s | Linear reference at eight s | Eight cores s | Speedup | Parallel efficiency | Extra tree CPU vs one core, s |",
+                   "|---|---:|---:|---:|---:|---:|---:|"]
+        for r in scaling:
+            if r["cores"]==8:
+                primary.append(f"| {r['suite'].capitalize()} | {r['single_core_wall_s']:.2f} | {r['linear_reference_s']:.2f} | "
+                               f"{r['wall_s']:.2f} | {r['speedup']:.2f}× | {100*r['efficiency']:.1f}% | {r['extra_cpu_vs_single_core_s']:.2f} |")
+        changes=sum(len(r["case_changes"])+len(r["changed_native_method_sequences"]) for r in scaling)
+        primary += ["",f"Across the matched 1/2/4/8/16-core sweep, the case-history and native request-sequence audits "
+                    f"recorded {changes} differences from the corresponding one-core run. CPU time measures time scheduled "
+                    "on a processor, including kernel execution. Clock frequencies and contention can change with core count. "
+                    "The 16-core configuration adds eight efficiency cores. [All strong-scaling points and checks](strong-scaling.json)", ""]
+        lines[6:6]=primary
+        (out/"strong-scaling.json").write_text(json.dumps(scaling,indent=2),encoding="utf-8")
     def cell(row, name):
         return row["states"].get(name, {}).get("unused_core_s", 0)
     for name,r in rows:
@@ -126,6 +145,7 @@ if __name__=="__main__":
     parser.add_argument("--chart-arms",nargs="*",default=[])
     parser.add_argument("--cohort",required=True,help="Identify the measured builds and repetitions")
     parser.add_argument("--repeats",type=Path,help="Five repetitions from saved_headroom.py")
+    parser.add_argument("--scaling",type=Path,help="One-core reference and audited matched runs from strong_scaling.py")
     args=parser.parse_args()
     rows=[]
     for path in args.inputs:
@@ -140,4 +160,5 @@ if __name__=="__main__":
                 name+=" (required follow-up)"
             rows.append((name,row))
     repeat_data=json.loads(args.repeats.read_bytes()) if args.repeats else None
-    report(sorted(rows,key=lambda pair:(pair[0],pair[1]["slots"])),args.out,set(args.chart_arms),args.cohort,repeat_data)
+    scaling_data=json.loads(args.scaling.read_bytes()) if args.scaling else None
+    report(sorted(rows,key=lambda pair:(pair[0],pair[1]["slots"])),args.out,set(args.chart_arms),args.cohort,repeat_data,scaling_data)

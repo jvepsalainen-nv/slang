@@ -4,6 +4,17 @@ Saved blocking-input prototype before the output and replay corrections. Full-su
 
 The clock runs from coordinator launch to parent exit. Worker occupancy counts admitted groups until group completion. Process-tree CPU includes the coordinator, test-servers and their descendants. An assigned group can be executing, waiting on a reply or waiting for a child or device. CPU use alone cannot distinguish those waits.
 
+## Scaling from one physical core
+
+The linear reference is the measured one-core, one-server wall time divided by eight. It assumes all work scales evenly and parallel execution incurs zero overhead. The eight-core observation is the preselected first pair. It can miss that reference even when the dispatcher continually has work assigned.
+
+| Suite | One core s | Linear reference at eight s | Eight cores s | Speedup | Parallel efficiency | Extra tree CPU vs one core, s |
+|---|---:|---:|---:|---:|---:|---:|
+| Default | 2131.34 | 266.42 | 344.39 | 6.19× | 77.4% | 278.05 |
+| Generated | 325.92 | 40.74 | 54.53 | 5.98× | 74.7% | 67.94 |
+
+Across the matched 1/2/4/8/16-core sweep, the case-history and native request-sequence audits recorded 0 differences from the corresponding one-core run. CPU time measures time scheduled on a processor, including kernel execution. Clock frequencies and contention can change with core count. The 16-core configuration adds eight efficiency cores. [All strong-scaling points and checks](strong-scaling.json)
+
 ## Eight physical cores and eight servers
 
 Each summary uses five complete runs of that suite. The headroom is actual wall time minus the larger of the measured CPU-work and phase resource floors, computed per repetition. The percentage in the last column allocates unused core-seconds according to worker state.
