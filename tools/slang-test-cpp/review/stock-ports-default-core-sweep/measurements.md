@@ -1,12 +1,33 @@
-# Default-suite sweep measurements
+# Default Slang suite at matched physical cores and test servers
 
-The first Release stock and port runs have completed. Three-way tables and retained-output classifications are published as each core setting finishes its audit.
+**1 of 10 three-way comparisons audited.** Each row uses fresh Windows x64 stock, independent prototype and fully ported stock runs. The two scheduled variants use the same history and worker. Each side uses the same compiler, native unit modules, test selection and normal build-specific test options within its row. One timing per side and count. The 16-core setting uses eight performance and eight efficiency cores. All smaller settings use performance cores.
 
-| Build | Physical cores / servers | Runner | Wall s | Mean cores | Peak tree commit GiB |
-|---|---:|---|---:|---:|---:|
-| Release | 8/8 | Stock | 430.65 | 5.22 | 42.02 |
-| Release | 8/8 | Ported stock | 352.88 | 6.32 | 34.63 |
+| Build | Cores / servers | Stock s | Prototype s | Port s | Port time reduction vs stock | Port time reduction vs prototype | Stock / prototype / port mean cores | Stock / prototype / port peak GiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Release | 8 / 8 | 430.65 | 356.21 | 352.88 | 18.1% | 0.9% | 5.22 / 6.28 / 6.32 | 42.02 / 37.79 / 34.63 |
 
-The console ledgers are byte-identical across 21,892 cases. Both contain 233 final failures. All 142 normalized recording payloads match with multiplicity. The independent prototype timing and the retained-file classifications for this allocation are pending.
+## Cases and native outputs
 
-[Workload, core topology and reproduction](README.md)
+Counts below compare stock with the prototype and the port, respectively. A case difference includes the full sequence of pending and final reports. Output archives include both normalized recording payloads and the retained fixture changes. Timings with any workload differences need to be interpreted alongside those differences.
+
+| Build and cores | Unique cases, stock / prototype / port | Failed, stock / prototype / port | Different case histories, prototype / port | Different programs, prototype / port | Matching recordings, prototype / port (stock total) | Survivors at grace, stock / prototype / port |
+|---|---:|---:|---:|---:|---:|---:|
+| [Release 8](release-8c-8s.json) | 21892 / 21892 / 21892 | 233 / 233 / 233 | 0 / 0 | 0 / 0 | 142 / 142 (142) | 1 / 0 / 0 |
+
+## Native work performed
+
+Two identical final failures can have different retry histories. Each RPC comparison preserves the native method, attempt number and transport replay number in order within a case. Stock's own console identifies the file retry decision.
+
+| Build and cores | Stock file retry decision | Native calls, prototype / port | Cases with different call sequences | Files issuing a second attempt, prototype / port |
+|---|---|---:|---:|---:|
+| Release 8 | Too many failed tests for retry(228) - setting all to failed | 21,278 / 21,278 | 0 | 0 / 0 |
+
+## Process supervision and GPU activity
+
+The stock column counts native RPC diagnostic lines, including replies that timed out while the worker was alive. The scheduled runners record supervisor events directly. Their evidence files identify each affected case. GPU values are device-wide NVML samples for the RTX 4090. They include other GPU clients and cannot identify why a particular worker waited.
+
+| Build and cores | Stock RPC diagnostics | Supervisor faults, prototype / port | Processes after cleanup, stock / prototype / port | Median GPU busy, stock / prototype / port | Peak GPU busy, stock / prototype / port |
+|---|---:|---:|---:|---:|---:|
+| Release 8 | 0 | 0 / 0 | 0 / 0 / 0 | 11% / 14% / 14% | 77% / 72% / 89% |
+
+[Physical CPU selection, binary identities and arm order](plan.json) · [Port design and patches](../stock-ports/README.md)
