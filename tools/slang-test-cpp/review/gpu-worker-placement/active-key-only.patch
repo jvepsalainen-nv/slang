@@ -1,0 +1,28 @@
+--- a/tools/render-test/slang-test-device-cache.cpp
++++ b/tools/render-test/slang-test-device-cache.cpp
+@@ -179,6 +179,25 @@
+         return SLANG_OK;
+     }
+ 
++#ifdef _WIN32
++    // Keep only the device for the current full key. Complete the old invocation
++    // before acquiring a new device; hits above keep the original debug bridge.
++    static const bool activeKeyOnly = []
++    {
++        const auto value = _wgetenv(L"SLANG_GPU_ACTIVE_KEY_ONLY");
++        return value && value[0] == L'1' && value[1] == L'\0';
++    }();
++    if (activeKeyOnly && !deviceCache.empty())
++    {
++        SLANG_ASSERT(deviceCache.size() == 1);
++        auto previous = deviceCache.begin();
++        const auto api = previous->first.deviceType;
++        const auto id = previous->second.creationOrder;
++        deviceCache.erase(previous);
++        traceCache("evict", api, id, deviceCache.size());
++    }
++#endif
++
+     // Miss: create the device wired to a fresh retained bridge, and cache them together so a later
+     // hit returns the same bridge.
+     Slang::RefPtr<renderer_test::CoreToRHIDebugBridge> bridge =

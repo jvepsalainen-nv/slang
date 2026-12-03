@@ -12,8 +12,16 @@ from stock_port_core_review import SIDES, directories
 def run(root, ports, corrected, dest):
     manifest = read(root / "plan.json")
     intervals = []
-    for base, pattern in ((root, "*/run.json"), (ports, "*/run.json"), (corrected, "*/*/run.json")):
-        for path in (base / "arms").glob(pattern):
+    gpu = root.parent / "gpu-worker-placement"
+    for base, pattern in (
+        (root, "arms/*/run.json"),
+        (ports, "arms/*/run.json"),
+        (corrected, "arms/*/*/run.json"),
+        (gpu, "arms/*/run.json"),
+        (gpu, "cache-probe/round-*/job.json"),
+        (gpu, "key-order/**/job.json"),
+    ):
+        for path in base.glob(pattern):
             r = read(path)
             if r["remaining_after_cleanup"] or r["verified_tree_empty_s"] is None:
                 raise ValueError(f"Unverified process-tree cleanup at {path}")
