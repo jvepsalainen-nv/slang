@@ -2,6 +2,7 @@
 
 import argparse
 import gzip
+import re
 from pathlib import Path
 import sys
 import time
@@ -74,6 +75,12 @@ def audit(root, builds, dest, manifest, cfg, n, tracked, producers, known):
                 if (r["stream_sha256"], r["index_sha256"]) in known
             ],
         )
+        console = (arm / "run.log").read_text(encoding="utf-8", errors="replace")
+        results[side]["stock_file_retry_message"] = re.findall(
+            r"^Retrying \d+ failed tests\.\.\.|^Too many failed tests for retry\(\d+\).*",
+            console,
+            re.M,
+        )
         fixtures[arm] = inventory(arm, tracked, out / (side + "-fixture.jsonl.gz"))
         archives.append(
             bundle(
@@ -81,6 +88,23 @@ def audit(root, builds, dest, manifest, cfg, n, tracked, producers, known):
                 [p for p in arm.rglob("*") if p.is_file() and p.name != "run.activity-live.jsonl"],
                 arm,
             )
+        )
+    from strong_scaling import native_method_sequences
+
+    native = {s: native_method_sequences(arms[s]) for s in ("prototype", "scheduled")}
+    proto, ported = native.values()
+    changes = {
+        k: dict(prototype=proto.get(k), port=ported.get(k))
+        for k in sorted(proto.keys() | ported.keys())
+        if proto.get(k) != ported.get(k)
+    }
+    save(out / "method-differences.json", changes)
+    for side, methods in native.items():
+        results[side]["native_requests"] = sum(map(len, methods.values()))
+        results[side]["native_file_retry_cases"] = sorted(
+            name
+            for name, seq in methods.items()
+            if not name.endswith(".internal") and any(attempt == 2 for _, attempt, _ in seq)
         )
     for original, port in (
         ("stock", "prototype"),
@@ -108,7 +132,14 @@ def audit(root, builds, dest, manifest, cfg, n, tracked, producers, known):
     )
     save(
         dest / (tag + ".json"),
-        dict(cfg=cfg, cores=n, runs=results, comparisons=comparisons, archives=archives),
+        dict(
+            cfg=cfg,
+            cores=n,
+            runs=results,
+            comparisons=comparisons,
+            changed_native_sequences=len(changes),
+            archives=archives,
+        ),
     )
 
 
@@ -118,7 +149,7 @@ def summarize(dest):
     lines = [
         "# Default Slang suite at matched physical cores and test servers",
         "",
-        f"**{len(rows)} of 10 three-way comparisons audited.** Each row uses fresh Windows x64 stock, independent prototype and fully ported stock runs. The two scheduled variants use the same history and worker. Each side uses the same compiler, native unit modules, workload and normal build-specific test options within its row. One timing per side and count. The 16-core setting uses eight performance and eight efficiency cores. All smaller settings use performance cores.",
+        f"**{len(rows)} of 10 three-way comparisons audited.** Each row uses fresh Windows x64 stock, independent prototype and fully ported stock runs. The two scheduled variants use the same history and worker. Each side uses the same compiler, native unit modules, test selection and normal build-specific test options within its row. One timing per side and count. The 16-core setting uses eight performance and eight efficiency cores. All smaller settings use performance cores.",
         "",
         "| Build | Cores / servers | Stock s | Prototype s | Port s | Port time reduction vs stock | Port time reduction vs prototype | Stock / prototype / port mean cores | Stock / prototype / port peak GiB |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
@@ -127,11 +158,21 @@ def summarize(dest):
         a, b, c = [row["runs"][s] for s in SIDES]
         t = [r["wall_s"] for r in (a, b, c)]
 
+        savings = []
+        for i, side in enumerate(("stock", "prototype")):
+            check = row["comparisons"][side + "-vs-scheduled"]
+            if check["case_differences"] or (
+                side == "prototype" and row["changed_native_sequences"]
+            ):
+                savings.append("Different attempts")
+            else:
+                savings.append(f"{100 * (1 - t[2] / t[i]):.1f}%")
+
         def triple(field):
             return " / ".join(f"{r[field]:.2f}" for r in (a, b, c))
 
         lines.append(
-            f"| {row['cfg']} | {row['cores']} / {row['cores']} | {t[0]:.2f} | {t[1]:.2f} | {t[2]:.2f} | {100 * (1 - t[2] / t[0]):.1f}% | {100 * (1 - t[2] / t[1]):.1f}% | {triple('mean_cores')} | {triple('peak_gib')} |"
+            f"| {row['cfg']} | {row['cores']} / {row['cores']} | {t[0]:.2f} | {t[1]:.2f} | {t[2]:.2f} | {savings[0]} | {savings[1]} | {triple('mean_cores')} | {triple('peak_gib')} |"
         )
     lines += [
         "",
@@ -155,6 +196,23 @@ def summarize(dest):
             + f"{a['matched_sessions']} / {b['matched_sessions']} ({a['stock_sessions']}) | "
             + " / ".join(str(r["grace"]) for r in runs)
             + " |"
+        )
+    lines += [
+        "",
+        "## Native work performed",
+        "",
+        "Two identical final failures can have different retry histories. Each RPC comparison preserves the native method, "
+        "attempt number and transport replay number in order within a case. Stock's own console identifies the file retry decision.",
+        "",
+        "| Build and cores | Stock file retry decision | Native calls, prototype / port | Cases with different call sequences | Files issuing a second attempt, prototype / port |",
+        "|---|---|---:|---:|---:|",
+    ]
+    for row in rows:
+        a, b, c = [row["runs"][s] for s in SIDES]
+        action = " ".join(a["stock_file_retry_message"]) or "No file retry announcement"
+        lines.append(
+            f"| {row['cfg']} {row['cores']} | {action} | {b['native_requests']:,} / {c['native_requests']:,} | "
+            f"{row['changed_native_sequences']} | {len(b['native_file_retry_cases'])} / {len(c['native_file_retry_cases'])} |"
         )
     if len(rows) == 10:
         lines += [

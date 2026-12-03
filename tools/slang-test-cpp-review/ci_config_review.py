@@ -3,6 +3,7 @@ import argparse
 from collections import Counter, defaultdict
 import gzip
 import json
+import re
 from pathlib import Path
 from statistics import median
 
@@ -43,6 +44,12 @@ def inspect_part(part):
     faults = Counter()
     replays = 0
     phase_stats = {}
+    retried_files = set()
+    deferred_files = [name for name, row in rows.items()
+                      if not name.endswith(".internal") and "pending-failure" in row["reports"]]
+    console = (part / "run.log").read_text(encoding="utf-8", errors="replace")
+    accepted = [int(n) for n in re.findall(r"^Retrying (\d+) failed tests\.\.\.",console,re.M)]
+    declined = [int(n) for n in re.findall(r"^Too many failed tests for retry\((\d+)\)",console,re.M)]
     if protocol["side"] == "prototype":
         limit = protocol["server_limit"]
         sched = ScheduleAudit(limit, limit)
@@ -60,6 +67,8 @@ def inspect_part(part):
                         end_s=event["us"] / 1e6, seconds=(event["us"] - start) / 1e6))
                 if kind in ("worker_fault", "shutdown_fault", "output_error", "unresolved"):
                     faults[(kind, event.get("fault", ""))] += 1
+                if kind == "dispatch" and event["attempt"] == 2 and not event["case"].endswith(".internal"):
+                    retried_files.add(event["case"])
                 if kind == "dispatch" and event["replay"]:
                     replays += 1
         audit = sched.finish(set(rows))
@@ -81,6 +90,8 @@ def inspect_part(part):
                 peak_commit_gib=run["peak_job_commit_bytes"] / 2**30, exit=run["exit_code"],
                 survivors_at_grace=run["survivors"], remaining=run["remaining_after_cleanup"],
                 supervisor=run.get("supervisor_intervention"), cases=summary, schedule=audit, phases=phase_stats,
+                file_retry=dict(console_retried=accepted,console_declined=declined,deferred_files=len(deferred_files),
+                                second_attempt_rpc_cases=sorted(retried_files) if audit else None),
                 transport_replays=replays if audit else None,
                 faults=[dict(kind=k, fault=f, count=n) for (k, f), n in sorted(faults.items())],
                 gpu_samples=len(gpu), gpu_median_percent=median(gpu) if gpu else None,

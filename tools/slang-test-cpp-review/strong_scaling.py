@@ -5,6 +5,15 @@ import json
 from pathlib import Path
 
 
+def native_method_sequences(path):
+    methods = defaultdict(list)
+    with (path/"events.jsonl").open(encoding="utf-8") as stream:
+        for r in map(json.loads,stream):
+            if r["event"] == "dispatch":
+                methods[r["case"]].append((r["method"],r["attempt"],r["replay"]))
+    return methods
+
+
 def load_run(path):
     def read(name):
         return json.loads((path/name).read_bytes())
@@ -14,11 +23,7 @@ def load_run(path):
         raise ValueError(f"{path} is not a matched-core arm")
     with (path/"cases.jsonl").open(encoding="utf-8") as stream:
         cases = {r["case"]: r for r in map(json.loads,stream)}
-    methods = defaultdict(list)
-    with (path/"events.jsonl").open(encoding="utf-8") as stream:
-        for r in map(json.loads,stream):
-            if r["event"] == "dispatch":
-                methods[r["case"]].append((r["method"],r["attempt"],r["replay"]))
+    methods = native_method_sequences(path)
     cpu = run["tree_kernel_cpu_s"] + run["tree_user_cpu_s"]
     return protocol, cases, methods, run["parent_wall_s"], cpu
 

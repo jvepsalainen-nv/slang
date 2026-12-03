@@ -29,9 +29,23 @@ def report(path):
         left, right = arms[a], arms[b]
         config, tier, cores, servers, _ = b.split("-")
         name = config.capitalize() + " " + ("CPU" if tier == "nogpu" else "GPU selection")
+
+        def skipped_file_retries(part):
+            stock = left["passes"][part]["file_retry"]
+            candidate = right["passes"][part]["file_retry"]
+            return (
+                config == "debug"
+                and any(16 < n <= 100 for n in stock["console_retried"])
+                and 16 < candidate["deferred_files"] <= 100
+                and not candidate["second_attempt_rpc_cases"]
+            )
+
+        saving = f"{pair['reduction_percent']:.1f}%"
+        if any(skipped_file_retries(part) for part in pair["parts"]):
+            saving = "Different retry workload"
         lines.append(
             f"| {name} | {servers[:-1]} / {cores[:-1]} | {left['wall_s']:.2f} | {right['wall_s']:.2f} | "
-            f"{pair['reduction_percent']:.1f}% | {left['mean_cores']:.2f} / {right['mean_cores']:.2f} | "
+            f"{saving} | {left['mean_cores']:.2f} / {right['mean_cores']:.2f} | "
             f"{left['peak_commit_gib']:.2f} / {right['peak_commit_gib']:.2f} |"
         )
         rc = pair["replay_counts"]
@@ -43,6 +57,13 @@ def report(path):
         for part, p in pair["parts"].items():
             lhs, rhs = left["passes"][part], right["passes"][part]
             row = rhs["cases"]
+            baseline_retries, candidate_retries = lhs["file_retry"], rhs["file_retry"]
+            if skipped_file_retries(part):
+                issues.append(
+                    f"{b}/{part} stock entered the deferred file retry loop for {baseline_retries['console_retried'][0]} failures. "
+                    f"The independent candidate deferred {candidate_retries['deferred_files']} files, exceeded its fixed threshold of 16, "
+                    "and dispatched zero second-attempt file RPCs. The wall times cover different work."
+                )
             products = p["programs"]
             differences = p["differences"]
             output_issues = [v["name"] for v in products["changed"] if not v["equivalent"]]
@@ -115,7 +136,15 @@ def report(path):
             "Hosted T4 and ARM64 production adoption needs evidence on those machines. The broader five-pair "
             "full-suite performance comparison predates these fixes."
         )
-    lines[2:2] = [decision, ""]
+    lines[2:2] = [
+        decision,
+        "",
+        "The independent candidate timed here also uses 16 as its deferred file-retry threshold in Debug. "
+        "Stock allows up to 100. Case parity on a particular CI selection cannot validate the intermediate range. "
+        "The stock integration uses the same native constant for both paths and exercises the boundary with 17 deliberately failing files. "
+        "[Stock-port design and controls](../stock-ports/README.md)",
+        "",
+    ]
     lines += [
         "",
         "[Pair comparisons, schedule audits and supervisor signals](local-results.json) · "

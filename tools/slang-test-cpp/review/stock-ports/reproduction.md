@@ -18,6 +18,8 @@ foreach ($config in 'Release','Debug') {
     python -B "$helpers/stock_port_controls.py" $out $corrected $harness --cfg $config
     if ($LASTEXITCODE) { throw "$config controls failed" }
 }
+python -B "$helpers/stock_port_retry_control.py" $out $corrected $harness
+if ($LASTEXITCODE) { throw 'Frozen retry-boundary control failed' }
 function Invoke-PortSelection($config, $suite, $rep, $modes) {
     python -B "$helpers/stock_port_trial.py" $out $corrected $harness --cfg $config --suite $suite --rep $rep --modes @modes
     if ($LASTEXITCODE) { throw "$config $suite repetition $rep failed to finish" }
