@@ -12,12 +12,12 @@ def chart(rows, target):
 
     width, height = 750, 230 * len(rows) + 82
     drawing = Drawing(width, height)
-    colors = [HexColor("#326498"), HexColor("#be572b")]
+    colors = [HexColor("#326498"), HexColor("#298571"), HexColor("#be572b")]
     def label(x, y, text, size=10):
         drawing.add(String(x, y, text, fontName="Helvetica", fontSize=size, fillColor=HexColor("#203142")))
     label(45, height-28, "Worker assignments and CPU use over the same run", 18)
-    for i, text in enumerate(("Assigned groups / available slots", "Tree CPU / allocated physical cores")):
-        x = 45 + 275*i
+    for i, text in enumerate(("Assigned groups / slots", "Outstanding native calls / slots", "Tree CPU / allocated cores")):
+        x = 45 + 225*i
         drawing.add(Line(x, height-49, x+24, height-49, strokeColor=colors[i],strokeWidth=2))
         label(x+30, height-52, text)
     for i, (name, row) in enumerate(rows):
@@ -31,7 +31,7 @@ def chart(rows, target):
         for frac in (0,.25,.5,.75,1):
             label(left+frac*(right-left)-4, bottom-16, f"{frac*row['wall_s']:.0f}")
         label((left+right)/2-55, bottom-33,"Seconds since launch")
-        for color, key, cap in zip(colors, ("slot_s","cpu_s"), (row["slots"],row["cores"])):
+        for color, key, cap in zip(colors, ("slot_s","rpc_s","cpu_s"), (row["slots"],row["slots"],row["cores"])):
             points, elapsed = [], 0
             for b in row["five_second_bins"]:
                 x = left+(elapsed+b["wall_s"]/2)/row["wall_s"]*(right-left)
@@ -52,22 +52,23 @@ def report(rows, out, labels, cohort, repeats=None, scaling=None):
     out.mkdir(parents=True, exist_ok=True)
     lines = ["# Scheduling headroom on the Windows workstation", "", cohort, "",
              "The clock runs from coordinator launch to parent exit. Worker occupancy counts admitted groups "
-             "until group completion. Process-tree CPU includes the coordinator, test-servers and their descendants. "
+             "until group completion. Native calls are counted from dispatch through reply acknowledgement or fault. "
+             "A call includes pipe I/O, native execution and result verification. Process-tree CPU includes the coordinator, test-servers and their descendants. "
              "An assigned group can be executing, waiting on a reply or waiting for a child or device. "
              "CPU use alone cannot distinguish those waits.", "",
-             "| Suite | Cores | Servers | Wall s | Mean assigned slots | Mean cores | All slots assigned, % of wall | ≥95% CPU, % of wall | CPU work / cores, s | Phase resource floor, s | Maximum saving at fixed costs, s |",
-             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+             "| Suite | Cores | Servers | Wall s | Mean assigned slots | Mean outstanding native calls | Mean cores | All slots assigned, % of wall | ≥95% CPU, % of wall | CPU work / cores, s | Phase resource floor, s | Maximum saving at fixed costs, s |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     if repeats:
         primary = ["## Eight physical cores and eight servers", "",
                    "Each summary uses five complete runs of that suite. The headroom is actual wall time minus "
                    "the larger of the measured CPU-work and phase resource floors, computed per repetition. "
                    "The percentage in the last column allocates unused core-seconds according to worker state.", "",
-                   "| Suite | Median wall s | Mean slots, median | Mean cores, median | Maximum scheduling gain, median s | Gain ceiling across runs | Unused CPU with every slot assigned, median |",
-                   "|---|---:|---:|---:|---:|---:|---:|"]
+                   "| Suite | Median wall s | Mean assigned slots, median | Mean outstanding native calls, median | Mean cores, median | Maximum scheduling gain, median s | Gain ceiling across runs | Unused CPU with every slot assigned, median |",
+                   "|---|---:|---:|---:|---:|---:|---:|---:|"]
         for item in repeats:
             s=item["ranges"]
             primary.append(f"| {item['suite'].capitalize()} | {s['wall_s']['median']:.2f} | {s['assigned']['median']:.2f} | "
-                           f"{s['cores']['median']:.2f} | {s['headroom_s']['median']:.2f} | "
+                           f"{s['in_flight']['median']:.2f} | {s['cores']['median']:.2f} | {s['headroom_s']['median']:.2f} | "
                            f"{s['headroom_pct']['min']:.1f}–{s['headroom_pct']['max']:.1f}% | {s['idle_with_full_slots_pct']['median']:.1f}% |")
         primary += ["", "[Per-repetition observations and bounds](eight-core-repeats.json)", "",
                     "## Server sweeps and CI selections", ""]
@@ -98,7 +99,7 @@ def report(rows, out, labels, cohort, repeats=None, scaling=None):
         w=r["wall_s"]
         full=r["states"].get("all_slots_assigned",{}).get("wall_s",0)
         lines.append(f"| {name} | {r['cores']} | {r['slots']} | {w:.2f} | {r['mean_assigned_slots']:.2f} | "
-                     f"{r['mean_cores']:.2f} | {100*full/w:.1f} | {100*r['seconds_at_95pct_cpu']/w:.1f} | "
+                     f"{r['mean_in_flight_rpcs']:.2f} | {r['mean_cores']:.2f} | {100*full/w:.1f} | {100*r['seconds_at_95pct_cpu']/w:.1f} | "
                      f"{r['cpu_floor_s']:.2f} | {r['phase_floor_s']:.2f} | "
                      f"{w-max(r['cpu_floor_s'],r['phase_floor_s']):.2f} |")
     lines += ["", "## Where unused core-seconds fell", "",

@@ -16,12 +16,30 @@ def read(path):
 def jobs_and_events(directory, launch):
     events, jobs = [], []
     manifest, pending = {}, {}
+    requests, rpc_bins = {}, Counter()
     with (directory / "events.jsonl").open(encoding="utf-8") as stream:
         for line in stream:
             row = json.loads(line)
             kind, group = row["event"], row.get("group")
             t = (row["run"] - launch) / 1e9 + row["us"] / 1e6
-            if kind == "manifest":
+            if kind == "dispatch":
+                key = row["request"]
+                if key in requests:
+                    raise ValueError(f"Duplicate in-flight request {key}")
+                requests[key] = t
+            elif kind in ("ack", "output_error", "worker_fault"):
+                begin = requests.pop(row["request"], None)
+                if begin is None:
+                    # A failed spawn or oversized outbound frame can precede dispatch.
+                    if kind != "worker_fault":
+                        raise ValueError(f"Terminal event without dispatch: {row}")
+                else:
+                    while begin < t:
+                        bin_id = int(begin // 5)
+                        stop = min(t, (bin_id + 1) * 5.)
+                        rpc_bins[bin_id] += stop-begin
+                        begin = stop
+            elif kind == "manifest":
                 manifest[group] = (row["device_group"], phase(group) + (" retry" if row["retry"] else ""))
             elif kind in ("queued", "admitted", "group_done"):
                 if kind == "queued":
@@ -38,9 +56,9 @@ def jobs_and_events(directory, launch):
                     job.update(end=t, cost=t-job["start"])
                     del pending[group]
                 events.append((t, kind, index))
-    if pending or not jobs:
+    if pending or requests or not jobs:
         raise ValueError(f"Incomplete scheduler trace in {directory}")
-    return jobs, events
+    return jobs, events, rpc_bins
 
 
 def summarize(directory):
@@ -50,7 +68,7 @@ def summarize(directory):
     permits = protocol.get("gpu_ceiling", slots)
     wall = run["parent_wall_s"]
     cpu = run["tree_kernel_cpu_s"] + run["tree_user_cpu_s"]
-    jobs, events = jobs_and_events(directory, run["launch_utc_ns"])
+    jobs, events, rpc_bins = jobs_and_events(directory, run["launch_utc_ns"])
     rates = []
     prev_t = prev_cpu = 0.
     for row in [*read(directory / "run.activity.json"), dict(t_s=wall, tree_cpu_s=cpu)]:
@@ -109,6 +127,10 @@ def summarize(directory):
             raise ValueError(f"Unreconciled {field}")
     for state in states.values():
         state["unused_core_s"] = state["wall_s"] * cores - state["cpu_s"]
+    for bin_id, bucket in bins.items():
+        bucket["rpc_s"] = rpc_bins[bin_id]
+        if bucket["rpc_s"] > slots * bucket["wall_s"] + 1e-5:
+            raise ValueError("Too many concurrent native requests")
     phases = {}
     for name in sorted({j["phase"] for j in jobs}):
         subset = [j for j in jobs if j["phase"] == name]
@@ -130,7 +152,7 @@ def summarize(directory):
         raise ValueError("Overlapping scheduler phases")
     return dict(arm=directory.parent.name if directory.name in ("primary","t4-only") else directory.name,
                 invocation=directory.name, cores=cores, slots=slots, wall_s=wall, cpu_s=cpu,
-                mean_cores=cpu/wall, mean_assigned_slots=service/wall,
+                mean_cores=cpu/wall, mean_assigned_slots=service/wall, mean_in_flight_rpcs=sum(rpc_bins.values())/wall,
                 cpu_floor_s=cpu/cores, phase_floor_s=sum(p["resource_floor_s"] for p in ordered),
                 seconds_at_95pct_cpu=sum(b["wall_s"] for b in bins.values() if b["cpu_s"]>=.95*cores*b["wall_s"]),
                 states=dict(states), phases=phases, five_second_bins=list(bins.values()))
