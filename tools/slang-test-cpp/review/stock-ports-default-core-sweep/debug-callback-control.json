@@ -1,0 +1,92 @@
+{
+  "test": "coreDebugBridgeHandlesConcurrentMessages",
+  "runs": [
+    {
+      "side": "stock",
+      "lanes": 1,
+      "requests": 128,
+      "logical": [
+        0,
+        1,
+        10,
+        11
+      ],
+      "binaries": {
+        "test-server.exe": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25",
+        "gfx-unit-test-tool.dll": "d94d18e450e447e7eac23ae66e7cc2820c1f8afbb7ae073fc9fc2140a041ff79",
+        "gfx.dll": "ba084acde4c977fce6f6c0aec9364c0e31333279298f213c20df320085639ae6"
+      },
+      "responses": {
+        "pass": 128
+      },
+      "remaining": 0
+    },
+    {
+      "side": "scheduled",
+      "lanes": 4,
+      "requests": 128,
+      "logical": [
+        0,
+        1,
+        10,
+        11
+      ],
+      "binaries": {
+        "test-server.exe": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0",
+        "gfx-unit-test-tool.dll": "d94d18e450e447e7eac23ae66e7cc2820c1f8afbb7ae073fc9fc2140a041ff79",
+        "gfx.dll": "ba084acde4c977fce6f6c0aec9364c0e31333279298f213c20df320085639ae6"
+      },
+      "responses": {
+        "pass": 128
+      },
+      "remaining": 0
+    },
+    {
+      "side": "stock",
+      "lanes": 4,
+      "requests": 128,
+      "logical": [
+        0,
+        1,
+        10,
+        11
+      ],
+      "binaries": {
+        "test-server.exe": "30c3ea69b37eab0a9e668759bd565e41451e0dc311d80703edce29c3e3728a25",
+        "gfx-unit-test-tool.dll": "d94d18e450e447e7eac23ae66e7cc2820c1f8afbb7ae073fc9fc2140a041ff79",
+        "gfx.dll": "ba084acde4c977fce6f6c0aec9364c0e31333279298f213c20df320085639ae6"
+      },
+      "responses": {
+        "pass": 126,
+        "both_original_assertions": 2
+      },
+      "remaining": 0
+    },
+    {
+      "side": "scheduled",
+      "lanes": 1,
+      "requests": 128,
+      "logical": [
+        0,
+        1,
+        10,
+        11
+      ],
+      "binaries": {
+        "test-server.exe": "9c6fe9b45a8e7132f10d9f265f8d7711840bc779351c6c9d033cf533245b50f0",
+        "gfx-unit-test-tool.dll": "d94d18e450e447e7eac23ae66e7cc2820c1f8afbb7ae073fc9fc2140a041ff79",
+        "gfx.dll": "ba084acde4c977fce6f6c0aec9364c0e31333279298f213c20df320085639ae6"
+      },
+      "responses": {
+        "pass": 128
+      },
+      "remaining": 0
+    }
+  ],
+  "archive": {
+    "bundle": "debug-callback-control.zip",
+    "files": 36,
+    "bytes": 11310,
+    "sha256": "7c41f776b28705dd90e2711aaf042ab9ce1f50b5f0e8df9f42180144dcedcb7b"
+  }
+}

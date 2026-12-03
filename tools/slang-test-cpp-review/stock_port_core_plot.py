@@ -15,6 +15,7 @@ def exclusive_intervals(root, ports, corrected):
     for base, pattern in (
         (root, "arms/*/run.json"),
         (root, "odd-sized-buffer-control/*/run.json"),
+        (root, "debug-callback-control/*/run.json"),
         (root.parent, "tot-key-*/arms/*/run.json"),
         (root.parent, "prototype-key-*/arms/*/run.json"),
         (ports, "arms/*/run.json"),

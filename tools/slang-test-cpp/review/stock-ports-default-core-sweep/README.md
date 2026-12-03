@@ -55,3 +55,16 @@ python -B "$helpers/stock_port_core_review.py" $out $ports $corrected "$out/revi
 if ($LASTEXITCODE) { throw 'Outcome audit failed' }
 python -B "$helpers/stock_port_core_plot.py" $out $ports $corrected "$out/review"
 ```
+
+## Release four-core callback control
+
+The direct-worker control sent 128 framed invocations of the callback unit test per condition. In the four-worker condition four separate workers issued one invocation each per wave on the four original physical cores. The one-worker condition issued all calls in sequence. Both binaries loaded the same graphics-unit test module. The recorded full-suite failure and its successful retry remain in the workload comparison.
+
+| Native worker build | Concurrent workers | Calls | Passed | Both original empty-buffer assertions | Other failures |
+|---|---:|---:|---:|---:|---:|
+| stock | 1 | 128 | 128 | 0 | 0 |
+| scheduled | 4 | 128 | 128 | 0 | 0 |
+| stock | 4 | 128 | 126 | 2 | 0 |
+| scheduled | 1 | 128 | 128 | 0 | 0 |
+
+The repeated calls measure this isolated workload. The four-worker condition intentionally places four copies of the same unit on the machine together. [Binary identities and outcomes](debug-callback-control.json) · [Native replies, stderr and Job cleanup](debug-callback-control.zip)
