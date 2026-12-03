@@ -9,12 +9,13 @@ from replay_trial_review import read, save
 from stock_port_core_review import SIDES, directories
 
 
-def run(root, ports, corrected, dest):
-    manifest = read(root / "plan.json")
+def exclusive_intervals(root, ports, corrected):
     intervals = []
     gpu = root.parent / "gpu-worker-placement"
     for base, pattern in (
         (root, "arms/*/run.json"),
+        (root, "odd-sized-buffer-control/*/run.json"),
+        (root.parent, "tot-key-*/arms/*/run.json"),
         (ports, "arms/*/run.json"),
         (corrected, "arms/*/*/run.json"),
         (gpu, "arms/*/run.json"),
@@ -27,7 +28,7 @@ def run(root, ports, corrected, dest):
                 raise ValueError(f"Unverified process-tree cleanup at {path}")
             intervals.append(
                 dict(
-                    arm=str(path.parent.relative_to(base.parent)),
+                    arm=path.parent.relative_to(root.parent).as_posix(),
                     launch_ns=r["launch_utc_ns"],
                     empty_ns=r["launch_utc_ns"] + round(r["verified_tree_empty_s"] * 1e9),
                 )
@@ -36,7 +37,12 @@ def run(root, ports, corrected, dest):
     gap = min((b["launch_ns"] - a["empty_ns"]) / 1e9 for a, b in zip(intervals, intervals[1:]))
     if gap <= 0:
         raise ValueError(f"Concurrent timing intervals, gap {gap}s")
-    save(dest / "exclusive-intervals.json", dict(minimum_gap_s=gap, runs=intervals))
+    return dict(minimum_gap_s=gap, runs=intervals)
+
+
+def run(root, ports, corrected, dest):
+    manifest = read(root / "plan.json")
+    save(dest / "exclusive-intervals.json", exclusive_intervals(root, ports, corrected))
     for cfg in ("Release", "Debug"):
         data, panels = {}, []
         for n in (1, 2, 4, 8, 16):

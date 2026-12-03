@@ -1,0 +1,56 @@
+[
+  {
+    "arm": "debug-default-16c-16s-prototype",
+    "case": "slang-unit-test-tool/lockFileSync.internal",
+    "process_tree_wall_s": 1171.6073449999094,
+    "aligned_clock_offset_s": 0.2116022,
+    "completed_requests": 21283,
+    "requests": [
+      {
+        "request": 20684,
+        "attempt": 1,
+        "replay": 0,
+        "pid": 31268,
+        "outcome": "ack",
+        "fault": null,
+        "worker_exit": null,
+        "read_bytes": 229,
+        "dispatch_s": 1141.736229,
+        "finished_s": 1141.89498,
+        "duration_s": 0.158751,
+        "sole_outstanding_final_s": 0.0,
+        "sample_count": 0,
+        "sampled_interval_s": 0,
+        "sampled_tree_cpu_s": null,
+        "mean_cores": null
+      }
+    ]
+  },
+  {
+    "arm": "debug-default-16c-16s-scheduled",
+    "case": "slang-unit-test-tool/lockFileSync.internal",
+    "process_tree_wall_s": 1426.8522178999847,
+    "aligned_clock_offset_s": 2.3591755,
+    "completed_requests": 21283,
+    "requests": [
+      {
+        "request": 20684,
+        "attempt": 1,
+        "replay": 0,
+        "pid": 33904,
+        "outcome": "worker_fault",
+        "fault": "deadline expired",
+        "worker_exit": "running",
+        "read_bytes": 0,
+        "dispatch_s": 1114.208433,
+        "finished_s": 1414.325307,
+        "duration_s": 300.116874,
+        "sole_outstanding_final_s": 274.124435,
+        "sample_count": 1033,
+        "sampled_interval_s": 273.85201700002654,
+        "sampled_tree_cpu_s": 18.25,
+        "mean_cores": 0.06664183159913784
+      }
+    ]
+  }
+]
