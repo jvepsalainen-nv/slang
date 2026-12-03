@@ -11,6 +11,8 @@ The four patches below apply in order to stock commit `783706505ad5635cde24d2f59
 
 The first three patches can ship as a series without adding another scheduler. With patch 4 applied, the CMake switch defaults to `OFF`. An enabled build still uses the stock scheduler unless explicitly selected. The scheduler calls the native Slang test handlers. The existing worker-process boundary, fully isolated spawn mode and file grouping stay available. History ordering changes the priority of ready groups subject to reservations. Build-time and run-time selection allow a reviewer to exercise and roll back each change separately. The production paths are C++. Measurement and fault injection live in the separate review-tool directory. [Coordinator design and isolation boundaries](../../DESIGN.md) · [Measured cost of the old shared reader](../rollout-corrections/README.md)
 
+The [Windows GPU device-cache investigation](gpu-device-cache.md) traces which render-test devices workers retain, the eviction-before-lookup bug, and a two-worker experiment for testing cross-process device creation failures.
+
 ## Apply and exercise the patches
 
 Start from a clean checkout at the pinned stock revision. In PowerShell, set `$patchDirectory` to the absolute path of this review's `patches` directory. Each check must see the previous patch applied.
