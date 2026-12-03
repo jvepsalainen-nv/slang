@@ -2,7 +2,9 @@
 
 The stock integration exposes the pipe and scheduling changes through the existing `slang-test` executable. The matched-core experiment compares that port with frozen stock and the independent prototype on the full default suite in Release and Debug. [Four production patches and controls](review/stock-ports/README.md) · [Three-runner core sweep](review/stock-ports-default-core-sweep/README.md) · [Full-suite device-key ordering on upstream and the four patches](review/tot-device-order/README.md)
 
-The blocking-read review includes every 1/2/4/8/16-server full-suite comparison on eight physical cores, the exit-status reproduction and the rollout decision. [Current Windows trial](review/blocking-default/README.md) · [CI configurations](review/blocking-default/ci/README.md)
+The independent prototype also ran the full suite with whole-file and individual render-request ordering. Across ten Windows Release runs, the current executable averaged 377.73 seconds and request-level key ordering averaged 378.13 seconds. Whole-file ordering reduced sampled peak GPU memory in both comparisons. The review retains the existing default scheduling policy. [Standalone device-order trial, correctness and crash controls](review/prototype-device-order/README.md)
+
+The blocking-read review includes every 1/2/4/8/16-server full-suite comparison on eight physical cores and the exit-status reproduction. The subsequent local CI-configuration trial evaluates the fixes for unframed worker output and recording isolation. [Blocking-read full suites](review/blocking-default/README.md) · [Corrected Release and Debug comparisons and rollout decision](review/rollout-corrections/ci-results.md)
 
 The trial executable drives the same native test servers, compiler DLLs, unit registries, FileCheck expectations and render tools as the pinned stock Release. The production gate is `slang-test`. The review target is opt-in. The [trial plan](PLAN.md) defines the eight-core experiment and the promotion criteria.
 
