@@ -23,6 +23,8 @@ FIFO and Key use the same eight workers, lease rules, worker preferences and adm
 
 ## What can move
 
+The [native request scheduler design](../tot-request-order/request-ordering.md) specifies how file ownership, physical worker leases, queue deadlines and starvation protection interact.
+
 The calibration records the native renderer’s full descriptor for each owning file, case and explicit backend. The frozen manifest has 4,597 such identities over 1,033 eligible files, covering 17 distinct keys. Eligibility is restricted to public-session compute handlers whose outputs and dependencies passed the file-level checks. A file’s native handler still issues its own calls synchronously, in order. Separate eligible handlers may lend their ready render calls to another worker. Each worker services one outstanding call at a time.
 
 The original handler retains its reporter, output paths, case identity and dependency reservations. Unknown calls, fully isolated requests and outer retries stay on their home lane. Unclassified groups reserve their home lane throughout group execution. The physical worker lease spans the original call and any transport replay. Worker crashes, replacement, quarantine, cleanup and native error reporting continue through the existing supervisor.
