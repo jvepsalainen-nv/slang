@@ -1,0 +1,917 @@
+{
+  "cfg": "Debug",
+  "cores": 8,
+  "runs": {
+    "stock": {
+      "wall_s": 1968.830639599997,
+      "mean_cores": 6.977857045536005,
+      "peak_gib": 35.88509750366211,
+      "exit": 1,
+      "grace": 2,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 21895,
+        "final_counts": {
+          "pass": 20644,
+          "ignored": 1011,
+          "fail": 240
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "launch_ns": 1796291197701646800,
+      "empty_ns": 1796293181537400600,
+      "cpu_s": 13738.21875,
+      "schedule": null,
+      "faults": [],
+      "binaries": {
+        "slang-test.exe": "8176839d7bafb7d4f81b0c92bc122320dea8cf805ea58d982facf700cbee1480",
+        "test-server.exe": "bfe50737a4ec611cae76fd438e725384309930696cfe45db4cf121bbc16e8b67",
+        "slang-compiler.dll": "b6191dc04858557aedd4b0286ee2a46ff3a43313e5e391227bcd3e8870c845a9",
+        "slang-unit-test-tool.dll": "17f5933325fa4f7612f2ec61413adb031b357b4944f16880cbd8e6520ecca723",
+        "slang-glslang.dll": "5eb3fc558a4926fc314ba7880dd41f996cdd7e73ca00fc5b0432d99e53307876"
+      },
+      "recording_issues": [],
+      "known_damaged_recordings": [],
+      "stock_rpc_diagnostics": [
+        {
+          "case": "tests/neural/mma-tiled-backward-test.slang.2 (cuda)",
+          "outcome": "test server did not answer",
+          "phase": "waitForResult",
+          "ordinal": "2270",
+          "detail": "no reply within the timeout, server process still running"
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps.slang.8 (cuda)",
+          "outcome": "test server did not answer",
+          "phase": "waitForResult",
+          "ordinal": "2174",
+          "detail": "no reply within the timeout, server process still running"
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-single-warp.slang.8 (cuda)",
+          "outcome": "test server did not answer",
+          "phase": "waitForResult",
+          "ordinal": "2123",
+          "detail": "no reply within the timeout, server process still running"
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps.slang.10 (cuda)",
+          "outcome": "test server did not answer",
+          "phase": "waitForResult",
+          "ordinal": "2",
+          "detail": "no reply within the timeout, server process still running"
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-single-warp.slang.10 (cuda)",
+          "outcome": "test server did not answer",
+          "phase": "waitForResult",
+          "ordinal": "2",
+          "detail": "no reply within the timeout, server process still running"
+        },
+        {
+          "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "2141",
+          "detail": "the server closed the connection, server process still running"
+        },
+        {
+          "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+          "outcome": "test server lost",
+          "phase": "waitForResult",
+          "ordinal": "1",
+          "detail": "the server closed the connection, server exited with status -1073741819"
+        }
+      ],
+      "gpu_busy": {
+        "samples": 919,
+        "median_percent": 0,
+        "peak_percent": 53
+      },
+      "stock_file_retry_message": [
+        "Too many failed tests for retry(235) - setting all to failed"
+      ]
+    },
+    "prototype": {
+      "wall_s": 1796.9390024999739,
+      "mean_cores": 7.577982255410586,
+      "peak_gib": 31.675518035888672,
+      "exit": 1,
+      "grace": 0,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 21895,
+        "final_counts": {
+          "pass": 20644,
+          "ignored": 1011,
+          "fail": 240
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "launch_ns": 1796293797163485400,
+      "empty_ns": 1796295594102526400,
+      "cpu_s": 13617.171875,
+      "schedule": {
+        "admitted_groups": 6353,
+        "max_queued": 64,
+        "max_active_groups": 8,
+        "max_device_groups": 8,
+        "distinct_reserved_paths": 165,
+        "paths_reserved_by_multiple_groups": 7,
+        "verified_module_inputs": 103,
+        "selected": 21895,
+        "final": 21895,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps.slang.8 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-single-warp.slang.8 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-backward-test.slang.2 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+          "fault": "worker or connection exited",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-single-warp.slang.10 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps.slang.10 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+          "fault": "worker or connection exited",
+          "replay": 1,
+          "stage": "read"
+        }
+      ],
+      "binaries": {
+        "slang-test-cpp.exe": "43f4599b0c7468445713b92b7185fdc9dc456ec6f6122d1b8ffc47833050b111",
+        "test-server.exe": "20521eb1ebb71923554d6089c08728ecf5c0ffe28dd75236ba79f481ecb01ab0",
+        "slang-compiler.dll": "b6191dc04858557aedd4b0286ee2a46ff3a43313e5e391227bcd3e8870c845a9",
+        "slang-unit-test-tool.dll": "17f5933325fa4f7612f2ec61413adb031b357b4944f16880cbd8e6520ecca723",
+        "slang-glslang.dll": "5eb3fc558a4926fc314ba7880dd41f996cdd7e73ca00fc5b0432d99e53307876"
+      },
+      "recording_issues": [],
+      "known_damaged_recordings": [],
+      "gpu_busy": {
+        "samples": 838,
+        "median_percent": 1.0,
+        "peak_percent": 59
+      },
+      "stock_file_retry_message": [],
+      "native_requests": 21283,
+      "native_file_retry_cases": []
+    },
+    "scheduled": {
+      "wall_s": 1776.015558300016,
+      "mean_cores": 7.640197357273274,
+      "peak_gib": 33.06642150878906,
+      "exit": 1,
+      "grace": 0,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 21895,
+        "final_counts": {
+          "pass": 20644,
+          "ignored": 1011,
+          "fail": 240
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "launch_ns": 1796297009941239000,
+      "empty_ns": 1796298785956837000,
+      "cpu_s": 13569.109375,
+      "schedule": {
+        "admitted_groups": 6353,
+        "max_queued": 64,
+        "max_active_groups": 8,
+        "max_device_groups": 8,
+        "distinct_reserved_paths": 165,
+        "paths_reserved_by_multiple_groups": 7,
+        "verified_module_inputs": 103,
+        "selected": 21895,
+        "final": 21895,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-single-warp.slang.8 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps.slang.8 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+          "fault": "worker or connection exited",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-backward-test.slang.2 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-single-warp.slang.10 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps.slang.10 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+          "fault": "worker or connection exited",
+          "replay": 1,
+          "stage": "read"
+        }
+      ],
+      "binaries": {
+        "slang-test.exe": "e805aa642d121c9bcba9632509a06537f540f2253e67cbc4838377c2587ea458",
+        "test-server.exe": "20521eb1ebb71923554d6089c08728ecf5c0ffe28dd75236ba79f481ecb01ab0",
+        "slang-compiler.dll": "b6191dc04858557aedd4b0286ee2a46ff3a43313e5e391227bcd3e8870c845a9",
+        "slang-unit-test-tool.dll": "17f5933325fa4f7612f2ec61413adb031b357b4944f16880cbd8e6520ecca723",
+        "slang-glslang.dll": "5eb3fc558a4926fc314ba7880dd41f996cdd7e73ca00fc5b0432d99e53307876"
+      },
+      "recording_issues": [],
+      "known_damaged_recordings": [],
+      "gpu_busy": {
+        "samples": 827,
+        "median_percent": 0,
+        "peak_percent": 55
+      },
+      "stock_file_retry_message": [],
+      "native_requests": 21283,
+      "native_file_retry_cases": []
+    }
+  },
+  "comparisons": {
+    "stock-vs-prototype": {
+      "reference": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports-default-core-sweep\\arms\\debug-default-8c-8s-stock",
+      "case_differences": 0,
+      "products": {
+        "counts": [
+          13,
+          13
+        ],
+        "changed": [
+          {
+            "name": "class-com.exe",
+            "sha256": [
+              "6f2f5736781ad8089a763516aa18e128a1f7fa308e46274d758cb212b7827658",
+              "1bd7597a97ee81b67cd6e338e3061dfdee14df6fdf170fd7f984e39b344d520a"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "class-new-single-arg.exe",
+            "sha256": [
+              "61f5e71e7898a7c4d3f66ee5b2bd3bb602ea11e73d263169293061414f42cdd3",
+              "3a99a3c668ebc407d96c2e06b54683bb9c63fb2f523662c4cd9ffa9e91cf5b8d"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "class.exe",
+            "sha256": [
+              "f56844cfacecf74ee909d6e9dc344867a95786b1e0b41f6c663aeb1967d99262",
+              "2c7b7b872b956320e8237a06613a96edb8745e20631800fd0d1823e51eef60f6"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "cpu-hello-world-test.exe",
+            "sha256": [
+              "bc9a4332991893c8943b68d27e60d043fe8a5d59081f4179d98f125389880ff8",
+              "8f02f71b31100fcf63fe5c055c07353db4890437ff44d38e5363e6aee728da6b"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "gfx-smoke.exe",
+            "sha256": [
+              "bcad9764e58400a6055d6f9e9a05a291dc5994d956ab5c1c32f4f5609e34e633",
+              "d78095f8396bbfdbecc4798b534944e3b8f14da193476ece8f5645478c480250"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "gh-7499.exe",
+            "sha256": [
+              "6260608ab9869191e847459b4af51914f3bb1aa8cecd8df8e2fd2735721756c7",
+              "1e0c13200960e11854aad93c3d7102d653582e76b32ff3a456d242005631fcc9"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "interface-lvalue.exe",
+            "sha256": [
+              "89fdf5adf96e85b9e80c18c34072ee59459558e95a5e535418c991de638a8b2e",
+              "71d8a2c54a9a92ce7d5c64e852495506b399e3dc152d7057035d596c9c503af9"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "pointer-basics.exe",
+            "sha256": [
+              "b90d27889548080b3d4a837328906c8561e8cc0e8376a08c35aa0d2c3ccb2dbb",
+              "50cac9b19ec43dfb1bfc70bc0ef99567cd132db6c510a44ededeed90486dcd18"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "pointer-deref.exe",
+            "sha256": [
+              "deb97195056cf1a460cc03eace23bc1225ab0fa1a936142eb1ab81e2c1fe06a9",
+              "1a13900331d83689d17745097d06fa7c20a2269c4b7d78c6bf87bc5eba72a9f0"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "ptr-extension.exe",
+            "sha256": [
+              "596bbfbed67031fc3b66789f58ec53ef3ba0e1b701d3e779562532e875284209",
+              "4f4c3bfb844213c2f28adfeac0239f2a6295bbde6f1112344c0c546463aab1a6"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "raw-string-literal.exe",
+            "sha256": [
+              "15d1857509d0095358f06791fe5d516a52a9f84c53a3722e182364bda8f6bbf9",
+              "a15a6e769156c75d0f3e0b615341def3305c0f8e3e9c9a862b2b681a147ce14e"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "string-passing.exe",
+            "sha256": [
+              "d6f7b8c45d84e604348fbad52183df86ccf999059dea7406bed12a07ac97556e",
+              "e182be7aa63af0b13025aa81ebde2349685ba93e9f3c1c1e21ad8e7525263b56"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "type-prelude.exe",
+            "sha256": [
+              "5354c5b403a1209df3da94eb7fe86ca3a9958356f11eea5187b3bc289d8ddd6b",
+              "1ff8871fe903c8501fa5c1ad9a15756e65436f8dbab3d54d9cd87d4aef6785b6"
+            ],
+            "equivalent": true
+          }
+        ]
+      },
+      "different_products": [],
+      "matched_sessions": 142,
+      "stock_sessions": 142,
+      "port_sessions": 142,
+      "stock_recording_issues": [],
+      "port_recording_issues": [],
+      "schedule": {
+        "admitted_groups": 6353,
+        "max_queued": 64,
+        "max_active_groups": 8,
+        "max_device_groups": 8,
+        "distinct_reserved_paths": 165,
+        "paths_reserved_by_multiple_groups": 7,
+        "verified_module_inputs": 103,
+        "selected": 21895,
+        "final": 21895,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps.slang.8 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-single-warp.slang.8 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-backward-test.slang.2 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+          "fault": "worker or connection exited",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-single-warp.slang.10 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps.slang.10 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+          "fault": "worker or connection exited",
+          "replay": 1,
+          "stage": "read"
+        }
+      ],
+      "fixture_counts": {
+        "same bytes and change": 13813,
+        "two shader float values differ": 2,
+        "only unchecked array elements differ": 1,
+        "identical decoded DLL after PE metadata normalization": 1,
+        "identical SPIR-V after debug-path substitution": 31,
+        "two high-level declaration pointers in target IR": 1,
+        "equivalent native module dump": 14,
+        "identical RIFF contents after verified SDK dependency relocation": 8,
+        "module bytes agree after exact fixture-path substitution": 2,
+        "identical decoded module after fixture path substitution": 1,
+        "matching shader and debug pair after paths and linked build identifier": 2
+      }
+    },
+    "stock-vs-scheduled": {
+      "reference": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports-default-core-sweep\\arms\\debug-default-8c-8s-stock",
+      "case_differences": 0,
+      "products": {
+        "counts": [
+          13,
+          13
+        ],
+        "changed": [
+          {
+            "name": "class-com.exe",
+            "sha256": [
+              "6f2f5736781ad8089a763516aa18e128a1f7fa308e46274d758cb212b7827658",
+              "93029c8fa9e30d1fa9eec995ebb737944459615d9b8a7abf0de17fdbc6081674"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "class-new-single-arg.exe",
+            "sha256": [
+              "61f5e71e7898a7c4d3f66ee5b2bd3bb602ea11e73d263169293061414f42cdd3",
+              "8c4485d588ec96c77c9a3c72e95495b5c6adf1dcc24732269611119192227f35"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "class.exe",
+            "sha256": [
+              "f56844cfacecf74ee909d6e9dc344867a95786b1e0b41f6c663aeb1967d99262",
+              "751cba72218314b7b3ba00c9bef680de2ffce7f5226fc269ee29fd7b8cd6ab69"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "cpu-hello-world-test.exe",
+            "sha256": [
+              "bc9a4332991893c8943b68d27e60d043fe8a5d59081f4179d98f125389880ff8",
+              "c05ff68a05fde36e44f319108f20d81fda432a0526238218028f08fb391d28f9"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "gfx-smoke.exe",
+            "sha256": [
+              "bcad9764e58400a6055d6f9e9a05a291dc5994d956ab5c1c32f4f5609e34e633",
+              "aeadbe01f10402b0430811b544879ce5ad5f947a3d829e71c0113ac82124b565"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "gh-7499.exe",
+            "sha256": [
+              "6260608ab9869191e847459b4af51914f3bb1aa8cecd8df8e2fd2735721756c7",
+              "86d7cc5fa81226a90bd9c52356de9980516c6b25b77c793a2d8c9d09a0b50423"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "interface-lvalue.exe",
+            "sha256": [
+              "89fdf5adf96e85b9e80c18c34072ee59459558e95a5e535418c991de638a8b2e",
+              "71e953d7ce7a2f2c5ba5ac22e8e147c4049d09c5aaf69fb8044fd33261778b95"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "pointer-basics.exe",
+            "sha256": [
+              "b90d27889548080b3d4a837328906c8561e8cc0e8376a08c35aa0d2c3ccb2dbb",
+              "aa7282330c5819352407636c5f74af98d608b62922a78fd49f2bc2b5ead229e7"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "pointer-deref.exe",
+            "sha256": [
+              "deb97195056cf1a460cc03eace23bc1225ab0fa1a936142eb1ab81e2c1fe06a9",
+              "0921cd502b76c0e8c1e19511120b26f4f6588bb7608ca345bf0d99607e3a4c28"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "ptr-extension.exe",
+            "sha256": [
+              "596bbfbed67031fc3b66789f58ec53ef3ba0e1b701d3e779562532e875284209",
+              "6f5059582c840bf819631bb09a3d68d2a80f51fcfc1220b67f9afd8bbffc6908"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "raw-string-literal.exe",
+            "sha256": [
+              "15d1857509d0095358f06791fe5d516a52a9f84c53a3722e182364bda8f6bbf9",
+              "5d14c226e27c0da7e887bea2f552ef839f282e5544b4533dd2b0aa6e6bbd9386"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "string-passing.exe",
+            "sha256": [
+              "d6f7b8c45d84e604348fbad52183df86ccf999059dea7406bed12a07ac97556e",
+              "279b28116e6bec9d078829ce04129ca617d64c394ea1a191e117dd6e69052a55"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "type-prelude.exe",
+            "sha256": [
+              "5354c5b403a1209df3da94eb7fe86ca3a9958356f11eea5187b3bc289d8ddd6b",
+              "5b008804f5636177a29b7140a628c21368514cb35ca2d3ebdc995b2c2b9a2daf"
+            ],
+            "equivalent": true
+          }
+        ]
+      },
+      "different_products": [],
+      "matched_sessions": 142,
+      "stock_sessions": 142,
+      "port_sessions": 142,
+      "stock_recording_issues": [],
+      "port_recording_issues": [],
+      "schedule": {
+        "admitted_groups": 6353,
+        "max_queued": 64,
+        "max_active_groups": 8,
+        "max_device_groups": 8,
+        "distinct_reserved_paths": 165,
+        "paths_reserved_by_multiple_groups": 7,
+        "verified_module_inputs": 103,
+        "selected": 21895,
+        "final": 21895,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-single-warp.slang.8 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps.slang.8 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+          "fault": "worker or connection exited",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-backward-test.slang.2 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-single-warp.slang.10 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps.slang.10 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+          "fault": "worker or connection exited",
+          "replay": 1,
+          "stage": "read"
+        }
+      ],
+      "fixture_counts": {
+        "same bytes and change": 13812,
+        "two shader float values differ": 3,
+        "only unchecked array elements differ": 1,
+        "identical decoded DLL after PE metadata normalization": 1,
+        "identical SPIR-V after debug-path substitution": 31,
+        "two high-level declaration pointers in target IR": 1,
+        "equivalent native module dump": 14,
+        "identical RIFF contents after verified SDK dependency relocation": 8,
+        "module bytes agree after exact fixture-path substitution": 2,
+        "identical decoded module after fixture path substitution": 1,
+        "matching shader and debug pair after paths and linked build identifier": 2
+      }
+    },
+    "prototype-vs-scheduled": {
+      "reference": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports-default-core-sweep\\arms\\debug-default-8c-8s-prototype",
+      "case_differences": 0,
+      "products": {
+        "counts": [
+          13,
+          13
+        ],
+        "changed": [
+          {
+            "name": "class-com.exe",
+            "sha256": [
+              "1bd7597a97ee81b67cd6e338e3061dfdee14df6fdf170fd7f984e39b344d520a",
+              "93029c8fa9e30d1fa9eec995ebb737944459615d9b8a7abf0de17fdbc6081674"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "class-new-single-arg.exe",
+            "sha256": [
+              "3a99a3c668ebc407d96c2e06b54683bb9c63fb2f523662c4cd9ffa9e91cf5b8d",
+              "8c4485d588ec96c77c9a3c72e95495b5c6adf1dcc24732269611119192227f35"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "class.exe",
+            "sha256": [
+              "2c7b7b872b956320e8237a06613a96edb8745e20631800fd0d1823e51eef60f6",
+              "751cba72218314b7b3ba00c9bef680de2ffce7f5226fc269ee29fd7b8cd6ab69"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "cpu-hello-world-test.exe",
+            "sha256": [
+              "8f02f71b31100fcf63fe5c055c07353db4890437ff44d38e5363e6aee728da6b",
+              "c05ff68a05fde36e44f319108f20d81fda432a0526238218028f08fb391d28f9"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "gfx-smoke.exe",
+            "sha256": [
+              "d78095f8396bbfdbecc4798b534944e3b8f14da193476ece8f5645478c480250",
+              "aeadbe01f10402b0430811b544879ce5ad5f947a3d829e71c0113ac82124b565"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "gh-7499.exe",
+            "sha256": [
+              "1e0c13200960e11854aad93c3d7102d653582e76b32ff3a456d242005631fcc9",
+              "86d7cc5fa81226a90bd9c52356de9980516c6b25b77c793a2d8c9d09a0b50423"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "interface-lvalue.exe",
+            "sha256": [
+              "71d8a2c54a9a92ce7d5c64e852495506b399e3dc152d7057035d596c9c503af9",
+              "71e953d7ce7a2f2c5ba5ac22e8e147c4049d09c5aaf69fb8044fd33261778b95"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "pointer-basics.exe",
+            "sha256": [
+              "50cac9b19ec43dfb1bfc70bc0ef99567cd132db6c510a44ededeed90486dcd18",
+              "aa7282330c5819352407636c5f74af98d608b62922a78fd49f2bc2b5ead229e7"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "pointer-deref.exe",
+            "sha256": [
+              "1a13900331d83689d17745097d06fa7c20a2269c4b7d78c6bf87bc5eba72a9f0",
+              "0921cd502b76c0e8c1e19511120b26f4f6588bb7608ca345bf0d99607e3a4c28"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "ptr-extension.exe",
+            "sha256": [
+              "4f4c3bfb844213c2f28adfeac0239f2a6295bbde6f1112344c0c546463aab1a6",
+              "6f5059582c840bf819631bb09a3d68d2a80f51fcfc1220b67f9afd8bbffc6908"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "raw-string-literal.exe",
+            "sha256": [
+              "a15a6e769156c75d0f3e0b615341def3305c0f8e3e9c9a862b2b681a147ce14e",
+              "5d14c226e27c0da7e887bea2f552ef839f282e5544b4533dd2b0aa6e6bbd9386"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "string-passing.exe",
+            "sha256": [
+              "e182be7aa63af0b13025aa81ebde2349685ba93e9f3c1c1e21ad8e7525263b56",
+              "279b28116e6bec9d078829ce04129ca617d64c394ea1a191e117dd6e69052a55"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "type-prelude.exe",
+            "sha256": [
+              "1ff8871fe903c8501fa5c1ad9a15756e65436f8dbab3d54d9cd87d4aef6785b6",
+              "5b008804f5636177a29b7140a628c21368514cb35ca2d3ebdc995b2c2b9a2daf"
+            ],
+            "equivalent": true
+          }
+        ]
+      },
+      "different_products": [],
+      "matched_sessions": 142,
+      "stock_sessions": 142,
+      "port_sessions": 142,
+      "stock_recording_issues": [],
+      "port_recording_issues": [],
+      "schedule": {
+        "admitted_groups": 6353,
+        "max_queued": 64,
+        "max_active_groups": 8,
+        "max_device_groups": 8,
+        "distinct_reserved_paths": 165,
+        "paths_reserved_by_multiple_groups": 7,
+        "verified_module_inputs": 103,
+        "selected": 21895,
+        "final": 21895,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-single-warp.slang.8 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps.slang.8 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+          "fault": "worker or connection exited",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-backward-test.slang.2 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-single-warp.slang.10 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps.slang.10 (cuda)",
+          "fault": "deadline expired",
+          "replay": 0,
+          "stage": "read"
+        },
+        {
+          "event": "worker_fault",
+          "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+          "fault": "worker or connection exited",
+          "replay": 1,
+          "stage": "read"
+        }
+      ]
+    }
+  },
+  "changed_native_sequences": 0,
+  "archives": [
+    {
+      "bundle": "debug-default-8c-8s-stock.zip",
+      "files": 23,
+      "bytes": 1519060,
+      "sha256": "240520de4a1b2820421ca679ed13abb13fdce43499f6750af3dcd0118c2cf061"
+    },
+    {
+      "bundle": "debug-default-8c-8s-prototype.zip",
+      "files": 24,
+      "bytes": 3498699,
+      "sha256": "9247b3c44c998477cdbad03c61c50fe6dfdefb9a31143d4dceb8872736a6c282"
+    },
+    {
+      "bundle": "debug-default-8c-8s-scheduled.zip",
+      "files": 24,
+      "bytes": 3493671,
+      "sha256": "9dbbcd6d4f0a7110f83fc0acc9259e138e98a9fbb2caffef67d1d5dca81d34fa"
+    },
+    {
+      "bundle": "debug-8c-8s-comparisons.zip",
+      "files": 13,
+      "bytes": 527331,
+      "sha256": "cccc88a877afc4dd9cf7dfb05a2efae820c172ab63f94b162d36d050c8a19647"
+    }
+  ]
+}
