@@ -49,7 +49,10 @@ def spirv(blob,paths):
 
 def dump(compiler,blob,root,paths):
     (root/"input.slang-module").write_bytes(blob)
-    result=subprocess.run([compiler,"-dump-module","input.slang-module"],cwd=root,capture_output=True,timeout=60)
+    try:
+        result=subprocess.run([compiler,"-dump-module","input.slang-module"],cwd=root,capture_output=True,timeout=60)
+    except subprocess.TimeoutExpired as error:
+        return dict(exit=None, timeout_s=error.timeout, diagnostic="native module reader timed out")
     content=normalize(result.stdout+b"\0"+result.stderr,paths)
     return dict(exit=result.returncode,output_sha256=sha(content),bytes=len(content))
 
@@ -132,10 +135,20 @@ def analyze(args):
                     classified = ("identical decoded module after fixture path substitution" if source_dump
                                   else "identical decoded DLL after PE metadata normalization")
         elif path.endswith(".slang-module"):
-            dumps=[dump(compiler,x,args.out,p) for x,p in zip(data,roots)]
-            row["native_dump"]=dumps
-            if dumps[0]["exit"]==0 and dumps[0]==dumps[1]:
-                classified="equivalent native module dump"
+            if path.startswith("tests/ray-tracing-2/") and path.endswith("-cache.slang-module"):
+                from blocking_outputs import module_sdk_paths
+                try:
+                    evidence = module_sdk_paths(path, fixtures[:2], [paths[1][0] for paths in roots[:2]])
+                except (ValueError, AssertionError, UnicodeError, IndexError, OSError, struct.error) as error:
+                    row["dependency_diagnostic"] = str(error)
+                else:
+                    row.update(evidence)
+                    classified = evidence["classification"]
+            if classified=="unresolved":
+                dumps=[dump(compiler,x,args.out,p) for x,p in zip(data,roots)]
+                row["native_dump"]=dumps
+                if dumps[0]["exit"]==0 and dumps[0]==dumps[1]:
+                    classified="equivalent native module dump"
         elif a[:4]==b"\x03\x02#\x07":
             normalized=[spirv(x,p) for x,p in zip(data,roots)]
             row["normalized_spirv_sha256"]=[sha(x) if x else None for x in normalized]

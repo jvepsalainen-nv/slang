@@ -1,0 +1,142 @@
+{
+  "runs": [
+    {
+      "side": "stock",
+      "target": {
+        "case": "tests/cpu-program/odd-sized-buffer-init.slang (llvm)",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "selection": [
+        "tests/cpu-program/odd-sized-buffer-init.slang (cpu)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (cuda)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (dx12)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (glsl)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (llvm)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (vk)"
+      ],
+      "case_summary": {
+        "unique": 6,
+        "final_counts": {
+          "pass": 6
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "exit": 0,
+      "output_bytes": 157,
+      "output_sha256": "159ec448f88260dce2eef4cc2194e077ba3c3739c643e9ac9a8c0e8819587f9e",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "side": "prototype",
+      "target": {
+        "case": "tests/cpu-program/odd-sized-buffer-init.slang (llvm)",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "selection": [
+        "tests/cpu-program/odd-sized-buffer-init.slang (cpu)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (cuda)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (dx12)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (glsl)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (llvm)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (vk)"
+      ],
+      "case_summary": {
+        "unique": 6,
+        "final_counts": {
+          "pass": 6
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "exit": 0,
+      "output_bytes": 157,
+      "output_sha256": "159ec448f88260dce2eef4cc2194e077ba3c3739c643e9ac9a8c0e8819587f9e",
+      "original_bytes": 157,
+      "original_sha256": "159ec448f88260dce2eef4cc2194e077ba3c3739c643e9ac9a8c0e8819587f9e"
+    },
+    {
+      "side": "scheduled",
+      "target": {
+        "case": "tests/cpu-program/odd-sized-buffer-init.slang (llvm)",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "selection": [
+        "tests/cpu-program/odd-sized-buffer-init.slang (cpu)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (cuda)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (dx12)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (glsl)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (llvm)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (vk)"
+      ],
+      "case_summary": {
+        "unique": 6,
+        "final_counts": {
+          "pass": 6
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "exit": 0,
+      "output_bytes": 157,
+      "output_sha256": "159ec448f88260dce2eef4cc2194e077ba3c3739c643e9ac9a8c0e8819587f9e",
+      "original_bytes": 157,
+      "original_sha256": "159ec448f88260dce2eef4cc2194e077ba3c3739c643e9ac9a8c0e8819587f9e"
+    },
+    {
+      "side": "stock",
+      "target": {
+        "case": "tests/cpu-program/odd-sized-buffer-init.slang (llvm)",
+        "first": "pass",
+        "final": "pass",
+        "reports": [
+          "pass"
+        ],
+        "final_reports": 1
+      },
+      "selection": [
+        "tests/cpu-program/odd-sized-buffer-init.slang (cpu)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (cuda)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (dx12)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (glsl)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (llvm)",
+        "tests/cpu-program/odd-sized-buffer-init.slang (vk)"
+      ],
+      "case_summary": {
+        "unique": 6,
+        "final_counts": {
+          "pass": 6
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "exit": 0,
+      "output_bytes": 157,
+      "output_sha256": "159ec448f88260dce2eef4cc2194e077ba3c3739c643e9ac9a8c0e8819587f9e",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "archive": {
+    "bundle": "odd-sized-buffer-control.zip",
+    "files": 39,
+    "bytes": 20173,
+    "sha256": "d6c03a2e5a8feb862815427d5ef3582fc99458fe9b6b183890a354b61195e0a8"
+  }
+}
