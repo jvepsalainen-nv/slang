@@ -4,6 +4,7 @@ import argparse
 import gzip
 import re
 from pathlib import Path
+from statistics import median
 import sys
 import time
 
@@ -15,6 +16,19 @@ from stock_port_build import PROJECT, BASE, DEBUG_BASE
 
 SIDES = ("stock", "prototype", "scheduled")
 LABELS = {"stock": "Stock", "prototype": "Independent prototype", "scheduled": "Ported stock"}
+
+
+def stock_rpc_diagnostics(console):
+    return [
+        match.groupdict()
+        for match in re.finditer(
+            r"^\[(?P<case>[^\r\n]+?)\] (?P<outcome>test server (?:did not answer|lost|could not be sent to))"
+            r" in (?P<phase>\S+) on request #(?P<ordinal>\d+) of this connection "
+            r"\(it had answered \d+\): (?P<detail>[^\r\n]*)",
+            console,
+            re.M,
+        )
+    ]
 
 
 def directories(root, cfg, n):
@@ -76,6 +90,18 @@ def audit(root, builds, dest, manifest, cfg, n, tracked, producers, known):
             ],
         )
         console = (arm / "run.log").read_text(encoding="utf-8", errors="replace")
+        if side == "stock":
+            results[side]["stock_rpc_diagnostics"] = stock_rpc_diagnostics(console)
+        busy = [
+            device["gpu_busy_percent"]
+            for sample in read(arm / "run.workers.json")
+            for device in sample.get("nvidia", [])
+            if device["index"] == 0 and device.get("gpu_busy_percent") is not None
+        ]
+        results[side]["gpu_busy"] = dict(
+            samples=len(busy), median_percent=median(busy) if busy else None,
+            peak_percent=max(busy, default=None),
+        )
         results[side]["stock_file_retry_message"] = re.findall(
             r"^Retrying \d+ failed tests\.\.\.|^Too many failed tests for retry\(\d+\).*",
             console,
@@ -165,6 +191,8 @@ def summarize(dest):
                 side == "prototype" and row["changed_native_sequences"]
             ):
                 savings.append("Different attempts")
+            elif (a["stock_rpc_diagnostics"] if side == "stock" else b["faults"]) or c["faults"]:
+                savings.append("Transport fault observed")
             else:
                 savings.append(f"{100 * (1 - t[2] / t[i]):.1f}%")
 
@@ -214,6 +242,32 @@ def summarize(dest):
             f"| {row['cfg']} {row['cores']} | {action} | {b['native_requests']:,} / {c['native_requests']:,} | "
             f"{row['changed_native_sequences']} | {len(b['native_file_retry_cases'])} / {len(c['native_file_retry_cases'])} |"
         )
+    lines += [
+        "",
+        "## Process supervision and GPU activity",
+        "",
+        "The stock column counts native RPC diagnostic lines, including replies that timed out while the worker was alive. "
+        "The scheduled runners record supervisor events directly. Their evidence files identify each affected case. "
+        "GPU values are device-wide NVML samples for the RTX 4090. They include other GPU clients and cannot identify why a particular worker waited.",
+        "",
+        "| Build and cores | Stock RPC diagnostics | Supervisor faults, prototype / port | Processes after cleanup, stock / prototype / port | Median GPU busy, stock / prototype / port | Peak GPU busy, stock / prototype / port |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for row in rows:
+        runs = [row["runs"][s] for s in SIDES]
+        stock, prototype, ported = runs
+        cells = [
+            f"{row['cfg']} {row['cores']}",
+            str(len(stock["stock_rpc_diagnostics"])),
+            f"{len(prototype['faults'])} / {len(ported['faults'])}",
+            " / ".join(str(r["remaining"]) for r in runs),
+        ]
+        for field in ("median_percent", "peak_percent"):
+            cells.append(" / ".join(
+                f"{r['gpu_busy'][field]:g}%" if r['gpu_busy'][field] is not None else "unavailable"
+                for r in runs
+            ))
+        lines.append("| " + " | ".join(cells) + " |")
     if len(rows) == 10:
         lines += [
             "",
