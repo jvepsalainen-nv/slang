@@ -1,9 +1,10 @@
 # Default Slang suite at matched physical cores and test servers
 
-**4 of 10 three-way comparisons audited.** Each row uses fresh Windows x64 stock, independent prototype and fully ported stock runs. The two scheduled variants use the same history and worker. Each side uses the same compiler, native unit modules, test selection and normal build-specific test options within its row. One timing per side and count. The 16-core setting uses eight performance and eight efficiency cores. All smaller settings use performance cores.
+**5 of 10 three-way comparisons audited.** Each row uses fresh Windows x64 stock, independent prototype and fully ported stock runs. The two scheduled variants use the same history and worker. Each side uses the same compiler, native unit modules, test selection and normal build-specific test options within its row. One timing per side and count. The 16-core setting uses eight performance and eight efficiency cores. All smaller settings use performance cores.
 
 | Build | Cores / servers | Stock s | Prototype s | Port s | Port time reduction vs stock | Port time reduction vs prototype | Stock / prototype / port mean cores | Stock / prototype / port peak GiB |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Release | 4 / 4 | 740.14 | 736.19 | 739.70 | Different attempts | Different attempts | 2.98 / 3.54 / 3.53 | 22.59 / 23.50 / 21.46 |
 | Release | 8 / 8 | 430.65 | 356.21 | 352.88 | 18.1% | 0.9% | 5.22 / 6.28 / 6.32 | 42.02 / 37.79 / 34.63 |
 | Release | 16 / 16 | 415.53 | 336.66 | 337.10 | Different attempts | -0.1% | 7.87 / 10.31 / 10.37 | 65.08 / 56.56 / 52.19 |
 | Debug | 8 / 8 | 1968.83 | 1796.94 | 1776.02 | Transport fault observed | Transport fault observed | 6.98 / 7.58 / 7.64 | 35.89 / 31.68 / 33.07 |
@@ -15,6 +16,7 @@ Counts below compare stock with the prototype and the port, respectively. A case
 
 | Build and cores | Unique cases, stock / prototype / port | Failed, stock / prototype / port | Different case histories, prototype / port | Different programs, prototype / port | Matching recordings, prototype / port (stock total) | Survivors at grace, stock / prototype / port |
 |---|---:|---:|---:|---:|---:|---:|
+| [Release 4](release-4c-4s.json) | 21892 / 21892 / 21892 | 233 / 233 / 233 | 0 / 1 | 0 / 0 | 142 / 142 (142) | 2 / 0 / 0 |
 | [Release 8](release-8c-8s.json) | 21892 / 21892 / 21892 | 233 / 233 / 233 | 0 / 0 | 0 / 0 | 142 / 142 (142) | 1 / 0 / 0 |
 | [Release 16](release-16c-16s.json) | 21892 / 21892 / 21892 | 234 / 233 / 233 | 1 / 1 | 0 / 0 | 142 / 142 (142) | 1 / 0 / 0 |
 | [Debug 8](debug-8c-8s.json) | 21895 / 21895 / 21895 | 240 / 240 / 240 | 0 / 0 | 0 / 0 | 142 / 142 (142) | 2 / 0 / 0 |
@@ -26,6 +28,7 @@ Two identical final failures can have different retry histories. Each RPC compar
 
 | Build and cores | Stock file retry decision | Native calls, prototype / port | Cases with different call sequences | Files issuing a second attempt, prototype / port |
 |---|---|---:|---:|---:|
+| Release 4 | Too many failed tests for retry(228) - setting all to failed | 21,278 / 21,279 | 1 | 0 / 0 |
 | Release 8 | Too many failed tests for retry(228) - setting all to failed | 21,278 / 21,278 | 0 | 0 / 0 |
 | Release 16 | Too many failed tests for retry(229) - setting all to failed | 21,278 / 21,278 | 0 | 0 / 0 |
 | Debug 8 | Too many failed tests for retry(235) - setting all to failed | 21,283 / 21,283 | 0 | 0 / 0 |
@@ -37,6 +40,7 @@ The stock column counts native RPC diagnostic lines, including replies that time
 
 | Build and cores | Stock RPC diagnostics | Supervisor faults, prototype / port | Processes after cleanup, stock / prototype / port | Median GPU busy, stock / prototype / port | Peak GPU busy, stock / prototype / port |
 |---|---:|---:|---:|---:|---:|
+| Release 4 | 0 | 0 / 0 | 0 / 0 / 0 | 2% / 1% / 2% | 56% / 50% / 51% |
 | Release 8 | 0 | 0 / 0 | 0 / 0 / 0 | 11% / 14% / 14% | 77% / 72% / 89% |
 | Release 16 | 0 | 0 / 0 | 0 / 0 / 0 | 13.5% / 20% / 22% | 72% / 63% / 97% |
 | Debug 8 | 7 | 7 / 7 | 0 / 0 / 0 | 0% / 1% / 0% | 53% / 59% / 55% |
