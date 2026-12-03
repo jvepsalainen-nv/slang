@@ -26,34 +26,44 @@ ORDER = ("r1-stock-off", "r1-stock-on", "r1-port-on", "r1-port-off",
 
 
 def invocation(root, name, history, logical, products, stage):
+    variant = "pristine" if name == "pristine" else ("port" if "-port-" in name else "stock")
+    mode = "training" if name == "calibration" else ("file" if name.endswith("-on") else "normal")
+    index = ("pristine", "calibration", *ORDER).index(name)
+    native_invocation(root, name, history, logical, products, stage, variant=variant, mode=mode,
+                      index=index, source_repo=root/"upstream")
+
+
+def native_invocation(root, name, history, logical, products, stage, *, variant, mode, index,
+                      source_repo, extra_env=None, selection=(), sdk_source=None):
     arm = root / "arms" / name
     result = arm / "result.json"
     if result.exists():
         return
-    variant = "pristine" if name == "pristine" else ("port" if "-port-" in name else "stock")
-    ordered = name.endswith("-on")
+    ordered = mode == "file"
+    scheduled = variant in ("port", "prototype")
+    sdk_source = sdk_source or variant
     arm.mkdir(exist_ok=True, parents=True)
     if not (arm / "run.json").is_file():
         if (arm / "protocol.json").exists():
             raise RuntimeError(f"Inspect interrupted native invocation at {arm}")
         # Equal-length roots prevent SDK path-length differences from affecting encoded artifacts.
-        index = ("pristine","calibration",*ORDER).index(name)
         sdk = root / "sdks" / f"arm{index:02}" / "Release/bin"
-        shutil.copytree(root / variant / "Release/bin", sdk, ignore=shutil.ignore_patterns(*products))
-        support = read(root / variant / "sdk-support.json")
+        shutil.copytree(root / sdk_source / "Release/bin", sdk, ignore=shutil.ignore_patterns(*products))
+        support = read(root / sdk_source / "sdk-support.json")
         for folder in ("include", "lib"):
-            shutil.copytree(root / variant / "Release" / folder, sdk.parent / folder)
+            shutil.copytree(root / sdk_source / "Release" / folder, sdk.parent / folder)
         for relative, fingerprint in support.items():
             if digest(sdk.parent / relative) != fingerprint:
                 raise ValueError(f"Inconsistent SDK support file {relative}")
-        hashes = read(root / variant / "binaries.json")
+        hashes = read(root / sdk_source / "binaries.json")
         runtime = {k:digest(sdk / k) for k in hashes if Path(k).name not in products}
         assert all(hashes[k] == value for k,value in runtime.items())
         fixture = Path(tempfile.mkdtemp(prefix="slang-tot-key-")).resolve() / "suite"
-        stage(root / "upstream", fixture)
+        stage(source_repo, fixture)
         assert len(logical) == 8
         mask = sum(1 << c for c in logical)
-        command = [str(sdk / "slang-test.exe"), "-use-test-server", "-server-count", "8"]
+        executable = "slang-test-cpp.exe" if variant == "prototype" else "slang-test.exe"
+        command = [str(sdk / executable), "-use-test-server", "-server-count", "8"]
         env = {k:v for k,v in os.environ.items()
                if not k.startswith(("SLANG_CPP_", "SLANG_TOT_", "SLANG_GPU_", "SLANG_FAULT_"))
                and k not in ("SLANG_RUN_SPIRV_VALIDATION","SLANG_USE_SPV_SOURCE_LANGUAGE_UNKNOWN",
@@ -62,17 +72,22 @@ def invocation(root, name, history, logical, products, stage):
         overrides = {}
         if variant != "pristine":
             overrides["SLANG_TOT_DEVICE_RUN_DIR"] = str(arm)
-        if name == "calibration":
+        if mode == "training":
             overrides["SLANG_TOT_DEVICE_TRAIN"] = "1"
         if ordered:
             overrides["SLANG_TOT_DEVICE_MANIFEST"] = str(root / "manifest.tsv")
-        if variant == "port":
-            command += ["-test-schedule-history", str(history)]
+        if scheduled:
+            if variant == "prototype":
+                command += ["--cpp-schedule", "history", "--cpp-history", str(history)]
+            else:
+                command += ["-test-schedule-history", str(history)]
             overrides["SLANG_CPP_EVENTS"] = str(arm / "events.jsonl")
+        command.extend(selection)
+        overrides.update(extra_env or {})
         env.update(overrides)
         save(arm / "protocol.json", dict(command=command, env=overrides, runtime_binaries=runtime,
-             variant=variant, ordered=ordered, logical=logical, mask=hex(mask), revision=PIN, sdk_support=support,
-             history_sha256=digest(history) if variant=="port" else None,
+             variant=variant, ordered=ordered, order_mode=mode, logical=logical, mask=hex(mask), revision=PIN, sdk_support=support,
+             history_sha256=digest(history) if scheduled else None,
              manifest_sha256=digest(root/"manifest.tsv") if ordered else None, fixture=str(fixture)))
         print("Starting",name,flush=True)
         measure(fixture,arm/"run",command,affinity=mask,deadline_s=5400,env=env)
@@ -89,7 +104,7 @@ def invocation(root, name, history, logical, products, stage):
     normalize_sdk_path(p,fixture,sessions)
     save(arm/"recordings.json",sessions)
     schedule,faults = None,[]
-    if variant=="port":
+    if scheduled:
         audit = ScheduleAudit(8,8)
         with (arm/"events.jsonl").open(encoding="utf-8") as f:
             for e in map(json.loads,f):

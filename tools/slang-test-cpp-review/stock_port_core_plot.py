@@ -16,6 +16,7 @@ def exclusive_intervals(root, ports, corrected):
         (root, "arms/*/run.json"),
         (root, "odd-sized-buffer-control/*/run.json"),
         (root.parent, "tot-key-*/arms/*/run.json"),
+        (root.parent, "prototype-key-*/arms/*/run.json"),
         (ports, "arms/*/run.json"),
         (corrected, "arms/*/*/run.json"),
         (gpu, "arms/*/run.json"),
