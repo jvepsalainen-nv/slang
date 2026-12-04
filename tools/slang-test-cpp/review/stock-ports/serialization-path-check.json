@@ -1,0 +1,440 @@
+{
+  "lz4_source_sha256": "9396f7de527bc8435de9c7569fb7998e56545a84b4f3c2d808c0235c01774539",
+  "builds": {
+    "release": {
+      "normalized_module_sha256": "14c9d2645efc8d17bc9917638a28d5da3050195f7f07696075c992400d0250fb",
+      "inputs": [
+        {
+          "fixture": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-ci-profile-7w8v7kf1\\suite",
+          "initializer_sha256": "96536e6c1459ddee08164a413a8da9497d0ba46b442715ea164a7eeef3ec3e19",
+          "module_bytes": 4067940,
+          "module_sha256": "134fbce621928edf3f26a8273bbb7f1d09375e5184ee34831c9674369b5c10a0",
+          "arm": "release-cpu-stock-r1"
+        },
+        {
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-4zhxh71y\\suite",
+          "initializer_sha256": "f843e8af1ecec9d83b0cd4e25ab894f306b7694b7d7d9f0a437421c247260352",
+          "module_bytes": 4067940,
+          "module_sha256": "bf732dea37c2e1398b585205e9d6f38fcab8594388fcbcd10cf917f5b1ef77d1",
+          "arm": "release-cpu-blocking-r1"
+        },
+        {
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-7n35o6t5\\suite",
+          "initializer_sha256": "f89bb32f4c1ba4c6eb9d95e95365c06ec28821afb30ae69d12d2111c73706d47",
+          "module_bytes": 4067940,
+          "module_sha256": "79daabc177c7a8e52c0f90c27f1e976552aae4c04a933c6e62197cbd0f7fffba",
+          "arm": "release-cpu-buffer-r1"
+        },
+        {
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-wikp4js9\\suite",
+          "initializer_sha256": "93f4d3a8b349b30b6be06749da820ec889eb37cd5f72cfeb64ee91fc7bce49b3",
+          "module_bytes": 4067940,
+          "module_sha256": "94847212af236da79e3da2b0c059893bf2cfbf61976318d48bfaa3de8447b487",
+          "arm": "release-cpu-compatible-r1"
+        },
+        {
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-8jlrck33\\suite",
+          "initializer_sha256": "db0d05d1d1b222b9b6f6b7616587f158d6e185f55d4cabf82d0bd544ecf60292",
+          "module_bytes": 4067940,
+          "module_sha256": "fa43fa3becd47428cebdb9f3faf1359fbc7e87ababa2ed52c937d70b258f2f69",
+          "arm": "release-cpu-control-r1"
+        },
+        {
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-7dps3sl5\\suite",
+          "initializer_sha256": "61298baa9686fa47c865d2bc87fa74017214028ec1a18726c7c2e1ea06d02d54",
+          "module_bytes": 4067940,
+          "module_sha256": "d97b42707c60da88bc280a29030b6f62027cbdd1f4f8da931425babe67a6b74a",
+          "arm": "release-cpu-scheduled-r1"
+        }
+      ]
+    },
+    "debug": {
+      "normalized_module_sha256": "8ef29c47beec075f34aed5a810fcfab06b01d0cf386ae673f8a161f3c88776d6",
+      "inputs": [
+        {
+          "fixture": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-ci-profile-a8g5rshf\\suite",
+          "initializer_sha256": "05576fc008ec3c0ef043810e066b12c1209155bf025718c6b617afc426b1165d",
+          "module_bytes": 4067948,
+          "module_sha256": "ae01c09971a197a5954b25db484db719419ec067737839f605f7d472c9468dae",
+          "arm": "debug-cpu-stock-r1"
+        },
+        {
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-3dbpfoox\\suite",
+          "initializer_sha256": "8ebeb439ef3137ecad4ed7623c4f892027d0455538752a404fda0e3a101b9275",
+          "module_bytes": 4067948,
+          "module_sha256": "3a6719767c3241f4fc74d1de90115408b1d4ac66afa281b33eddab5d14b23dd0",
+          "arm": "debug-cpu-blocking-r1"
+        },
+        {
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-5l6qb9al\\suite",
+          "initializer_sha256": "7b51c4c7aefe762acc0d37601d8e4425745bdf4c5e6e748b5692367e4539dc5b",
+          "module_bytes": 4067948,
+          "module_sha256": "8b8961fb45e71d0fb9a856710b7b0158b5868ab0e716f3c8d61261d5cd438056",
+          "arm": "debug-cpu-scheduled-r1"
+        }
+      ]
+    }
+  },
+  "native_controls": {
+    "release-cpu-stock-r1": {
+      "fixture": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-ci-profile-7w8v7kf1\\suite",
+      "binaries_sha256": {
+        "slangc.exe": "2648e9045c6f0ac430db80504366cb90291d29b20b40bf542809af26545b9530",
+        "slang-compiler.dll": "f2fe63bb7963f0829b6758f0629677e38c41195b9fa1b8e2dd2c656848f8ed66"
+      },
+      "results": {
+        "obfuscated-serialized-module.slang-module": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\rollout-corrections\\sdks\\release\\stock\\Release\\bin\\slangc.exe",
+            "-O0",
+            "tests/serialization/obfuscated-serialized-module.slang",
+            "-o",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\release-cpu-stock-r1\\obfuscated-serialized-module.slang-module",
+            "-g",
+            "-obfuscate"
+          ],
+          "exit": 0,
+          "diagnostic": "note[E00088]: the Slang module file format is not yet finalized and is not versioned across compiler releases; a compiled Slang module can only be loaded by the exact same Slang compiler version that produced it\r\n",
+          "archived_sha256": "c8c8e3dd9706bed9c6d12b9312d9430ec9bb017e1f9190b7bcb9df0cd92cc793",
+          "recompiled_sha256": "940091ad372c97d10d44eb7c2244dba7cea0f347c0ec682470b18107743a29a3",
+          "exact_match": false
+        },
+        "slang-glsl-module-generated.actual": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\rollout-corrections\\sdks\\release\\stock\\Release\\bin\\slangc.exe",
+            "-O0",
+            "-load-core-module",
+            "tests/serialization/slang-core-module.zip",
+            "-save-glsl-module-bin-source",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\release-cpu-stock-r1\\slang-glsl-module-generated.actual"
+          ],
+          "exit": 0,
+          "diagnostic": "",
+          "archived_sha256": "96536e6c1459ddee08164a413a8da9497d0ba46b442715ea164a7eeef3ec3e19",
+          "recompiled_sha256": "96536e6c1459ddee08164a413a8da9497d0ba46b442715ea164a7eeef3ec3e19",
+          "exact_match": true
+        }
+      }
+    },
+    "release-cpu-blocking-r1": {
+      "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-4zhxh71y\\suite",
+      "binaries_sha256": {
+        "slangc.exe": "2648e9045c6f0ac430db80504366cb90291d29b20b40bf542809af26545b9530",
+        "slang-compiler.dll": "f2fe63bb7963f0829b6758f0629677e38c41195b9fa1b8e2dd2c656848f8ed66"
+      },
+      "results": {
+        "obfuscated-serialized-module.slang-module": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\release-cpu-blocking-r1\\Release\\bin\\slangc.exe",
+            "-O0",
+            "tests/serialization/obfuscated-serialized-module.slang",
+            "-o",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\release-cpu-blocking-r1\\obfuscated-serialized-module.slang-module",
+            "-g",
+            "-obfuscate"
+          ],
+          "exit": 0,
+          "diagnostic": "note[E00088]: the Slang module file format is not yet finalized and is not versioned across compiler releases; a compiled Slang module can only be loaded by the exact same Slang compiler version that produced it\r\n",
+          "archived_sha256": "d2e06f29af2aa30bec2657d0802f0dce6df0bc350ef65b76c600a569fcb6730e",
+          "recompiled_sha256": "12d8ac9223c23f3c724c046401a6850e5a59e065fd9b6e2afd7268fdf8496193",
+          "exact_match": false
+        },
+        "slang-glsl-module-generated.actual": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\release-cpu-blocking-r1\\Release\\bin\\slangc.exe",
+            "-O0",
+            "-load-core-module",
+            "tests/serialization/slang-core-module.zip",
+            "-save-glsl-module-bin-source",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\release-cpu-blocking-r1\\slang-glsl-module-generated.actual"
+          ],
+          "exit": 0,
+          "diagnostic": "",
+          "archived_sha256": "f843e8af1ecec9d83b0cd4e25ab894f306b7694b7d7d9f0a437421c247260352",
+          "recompiled_sha256": "f843e8af1ecec9d83b0cd4e25ab894f306b7694b7d7d9f0a437421c247260352",
+          "exact_match": true
+        }
+      }
+    },
+    "release-cpu-buffer-r1": {
+      "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-7n35o6t5\\suite",
+      "binaries_sha256": {
+        "slangc.exe": "2648e9045c6f0ac430db80504366cb90291d29b20b40bf542809af26545b9530",
+        "slang-compiler.dll": "f2fe63bb7963f0829b6758f0629677e38c41195b9fa1b8e2dd2c656848f8ed66"
+      },
+      "results": {
+        "obfuscated-serialized-module.slang-module": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\release-cpu-buffer-r1\\Release\\bin\\slangc.exe",
+            "-O0",
+            "tests/serialization/obfuscated-serialized-module.slang",
+            "-o",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\release-cpu-buffer-r1\\obfuscated-serialized-module.slang-module",
+            "-g",
+            "-obfuscate"
+          ],
+          "exit": 0,
+          "diagnostic": "note[E00088]: the Slang module file format is not yet finalized and is not versioned across compiler releases; a compiled Slang module can only be loaded by the exact same Slang compiler version that produced it\r\n",
+          "archived_sha256": "decf8621c0c62852b7b10fd593c8898ebb57d11ab1f1345080c2fa28d8225b1d",
+          "recompiled_sha256": "016d2df92e4c12218151b482e310da338b8be206725f1f19c4ff80417bd0daae",
+          "exact_match": false
+        },
+        "slang-glsl-module-generated.actual": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\release-cpu-buffer-r1\\Release\\bin\\slangc.exe",
+            "-O0",
+            "-load-core-module",
+            "tests/serialization/slang-core-module.zip",
+            "-save-glsl-module-bin-source",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\release-cpu-buffer-r1\\slang-glsl-module-generated.actual"
+          ],
+          "exit": 0,
+          "diagnostic": "",
+          "archived_sha256": "f89bb32f4c1ba4c6eb9d95e95365c06ec28821afb30ae69d12d2111c73706d47",
+          "recompiled_sha256": "f89bb32f4c1ba4c6eb9d95e95365c06ec28821afb30ae69d12d2111c73706d47",
+          "exact_match": true
+        }
+      }
+    },
+    "release-cpu-compatible-r1": {
+      "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-wikp4js9\\suite",
+      "binaries_sha256": {
+        "slangc.exe": "2648e9045c6f0ac430db80504366cb90291d29b20b40bf542809af26545b9530",
+        "slang-compiler.dll": "f2fe63bb7963f0829b6758f0629677e38c41195b9fa1b8e2dd2c656848f8ed66"
+      },
+      "results": {
+        "obfuscated-serialized-module.slang-module": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\release-cpu-compatible-r1\\Release\\bin\\slangc.exe",
+            "-O0",
+            "tests/serialization/obfuscated-serialized-module.slang",
+            "-o",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\release-cpu-compatible-r1\\obfuscated-serialized-module.slang-module",
+            "-g",
+            "-obfuscate"
+          ],
+          "exit": 0,
+          "diagnostic": "note[E00088]: the Slang module file format is not yet finalized and is not versioned across compiler releases; a compiled Slang module can only be loaded by the exact same Slang compiler version that produced it\r\n",
+          "archived_sha256": "8e6b5cbc6590c1df7f78b2e80494e4f37c24ea2bef68e00d561d4f823e668192",
+          "recompiled_sha256": "4e7c172a7375a8e3ff81c95446eb38ddf4d5f6764c7d249f6f7663113c5e1c6a",
+          "exact_match": false
+        },
+        "slang-glsl-module-generated.actual": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\release-cpu-compatible-r1\\Release\\bin\\slangc.exe",
+            "-O0",
+            "-load-core-module",
+            "tests/serialization/slang-core-module.zip",
+            "-save-glsl-module-bin-source",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\release-cpu-compatible-r1\\slang-glsl-module-generated.actual"
+          ],
+          "exit": 0,
+          "diagnostic": "",
+          "archived_sha256": "93f4d3a8b349b30b6be06749da820ec889eb37cd5f72cfeb64ee91fc7bce49b3",
+          "recompiled_sha256": "93f4d3a8b349b30b6be06749da820ec889eb37cd5f72cfeb64ee91fc7bce49b3",
+          "exact_match": true
+        }
+      }
+    },
+    "release-cpu-control-r1": {
+      "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-8jlrck33\\suite",
+      "binaries_sha256": {
+        "slangc.exe": "2648e9045c6f0ac430db80504366cb90291d29b20b40bf542809af26545b9530",
+        "slang-compiler.dll": "f2fe63bb7963f0829b6758f0629677e38c41195b9fa1b8e2dd2c656848f8ed66"
+      },
+      "results": {
+        "obfuscated-serialized-module.slang-module": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\release-cpu-control-r1\\Release\\bin\\slangc.exe",
+            "-O0",
+            "tests/serialization/obfuscated-serialized-module.slang",
+            "-o",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\release-cpu-control-r1\\obfuscated-serialized-module.slang-module",
+            "-g",
+            "-obfuscate"
+          ],
+          "exit": 0,
+          "diagnostic": "note[E00088]: the Slang module file format is not yet finalized and is not versioned across compiler releases; a compiled Slang module can only be loaded by the exact same Slang compiler version that produced it\r\n",
+          "archived_sha256": "21ecda22783e5e77444e6e2bb92c6ba3f9f44775a2c1fc5c69b2da9624f181ff",
+          "recompiled_sha256": "3aec7faf21f1b801634d6b2d5d1db30e4b6feaf0282243ab212e8a69634f5f4b",
+          "exact_match": false
+        },
+        "slang-glsl-module-generated.actual": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\release-cpu-control-r1\\Release\\bin\\slangc.exe",
+            "-O0",
+            "-load-core-module",
+            "tests/serialization/slang-core-module.zip",
+            "-save-glsl-module-bin-source",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\release-cpu-control-r1\\slang-glsl-module-generated.actual"
+          ],
+          "exit": 0,
+          "diagnostic": "",
+          "archived_sha256": "db0d05d1d1b222b9b6f6b7616587f158d6e185f55d4cabf82d0bd544ecf60292",
+          "recompiled_sha256": "db0d05d1d1b222b9b6f6b7616587f158d6e185f55d4cabf82d0bd544ecf60292",
+          "exact_match": true
+        }
+      }
+    },
+    "release-cpu-scheduled-r1": {
+      "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-7dps3sl5\\suite",
+      "binaries_sha256": {
+        "slangc.exe": "2648e9045c6f0ac430db80504366cb90291d29b20b40bf542809af26545b9530",
+        "slang-compiler.dll": "f2fe63bb7963f0829b6758f0629677e38c41195b9fa1b8e2dd2c656848f8ed66"
+      },
+      "results": {
+        "obfuscated-serialized-module.slang-module": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\release-cpu-scheduled-r1\\Release\\bin\\slangc.exe",
+            "-O0",
+            "tests/serialization/obfuscated-serialized-module.slang",
+            "-o",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\release-cpu-scheduled-r1\\obfuscated-serialized-module.slang-module",
+            "-g",
+            "-obfuscate"
+          ],
+          "exit": 0,
+          "diagnostic": "note[E00088]: the Slang module file format is not yet finalized and is not versioned across compiler releases; a compiled Slang module can only be loaded by the exact same Slang compiler version that produced it\r\n",
+          "archived_sha256": "dafa6fbf509757614ec966a439a650ce1100eaa49dd39c651f279c5cfee23ebb",
+          "recompiled_sha256": "1e9f46f2cdb0b6a34ef266c77053e0eaa6be624a7272d4200ee84ced9b5e3f94",
+          "exact_match": false
+        },
+        "slang-glsl-module-generated.actual": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\release-cpu-scheduled-r1\\Release\\bin\\slangc.exe",
+            "-O0",
+            "-load-core-module",
+            "tests/serialization/slang-core-module.zip",
+            "-save-glsl-module-bin-source",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\release-cpu-scheduled-r1\\slang-glsl-module-generated.actual"
+          ],
+          "exit": 0,
+          "diagnostic": "",
+          "archived_sha256": "61298baa9686fa47c865d2bc87fa74017214028ec1a18726c7c2e1ea06d02d54",
+          "recompiled_sha256": "61298baa9686fa47c865d2bc87fa74017214028ec1a18726c7c2e1ea06d02d54",
+          "exact_match": true
+        }
+      }
+    },
+    "debug-cpu-stock-r1": {
+      "fixture": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-ci-profile-a8g5rshf\\suite",
+      "binaries_sha256": {
+        "slangc.exe": "15f51a4928f8988f7f80388f231b08df61a12644e4e5093b790c11e30c8e7927",
+        "slang-compiler.dll": "b6191dc04858557aedd4b0286ee2a46ff3a43313e5e391227bcd3e8870c845a9"
+      },
+      "results": {
+        "obfuscated-serialized-module.slang-module": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\rollout-corrections\\sdks\\debug\\stock\\Debug\\bin\\slangc.exe",
+            "-O0",
+            "tests/serialization/obfuscated-serialized-module.slang",
+            "-o",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\debug-cpu-stock-r1\\obfuscated-serialized-module.slang-module",
+            "-g",
+            "-obfuscate"
+          ],
+          "exit": 0,
+          "diagnostic": "note[E00088]: the Slang module file format is not yet finalized and is not versioned across compiler releases; a compiled Slang module can only be loaded by the exact same Slang compiler version that produced it\r\n",
+          "archived_sha256": "6c8102b013c8636266652326e1247768bbb4389f19bf341c5f5c1d8366d08d69",
+          "recompiled_sha256": "fe5038ec667c29fd12b705291063f003b845ee5e4a6bfa0aa07cfda9a5cefa2a",
+          "exact_match": false
+        },
+        "slang-glsl-module-generated.actual": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\rollout-corrections\\sdks\\debug\\stock\\Debug\\bin\\slangc.exe",
+            "-O0",
+            "-load-core-module",
+            "tests/serialization/slang-core-module.zip",
+            "-save-glsl-module-bin-source",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\debug-cpu-stock-r1\\slang-glsl-module-generated.actual"
+          ],
+          "exit": 0,
+          "diagnostic": "",
+          "archived_sha256": "05576fc008ec3c0ef043810e066b12c1209155bf025718c6b617afc426b1165d",
+          "recompiled_sha256": "05576fc008ec3c0ef043810e066b12c1209155bf025718c6b617afc426b1165d",
+          "exact_match": true
+        }
+      }
+    },
+    "debug-cpu-blocking-r1": {
+      "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-3dbpfoox\\suite",
+      "binaries_sha256": {
+        "slangc.exe": "15f51a4928f8988f7f80388f231b08df61a12644e4e5093b790c11e30c8e7927",
+        "slang-compiler.dll": "b6191dc04858557aedd4b0286ee2a46ff3a43313e5e391227bcd3e8870c845a9"
+      },
+      "results": {
+        "obfuscated-serialized-module.slang-module": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\debug-cpu-blocking-r1\\Debug\\bin\\slangc.exe",
+            "-O0",
+            "tests/serialization/obfuscated-serialized-module.slang",
+            "-o",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\debug-cpu-blocking-r1\\obfuscated-serialized-module.slang-module",
+            "-g",
+            "-obfuscate"
+          ],
+          "exit": 0,
+          "diagnostic": "note[E00088]: the Slang module file format is not yet finalized and is not versioned across compiler releases; a compiled Slang module can only be loaded by the exact same Slang compiler version that produced it\r\n",
+          "archived_sha256": "83b1c940b58cc94c86d8e27047958cddc0a8f38093507b53f382c740c46e44a2",
+          "recompiled_sha256": "54d531eba14f33a574a5186daac3deb72012b346ff1ee98096f745cb43c9aec8",
+          "exact_match": false
+        },
+        "slang-glsl-module-generated.actual": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\debug-cpu-blocking-r1\\Debug\\bin\\slangc.exe",
+            "-O0",
+            "-load-core-module",
+            "tests/serialization/slang-core-module.zip",
+            "-save-glsl-module-bin-source",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\debug-cpu-blocking-r1\\slang-glsl-module-generated.actual"
+          ],
+          "exit": 0,
+          "diagnostic": "",
+          "archived_sha256": "8ebeb439ef3137ecad4ed7623c4f892027d0455538752a404fda0e3a101b9275",
+          "recompiled_sha256": "8ebeb439ef3137ecad4ed7623c4f892027d0455538752a404fda0e3a101b9275",
+          "exact_match": true
+        }
+      }
+    },
+    "debug-cpu-scheduled-r1": {
+      "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-5l6qb9al\\suite",
+      "binaries_sha256": {
+        "slangc.exe": "15f51a4928f8988f7f80388f231b08df61a12644e4e5093b790c11e30c8e7927",
+        "slang-compiler.dll": "b6191dc04858557aedd4b0286ee2a46ff3a43313e5e391227bcd3e8870c845a9"
+      },
+      "results": {
+        "obfuscated-serialized-module.slang-module": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\debug-cpu-scheduled-r1\\Debug\\bin\\slangc.exe",
+            "-O0",
+            "tests/serialization/obfuscated-serialized-module.slang",
+            "-o",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\debug-cpu-scheduled-r1\\obfuscated-serialized-module.slang-module",
+            "-g",
+            "-obfuscate"
+          ],
+          "exit": 0,
+          "diagnostic": "note[E00088]: the Slang module file format is not yet finalized and is not versioned across compiler releases; a compiled Slang module can only be loaded by the exact same Slang compiler version that produced it\r\n",
+          "archived_sha256": "948a302fcb0480f805a5d3cbcc56d58acf74a02069c5839d2c6f008f5cf1e66e",
+          "recompiled_sha256": "5f07f643036eece4963798ac0ad9ea31d91e56c179456b9ac2454f41b42c2142",
+          "exact_match": false
+        },
+        "slang-glsl-module-generated.actual": {
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\debug-cpu-scheduled-r1\\Debug\\bin\\slangc.exe",
+            "-O0",
+            "-load-core-module",
+            "tests/serialization/slang-core-module.zip",
+            "-save-glsl-module-bin-source",
+            "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-serialization-output-4wl15nuo\\debug-cpu-scheduled-r1\\slang-glsl-module-generated.actual"
+          ],
+          "exit": 0,
+          "diagnostic": "",
+          "archived_sha256": "7b51c4c7aefe762acc0d37601d8e4425745bdf4c5e6e748b5692367e4539dc5b",
+          "recompiled_sha256": "7b51c4c7aefe762acc0d37601d8e4425745bdf4c5e6e748b5692367e4539dc5b",
+          "exact_match": true
+        }
+      }
+    }
+  }
+}
