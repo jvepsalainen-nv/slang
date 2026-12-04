@@ -332,6 +332,8 @@
   "stock-ports-default-core-sweep/release-default-8c-8s-prototype.zip": "f50ea06f74444184990e4b440badbcc1a7b24386ed3bbb930ad6af42ad4a5627",
   "stock-ports-default-core-sweep/release-default-8c-8s-scheduled.zip": "39997bbd99e940e780a1b75c3fef68f53977f4ef8662af54f012931b734f82f0",
   "stock-ports-default-core-sweep/release-default-8c-8s-stock.zip": "d5078670427e1aadcd6cc8a29ec0ad6567571769241068a3494e65c698ea4415",
+  "stock-ports/release-ci-output-recheck/comparisons.zip": "7723c60c61969c74aa50ba08621d2c88a6bb70b2dda19ddc3c59f5b607d0966e",
+  "stock-ports/release-ci-output-recheck/repeat.zip": "817a7c2502de7ff70c88ca474665f44e337203131c00cc457a7d163149cc8d1f",
   "supervision/faults-linux.zip": "08b598a43e2e5ee11db5e48ac75596096e4826aef8f374b23a4103344162430c",
   "supervision/faults-windows-1.zip": "6efbecc188025f50f1380252815e828d735a87c5d6a909e763a012717e7a31a4",
   "supervision/faults-windows-fixed.zip": "70a0faca6371aa31ead89a1de188f70ca6aefe046ead681e95ab382b7f473e35",

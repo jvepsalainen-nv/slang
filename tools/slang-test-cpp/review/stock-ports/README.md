@@ -47,6 +47,14 @@ All nine Release unit selections passed across ordinary, blocking-input and sche
 
 The nine Debug unit selections also passed. With 17 deliberately failing files, all four stock-runner modes preserved the same visible failure histories in Debug. Stock entered its retry loop for all 17 files, and the port issued 17 second-attempt file RPCs. The frozen independent executable issued zero. In Release, both scheduled implementations issued zero, matching stock's decision. A matching console ledger alone cannot detect this difference in work. [Stock retry messages, per-case second-attempt counts and unit controls](file-retry-boundary.json)
 
+## Release CPU output-open failure
+
+The first four-core Release CPU run with history scheduling reported 41 final failures. Stock reported 40. The extra case was `tests/autodiff-dstdlib/determinant.slang (llvm)`. Stock, the matched build, adaptive buffering, blocking input and compatible scheduling all passed this case and produced the same 50-byte output (SHA-256 `956f4d95f611578617e0d67416ddf4a68b19ff13c2cf62bc6ea4e45ef512dcbd`). The history-scheduled run left the output empty.
+
+The coordinator clears the output file before dispatch. The renderer then opens it for writing and retries an `EACCES` error with four delays totaling one second. In the failing run, worker 43476 reported `Permission denied (errno 13)` for that exact path. Request 54 received a valid reply after 1.070 seconds. The CPU variant of the same file started on the same worker after that reply and passed. This rules out overlap between those two requests. The trace does not identify which process held the file. [Stock output preparation](https://github.com/jvepsalainen-nv/slang/blob/783706505ad5635cde24d2f59e6f393bc52d4e95/tools/slang-test/slang-test-main.cpp#L5373) · [Renderer open and retry](https://github.com/jvepsalainen-nv/slang/blob/783706505ad5635cde24d2f59e6f393bc52d4e95/tools/render-test/render-test-main.cpp#L1395)
+
+The `pending-failure` and final `fail` entries represent one native execution. Across the run, 41 cases from 29 file groups entered the pending-retry state, exceeding the Release limit of 16 files. The trace contains zero second-attempt dispatches. The reporter carried the LLVM failure into the final count. The original timing therefore includes a different outcome from stock. [Release retry boundary and native dispatch controls](file-retry-boundary.json)
+
 ## Experiment design
 
 The Release source pin is the stock revision above. The Debug Windows SDK uses `d1e043f56df51cbc5b8d574eaf590c74e8326f26` and its matching source fixture. Each pair uses the same compiler, native unit modules, selection options, affinity and normal retry policy. Original stock coordinator and worker binaries supply the reference. All arms use the corrected compiler and native unit module for framed output and replay-directory allocation. This design holds patch 1 fixed when measuring patches 2–4.
@@ -60,3 +68,5 @@ The file retry boundary also needs a targeted test. Stock uses a threshold of 16
 [Reproduce the complete local matrix](reproduction.md) · [Build driver](../../../slang-test-cpp-review/stock_port_build.py) · [Native controls](../../../slang-test-cpp-review/stock_port_controls.py) · [Timed runs](../../../slang-test-cpp-review/stock_port_trial.py) · [Outcome and isolation audit](../../../slang-test-cpp-review/stock_port_review.py)
 
 The two generated-suite repetitions measure the elapsed change as each patch is enabled. The comparison includes each arm’s worker faults and checks the native request sequence between compatible and history order. [Incremental patch timings on the full generated suite](generated-patch-steps.md)
+
+[Full Release CPU CI repeat and determinant output audit](release-ci-output-recheck/README.md)
