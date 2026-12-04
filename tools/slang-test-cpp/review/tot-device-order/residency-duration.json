@@ -1,0 +1,118 @@
+{
+  "tot-device-order": {
+    "r1-stock-off": {
+      "entry_seconds": 26871.5676382,
+      "parent_wall_seconds": 453.02399309998145,
+      "mean_cached_graphics_entries": 59.31599219352936,
+      "peak_cached_graphics_entries": 68,
+      "source_archive_sha256": "40601b1950927c44f05d6c010b25679e172bc3e50e766e7001323de3b513f7ba"
+    },
+    "r1-stock-on": {
+      "entry_seconds": 28171.8629961,
+      "parent_wall_seconds": 454.92794249998406,
+      "mean_cached_graphics_entries": 61.92598951228631,
+      "peak_cached_graphics_entries": 69,
+      "source_archive_sha256": "8e43ccdf4592ea6b4c9daa6cf4a12e8595e52c1706fa0f587ab951cc4a70ba93"
+    },
+    "r2-stock-off": {
+      "entry_seconds": 27403.185952,
+      "parent_wall_seconds": 457.8019568999298,
+      "mean_cached_graphics_entries": 59.858166919085534,
+      "peak_cached_graphics_entries": 70,
+      "source_archive_sha256": "a08503607a7abddfc2fa2890d0cda78f353854a05da883839a4523bbd3c0958b"
+    },
+    "r2-stock-on": {
+      "entry_seconds": 27806.6961971,
+      "parent_wall_seconds": 453.238977800007,
+      "mean_cached_graphics_entries": 61.351069875040146,
+      "peak_cached_graphics_entries": 68,
+      "source_archive_sha256": "5663aa16842d56252442e28c58686daf607d847dc1fce6a1720662deb865352b"
+    },
+    "r1-port-off": {
+      "entry_seconds": 15207.1166766,
+      "parent_wall_seconds": 372.0292200000258,
+      "mean_cached_graphics_entries": 40.876135150349064,
+      "peak_cached_graphics_entries": 70,
+      "source_archive_sha256": "b41f52221d7ad54a879e865345b8a1c3a52d8bcce6e53205a2c621be8a5b0ca0"
+    },
+    "r1-port-on": {
+      "entry_seconds": 15520.6024088,
+      "parent_wall_seconds": 373.0103252000408,
+      "mean_cached_graphics_entries": 41.60904232470373,
+      "peak_cached_graphics_entries": 69,
+      "source_archive_sha256": "f3e80749be6aad91d49a9695c1bb29c6ae21732e7e710bab33b5f8c99b6c46c3"
+    },
+    "r2-port-off": {
+      "entry_seconds": 15256.2934024,
+      "parent_wall_seconds": 369.0940053000231,
+      "mean_cached_graphics_entries": 41.33443833637643,
+      "peak_cached_graphics_entries": 69,
+      "source_archive_sha256": "2456b332ef08c9947ca71a337379a820db2dd011583f8f5fd665eefbc5b963f8"
+    },
+    "r2-port-on": {
+      "entry_seconds": 15188.0640803,
+      "parent_wall_seconds": 372.0369011000148,
+      "mean_cached_graphics_entries": 40.82407964208096,
+      "peak_cached_graphics_entries": 68,
+      "source_archive_sha256": "b02e0ee0a02160d34ca9405a5cab498c13a8d5823af383a94ffa1be416bdb190"
+    }
+  },
+  "prototype-device-order": {
+    "r1-normal": {
+      "entry_seconds": 15763.1069968,
+      "parent_wall_seconds": 378.5094109000638,
+      "mean_cached_graphics_entries": 41.645218171238184,
+      "peak_cached_graphics_entries": 68,
+      "source_archive_sha256": "5f154171d156ff5e68ff2129c25fb4b3a5aef4428d6cb4682c2e7ae2b03a3a26"
+    },
+    "r1-file": {
+      "entry_seconds": 15322.7202051,
+      "parent_wall_seconds": 374.9849531999789,
+      "mean_cached_graphics_entries": 40.8622268022803,
+      "peak_cached_graphics_entries": 68,
+      "source_archive_sha256": "ecf67204781ef52deb3538207165554553ccdf6d229f25fe5f95e781e64e316f"
+    },
+    "r1-fifo": {
+      "entry_seconds": 15584.253961,
+      "parent_wall_seconds": 375.8501468000468,
+      "mean_cached_graphics_entries": 41.46400924326594,
+      "peak_cached_graphics_entries": 70,
+      "source_archive_sha256": "2157b4c6f8f70af9a934780173175cfd21f5bcc2b3ac84a2c719e9944c979963"
+    },
+    "r1-key": {
+      "entry_seconds": 15672.9756441,
+      "parent_wall_seconds": 376.78495659993496,
+      "mean_cached_graphics_entries": 41.596606683905776,
+      "peak_cached_graphics_entries": 70,
+      "source_archive_sha256": "c30396c16f05a36a23b440c39433b3094d513105ad62310bc3e86bc0bdb0f766"
+    },
+    "r2-normal": {
+      "entry_seconds": 15478.8806612,
+      "parent_wall_seconds": 377.60685490001924,
+      "mean_cached_graphics_entries": 40.992054196946235,
+      "peak_cached_graphics_entries": 70,
+      "source_archive_sha256": "74e2ff1eab8f0a436d5254e96fe6fcad4bd96b6bde68390eda9f4262e60cf172"
+    },
+    "r2-file": {
+      "entry_seconds": 15921.0586171,
+      "parent_wall_seconds": 382.8369692999404,
+      "mean_cached_graphics_entries": 41.58704590680835,
+      "peak_cached_graphics_entries": 69,
+      "source_archive_sha256": "bcb53f720c11203534e4757e82a58c9e2afd14c85cbded0af210ec81bc9f4932"
+    },
+    "r2-fifo": {
+      "entry_seconds": 15443.1836481,
+      "parent_wall_seconds": 377.0710104999598,
+      "mean_cached_graphics_entries": 40.95563758036935,
+      "peak_cached_graphics_entries": 70,
+      "source_archive_sha256": "048b7c5838d9580f5a30f95b785c23a1839477b6f09a92a30031ac064be653aa"
+    },
+    "r2-key": {
+      "entry_seconds": 15607.3564102,
+      "parent_wall_seconds": 379.47393109998666,
+      "mean_cached_graphics_entries": 41.12892910708972,
+      "peak_cached_graphics_entries": 69,
+      "source_archive_sha256": "958e5e27328797da9de0a52b9a99209cfe9fac3918e220c17cb57c15b2bbb433"
+    }
+  }
+}

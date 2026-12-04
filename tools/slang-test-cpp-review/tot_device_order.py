@@ -438,10 +438,15 @@ def audit(arm, manifest=None, reference_manifest=None):
                 uncleared=len(live),
             )
         )
-    held = peak = 0
+    held = peak = entry_nanoseconds = 0
+    last_stamp = 0
     for stamp, delta in sorted(changes):
+        entry_nanoseconds += held * (stamp - last_stamp)
         held += delta
         peak = max(held, peak)
+        last_stamp = stamp
+    # A worker lost with a live entry has no observed release time.
+    incomplete = any(worker["uncleared"] for worker in processes)
     return dict(
         discovered=len(rows),
         eligible=sum(r[2] >= 0 for r in rows),
@@ -452,7 +457,8 @@ def audit(arm, manifest=None, reference_manifest=None):
         actual_starts=actual_starts(
             arm, rows, file_ranks(reference_manifest) if reference_manifest else ranks
         ),
-        aggregate_peak_is_upper_bound=any(worker["uncleared"] for worker in processes),
+        aggregate_peak_is_upper_bound=incomplete,
+        graphics_entry_seconds=None if incomplete else entry_nanoseconds / 1e9,
     )
 
 
