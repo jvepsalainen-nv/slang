@@ -1,0 +1,1012 @@
+[
+  {
+    "config": "Release",
+    "side": "stock",
+    "reference_cores": 1,
+    "cores": 2,
+    "reference_wall_s": 2748.3936883000424,
+    "wall_s": 1300.0493967999937,
+    "elapsed_ratio": 2.1140686615947635,
+    "case_changes": {},
+    "native_method_changes": null,
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 0,
+    "faults": 0
+  },
+  {
+    "config": "Release",
+    "side": "stock",
+    "reference_cores": 1,
+    "cores": 4,
+    "reference_wall_s": 2748.3936883000424,
+    "wall_s": 740.1380796000594,
+    "elapsed_ratio": 3.713352635207153,
+    "case_changes": {},
+    "native_method_changes": null,
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 0,
+    "faults": 0
+  },
+  {
+    "config": "Release",
+    "side": "stock",
+    "reference_cores": 1,
+    "cores": 8,
+    "reference_wall_s": 2748.3936883000424,
+    "wall_s": 430.64767699997174,
+    "elapsed_ratio": 6.382000496197319,
+    "case_changes": {},
+    "native_method_changes": null,
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 0,
+    "faults": 0
+  },
+  {
+    "config": "Release",
+    "side": "stock",
+    "reference_cores": 1,
+    "cores": 16,
+    "reference_wall_s": 2748.3936883000424,
+    "wall_s": 415.52756610000506,
+    "elapsed_ratio": 6.614227099529147,
+    "case_changes": {
+      "tests/cpu-program/odd-sized-buffer-init.slang (llvm)": [
+        {
+          "case": "tests/cpu-program/odd-sized-buffer-init.slang (llvm)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/cpu-program/odd-sized-buffer-init.slang (llvm)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ]
+    },
+    "native_method_changes": null,
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 0,
+    "faults": 0
+  },
+  {
+    "config": "Release",
+    "side": "prototype",
+    "reference_cores": 1,
+    "cores": 2,
+    "reference_wall_s": 2179.715691099991,
+    "wall_s": 1303.5594031999353,
+    "elapsed_ratio": 1.6721260924122796,
+    "case_changes": {},
+    "native_method_changes": {},
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 0,
+    "faults": 0
+  },
+  {
+    "config": "Release",
+    "side": "prototype",
+    "reference_cores": 1,
+    "cores": 4,
+    "reference_wall_s": 2179.715691099991,
+    "wall_s": 736.1853996000718,
+    "elapsed_ratio": 2.9608243959797464,
+    "case_changes": {},
+    "native_method_changes": {},
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 0,
+    "faults": 0
+  },
+  {
+    "config": "Release",
+    "side": "prototype",
+    "reference_cores": 1,
+    "cores": 8,
+    "reference_wall_s": 2179.715691099991,
+    "wall_s": 356.20860749995336,
+    "elapsed_ratio": 6.1192111734702435,
+    "case_changes": {},
+    "native_method_changes": {},
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 0,
+    "faults": 0
+  },
+  {
+    "config": "Release",
+    "side": "prototype",
+    "reference_cores": 1,
+    "cores": 16,
+    "reference_wall_s": 2179.715691099991,
+    "wall_s": 336.6560749000055,
+    "elapsed_ratio": 6.474606738486499,
+    "case_changes": {},
+    "native_method_changes": {},
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 0,
+    "faults": 0
+  },
+  {
+    "config": "Release",
+    "side": "scheduled",
+    "reference_cores": 1,
+    "cores": 2,
+    "reference_wall_s": 2288.919019599911,
+    "wall_s": 1260.1739383999957,
+    "elapsed_ratio": 1.816351655792915,
+    "case_changes": {},
+    "native_method_changes": {},
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 0,
+    "faults": 0
+  },
+  {
+    "config": "Release",
+    "side": "scheduled",
+    "reference_cores": 1,
+    "cores": 4,
+    "reference_wall_s": 2288.919019599911,
+    "wall_s": 739.6957079999847,
+    "elapsed_ratio": 3.0944062468454367,
+    "case_changes": {
+      "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal": [
+        {
+          "case": "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal",
+          "first": "fail",
+          "final": "pass",
+          "reports": [
+            "pending-failure",
+            "pass"
+          ],
+          "final_reports": 1
+        }
+      ]
+    },
+    "native_method_changes": {
+      "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal": [
+        [
+          [
+            "unitTest",
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            "unitTest",
+            1,
+            0
+          ],
+          [
+            "unitTest",
+            2,
+            0
+          ]
+        ]
+      ]
+    },
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 0,
+    "faults": 0
+  },
+  {
+    "config": "Release",
+    "side": "scheduled",
+    "reference_cores": 1,
+    "cores": 8,
+    "reference_wall_s": 2288.919019599911,
+    "wall_s": 352.8844154999824,
+    "elapsed_ratio": 6.486313702340377,
+    "case_changes": {},
+    "native_method_changes": {},
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 0,
+    "faults": 0
+  },
+  {
+    "config": "Release",
+    "side": "scheduled",
+    "reference_cores": 1,
+    "cores": 16,
+    "reference_wall_s": 2288.919019599911,
+    "wall_s": 337.1025035000057,
+    "elapsed_ratio": 6.789979296608434,
+    "case_changes": {},
+    "native_method_changes": {},
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 0,
+    "faults": 0
+  },
+  {
+    "config": "Debug",
+    "side": "stock",
+    "reference_cores": 1,
+    "cores": 2,
+    "reference_wall_s": 14104.905555899953,
+    "wall_s": 6995.927681600093,
+    "elapsed_ratio": 2.01615942843393,
+    "case_changes": {},
+    "native_method_changes": null,
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 7,
+    "faults": 7
+  },
+  {
+    "config": "Debug",
+    "side": "stock",
+    "reference_cores": 1,
+    "cores": 4,
+    "reference_wall_s": 14104.905555899953,
+    "wall_s": 3741.2831902999897,
+    "elapsed_ratio": 3.7700716140573607,
+    "case_changes": {},
+    "native_method_changes": null,
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 7,
+    "faults": 7
+  },
+  {
+    "config": "Debug",
+    "side": "stock",
+    "reference_cores": 1,
+    "cores": 8,
+    "reference_wall_s": 14104.905555899953,
+    "wall_s": 1968.830639599997,
+    "elapsed_ratio": 7.164103032633429,
+    "case_changes": {},
+    "native_method_changes": null,
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 7,
+    "faults": 7
+  },
+  {
+    "config": "Debug",
+    "side": "stock",
+    "reference_cores": 1,
+    "cores": 16,
+    "reference_wall_s": 14104.905555899953,
+    "wall_s": 1725.6617319999496,
+    "elapsed_ratio": 8.173621338611435,
+    "case_changes": {
+      "tests/neural/mma-tiled-backward-test.slang.3 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-backward-test.slang.3 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-backward-test.slang.3 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.10 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.10 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.10 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.8 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.8 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.8 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.10 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.10 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.10 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.8 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.8 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.8 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-transpose-multi-warps.slang.4 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-transpose-multi-warps.slang.4 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-transpose-multi-warps.slang.4 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-transpose-single-warp.slang.4 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-transpose-single-warp.slang.4 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-transpose-single-warp.slang.4 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ]
+    },
+    "native_method_changes": null,
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 7,
+    "faults": 14
+  },
+  {
+    "config": "Debug",
+    "side": "prototype",
+    "reference_cores": 1,
+    "cores": 2,
+    "reference_wall_s": 13034.127382899984,
+    "wall_s": 7064.0554643999785,
+    "elapsed_ratio": 1.845133783077835,
+    "case_changes": {},
+    "native_method_changes": {},
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 7,
+    "faults": 7
+  },
+  {
+    "config": "Debug",
+    "side": "prototype",
+    "reference_cores": 1,
+    "cores": 4,
+    "reference_wall_s": 13034.127382899984,
+    "wall_s": 4149.512156600016,
+    "elapsed_ratio": 3.1411228334802015,
+    "case_changes": {},
+    "native_method_changes": {},
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 7,
+    "faults": 7
+  },
+  {
+    "config": "Debug",
+    "side": "prototype",
+    "reference_cores": 1,
+    "cores": 8,
+    "reference_wall_s": 13034.127382899984,
+    "wall_s": 1796.9390024999739,
+    "elapsed_ratio": 7.25351687773841,
+    "case_changes": {},
+    "native_method_changes": {},
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 7,
+    "faults": 7
+  },
+  {
+    "config": "Debug",
+    "side": "prototype",
+    "reference_cores": 1,
+    "cores": 16,
+    "reference_wall_s": 13034.127382899984,
+    "wall_s": 1171.6073449999094,
+    "elapsed_ratio": 11.124996304031358,
+    "case_changes": {
+      "tests/neural/mma-tiled-backward-test.slang.3 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-backward-test.slang.3 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-backward-test.slang.3 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.10 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.10 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.10 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.8 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.8 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.8 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.10 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.10 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.10 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.8 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.8 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.8 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-transpose-multi-warps.slang.4 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-transpose-multi-warps.slang.4 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-transpose-multi-warps.slang.4 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-transpose-single-warp.slang.4 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-transpose-single-warp.slang.4 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-transpose-single-warp.slang.4 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ]
+    },
+    "native_method_changes": {},
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 7,
+    "faults": 14
+  },
+  {
+    "config": "Debug",
+    "side": "scheduled",
+    "reference_cores": 1,
+    "cores": 2,
+    "reference_wall_s": 13128.03858589998,
+    "wall_s": 7272.707038799999,
+    "elapsed_ratio": 1.8051103276760223,
+    "case_changes": {},
+    "native_method_changes": {},
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 7,
+    "faults": 7
+  },
+  {
+    "config": "Debug",
+    "side": "scheduled",
+    "reference_cores": 1,
+    "cores": 4,
+    "reference_wall_s": 13128.03858589998,
+    "wall_s": 4175.510066900053,
+    "elapsed_ratio": 3.1440562651179014,
+    "case_changes": {
+      "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal": [
+        {
+          "case": "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal",
+          "first": "fail",
+          "final": "pass",
+          "reports": [
+            "pending-failure",
+            "pass"
+          ],
+          "final_reports": 1
+        }
+      ]
+    },
+    "native_method_changes": {
+      "gfx-unit-test-tool/coreDebugBridgeHandlesConcurrentMessages.internal": [
+        [
+          [
+            "unitTest",
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            "unitTest",
+            1,
+            0
+          ],
+          [
+            "unitTest",
+            2,
+            0
+          ]
+        ]
+      ]
+    },
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 7,
+    "faults": 7
+  },
+  {
+    "config": "Debug",
+    "side": "scheduled",
+    "reference_cores": 1,
+    "cores": 8,
+    "reference_wall_s": 13128.03858589998,
+    "wall_s": 1776.015558300016,
+    "elapsed_ratio": 7.391848863343294,
+    "case_changes": {},
+    "native_method_changes": {},
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 7,
+    "faults": 7
+  },
+  {
+    "config": "Debug",
+    "side": "scheduled",
+    "reference_cores": 1,
+    "cores": 16,
+    "reference_wall_s": 13128.03858589998,
+    "wall_s": 1426.8522178999847,
+    "elapsed_ratio": 9.200699568748325,
+    "case_changes": {
+      "slang-unit-test-tool/lockFileSync.internal": [
+        {
+          "case": "slang-unit-test-tool/lockFileSync.internal",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "slang-unit-test-tool/lockFileSync.internal",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.10 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.10 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.10 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.8 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.8 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-multi-warps-arbitrary-size.slang.8 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.10 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.10 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.10 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.8 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.8 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-single-warp-arbitrary-size.slang.8 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-transpose-multi-warps.slang.4 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-transpose-multi-warps.slang.4 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-transpose-multi-warps.slang.4 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ],
+      "tests/neural/mma-tiled-layout-test-transpose-single-warp.slang.4 (cuda)": [
+        {
+          "case": "tests/neural/mma-tiled-layout-test-transpose-single-warp.slang.4 (cuda)",
+          "first": "pass",
+          "final": "pass",
+          "reports": [
+            "pass"
+          ],
+          "final_reports": 1
+        },
+        {
+          "case": "tests/neural/mma-tiled-layout-test-transpose-single-warp.slang.4 (cuda)",
+          "first": "fail",
+          "final": "fail",
+          "reports": [
+            "pending-failure",
+            "fail"
+          ],
+          "final_reports": 1
+        }
+      ]
+    },
+    "native_method_changes": {},
+    "executable_changes": [],
+    "matched_recordings": 142,
+    "reference_recordings": 142,
+    "recordings": 142,
+    "reference_exit": 1,
+    "exit": 1,
+    "reference_faults": 7,
+    "faults": 14
+  }
+]

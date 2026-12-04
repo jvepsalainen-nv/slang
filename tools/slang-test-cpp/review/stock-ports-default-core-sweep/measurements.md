@@ -88,3 +88,5 @@ The observed elapsed-time ratio divides each implementation's one-core time by i
 ![Debug default-suite core and worker utilization](debug-utilization.png)
 
 [Physical CPU selection, binary identities and arm order](plan.json) · [Port design and patches](../stock-ports/README.md)
+
+[Direct comparison of each runner’s one-core workload with its 2/4/8/16-core runs](scaling-workload.md)

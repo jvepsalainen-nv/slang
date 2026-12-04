@@ -194,3 +194,5 @@ The direct-worker control sent 128 framed invocations of the callback unit test 
 | scheduled | 1 | 128 | 128 | 0 | 0 |
 
 The repeated calls measure this isolated workload. The four-worker condition intentionally places four copies of the same unit on the machine together. [Binary identities and outcomes](debug-callback-control.json) · [Native replies, stderr and Job cleanup](debug-callback-control.zip)
+
+[Direct comparison of each runner’s one-core workload with its 2/4/8/16-core runs](scaling-workload.md)
