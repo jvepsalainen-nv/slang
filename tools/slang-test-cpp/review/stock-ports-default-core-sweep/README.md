@@ -119,6 +119,12 @@ The one-core run used the same ported executable and worker. It accounted for 21
 
 Going from 8 to 16 cores and servers saved a further 15.78 s in this pair. It consumed an additional 1,268.11 process-tree CPU-seconds and 17.56 GiB of peak committed memory. This gives a concrete local tradeoff for CI machines with a similar mix of cores and memory. [Eight-core records](release-8c-8s.json) · [Sixteen-core records](release-16c-16s.json)
 
+## One-core Debug result
+
+Stock took 14,104.91 s. The independent coordinator took 13,034.13 s (7.6% lower), and the four-patch port took 13,128.04 s (6.9% lower). Average use of the assigned core rose from 93.6% to 98.1% and 98.0%, respectively. Of the prototype’s 1,070.78 s saving, 419.63 s came from lower charged process-tree CPU time. The remaining 651.15 s came from reducing time when the core was outside the measured tree. Both scheduled runners had empty process trees at the grace check. Stock retained one MSVC telemetry helper, `vctip.exe`, which Job cleanup removed. [Timing, CPU, peak committed memory and cleanup](debug-1c-1s.json)
+
+All three runners matched on every report for 21,895 cases, all 13 normalized executables and all 142 normalized recordings. Five CUDA requests reached their deadlines in every run. On one of these, `mma-tiled-layout-test-single-warp.slang.8 (cuda)`, stock retained a 25-byte output containing `type: uint32_t` followed by five lines containing `1`. Both scheduled runners retained an empty file. The captures establish a difference in the on-disk result of a timed-out case. They do not determine when the worker finished writing relative to the deadline. The audit also records two shader outputs with differing float values and one with differing unchecked array elements in each comparison against stock. [Per-path fixture comparisons](debug-1c-1s-comparisons.zip) · [Stock and scheduled Vulkan crash evidence](../stock-ports/gpu-device-cache.md)
+
 ## Two-core Debug result
 
 | Debug default, two cores and two servers | Elapsed s | Mean cores | Coordinator CPU-s | Process-tree CPU-s | Peak tree GiB |
