@@ -1,0 +1,227 @@
+{
+  "runs": [
+    {
+      "arm": "1-frozen",
+      "mode": "frozen",
+      "wall_s": 28.762220099917613,
+      "parent_cpu_s": 29.796875,
+      "tree_cpu_s": 63.9375,
+      "wait_calls": 0,
+      "empty_polls": 0,
+      "wait_loop_cpu_s": 0.0,
+      "outputs": {
+        "tests/cpu-program/string-passing.slang.actual": "f9efcd9e05d4f0c9715100fc9135c6ecfff123f7058b87abc7085d1140b843a2",
+        "tests/cpu-program/gfx-smoke.slang.actual": "c97732406e618506801a26707bbc51e5d1f064e5e8542310c9b7906c7b2481e0",
+        "tests/interop/type-prelude.slang.actual": "19d8661c7f74f731acda7fdbd640b7fabd011c9950727bbc9c9ac3b3108212f7",
+        "tests/cpp-compiler/cpp-compile.cpp.actual": "7d400440aba0a55420702c0750aa0dfce0fbbcddc620e8623ecbdc1d44dbccfa"
+      },
+      "signals": {
+        "tests/cpp-compiler/cpp-compile.cpp (cpu)": [
+          "pass"
+        ],
+        "tests/cpu-program/gfx-smoke.slang (cpu)": [
+          "pass"
+        ],
+        "tests/cpu-program/string-passing.slang (cpu)": [
+          "pass"
+        ],
+        "tests/interop/type-prelude.slang (cpu)": [
+          "pass"
+        ]
+      },
+      "programs": [
+        "gfx-smoke.exe",
+        "string-passing.exe",
+        "type-prelude.exe"
+      ]
+    },
+    {
+      "arm": "2-yield",
+      "mode": "yield",
+      "wall_s": 29.173250399995595,
+      "parent_cpu_s": 30.3125,
+      "tree_cpu_s": 63.9375,
+      "wait_calls": 9,
+      "empty_polls": 8153843,
+      "wait_loop_cpu_s": 26.75,
+      "outputs": {
+        "tests/cpu-program/string-passing.slang.actual": "f9efcd9e05d4f0c9715100fc9135c6ecfff123f7058b87abc7085d1140b843a2",
+        "tests/cpu-program/gfx-smoke.slang.actual": "c97732406e618506801a26707bbc51e5d1f064e5e8542310c9b7906c7b2481e0",
+        "tests/interop/type-prelude.slang.actual": "19d8661c7f74f731acda7fdbd640b7fabd011c9950727bbc9c9ac3b3108212f7",
+        "tests/cpp-compiler/cpp-compile.cpp.actual": "7d400440aba0a55420702c0750aa0dfce0fbbcddc620e8623ecbdc1d44dbccfa"
+      },
+      "signals": {
+        "tests/cpp-compiler/cpp-compile.cpp (cpu)": [
+          "pass"
+        ],
+        "tests/cpu-program/gfx-smoke.slang (cpu)": [
+          "pass"
+        ],
+        "tests/cpu-program/string-passing.slang (cpu)": [
+          "pass"
+        ],
+        "tests/interop/type-prelude.slang (cpu)": [
+          "pass"
+        ]
+      },
+      "programs": [
+        "gfx-smoke.exe",
+        "string-passing.exe",
+        "type-prelude.exe"
+      ],
+      "changed_programs": []
+    },
+    {
+      "arm": "3-wait",
+      "mode": "wait",
+      "wall_s": 26.059951100032777,
+      "parent_cpu_s": 3.46875,
+      "tree_cpu_s": 36.21875,
+      "wait_calls": 9,
+      "empty_polls": 1530,
+      "wait_loop_cpu_s": 0.0,
+      "outputs": {
+        "tests/cpu-program/string-passing.slang.actual": "f9efcd9e05d4f0c9715100fc9135c6ecfff123f7058b87abc7085d1140b843a2",
+        "tests/cpu-program/gfx-smoke.slang.actual": "c97732406e618506801a26707bbc51e5d1f064e5e8542310c9b7906c7b2481e0",
+        "tests/interop/type-prelude.slang.actual": "19d8661c7f74f731acda7fdbd640b7fabd011c9950727bbc9c9ac3b3108212f7",
+        "tests/cpp-compiler/cpp-compile.cpp.actual": "7d400440aba0a55420702c0750aa0dfce0fbbcddc620e8623ecbdc1d44dbccfa"
+      },
+      "signals": {
+        "tests/cpp-compiler/cpp-compile.cpp (cpu)": [
+          "pass"
+        ],
+        "tests/cpu-program/gfx-smoke.slang (cpu)": [
+          "pass"
+        ],
+        "tests/cpu-program/string-passing.slang (cpu)": [
+          "pass"
+        ],
+        "tests/interop/type-prelude.slang (cpu)": [
+          "pass"
+        ]
+      },
+      "programs": [
+        "gfx-smoke.exe",
+        "string-passing.exe",
+        "type-prelude.exe"
+      ],
+      "changed_programs": []
+    },
+    {
+      "arm": "4-wait",
+      "mode": "wait",
+      "wall_s": 27.32427669991739,
+      "parent_cpu_s": 3.390625,
+      "tree_cpu_s": 36.390625,
+      "wait_calls": 9,
+      "empty_polls": 1523,
+      "wait_loop_cpu_s": 0.015625,
+      "outputs": {
+        "tests/cpu-program/string-passing.slang.actual": "f9efcd9e05d4f0c9715100fc9135c6ecfff123f7058b87abc7085d1140b843a2",
+        "tests/cpu-program/gfx-smoke.slang.actual": "c97732406e618506801a26707bbc51e5d1f064e5e8542310c9b7906c7b2481e0",
+        "tests/interop/type-prelude.slang.actual": "19d8661c7f74f731acda7fdbd640b7fabd011c9950727bbc9c9ac3b3108212f7",
+        "tests/cpp-compiler/cpp-compile.cpp.actual": "7d400440aba0a55420702c0750aa0dfce0fbbcddc620e8623ecbdc1d44dbccfa"
+      },
+      "signals": {
+        "tests/cpp-compiler/cpp-compile.cpp (cpu)": [
+          "pass"
+        ],
+        "tests/cpu-program/gfx-smoke.slang (cpu)": [
+          "pass"
+        ],
+        "tests/cpu-program/string-passing.slang (cpu)": [
+          "pass"
+        ],
+        "tests/interop/type-prelude.slang (cpu)": [
+          "pass"
+        ]
+      },
+      "programs": [
+        "gfx-smoke.exe",
+        "string-passing.exe",
+        "type-prelude.exe"
+      ],
+      "changed_programs": []
+    },
+    {
+      "arm": "5-yield",
+      "mode": "yield",
+      "wall_s": 27.631510599981993,
+      "parent_cpu_s": 29.296875,
+      "tree_cpu_s": 64.453125,
+      "wait_calls": 9,
+      "empty_polls": 7842425,
+      "wait_loop_cpu_s": 25.8125,
+      "outputs": {
+        "tests/cpu-program/string-passing.slang.actual": "f9efcd9e05d4f0c9715100fc9135c6ecfff123f7058b87abc7085d1140b843a2",
+        "tests/cpu-program/gfx-smoke.slang.actual": "c97732406e618506801a26707bbc51e5d1f064e5e8542310c9b7906c7b2481e0",
+        "tests/interop/type-prelude.slang.actual": "19d8661c7f74f731acda7fdbd640b7fabd011c9950727bbc9c9ac3b3108212f7",
+        "tests/cpp-compiler/cpp-compile.cpp.actual": "7d400440aba0a55420702c0750aa0dfce0fbbcddc620e8623ecbdc1d44dbccfa"
+      },
+      "signals": {
+        "tests/cpp-compiler/cpp-compile.cpp (cpu)": [
+          "pass"
+        ],
+        "tests/cpu-program/gfx-smoke.slang (cpu)": [
+          "pass"
+        ],
+        "tests/cpu-program/string-passing.slang (cpu)": [
+          "pass"
+        ],
+        "tests/interop/type-prelude.slang (cpu)": [
+          "pass"
+        ]
+      },
+      "programs": [
+        "gfx-smoke.exe",
+        "string-passing.exe",
+        "type-prelude.exe"
+      ],
+      "changed_programs": []
+    },
+    {
+      "arm": "6-frozen",
+      "mode": "frozen",
+      "wall_s": 27.89504480001051,
+      "parent_cpu_s": 30.5625,
+      "tree_cpu_s": 65.09375,
+      "wait_calls": 0,
+      "empty_polls": 0,
+      "wait_loop_cpu_s": 0.0,
+      "outputs": {
+        "tests/cpu-program/string-passing.slang.actual": "f9efcd9e05d4f0c9715100fc9135c6ecfff123f7058b87abc7085d1140b843a2",
+        "tests/cpu-program/gfx-smoke.slang.actual": "c97732406e618506801a26707bbc51e5d1f064e5e8542310c9b7906c7b2481e0",
+        "tests/interop/type-prelude.slang.actual": "19d8661c7f74f731acda7fdbd640b7fabd011c9950727bbc9c9ac3b3108212f7",
+        "tests/cpp-compiler/cpp-compile.cpp.actual": "7d400440aba0a55420702c0750aa0dfce0fbbcddc620e8623ecbdc1d44dbccfa"
+      },
+      "signals": {
+        "tests/cpp-compiler/cpp-compile.cpp (cpu)": [
+          "pass"
+        ],
+        "tests/cpu-program/gfx-smoke.slang (cpu)": [
+          "pass"
+        ],
+        "tests/cpu-program/string-passing.slang (cpu)": [
+          "pass"
+        ],
+        "tests/interop/type-prelude.slang (cpu)": [
+          "pass"
+        ]
+      },
+      "programs": [
+        "gfx-smoke.exe",
+        "string-passing.exe",
+        "type-prelude.exe"
+      ],
+      "changed_programs": []
+    }
+  ],
+  "archive": {
+    "bundle": "native-controls.zip",
+    "files": 112,
+    "bytes": 1542569,
+    "sha256": "f04209e2d141bcca7dd5d7e257712f85d75dbb68f3031b82305c525f187f08b0"
+  },
+  "frozen": "e805aa642d121c9bcba9632509a06537f540f2253e67cbc4838377c2587ea458",
+  "instrumented": "04698b3f013872d29f5e6c32ef71c968384b9fa0a0e8dcb0ae1a86da692cf669"
+}

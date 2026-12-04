@@ -47,6 +47,20 @@ All three runs reported 240 final failures. Each reported an unresponsive worker
 
 A direct follow-up measured coordinator CPU while four external compiler cases ran. Waiting on the child process handle reduced empty-pipe polling from roughly eight million iterations to 1,500 in both repetitions. [Windows external-child wait measurements](../external-process-wait/README.md)
 
+## Repeatability at eight cores
+
+The Release patch comparison repeated the eight-core stock default suite with the same runner, worker, compiler, test modules, environment, CPU mask and eight-server limit. The earlier stock run took 430.65 s and the repeat took 445.53 s, a difference of 14.88 s (3.5%). Both runs produced identical first, retry and final reports for 21,892 cases. All audited executables and 142 normalized recordings matched. Neither run logged an RPC fault. Peak process-tree commit was 42.02 and 42.06 GiB. This gives a second observation of stock runtime for the eight-core Release configuration. [Sweep reference](release-8c-8s.json) · [Stock patch-comparison protocol](../stock-ports/reproduction.md)
+
+## Two-core Debug result
+
+Stock finished in 6,995.93 s and the independent prototype in 7,064.06 s, 68.13 s (1.0%) later. Mean tree utilization rose from 1.869 to 1.950 cores. The prototype coordinator used 889.97 CPU-seconds versus 168.62 for stock. Descendants used 24.77 fewer CPU-seconds in total with the prototype. Peak tree commit was 15.47 GiB for stock and 15.98 GiB for the prototype. These totals locate the additional CPU consumption in the coordinator but do not attribute it to a particular function.
+
+All 21,895 case histories, the audited executables and all 142 normalized recordings matched. Each runner reported five CUDA request timeouts and two native worker losses on the same Vulkan case. The prototype recorded one transport replay on the replacement worker and a final outcome for every case. Stock had three descendants at the end of the grace period. The prototype had zero. Final Job cleanup left both trees empty.
+
+The history-scheduled independent prototype dispatched two CUDA cases 4.41 s after launch. They were variant 8 of `mma-tiled-layout-test-multi-warps.slang` and `mma-tiled-layout-test-single-warp.slang`. By 4.88 s the coordinator had another 64 file groups queued. Both worker slots stayed occupied by the initial requests until the 300 s native request deadline. Both worker faults were recorded at 304.5 s, and the next two requests started at 304.6 s. The two-core stock run also reported a timeout on each of these cases.
+
+Across the 140 complete sample intervals inside seconds 10–300, the process tree averaged **1.994 of two cores** and **1.992 native workers running on a CPU** over 288.53 s. All 140 RTX 4090 utilization samples read 0%. During this window both cores were busy on requests that ultimately timed out. The adapter samples cannot resolve GPU activity between samples or identify which native function consumed CPU. To reproduce the CPU mean, divide the change in `tree_cpu_s` by elapsed seconds between the boundary samples in `run.workers.json`. The two `dispatch` and `worker_fault` pairs in `events.jsonl` identify the requests. [Sampler and worker measurements](../../../slang-test-cpp-review/trial_sampler.py)
+
 ## Reproduction
 
 After building the [stock port and the corrected SDKs](../stock-ports/reproduction.md), run the following from the review checkout. Each suite arm includes the process-tree CPU, peak commit and cleanup measurements. The audit compares first and final signals, all intervening reports, executable products and every native recorder-session member with its multiplicity. It audits the retained files across the staged suite fixture. The three-way utilization charts use the same five-second bins and worker measurements as the original review.

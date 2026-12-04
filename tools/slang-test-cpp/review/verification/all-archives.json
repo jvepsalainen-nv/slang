@@ -120,6 +120,8 @@
   "executables/linux.zip": "900aa1427cf2955624e044089cc2ed9682187659ce4489e7896a7fd86e1fed59",
   "executables/windows-sidecar.zip": "07550ea317b1f2efab3f713f60af9d0f4e93ff7df1410d47993d3dd4f0675f5f",
   "executables/windows.zip": "4abd74053b4cb055f81a4d3d07847484b68e4cab3ea17d8617e1cd2f43d62aab",
+  "external-process-wait/native-controls.zip": "f04209e2d141bcca7dd5d7e257712f85d75dbb68f3031b82305c525f187f08b0",
+  "external-process-wait/output-control.zip": "608d5925e593c7144ee4506171c2b80a66f22b6e3c52b70225b8d581f5bf2573",
   "first-candidate/default-8-r1-prototype.zip": "6bac3233ae065b7fd9b123fa87f946bc3a46a26578a2dae439ca91c81745a581",
   "first-candidate/default-8-r1-stock.zip": "c66b7125e0a568087b2f830372f20cb9b3e4b28878f695a6ee902d2e8bef2a5c",
   "first-candidate/generated-8-r1-prototype.zip": "b9207c15019e742104070abc8ce2e5eea075b765010655bb9d187d7151bdb78d",

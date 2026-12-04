@@ -1,0 +1,88 @@
+{
+  "runs": [
+    {
+      "mode": "frozen",
+      "history": {
+        "tests/external-wait-output-control/burst.cpp (cpu)": [
+          "pass"
+        ],
+        "tests/external-wait-output-control/silent.cpp (cpu)": [
+          "pending-failure",
+          "fail"
+        ]
+      },
+      "outputs": {
+        "burst": {
+          "bytes": 1049554,
+          "sha256": "6c5725814214e288c86c3e239d2c66e28974d594a2a1660b558bff142ca8508d"
+        },
+        "silent": {
+          "bytes": 60,
+          "sha256": "7df37e94cc6aea6a74ec2896e6af1fd56061a5a8013ce015cac384a8c7bb0402"
+        }
+      },
+      "suite_exit": 1,
+      "survivors": 0,
+      "stdout_bytes": 524747,
+      "stderr_bytes": 524747
+    },
+    {
+      "mode": "yield",
+      "history": {
+        "tests/external-wait-output-control/burst.cpp (cpu)": [
+          "pass"
+        ],
+        "tests/external-wait-output-control/silent.cpp (cpu)": [
+          "pending-failure",
+          "fail"
+        ]
+      },
+      "outputs": {
+        "burst": {
+          "bytes": 1049554,
+          "sha256": "6c5725814214e288c86c3e239d2c66e28974d594a2a1660b558bff142ca8508d"
+        },
+        "silent": {
+          "bytes": 60,
+          "sha256": "7df37e94cc6aea6a74ec2896e6af1fd56061a5a8013ce015cac384a8c7bb0402"
+        }
+      },
+      "suite_exit": 1,
+      "survivors": 0,
+      "stdout_bytes": 524747,
+      "stderr_bytes": 524747
+    },
+    {
+      "mode": "wait",
+      "history": {
+        "tests/external-wait-output-control/burst.cpp (cpu)": [
+          "pass"
+        ],
+        "tests/external-wait-output-control/silent.cpp (cpu)": [
+          "pending-failure",
+          "fail"
+        ]
+      },
+      "outputs": {
+        "burst": {
+          "bytes": 1049554,
+          "sha256": "6c5725814214e288c86c3e239d2c66e28974d594a2a1660b558bff142ca8508d"
+        },
+        "silent": {
+          "bytes": 60,
+          "sha256": "7df37e94cc6aea6a74ec2896e6af1fd56061a5a8013ce015cac384a8c7bb0402"
+        }
+      },
+      "suite_exit": 1,
+      "survivors": 0,
+      "stdout_bytes": 524747,
+      "stderr_bytes": 524747
+    }
+  ],
+  "archive": {
+    "bundle": "output-control.zip",
+    "files": 36,
+    "bytes": 17976,
+    "sha256": "608d5925e593c7144ee4506171c2b80a66f22b6e3c52b70225b8d581f5bf2573"
+  }
+}

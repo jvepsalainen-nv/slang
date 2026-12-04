@@ -5,3 +5,6 @@
 !/gpu-worker-placement/*.zip
 !/tot-device-order/*.zip
 !/prototype-device-order/*.zip
+!/external-process-wait/*.zip
+!/external-process-wait/debug-cpu/*.zip
+!/stock-ports/release-ci-output-recheck/*.zip
