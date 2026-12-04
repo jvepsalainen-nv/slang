@@ -1,0 +1,170 @@
+{
+  "arm": "debug-default-1c-1s-prototype",
+  "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+  "command": [
+    "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports-default-core-sweep\\sdks\\debug-default-1c-1s-prototype\\Debug\\bin\\slang-test-cpp.exe",
+    "-use-test-server",
+    "-server-count",
+    "1",
+    "--cpp-schedule",
+    "history",
+    "--cpp-history",
+    "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\production-trial\\v3\\resources-default-8\\history.json"
+  ],
+  "revision": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+  "affinity_mask": "0x1",
+  "workers": 1,
+  "passing_smaller_sizes": [
+    {
+      "case": "tests/neural/outerproduct-accumulate-tiled-test.slang (vk)",
+      "event": "disposition",
+      "result": 1,
+      "run": 1796389838895340200,
+      "us": 6028569408
+    },
+    {
+      "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.1 (vk)",
+      "event": "disposition",
+      "result": 1,
+      "run": 1796389838895340200,
+      "us": 6039842120
+    }
+  ],
+  "requests": [
+    {
+      "dispatch": {
+        "attempt": 1,
+        "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+        "event": "dispatch",
+        "generation": 6,
+        "method": "tool",
+        "ordinal": 11,
+        "pid": 12824,
+        "replay": 0,
+        "request": 64,
+        "run": 1796389838895340200,
+        "slot": 0,
+        "us": 6039842668
+      },
+      "fault": {
+        "attempt": 1,
+        "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+        "decode_us": null,
+        "detail": "",
+        "event": "worker_fault",
+        "exit": "3221225477",
+        "fault": "worker or connection exited",
+        "first_byte_after_write_us": null,
+        "generation": 6,
+        "last_acknowledged_case": "tests/neural/outerproduct-accumulate-tiled-test.slang.1 (vk)",
+        "method": "tool",
+        "ordinal": 11,
+        "pid": 12824,
+        "read_after_first_byte_us": null,
+        "read_bytes": 0,
+        "replay": 0,
+        "request": 64,
+        "run": 1796389838895340200,
+        "slot": 0,
+        "stage": "read",
+        "stderr": "",
+        "us": 6118661057,
+        "write_bytes": 477,
+        "write_us": 4
+      },
+      "elapsed_seconds": 78.818389,
+      "start_ms": 1796395878738,
+      "end_ms": 1796395957557,
+      "System": {
+        "Records": 0,
+        "Entries": [],
+        "FromUtc": "2026-12-04T14:51:13.7380000Z",
+        "UntilUtc": "2026-12-04T14:52:42.5570000Z"
+      },
+      "Application": {
+        "Records": 0,
+        "Entries": [],
+        "FromUtc": "2026-12-04T14:51:13.7380000Z",
+        "UntilUtc": "2026-12-04T14:52:42.5570000Z"
+      }
+    },
+    {
+      "dispatch": {
+        "attempt": 1,
+        "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+        "event": "dispatch",
+        "generation": 7,
+        "method": "tool",
+        "ordinal": 1,
+        "pid": 11988,
+        "replay": 1,
+        "request": 65,
+        "run": 1796389838895340200,
+        "slot": 0,
+        "us": 6118688716
+      },
+      "fault": {
+        "attempt": 1,
+        "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+        "decode_us": null,
+        "detail": "",
+        "event": "worker_fault",
+        "exit": "3221225477",
+        "fault": "worker or connection exited",
+        "first_byte_after_write_us": null,
+        "generation": 7,
+        "last_acknowledged_case": "",
+        "method": "tool",
+        "ordinal": 1,
+        "pid": 11988,
+        "read_after_first_byte_us": null,
+        "read_bytes": 0,
+        "replay": 1,
+        "request": 65,
+        "run": 1796389838895340200,
+        "slot": 0,
+        "stage": "read",
+        "stderr": "",
+        "us": 6202780199,
+        "write_bytes": 477,
+        "write_us": 4
+      },
+      "elapsed_seconds": 84.091483,
+      "start_ms": 1796395957584,
+      "end_ms": 1796396041676,
+      "System": {
+        "Records": 0,
+        "Entries": [],
+        "FromUtc": "2026-12-04T14:52:32.5840000Z",
+        "UntilUtc": "2026-12-04T14:54:06.6760000Z"
+      },
+      "Application": {
+        "Records": 0,
+        "Entries": [],
+        "FromUtc": "2026-12-04T14:52:32.5840000Z",
+        "UntilUtc": "2026-12-04T14:54:06.6760000Z"
+      }
+    }
+  ],
+  "next_ack": {
+    "attempt": 1,
+    "case": "tests/numerics/differentiable-select.slang (llvm)",
+    "decode_us": 92,
+    "event": "ack",
+    "first_byte_after_write_us": 4705095,
+    "generation": 8,
+    "method": "tool",
+    "ordinal": 1,
+    "pid": 30936,
+    "read_after_first_byte_us": 42,
+    "read_bytes": 226,
+    "replay": 0,
+    "request": 66,
+    "run": 1796389838895340200,
+    "slot": 0,
+    "us": 6207498998,
+    "write_bytes": 392,
+    "write_us": 4
+  },
+  "EventQuery": "System and Application event logs from five seconds before dispatch through five seconds after each fault. Times use the run epoch plus the event timestamp in microseconds."
+}
