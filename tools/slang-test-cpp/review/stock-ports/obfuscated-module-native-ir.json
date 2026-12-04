@@ -1,0 +1,162 @@
+{
+  "product": "tests/serialization/obfuscated-serialized-module.slang-module",
+  "method": "Use the original compiler and retained module. Copy the original imported Slang source into the private dump working directory under the exact underscore spelling the reader requests. Compare complete native IR output, replacing only the two known fixture-root prefixes in the corresponding DebugSource paths.",
+  "builds": {
+    "release": {
+      "arms": [
+        {
+          "arm": "release-cpu-stock-r1",
+          "module_sha256": "c8c8e3dd9706bed9c6d12b9312d9430ec9bb017e1f9190b7bcb9df0cd92cc793",
+          "import_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+          "fixture": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-ci-profile-7w8v7kf1\\suite",
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\rollout-corrections\\sdks\\release\\stock\\Release\\bin\\slangc.exe",
+            "-dump-module",
+            "input.slang-module"
+          ],
+          "native_exit": 0,
+          "stdout_bytes": 0,
+          "stderr_bytes": 1699,
+          "stderr_sha256": "3a9b4a5b06a92e859d442b1f1b3266c775921415c37420eb8320da14aefc5d3a",
+          "original_search_path_exit": 1
+        },
+        {
+          "arm": "release-cpu-blocking-r1",
+          "module_sha256": "d2e06f29af2aa30bec2657d0802f0dce6df0bc350ef65b76c600a569fcb6730e",
+          "import_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-4zhxh71y\\suite",
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\release-cpu-blocking-r1\\Release\\bin\\slangc.exe",
+            "-dump-module",
+            "input.slang-module"
+          ],
+          "native_exit": 0,
+          "stdout_bytes": 0,
+          "stderr_bytes": 1691,
+          "stderr_sha256": "d0a42682baf06741b0fc19a66d58b3c02829b3356966cc9e387973bc30e058f8",
+          "original_search_path_exit": 1
+        },
+        {
+          "arm": "release-cpu-buffer-r1",
+          "module_sha256": "decf8621c0c62852b7b10fd593c8898ebb57d11ab1f1345080c2fa28d8225b1d",
+          "import_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-7n35o6t5\\suite",
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\release-cpu-buffer-r1\\Release\\bin\\slangc.exe",
+            "-dump-module",
+            "input.slang-module"
+          ],
+          "native_exit": 0,
+          "stdout_bytes": 0,
+          "stderr_bytes": 1691,
+          "stderr_sha256": "ba0af91de3305ed95f569adbd3d16d9322138fcc6921231b901d8fc0caff56cc",
+          "original_search_path_exit": 1
+        },
+        {
+          "arm": "release-cpu-compatible-r1",
+          "module_sha256": "8e6b5cbc6590c1df7f78b2e80494e4f37c24ea2bef68e00d561d4f823e668192",
+          "import_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-wikp4js9\\suite",
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\release-cpu-compatible-r1\\Release\\bin\\slangc.exe",
+            "-dump-module",
+            "input.slang-module"
+          ],
+          "native_exit": 0,
+          "stdout_bytes": 0,
+          "stderr_bytes": 1691,
+          "stderr_sha256": "540327347695906a9095f291ed9992c0a02aceccfbdeca23f4c41ed491f50746",
+          "original_search_path_exit": 1
+        },
+        {
+          "arm": "release-cpu-control-r1",
+          "module_sha256": "21ecda22783e5e77444e6e2bb92c6ba3f9f44775a2c1fc5c69b2da9624f181ff",
+          "import_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-8jlrck33\\suite",
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\release-cpu-control-r1\\Release\\bin\\slangc.exe",
+            "-dump-module",
+            "input.slang-module"
+          ],
+          "native_exit": 0,
+          "stdout_bytes": 0,
+          "stderr_bytes": 1691,
+          "stderr_sha256": "e312fb79fbb03f8e3715ba376f1677128debf711a37bb73de65dbd1510fa852a",
+          "original_search_path_exit": 1
+        },
+        {
+          "arm": "release-cpu-scheduled-r1",
+          "module_sha256": "dafa6fbf509757614ec966a439a650ce1100eaa49dd39c651f279c5cfee23ebb",
+          "import_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-7dps3sl5\\suite",
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\release-cpu-scheduled-r1\\Release\\bin\\slangc.exe",
+            "-dump-module",
+            "input.slang-module"
+          ],
+          "native_exit": 0,
+          "stdout_bytes": 0,
+          "stderr_bytes": 1691,
+          "stderr_sha256": "34ed8e18b6c654f15656bc78f33f66720d0d81c27026abdd6e3e7589f211ee80",
+          "original_search_path_exit": 1
+        }
+      ],
+      "normalized_ir_sha256": "eebf1365cf3ef1648044e8bb2cb41270ac74281dddec06bf8ce9f66efcd9d9e6",
+      "normalized_ir": "Poison\r\nlet  %1\t: Void\t= DebugSource(\"<FIXTURE>\\\\tests\\\\serialization\\\\obfuscated-serialized-module-shared.slang\", \"struct Thing\\r\\n{\\r\\n    int a; \\r\\n    int b;\\r\\n};\\r\\n\", false)\r\nlet  %2\t: Void\t= DebugCompilationUnit(%3)\r\nlet  %3\t: Void\t= DebugSource(\"<FIXTURE>\\\\tests\\\\serialization\\\\obfuscated-serialized-module.slang\", \"//TEST_IGNORE_FILE:\\r\\n\\r\\n// obfuscated-serialized-module.slang\\r\\nimport obfuscated_serialized_module_shared;\\r\\n\\r\\nexport int foo(Thing thing) \\r\\n{ \\r\\n    return (thing.a + thing.b) - thing.b; \\r\\n}\\r\\n\\r\\n\", false)\r\nlet  %4\t: Void\t= DebugFunction(\"foo\", 6 : UInt, 12 : UInt, %3, Func(Int, %5), %2)\r\n[import(\"_Sh2CEA94E63AF40F8F\")]\r\n[DebugLocation(%1, 1 : UInt, 8 : UInt)]\r\nstruct %5\t: Type\r\n{\r\n\tfield(%6, Int)\r\n\tfield(%7, Int)\r\n}\r\n\r\n[DebugLocation(%1, 3 : UInt, 9 : UInt)]\r\n[import(\"_ShD3741A0541C69AFD\")]\r\nlet  %6\t: _\t= key\r\n[DebugLocation(%1, 4 : UInt, 9 : UInt)]\r\n[import(\"_ShD3741A0541C69AFE\")]\r\nlet  %7\t: _\t= key\r\n[DebugFunction(%4)]\r\n[DebugLocation(%3, 6 : UInt, 12 : UInt)]\r\n[keepAlive]\r\n[hlslExport]\r\n[export(\"_Sh9774736E5E591A78\")]\r\nfunc %8\t: Func(Int, %5)\r\n{\r\nblock %9(\r\n\t\tparam %10\t: %5):\r\n\tlet  %11\t: Ptr(%5)\t= DebugVar(%3, 6 : UInt, 12 : UInt, %4, 0 : UInt)\r\n\tDebugValue(%11, %10)\r\n\tDebugScope(%4)\r\n\tDebugLine(%3, 8 : UInt, 8 : UInt, 5 : UInt, 6 : UInt)\r\n\tDebugLine(%3, 8 : UInt, 8 : UInt, 5 : UInt, 6 : UInt)\r\n\tlet  %12\t: Int\t= get_field(%10, %6)\r\n\tlet  %13\t: Int\t= get_field(%10, %7)\r\n\tlet  %14\t: Int\t= add(%12, %13)\r\n\tlet  %15\t: Int\t= get_field(%10, %7)\r\n\tlet  %16\t: Int\t= sub(%14, %15)\r\n\treturn_val(%16)\r\n}\r\n"
+    },
+    "debug": {
+      "arms": [
+        {
+          "arm": "debug-cpu-stock-r1",
+          "module_sha256": "6c8102b013c8636266652326e1247768bbb4389f19bf341c5f5c1d8366d08d69",
+          "import_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+          "fixture": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-ci-profile-a8g5rshf\\suite",
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\rollout-corrections\\sdks\\debug\\stock\\Debug\\bin\\slangc.exe",
+            "-dump-module",
+            "input.slang-module"
+          ],
+          "native_exit": 0,
+          "stdout_bytes": 0,
+          "stderr_bytes": 1699,
+          "stderr_sha256": "fff942affb3eac57dcd6f576a46c4b1ba962ddeeb3787862455ff2188b1a0398",
+          "original_search_path_exit": 1
+        },
+        {
+          "arm": "debug-cpu-blocking-r1",
+          "module_sha256": "83b1c940b58cc94c86d8e27047958cddc0a8f38093507b53f382c740c46e44a2",
+          "import_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-3dbpfoox\\suite",
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\debug-cpu-blocking-r1\\Debug\\bin\\slangc.exe",
+            "-dump-module",
+            "input.slang-module"
+          ],
+          "native_exit": 0,
+          "stdout_bytes": 0,
+          "stderr_bytes": 1691,
+          "stderr_sha256": "14c77f94114a0956fbf69aafd560ccd0a740378566708a2f3df6846bf942ab05",
+          "original_search_path_exit": 1
+        },
+        {
+          "arm": "debug-cpu-scheduled-r1",
+          "module_sha256": "948a302fcb0480f805a5d3cbcc56d58acf74a02069c5839d2c6f008f5cf1e66e",
+          "import_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-5l6qb9al\\suite",
+          "command": [
+            "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\sdks\\debug-cpu-scheduled-r1\\Debug\\bin\\slangc.exe",
+            "-dump-module",
+            "input.slang-module"
+          ],
+          "native_exit": 0,
+          "stdout_bytes": 0,
+          "stderr_bytes": 1691,
+          "stderr_sha256": "c7b2a167e0729288afefb047dc528b100ec2cd34accf368b2ca8c002250e45e2",
+          "original_search_path_exit": 1
+        }
+      ],
+      "normalized_ir_sha256": "eebf1365cf3ef1648044e8bb2cb41270ac74281dddec06bf8ce9f66efcd9d9e6",
+      "normalized_ir": "Poison\r\nlet  %1\t: Void\t= DebugSource(\"<FIXTURE>\\\\tests\\\\serialization\\\\obfuscated-serialized-module-shared.slang\", \"struct Thing\\r\\n{\\r\\n    int a; \\r\\n    int b;\\r\\n};\\r\\n\", false)\r\nlet  %2\t: Void\t= DebugCompilationUnit(%3)\r\nlet  %3\t: Void\t= DebugSource(\"<FIXTURE>\\\\tests\\\\serialization\\\\obfuscated-serialized-module.slang\", \"//TEST_IGNORE_FILE:\\r\\n\\r\\n// obfuscated-serialized-module.slang\\r\\nimport obfuscated_serialized_module_shared;\\r\\n\\r\\nexport int foo(Thing thing) \\r\\n{ \\r\\n    return (thing.a + thing.b) - thing.b; \\r\\n}\\r\\n\\r\\n\", false)\r\nlet  %4\t: Void\t= DebugFunction(\"foo\", 6 : UInt, 12 : UInt, %3, Func(Int, %5), %2)\r\n[import(\"_Sh2CEA94E63AF40F8F\")]\r\n[DebugLocation(%1, 1 : UInt, 8 : UInt)]\r\nstruct %5\t: Type\r\n{\r\n\tfield(%6, Int)\r\n\tfield(%7, Int)\r\n}\r\n\r\n[DebugLocation(%1, 3 : UInt, 9 : UInt)]\r\n[import(\"_ShD3741A0541C69AFD\")]\r\nlet  %6\t: _\t= key\r\n[DebugLocation(%1, 4 : UInt, 9 : UInt)]\r\n[import(\"_ShD3741A0541C69AFE\")]\r\nlet  %7\t: _\t= key\r\n[DebugFunction(%4)]\r\n[DebugLocation(%3, 6 : UInt, 12 : UInt)]\r\n[keepAlive]\r\n[hlslExport]\r\n[export(\"_Sh9774736E5E591A78\")]\r\nfunc %8\t: Func(Int, %5)\r\n{\r\nblock %9(\r\n\t\tparam %10\t: %5):\r\n\tlet  %11\t: Ptr(%5)\t= DebugVar(%3, 6 : UInt, 12 : UInt, %4, 0 : UInt)\r\n\tDebugValue(%11, %10)\r\n\tDebugScope(%4)\r\n\tDebugLine(%3, 8 : UInt, 8 : UInt, 5 : UInt, 6 : UInt)\r\n\tDebugLine(%3, 8 : UInt, 8 : UInt, 5 : UInt, 6 : UInt)\r\n\tlet  %12\t: Int\t= get_field(%10, %6)\r\n\tlet  %13\t: Int\t= get_field(%10, %7)\r\n\tlet  %14\t: Int\t= add(%12, %13)\r\n\tlet  %15\t: Int\t= get_field(%10, %7)\r\n\tlet  %16\t: Int\t= sub(%14, %15)\r\n\treturn_val(%16)\r\n}\r\n"
+    }
+  }
+}
