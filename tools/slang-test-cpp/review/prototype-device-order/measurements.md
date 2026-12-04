@@ -44,6 +44,10 @@ Windows Release default suite on eight physical performance cores with eight tes
 | key | 1 | 4597 | 4597 | 419 | 110 | 67 | 215 |
 | key | 2 | 4597 | 4597 | 470 | 131 | 86 | 248 |
 
+One request could pass two older requests. Counting distinct requests that actually started their pipe write ahead of at least one overtaken request gives **66 of 4,597 (1.44%)** in the first key-ordered run and **84 of 4,597 (1.83%)** in the second. To reproduce these counts, join each `request_pick.ticket` and each ticket in its `overtaken` list to the first nonzero `write_start_ns` reported for that ticket on `ack` or `worker_fault`. Keep pairs where the picked ticket started first, then count distinct picked tickets. [First run events](r1-key.zip) · [Second run events](r2-key.zip)
+
+The median time from a render request becoming ready to receiving a worker was 4.65 ms with FIFO and 4.69 ms with key preference in the first pair, then 4.60 ms and 4.48 ms in the second. The 95th percentiles were all between 14.12 ms and 14.27 ms. The two repeats show little change in queue delay under the same eight-worker limit. [Per-run queue measurements](results.json)
+
 Normal uses the existing history scheduler. File sorts eligible file positions by their calibrated key sequences. FIFO and key both lease workers for eligible individual render calls. Comparing these two modes measures the incremental effect of key preference. Adapter memory samples include other processes using the GPU.
 
 [Results and workload checks](results.json) · [Frozen trial inputs](inputs.zip)
