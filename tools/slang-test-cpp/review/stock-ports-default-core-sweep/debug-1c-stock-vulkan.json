@@ -1,0 +1,131 @@
+{
+  "arm": "debug-default-1c-1s-stock",
+  "case": "tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)",
+  "command": [
+    "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports-default-core-sweep\\sdks\\debug-default-1c-1s-stock\\Debug\\bin\\slang-test.exe",
+    "-use-test-server",
+    "-server-count",
+    "1"
+  ],
+  "revision": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+  "affinity_mask": "0x1",
+  "workers": 1,
+  "observation": "The observer used Windows process handles to read creation times and exit codes for successive test-server children of the measured stock coordinator. The first two exit times also come from those handles. The third child was observed alive. The console records identify the case and request ordinals. Stock does not record RPC dispatch times.",
+  "worker_processes": [
+    {
+      "index": 1,
+      "parent_pid": 44156,
+      "pid": 38640,
+      "exe": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports-default-core-sweep\\sdks\\debug-default-1c-1s-stock\\Debug\\bin\\test-server.exe",
+      "start_utc": "2026-12-04T19:23:49.2267040Z",
+      "exit_utc": "2026-12-04T20:02:52.3798942Z",
+      "exit_code": -1073741819,
+      "exit_hex": "0xC0000005"
+    },
+    {
+      "index": 2,
+      "parent_pid": 44156,
+      "pid": 2588,
+      "exe": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports-default-core-sweep\\sdks\\debug-default-1c-1s-stock\\Debug\\bin\\test-server.exe",
+      "start_utc": "2026-12-04T20:02:52.4763236Z",
+      "exit_utc": "2026-12-04T20:04:16.6808668Z",
+      "exit_code": -1073741819,
+      "exit_hex": "0xC0000005"
+    },
+    {
+      "index": 3,
+      "parent_pid": 44156,
+      "pid": 41392,
+      "exe": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports-default-core-sweep\\sdks\\debug-default-1c-1s-stock\\Debug\\bin\\test-server.exe",
+      "start_utc": "2026-12-04T20:04:16.7561543Z"
+    }
+  ],
+  "coordinator_console": [
+    {
+      "line": 26121,
+      "text": "passed test: 'tests/neural/outerproduct-accumulate-tiled-test.slang (vk)'"
+    },
+    {
+      "line": 26122,
+      "text": "passed test: 'tests/neural/outerproduct-accumulate-tiled-test.slang.1 (vk)'"
+    },
+    {
+      "line": 26123,
+      "text": "[tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)] test server lost in waitForResult on request #72 of this connection (it had answered 71): the server closed the connection, server exited with status -1073741819"
+    },
+    {
+      "line": 26124,
+      "text": "[tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)] retrying once on a freshly spawned test server; a second loss will be reported against this test"
+    },
+    {
+      "line": 26125,
+      "text": "[tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)] test server lost in waitForResult on request #1 of this connection (it had answered 0): the server closed the connection, server exited with status -1073741819"
+    },
+    {
+      "line": 26126,
+      "text": "[tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)] this test killed a freshly spawned test server twice in a row; treating it as a crash caused by this input rather than as an unrelated server loss"
+    },
+    {
+      "line": 26127,
+      "text": "failed(pending retry) 'tests/neural/outerproduct-accumulate-tiled-test.slang.2 (vk)'"
+    },
+    {
+      "line": 26163,
+      "text": "passed test: 'tests/neural/permuto-encoder-interface-test-backward.slang (cuda)'"
+    }
+  ],
+  "windows_event_log_queries": [
+    {
+      "scope": "original worker exit",
+      "start_utc": "2026-12-04T20:02:47.3798942Z",
+      "end_utc": "2026-12-04T20:02:57.3798942Z",
+      "channel": "System",
+      "count": 0,
+      "records": []
+    },
+    {
+      "scope": "original worker exit",
+      "start_utc": "2026-12-04T20:02:47.3798942Z",
+      "end_utc": "2026-12-04T20:02:57.3798942Z",
+      "channel": "Application",
+      "count": 1,
+      "records": [
+        {
+          "ProviderName": "cinc",
+          "Id": 10001,
+          "LevelDisplayName": "Information",
+          "RecordId": 36103
+        }
+      ]
+    },
+    {
+      "scope": "replay worker lifetime",
+      "start_utc": "2026-12-04T20:02:47.4763236Z",
+      "end_utc": "2026-12-04T20:04:21.6808668Z",
+      "channel": "System",
+      "count": 0,
+      "records": []
+    },
+    {
+      "scope": "replay worker lifetime",
+      "start_utc": "2026-12-04T20:02:47.4763236Z",
+      "end_utc": "2026-12-04T20:04:21.6808668Z",
+      "channel": "Application",
+      "count": 2,
+      "records": [
+        {
+          "ProviderName": "cinc",
+          "Id": 10002,
+          "LevelDisplayName": "Information",
+          "RecordId": 36104
+        },
+        {
+          "ProviderName": "cinc",
+          "Id": 10001,
+          "LevelDisplayName": "Information",
+          "RecordId": 36103
+        }
+      ]
+    }
+  ]
+}
