@@ -45,6 +45,8 @@ Stock finished the full default suite in 3,741.28 s, the independent prototype i
 
 All three runs reported 240 final failures. Each reported an unresponsive worker on the same five CUDA neural cases and two worker losses on the same Vulkan case. The port differed on one attempt. Its graphics callback unit reported the same two empty-buffer assertions seen in the four-core Release run, then passed on its second native call. All 142 normalized recordings matched, and the executable audit found no differing programs. The fixture audit records the remaining shader-value and representation differences by path. Both scheduled runners exited with zero descendants at the cleanup grace check. Stock had two descendants at that check, and the harness drained the tree. [Three-way comparison](debug-4c-4s.json) · [Case and fixture differences](debug-4c-4s-comparisons.zip) · [Direct callback control in Release](#release-four-core-callback-control)
 
+A direct follow-up measured coordinator CPU while four external compiler cases ran. Waiting on the child process handle reduced empty-pipe polling from roughly eight million iterations to 1,500 in both repetitions. [Windows external-child wait measurements](../external-process-wait/README.md)
+
 ## Reproduction
 
 After building the [stock port and the corrected SDKs](../stock-ports/reproduction.md), run the following from the review checkout. Each suite arm includes the process-tree CPU, peak commit and cleanup measurements. The audit compares first and final signals, all intervening reports, executable products and every native recorder-session member with its multiplicity. It audits the retained files across the staged suite fixture. The three-way utilization charts use the same five-second bins and worker measurements as the original review.
@@ -60,6 +62,8 @@ if ($LASTEXITCODE) { throw 'Matrix arm failed to complete' }
 python -B "$helpers/stock_port_core_review.py" $out $ports $corrected "$out/review" $harness
 if ($LASTEXITCODE) { throw 'Outcome audit failed' }
 python -B "$helpers/stock_port_core_plot.py" $out $ports $corrected "$out/review"
+if ($LASTEXITCODE) { throw 'Core plot failed' }
+python -B "$helpers/stock_port_scaling.py" $out "$out/review" $harness
 ```
 
 ## Release four-core callback control

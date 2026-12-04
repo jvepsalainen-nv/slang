@@ -191,6 +191,10 @@ def summarize(dest):
                 side == "prototype" and row["changed_native_sequences"]
             ):
                 savings.append("Different attempts")
+            elif check["different_products"]:
+                savings.append("Different executables")
+            elif not (check["stock_sessions"] == check["matched_sessions"] == check["port_sessions"]):
+                savings.append("Different recordings")
             elif (a["stock_rpc_diagnostics"] if side == "stock" else b["faults"]) or c["faults"]:
                 savings.append("Transport fault observed")
             else:
@@ -273,11 +277,12 @@ def summarize(dest):
             "",
             "## Scaling from one physical core",
             "",
-            "Speedup is each implementation's one-core time divided by its time at the listed count. "
+            "The observed elapsed-time ratio divides each implementation's one-core time by its time at the listed count. "
+            "The ratio includes any differences in retries, failures and native work as concurrency changes. "
             "CPU utilization uses whole-tree CPU seconds divided by wall time and allocated physical cores. "
             "The workstation combines two core types at sixteen, so linear scaling from sixteen performance cores is a hypothetical reference.",
             "",
-            "| Build | Cores | Wall speedup, stock / prototype / port | Allocated CPU used, stock / prototype / port |",
+            "| Build | Cores | Observed elapsed-time ratio, stock / prototype / port | Allocated CPU used, stock / prototype / port |",
             "|---|---:|---:|---:|",
         ]
         one = {r["cfg"]: r["runs"] for r in rows if r["cores"] == 1}
