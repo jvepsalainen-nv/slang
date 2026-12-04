@@ -95,6 +95,16 @@ On one logical CPU, wall seconds minus charged tree CPU-seconds measures time th
 
 Each window spans the first through last process-tree sample during coordinator execution, omitting less than 0.46 s per run. Subtract the first from the last `t_s` and `tree_cpu_s` in each `run.activity.json` to reproduce the times. The worker percentage weights each `worker_running` snapshot by its preceding interval. Seconds outside the test tree can include CPU idle time and time used by other processes.
 
+The one-core dispatch traces separate a free server from a server holding a file or unit group. Each row covers the same 21,892-case Release selection. An eligible group has satisfied its recorded output reservations and device permit.
+
+| One-core runner | Worker assigned (% of wall) | Native request in flight (% of wall) | Free server with eligible work (s) | Unused core-seconds while assigned |
+|---|---:|---:|---:|---:|
+| Independent prototype | 99.2 | 91.5 | 0.08 | 194.24 |
+| Four-patch port | 99.1 | 90.5 | 0.08 | 222.09 |
+
+The unused-core estimate divides each sampled CPU increment proportionally across the admission states in that sample interval. The native request interval spans dispatch through reply or fault. To reproduce these metrics, run the scheduling analysis on the two one-core Release arm directories. [Measured states, phase bounds and event hashes](release-1c-scheduling.json) · [Scheduling analysis](../../../slang-test-cpp-review/schedule_headroom.py)
+
+
 One run at each allocation used one test server per physical core. The first eight cores were performance cores. The sixteen-core allocation added eight efficiency cores.
 
 | Cores and servers | Elapsed s | One-core elapsed / run elapsed | Mean cores used | Tree CPU-s | Peak tree GiB |

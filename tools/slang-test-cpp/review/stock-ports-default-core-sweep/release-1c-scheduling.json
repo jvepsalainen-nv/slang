@@ -1,0 +1,148 @@
+{
+  "prototype": {
+    "arm": "release-default-1c-1s-prototype",
+    "invocation": "release-default-1c-1s-prototype",
+    "cores": 1,
+    "slots": 1,
+    "wall_s": 2179.715691099991,
+    "cpu_s": 1974.390625,
+    "mean_cores": 0.9058019048363257,
+    "mean_assigned_slots": 0.9916690753871462,
+    "mean_in_flight_rpcs": 0.9150315328479725,
+    "cpu_floor_s": 1974.390625,
+    "phase_floor_s": 2161.556643999982,
+    "seconds_at_95pct_cpu": 790.0,
+    "states": {
+      "free_no_queued_group": {
+        "wall_s": 18.07997710000383,
+        "cpu_s": 7.015857717291036,
+        "slot_s": 0.0,
+        "unused_core_s": 11.064119382712795
+      },
+      "free_with_eligible_group": {
+        "wall_s": 0.07907000000488329,
+        "cpu_s": 0.058655907668412416,
+        "slot_s": 0.0,
+        "unused_core_s": 0.020414092336470874
+      },
+      "all_slots_assigned": {
+        "wall_s": 2161.5566439999825,
+        "cpu_s": 1967.3161113750568,
+        "slot_s": 2161.5566439999825,
+        "unused_core_s": 194.24053262492566
+      }
+    },
+    "phases": {
+      "files": {
+        "start_s": 0.7736320999999999,
+        "end_s": 2033.2754731,
+        "observed_s": 2032.501841,
+        "occupied_slots": 0.9932090132852163,
+        "resource_floor_s": 2018.6991479999956,
+        "measured_release_floor_s": 2032.501832,
+        "feasible_same_releases_s": 2032.501832
+      },
+      "gfx-unit-test-tool": {
+        "start_s": 2160.3580721,
+        "end_s": 2177.1550751,
+        "observed_s": 16.79700300000013,
+        "occupied_slots": 0.9999259987033143,
+        "resource_floor_s": 16.7957599999977,
+        "measured_release_floor_s": 16.7957599999977,
+        "feasible_same_releases_s": 16.7957599999977
+      },
+      "slang-unit-test-tool": {
+        "start_s": 2034.8508891000001,
+        "end_s": 2160.3564901,
+        "observed_s": 125.50560099999984,
+        "occupied_slots": 0.9999429985597966,
+        "resource_floor_s": 125.49844699998926,
+        "measured_release_floor_s": 125.50244900000007,
+        "feasible_same_releases_s": 125.50244900000007
+      },
+      "slang-unit-test-tool retry": {
+        "start_s": 2177.1566611,
+        "end_s": 2177.7201431,
+        "observed_s": 0.5634820000000218,
+        "occupied_slots": 0.9996574868402034,
+        "resource_floor_s": 0.5632889999997133,
+        "measured_release_floor_s": 0.5632889999997133,
+        "feasible_same_releases_s": 0.5632889999997133
+      }
+    },
+    "events_sha256": "9d7bba104f5a66bfe99f0c880229b8079519bc100c43aac1e99f5cdc672dcacf"
+  },
+  "scheduled": {
+    "arm": "release-default-1c-1s-scheduled",
+    "invocation": "release-default-1c-1s-scheduled",
+    "cores": 1,
+    "slots": 1,
+    "wall_s": 2288.919019599911,
+    "cpu_s": 2055.09375,
+    "mean_cores": 0.897844673578368,
+    "mean_assigned_slots": 0.9914394583503814,
+    "mean_in_flight_rpcs": 0.9051395100741132,
+    "cpu_floor_s": 2055.09375,
+    "phase_floor_s": 2269.3246330000215,
+    "seconds_at_95pct_cpu": 785.0,
+    "states": {
+      "free_no_queued_group": {
+        "wall_s": 19.515090599907644,
+        "cpu_s": 7.801171625295792,
+        "slot_s": 0.0,
+        "unused_core_s": 11.713918974611852
+      },
+      "free_with_eligible_group": {
+        "wall_s": 0.07929599998167669,
+        "cpu_s": 0.05847164017545102,
+        "slot_s": 0.0,
+        "unused_core_s": 0.02082435980622567
+      },
+      "all_slots_assigned": {
+        "wall_s": 2269.3246330000215,
+        "cpu_s": 2047.2341067345353,
+        "slot_s": 2269.3246330000215,
+        "unused_core_s": 222.09052626548623
+      }
+    },
+    "phases": {
+      "files": {
+        "start_s": 0.8082384,
+        "end_s": 2142.2375094,
+        "observed_s": 2141.429271,
+        "occupied_slots": 0.9929965891458201,
+        "resource_floor_s": 2126.43196200002,
+        "measured_release_floor_s": 2141.429264,
+        "feasible_same_releases_s": 2141.429264
+      },
+      "gfx-unit-test-tool": {
+        "start_s": 2269.7639624,
+        "end_s": 2286.4261664,
+        "observed_s": 16.6622040000002,
+        "occupied_slots": 0.9999223392055644,
+        "resource_floor_s": 16.660910000000513,
+        "measured_release_floor_s": 16.660910000000513,
+        "feasible_same_releases_s": 16.660910000000513
+      },
+      "slang-unit-test-tool": {
+        "start_s": 2144.0744414,
+        "end_s": 2269.7623584,
+        "observed_s": 125.68791699999974,
+        "occupied_slots": 0.9999334701362015,
+        "resource_floor_s": 125.67955500000062,
+        "measured_release_floor_s": 125.68791299999975,
+        "feasible_same_releases_s": 125.68791299999975
+      },
+      "slang-unit-test-tool retry": {
+        "start_s": 2286.4277664,
+        "end_s": 2286.9801834,
+        "observed_s": 0.5524169999998776,
+        "occupied_slots": 0.9996180421681791,
+        "resource_floor_s": 0.5522060000002966,
+        "measured_release_floor_s": 0.5522060000002966,
+        "feasible_same_releases_s": 0.5522060000002966
+      }
+    },
+    "events_sha256": "74d68e80b9ecf05a542879c33e476924944a0903e7401023bae89ec8241b6109"
+  }
+}
