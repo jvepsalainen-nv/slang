@@ -65,6 +65,17 @@ The independent executable is frozen from the corrected CI prototype trial. The 
 
 [Binary identities, CPU topology, logical processor selections and arm order](plan.json) · [Stock port and patch series](../stock-ports/README.md) · [Independent prototype](../rollout-corrections/README.md)
 
+## Rollout decision after the matched-core sweep
+
+**Retain stock as the production gate and keep the ported scheduler opt-in.** All 30 local full default-suite invocations completed, accounted for every selected case and had zero processes left after cleanup. The planned runs were exclusive. Each configuration has one timed run per implementation. The results describe this workstation.
+
+| Implementation | Lower wall time than stock | Matched stock on case histories, exit, audited executables and normalized recordings |
+|---|---:|---:|
+| Independent prototype | 7 / 10 | 9 / 10 |
+| Four-patch port | 8 / 10 | 6 / 10 |
+
+The first count includes runs with workload differences. The second covers the listed checks. The per-row fixture audits also identify differences in retained files. The frozen prototype skipped the 17 deferred file retries that stock performed in the dedicated Debug control. The port reproduced those retries. In the 16-core Debug full suite the port and stock still differed on the lock unit and a CUDA case. [Per-row comparisons and retained files](measurements.md) · [Changes in workload across widths](scaling-workload.md) · [Verified timing intervals](exclusive-intervals.json) · [Retry control](../stock-ports/file-retry-boundary.json) · [Patch-by-patch decision](../stock-ports/README.md)
+
 ## Four-core Debug result
 
 Stock finished the full default suite in 3,741.28 s, the independent prototype in 4,149.51 s and the port in 4,175.51 s. Mean core use was 3.69, 3.91 and 3.90 respectively. The prototype matched all 21,895 stock case histories and took 408.23 s longer. Across the tree it used 2,387.84 extra CPU-seconds, of which 1,317.02 accrued in the coordinator. The port used 2,448.88 extra CPU-seconds, including 1,263.38 in its coordinator. The timings are from one run per implementation. [Stock process times](debug-default-4c-4s-stock.zip) · [Prototype process times](debug-default-4c-4s-prototype.zip) · [Port process times](debug-default-4c-4s-scheduled.zip)
