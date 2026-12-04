@@ -41,6 +41,8 @@ The initial cancellation control exposed an invalid assumption about native argu
 
 To reproduce from the completed pinned upstream experiment, run the following command from the review checkout. The three arguments identify a fresh output directory, the earlier trial and the existing local experiment harness.
 
+Use a Python environment containing ReportLab, Pillow and pypdfium2 to reproduce the utilization figures.
+
 ```powershell
 python -B tools/slang-test-cpp-review/prototype_key_trial.py ../output/cpp-runner/prototype-key-f09b2bb ../output/cpp-runner/tot-key-fullsdk-f09b2bb ../slang-rust-trial/tools/slang-test-rs/trial
 ```

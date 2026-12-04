@@ -2,6 +2,8 @@
 
 Use the [corrected CI SDK and source staging recipe](../rollout-corrections/reproduction.md) first. It pins the native compiler, worker, unit modules and histories for each configuration. Use the same sibling checkout layout, an empty output directory, and the same Windows toolchain. The build logs include all CMake arguments. The Python helpers are external to the executable.
 
+The plotting commands below require ReportLab, Pillow and pypdfium2. The review scripts import successfully with Python 3.12.14, ReportLab 4.4.9, Pillow 13.0.0 and pypdfium2 5.13.0. Use that environment for the chart command if the trial harness uses a different interpreter.
+
 ```powershell
 $review = 'tools/slang-test-cpp/review'
 $helpers = 'tools/slang-test-cpp-review'

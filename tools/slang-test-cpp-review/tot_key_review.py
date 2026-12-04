@@ -22,6 +22,15 @@ from tot_device_order import audit
 from tot_key_trial import ORDER
 
 
+def chart_python():
+    if all(find_spec(module) is not None for module in ("reportlab", "PIL", "pypdfium2")):
+        return Path(sys.executable)
+    bundled = Path.home() / ".cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe"
+    if bundled.is_file():
+        return bundled
+    raise RuntimeError("Run the review with a Python environment containing ReportLab, Pillow and pypdfium2.")
+
+
 def shader_outputs(arm, groups):
     fixture = Path(read(arm / "protocol.json")["fixture"])
     outputs = {}
@@ -164,16 +173,10 @@ def report(root, dest):
     save(dest / "results.json", dict(runs=runs, comparisons=comparisons, calibration=calibration,
          archives=archives, intervals=intervals, minimum_gap_s=minimum_gap))
     write_measurements(dest, plan, runs, comparisons, calibration)
-    if find_spec("pypdfium2") and find_spec("reportlab"):
-        plot_utilization(root, dest)
-    else:
-        bundled = Path.home() / ".cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe"
-        if bundled.is_file():
-            # The parent already holds the workstation mutex throughout this subprocess.
-            subprocess.run([bundled, "-B", "-c",
-                "from pathlib import Path; import sys; from tot_key_review import plot_utilization; "
-                "plot_utilization(Path(sys.argv[1]), Path(sys.argv[2]))", root, dest],
-                cwd=Path(__file__).resolve().parent, check=True)
+    subprocess.run([chart_python(), "-B", "-c",
+        "from pathlib import Path; import sys; from tot_key_review import plot_utilization; "
+        "plot_utilization(Path(sys.argv[1]), Path(sys.argv[2]))", root, dest],
+        cwd=Path(__file__).resolve().parent, check=True)
 
 
 def write_measurements(dest, plan, runs, comparisons, calibration):

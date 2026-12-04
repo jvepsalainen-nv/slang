@@ -2,6 +2,10 @@
 
 **Decision. Keep the four-patch runner’s existing default order.** On this workstation device-key ordering slightly reduced pressure on the patched runner, but provided no repeatable full-suite speedup. On upstream it increased successful graphics-device creations in both repeats. [All timings, peaks and output checks](measurements.md)
 
+This trial used the December 3 upstream pin and preserved the native cache lifetime. The December 4 upstream merge also changes the cache key and releases devices when a worker changes group. Its eight-server comparison measured the sum of per-server cache peaks. The table below counts simultaneously retained cached devices from lifecycle timestamps. The two measurements use different definitions. [Merged upstream policy and measurements](https://github.com/shader-slang/slang/pull/14847#issuecomment-7393338823)
+
+Our saved traces also permit the same aggregation by summing each worker’s peak cached graphics entries. Eight worker lifetimes held graphics entries in every scored run. Using that sum, whole-file ordering changed upstream’s peaks from **79 to 76** and **77 to 76**. With the four patches the changes were **75 to 75** and **76 to 73**. Each individual worker still reached nine or ten entries. This rules out the peak-aggregation convention as the main explanation for the difference from Jay’s results. His cache policy, workload, build and hardware also differed. To reproduce these sums, add `peak_graphics` over `order_proof.workers` for each run. [Worker-level peak measurements](results.json)
+
 | Runner | Normal mean | Ordered mean | Graphics devices created, normal → ordered | Peak cached devices, normal → ordered |
 |---|---:|---:|---|---|
 | Upstream | 455.41 s | 454.08 s | 333 → 354 and 343 → 346 | 68 → 69 and 70 → 68 |
@@ -35,6 +39,8 @@ The report compares native case histories and final verdicts, recordings, execut
 ## Reproduction on the Windows trial workstation
 
 From the C++ review checkout, choose a fresh evidence directory. The build seeds its external Git object stores from an initialized neighboring `../slang` checkout, fetches missing pinned revisions, and verifies each gitlink. Staging and workstation serialization use the trial harness in the neighboring Rust checkout. The original frozen scheduler history is included in `inputs.zip` as `history.json`; set `$history` to that file when reproducing outside the original evidence tree. [Source revisions, history and SDK hashes](inputs.zip)
+
+Use a Python environment containing ReportLab, Pillow and pypdfium2 to reproduce the utilization figures.
 
 ```powershell
 $evidence = '../output/cpp-runner/tot-key-fullsdk-f09b2bb'

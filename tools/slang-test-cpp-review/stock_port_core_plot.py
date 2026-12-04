@@ -3,14 +3,15 @@
 import argparse
 from pathlib import Path
 
-from plot import draw
 from profile_run import cpu_bins
 from replay_trial_review import read, save
 from stock_port_core_review import SIDES, directories
 
 
-def exclusive_intervals(root, ports, corrected):
+def exclusive_intervals(root, ports, corrected, additional_arm_roots=()):
+    root = root.resolve()
     intervals = []
+    seen = set()
     gpu = root.parent / "gpu-worker-placement"
     for base, pattern in (
         (root, "arms/*/run.json"),
@@ -27,14 +28,22 @@ def exclusive_intervals(root, ports, corrected):
         (gpu, "arms/*/run.json"),
         (gpu, "cache-probe/round-*/job.json"),
         (gpu, "key-order/**/job.json"),
+        *((base, "arms/*/run.json") for base in additional_arm_roots),
     ):
         for path in base.glob(pattern):
+            path = path.resolve()
+            if path in seen:
+                continue
+            seen.add(path)
             r = read(path)
             if r["remaining_after_cleanup"] or r["verified_tree_empty_s"] is None:
                 raise ValueError(f"Unverified process-tree cleanup at {path}")
+            arm = path.parent
+            if arm.is_relative_to(root.parent):
+                arm = arm.relative_to(root.parent)
             intervals.append(
                 dict(
-                    arm=path.parent.relative_to(root.parent).as_posix(),
+                    arm=arm.as_posix(),
                     launch_ns=r["launch_utc_ns"],
                     empty_ns=r["launch_utc_ns"] + round(r["verified_tree_empty_s"] * 1e9),
                 )
@@ -47,6 +56,8 @@ def exclusive_intervals(root, ports, corrected):
 
 
 def run(root, ports, corrected, dest):
+    from plot import draw
+
     manifest = read(root / "plan.json")
     save(dest / "exclusive-intervals.json", exclusive_intervals(root, ports, corrected))
     for cfg in ("Release", "Debug"):

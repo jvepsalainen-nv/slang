@@ -6,8 +6,9 @@ import subprocess
 
 from archive_evidence import bundle, digest
 from replay_trial_review import read, save
+from stock_port_core_plot import exclusive_intervals
 from tot_device_order import audit
-from tot_key_review import compare, shader_outputs, verify_bundle
+from tot_key_review import chart_python, compare, shader_outputs, verify_bundle
 from tot_request_order import audit as request_audit
 
 
@@ -221,11 +222,10 @@ def report(root, prior):
             runs[name]["different_eligible_payloads"] = True
     save(dest / "results.json", dict(runs=runs, comparisons=comparisons, archives=archives, supervisor_controls=records))
     write_measurements(dest, runs, comparisons)
-    bundled = Path.home() / ".cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe"
-    subprocess.run([bundled, "-B", "-c",
+    save(dest / "exclusive-intervals.json", exclusive_intervals(
+        root.parent / "stock-ports-default-core-sweep", root.parent / "stock-ports",
+        root.parent / "rollout-corrections", additional_arm_roots=(root, prior)))
+    subprocess.run([chart_python(), "-B", "-c",
         "from pathlib import Path; import sys; from prototype_key_review import plot_results; "
-        "from stock_port_core_plot import exclusive_intervals; from replay_trial_review import save; "
-        "root, dest = map(Path, sys.argv[1:]); "
-        "save(dest/'exclusive-intervals.json', exclusive_intervals(root.parent/'stock-ports-default-core-sweep', "
-        "root.parent/'stock-ports', root.parent/'rollout-corrections')); plot_results(root, dest)", root, dest],
+        "plot_results(Path(sys.argv[1]), Path(sys.argv[2]))", root, dest],
         check=True, cwd=Path(__file__).resolve().parent)
