@@ -1,0 +1,730 @@
+{
+  "minimum_gap_s": 0.0402924,
+  "runs": [
+    {
+      "arm": "rollout-corrections/arms/release-nogpu-4c-8s-stock/primary",
+      "launch_ns": 1796283911679666600,
+      "empty_ns": 1796284162962889900
+    },
+    {
+      "arm": "rollout-corrections/arms/release-nogpu-4c-8s-prototype/primary",
+      "launch_ns": 1796284173358507400,
+      "empty_ns": 1796284377331364300
+    },
+    {
+      "arm": "rollout-corrections/arms/release-nogpu-4c-4s-prototype/primary",
+      "launch_ns": 1796284389405428000,
+      "empty_ns": 1796284587382585700
+    },
+    {
+      "arm": "rollout-corrections/arms/release-nogpu-4c-4s-stock/primary",
+      "launch_ns": 1796284602690637000,
+      "empty_ns": 1796284899035497600
+    },
+    {
+      "arm": "rollout-corrections/arms/release-t4-8c-8s-prototype/primary",
+      "launch_ns": 1796284913190967500,
+      "empty_ns": 1796285104833472200
+    },
+    {
+      "arm": "rollout-corrections/arms/release-t4-8c-8s-prototype/t4-only",
+      "launch_ns": 1796285104952168900,
+      "empty_ns": 1796285114602889400
+    },
+    {
+      "arm": "rollout-corrections/arms/release-t4-8c-8s-stock/primary",
+      "launch_ns": 1796285124104975800,
+      "empty_ns": 1796285328692167400
+    },
+    {
+      "arm": "rollout-corrections/arms/release-t4-8c-8s-stock/t4-only",
+      "launch_ns": 1796285328815733800,
+      "empty_ns": 1796285338272357500
+    },
+    {
+      "arm": "rollout-corrections/arms/debug-nogpu-4c-8s-stock/primary",
+      "launch_ns": 1796285348820292500,
+      "empty_ns": 1796286267221991000
+    },
+    {
+      "arm": "rollout-corrections/arms/debug-nogpu-4c-4s-stock/primary",
+      "launch_ns": 1796286440702616000,
+      "empty_ns": 1796287376128919800
+    },
+    {
+      "arm": "stock-ports/arms/release-generated-stock-r1",
+      "launch_ns": 1796287795992339700,
+      "empty_ns": 1796287893165883700
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/release-default-8c-8s-stock",
+      "launch_ns": 1796287932466134200,
+      "empty_ns": 1796288378128168400
+    },
+    {
+      "arm": "rollout-corrections/arms/debug-nogpu-4c-4s-prototype/primary",
+      "launch_ns": 1796288464441511400,
+      "empty_ns": 1796289323579778100
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/release-default-8c-8s-scheduled",
+      "launch_ns": 1796289343583355600,
+      "empty_ns": 1796289696467833000
+    },
+    {
+      "arm": "rollout-corrections/arms/debug-nogpu-4c-8s-prototype/primary",
+      "launch_ns": 1796289705288352100,
+      "empty_ns": 1796290599589706900
+    },
+    {
+      "arm": "stock-ports/arms/release-generated-control-r1",
+      "launch_ns": 1796290609193182700,
+      "empty_ns": 1796290705376242700
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/release-default-8c-8s-prototype",
+      "launch_ns": 1796290713695754300,
+      "empty_ns": 1796291069904398200
+    },
+    {
+      "arm": "stock-ports/arms/release-generated-buffer-r1",
+      "launch_ns": 1796291091334466500,
+      "empty_ns": 1796291185754234600
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/debug-default-8c-8s-stock",
+      "launch_ns": 1796291197701646800,
+      "empty_ns": 1796293181537400600
+    },
+    {
+      "arm": "stock-ports/arms/release-generated-blocking-r1",
+      "launch_ns": 1796293194505219800,
+      "empty_ns": 1796293281214387300
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/debug-default-8c-8s-prototype",
+      "launch_ns": 1796293797163485400,
+      "empty_ns": 1796295594102526400
+    },
+    {
+      "arm": "gpu-worker-placement/cache-probe/round-1-on",
+      "launch_ns": 1796295609597168600,
+      "empty_ns": 1796295623595449900
+    },
+    {
+      "arm": "gpu-worker-placement/cache-probe/round-2-off",
+      "launch_ns": 1796295623635742300,
+      "empty_ns": 1796295637642935700
+    },
+    {
+      "arm": "gpu-worker-placement/cache-probe/round-3-off",
+      "launch_ns": 1796295637683770500,
+      "empty_ns": 1796295651904749100
+    },
+    {
+      "arm": "gpu-worker-placement/cache-probe/round-4-on",
+      "launch_ns": 1796295651947371200,
+      "empty_ns": 1796295665751017200
+    },
+    {
+      "arm": "gpu-worker-placement/cache-probe/round-5-on",
+      "launch_ns": 1796295665792446000,
+      "empty_ns": 1796295679673379500
+    },
+    {
+      "arm": "gpu-worker-placement/cache-probe/round-6-off",
+      "launch_ns": 1796295679724856300,
+      "empty_ns": 1796295694083994200
+    },
+    {
+      "arm": "stock-ports/arms/release-generated-compatible-r1",
+      "launch_ns": 1796295705379288000,
+      "empty_ns": 1796295766743306000
+    },
+    {
+      "arm": "gpu-worker-placement/arms/8s-r1-reference",
+      "launch_ns": 1796295790176728200,
+      "empty_ns": 1796295828386940900
+    },
+    {
+      "arm": "gpu-worker-placement/arms/8s-r1-stock",
+      "launch_ns": 1796295838255485000,
+      "empty_ns": 1796295876483435500
+    },
+    {
+      "arm": "gpu-worker-placement/arms/8s-r1-unrestricted",
+      "launch_ns": 1796295887693271400,
+      "empty_ns": 1796295914829033600
+    },
+    {
+      "arm": "gpu-worker-placement/arms/8s-r1-floating",
+      "launch_ns": 1796295925027556600,
+      "empty_ns": 1796295983910250700
+    },
+    {
+      "arm": "gpu-worker-placement/arms/8s-r1-fixed",
+      "launch_ns": 1796295993989222900,
+      "empty_ns": 1796296054248536700
+    },
+    {
+      "arm": "gpu-worker-placement/arms/16s-r1-reference",
+      "launch_ns": 1796296215524133200,
+      "empty_ns": 1796296251304561300
+    },
+    {
+      "arm": "gpu-worker-placement/arms/16s-r1-stock",
+      "launch_ns": 1796296261394018400,
+      "empty_ns": 1796296296931922400
+    },
+    {
+      "arm": "gpu-worker-placement/arms/16s-r1-unrestricted",
+      "launch_ns": 1796296307194335300,
+      "empty_ns": 1796296335867387200
+    },
+    {
+      "arm": "gpu-worker-placement/arms/16s-r1-floating",
+      "launch_ns": 1796296346129149700,
+      "empty_ns": 1796296412040529400
+    },
+    {
+      "arm": "gpu-worker-placement/arms/16s-r1-fixed",
+      "launch_ns": 1796296422240067200,
+      "empty_ns": 1796296475422296600
+    },
+    {
+      "arm": "gpu-worker-placement/key-order/arms/one-four-r1-cyclic",
+      "launch_ns": 1796296476370039700,
+      "empty_ns": 1796296481622578900
+    },
+    {
+      "arm": "gpu-worker-placement/key-order/arms/one-four-r1-grouped",
+      "launch_ns": 1796296481679189000,
+      "empty_ns": 1796296483526448800
+    },
+    {
+      "arm": "gpu-worker-placement/key-order/arms/ten-four-r1-cyclic",
+      "launch_ns": 1796296483566806200,
+      "empty_ns": 1796296486271890900
+    },
+    {
+      "arm": "gpu-worker-placement/key-order/arms/ten-four-r1-grouped",
+      "launch_ns": 1796296486314766900,
+      "empty_ns": 1796296488089113300
+    },
+    {
+      "arm": "gpu-worker-placement/key-order/arms/ten-fourteen-r1-cyclic",
+      "launch_ns": 1796296488129871400,
+      "empty_ns": 1796296496535091800
+    },
+    {
+      "arm": "gpu-worker-placement/key-order/arms/ten-fourteen-r1-grouped",
+      "launch_ns": 1796296496581497500,
+      "empty_ns": 1796296500206363900
+    },
+    {
+      "arm": "gpu-worker-placement/key-order/arms/ten-fourteen-r2-grouped",
+      "launch_ns": 1796296500251567600,
+      "empty_ns": 1796296503924484700
+    },
+    {
+      "arm": "gpu-worker-placement/key-order/arms/ten-fourteen-r2-cyclic",
+      "launch_ns": 1796296503986244700,
+      "empty_ns": 1796296512778480200
+    },
+    {
+      "arm": "gpu-worker-placement/key-order/arms/ten-four-r2-grouped",
+      "launch_ns": 1796296512836416400,
+      "empty_ns": 1796296514615055000
+    },
+    {
+      "arm": "gpu-worker-placement/key-order/arms/ten-four-r2-cyclic",
+      "launch_ns": 1796296514659194300,
+      "empty_ns": 1796296516367519600
+    },
+    {
+      "arm": "gpu-worker-placement/key-order/arms/one-four-r2-grouped",
+      "launch_ns": 1796296516412710100,
+      "empty_ns": 1796296518382212600
+    },
+    {
+      "arm": "gpu-worker-placement/key-order/arms/one-four-r2-cyclic",
+      "launch_ns": 1796296518427509500,
+      "empty_ns": 1796296522607874500
+    },
+    {
+      "arm": "gpu-worker-placement/arms/16s-r2-fixed",
+      "launch_ns": 1796296533041194200,
+      "empty_ns": 1796296588321464000
+    },
+    {
+      "arm": "gpu-worker-placement/arms/16s-r2-floating",
+      "launch_ns": 1796296598473965800,
+      "empty_ns": 1796296664310095200
+    },
+    {
+      "arm": "gpu-worker-placement/arms/16s-r2-unrestricted",
+      "launch_ns": 1796296674570784700,
+      "empty_ns": 1796296703863951500
+    },
+    {
+      "arm": "gpu-worker-placement/arms/16s-r2-stock",
+      "launch_ns": 1796296714100957700,
+      "empty_ns": 1796296749251041000
+    },
+    {
+      "arm": "gpu-worker-placement/arms/8s-r2-fixed",
+      "launch_ns": 1796296759461718700,
+      "empty_ns": 1796296817840278000
+    },
+    {
+      "arm": "gpu-worker-placement/arms/8s-r2-floating",
+      "launch_ns": 1796296828038379700,
+      "empty_ns": 1796296884898029300
+    },
+    {
+      "arm": "gpu-worker-placement/arms/8s-r2-unrestricted",
+      "launch_ns": 1796296895191668000,
+      "empty_ns": 1796296922742410200
+    },
+    {
+      "arm": "gpu-worker-placement/arms/8s-r2-stock",
+      "launch_ns": 1796296932832583200,
+      "empty_ns": 1796296967585983100
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/debug-default-8c-8s-scheduled",
+      "launch_ns": 1796297009941239000,
+      "empty_ns": 1796298785956837000
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/release-default-16c-16s-scheduled",
+      "launch_ns": 1796298798082533400,
+      "empty_ns": 1796299135185087500
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/release-default-16c-16s-stock",
+      "launch_ns": 1796299715576762600,
+      "empty_ns": 1796300146110660800
+    },
+    {
+      "arm": "tot-key-f09b2bb/arms/pristine",
+      "launch_ns": 1796300173288229600,
+      "empty_ns": 1796300638081350900
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/release-default-16c-16s-prototype",
+      "launch_ns": 1796300691893905800,
+      "empty_ns": 1796301028550035700
+    },
+    {
+      "arm": "tot-key-fullsdk-f09b2bb/arms/pristine",
+      "launch_ns": 1796301282929631700,
+      "empty_ns": 1796301750236849400
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/debug-default-16c-16s-scheduled",
+      "launch_ns": 1796301763060830900,
+      "empty_ns": 1796303189913064400
+    },
+    {
+      "arm": "tot-key-fullsdk-f09b2bb/arms/calibration",
+      "launch_ns": 1796303281737689800,
+      "empty_ns": 1796303751363300400
+    },
+    {
+      "arm": "tot-key-fullsdk-f09b2bb/arms/r1-stock-off",
+      "launch_ns": 1796303910393947900,
+      "empty_ns": 1796304378434064900
+    },
+    {
+      "arm": "tot-key-fullsdk-f09b2bb/arms/r1-stock-on",
+      "launch_ns": 1796304420039434600,
+      "empty_ns": 1796304890017999100
+    },
+    {
+      "arm": "tot-key-fullsdk-f09b2bb/arms/r1-port-on",
+      "launch_ns": 1796304925116508700,
+      "empty_ns": 1796305298126873300
+    },
+    {
+      "arm": "tot-key-fullsdk-f09b2bb/arms/r1-port-off",
+      "launch_ns": 1796305331970791800,
+      "empty_ns": 1796305704000077100
+    },
+    {
+      "arm": "tot-key-fullsdk-f09b2bb/arms/r2-port-off",
+      "launch_ns": 1796305737491690400,
+      "empty_ns": 1796306106585763800
+    },
+    {
+      "arm": "tot-key-fullsdk-f09b2bb/arms/r2-port-on",
+      "launch_ns": 1796306140784897500,
+      "empty_ns": 1796306512821848800
+    },
+    {
+      "arm": "tot-key-fullsdk-f09b2bb/arms/r2-stock-on",
+      "launch_ns": 1796306549999273000,
+      "empty_ns": 1796307018253083700
+    },
+    {
+      "arm": "tot-key-fullsdk-f09b2bb/arms/r2-stock-off",
+      "launch_ns": 1796307055090544700,
+      "empty_ns": 1796307527908112900
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/debug-default-16c-16s-prototype",
+      "launch_ns": 1796307607881521400,
+      "empty_ns": 1796308779488909400
+    },
+    {
+      "arm": "stock-ports/arms/release-generated-scheduled-r1",
+      "launch_ns": 1796308795348598800,
+      "empty_ns": 1796308854823675400
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/debug-default-16c-16s-stock",
+      "launch_ns": 1796308884050168700,
+      "empty_ns": 1796310624727843800
+    },
+    {
+      "arm": "stock-ports/arms/release-generated-scheduled-r2",
+      "launch_ns": 1796310641645151300,
+      "empty_ns": 1796310698517747400
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/odd-sized-buffer-control/1-stock",
+      "launch_ns": 1796311109958571900,
+      "empty_ns": 1796311115119068000
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/odd-sized-buffer-control/2-prototype",
+      "launch_ns": 1796311125255326000,
+      "empty_ns": 1796311130499755400
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/odd-sized-buffer-control/3-scheduled",
+      "launch_ns": 1796311140534799000,
+      "empty_ns": 1796311146483963500
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/odd-sized-buffer-control/4-stock",
+      "launch_ns": 1796311156303032300,
+      "empty_ns": 1796311161477370100
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/release-default-4c-4s-prototype",
+      "launch_ns": 1796311171943570100,
+      "empty_ns": 1796311908129018100
+    },
+    {
+      "arm": "stock-ports/arms/release-generated-compatible-r2",
+      "launch_ns": 1796311922536283300,
+      "empty_ns": 1796311984253345900
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/release-default-4c-4s-stock",
+      "launch_ns": 1796312354317742500,
+      "empty_ns": 1796313109493148600
+    },
+    {
+      "arm": "stock-ports/arms/release-generated-blocking-r2",
+      "launch_ns": 1796313124135449000,
+      "empty_ns": 1796313209960030800
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/release-default-4c-4s-scheduled",
+      "launch_ns": 1796313617023064800,
+      "empty_ns": 1796314356718790600
+    },
+    {
+      "arm": "stock-ports/arms/release-generated-buffer-r2",
+      "launch_ns": 1796314367988808400,
+      "empty_ns": 1796314465775408700
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/debug-default-4c-4s-prototype",
+      "launch_ns": 1796314499556788500,
+      "empty_ns": 1796318649068985100
+    },
+    {
+      "arm": "stock-ports/arms/release-generated-control-r2",
+      "launch_ns": 1796319176964730200,
+      "empty_ns": 1796319274808090800
+    },
+    {
+      "arm": "stock-ports/arms/release-generated-stock-r2",
+      "launch_ns": 1796319489759239500,
+      "empty_ns": 1796319587126627600
+    },
+    {
+      "arm": "stock-ports/arms/release-cpu-blocking-r1",
+      "launch_ns": 1796319748037723400,
+      "empty_ns": 1796320012984512100
+    },
+    {
+      "arm": "prototype-key-f09b2bb/arms/smoke-normal",
+      "launch_ns": 1796320111401428200,
+      "empty_ns": 1796320125117171300
+    },
+    {
+      "arm": "prototype-key-f09b2bb/arms/smoke-file",
+      "launch_ns": 1796320158474277300,
+      "empty_ns": 1796320172489843700
+    },
+    {
+      "arm": "prototype-key-f09b2bb/arms/smoke-fifo",
+      "launch_ns": 1796320215091588400,
+      "empty_ns": 1796320228209959600
+    },
+    {
+      "arm": "prototype-key-f09b2bb/arms/smoke-key",
+      "launch_ns": 1796320274435517300,
+      "empty_ns": 1796320287662467100
+    },
+    {
+      "arm": "prototype-key-f09b2bb/arms/current-before",
+      "launch_ns": 1796320325486356200,
+      "empty_ns": 1796320700455361600
+    },
+    {
+      "arm": "prototype-key-f09b2bb/arms/r1-normal",
+      "launch_ns": 1796320728164293300,
+      "empty_ns": 1796321106673745000
+    },
+    {
+      "arm": "prototype-key-f09b2bb/arms/r1-file",
+      "launch_ns": 1796321148378350900,
+      "empty_ns": 1796321523363354200
+    },
+    {
+      "arm": "prototype-key-f09b2bb/arms/r1-fifo",
+      "launch_ns": 1796321556644234400,
+      "empty_ns": 1796321932494444700
+    },
+    {
+      "arm": "prototype-key-f09b2bb/arms/r1-key",
+      "launch_ns": 1796321966738724600,
+      "empty_ns": 1796322343523734900
+    },
+    {
+      "arm": "prototype-key-f09b2bb/arms/r2-key",
+      "launch_ns": 1796322375117874600,
+      "empty_ns": 1796322754591873300
+    },
+    {
+      "arm": "prototype-key-f09b2bb/arms/r2-fifo",
+      "launch_ns": 1796322793895459400,
+      "empty_ns": 1796323170966502600
+    },
+    {
+      "arm": "prototype-key-f09b2bb/arms/r2-file",
+      "launch_ns": 1796323201240287800,
+      "empty_ns": 1796323584077307000
+    },
+    {
+      "arm": "prototype-key-f09b2bb/arms/r2-normal",
+      "launch_ns": 1796323622738281600,
+      "empty_ns": 1796324000345179700
+    },
+    {
+      "arm": "prototype-key-f09b2bb/arms/current-after",
+      "launch_ns": 1796324033815501500,
+      "empty_ns": 1796324414306250500
+    },
+    {
+      "arm": "stock-ports/arms/release-cpu-buffer-r1",
+      "launch_ns": 1796324518944622500,
+      "empty_ns": 1796324824091699000
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/debug-default-4c-4s-scheduled",
+      "launch_ns": 1796324852071812300,
+      "empty_ns": 1796329027581934000
+    },
+    {
+      "arm": "stock-ports/arms/release-cpu-compatible-r1",
+      "launch_ns": 1796329043108419700,
+      "empty_ns": 1796329272112872600
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/debug-callback-control/stock-1",
+      "launch_ns": 1796329280952583600,
+      "empty_ns": 1796329287060511600
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/debug-callback-control/scheduled-4",
+      "launch_ns": 1796329287855235000,
+      "empty_ns": 1796329288975642200
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/debug-callback-control/stock-4",
+      "launch_ns": 1796329289021580400,
+      "empty_ns": 1796329290246628000
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/debug-callback-control/scheduled-1",
+      "launch_ns": 1796329290289230700,
+      "empty_ns": 1796329294088393400
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/debug-default-4c-4s-stock",
+      "launch_ns": 1796329324021379200,
+      "empty_ns": 1796333080339156800
+    },
+    {
+      "arm": "stock-ports/arms/release-cpu-scheduled-r1",
+      "launch_ns": 1796333095280872800,
+      "empty_ns": 1796333309101404900
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/release-default-2c-2s-stock",
+      "launch_ns": 1796333328779036300,
+      "empty_ns": 1796334643861065600
+    },
+    {
+      "arm": "stock-ports/arms/release-cpu-control-r1",
+      "launch_ns": 1796335060688152400,
+      "empty_ns": 1796335366401081800
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/release-default-2c-2s-scheduled",
+      "launch_ns": 1796335383813210800,
+      "empty_ns": 1796336643987186700
+    },
+    {
+      "arm": "stock-ports/arms/debug-cpu-blocking-r1",
+      "launch_ns": 1796336674734796400,
+      "empty_ns": 1796337566114774400
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/release-default-2c-2s-prototype",
+      "launch_ns": 1796337581983814200,
+      "empty_ns": 1796338885543252800
+    },
+    {
+      "arm": "stock-ports/arms/debug-cpu-scheduled-r1",
+      "launch_ns": 1796338907181820700,
+      "empty_ns": 1796339776381179500
+    },
+    {
+      "arm": "external-process-wait/1-frozen",
+      "launch_ns": 1796339796154364000,
+      "empty_ns": 1796339824916640500
+    },
+    {
+      "arm": "external-process-wait/2-yield",
+      "launch_ns": 1796339836528014800,
+      "empty_ns": 1796339865701301100
+    },
+    {
+      "arm": "external-process-wait/3-wait",
+      "launch_ns": 1796339876188490500,
+      "empty_ns": 1796339902248475300
+    },
+    {
+      "arm": "external-process-wait/4-wait",
+      "launch_ns": 1796339912816150100,
+      "empty_ns": 1796339940140455300
+    },
+    {
+      "arm": "external-process-wait/5-yield",
+      "launch_ns": 1796339950837521800,
+      "empty_ns": 1796339978469081900
+    },
+    {
+      "arm": "external-process-wait/6-frozen",
+      "launch_ns": 1796339989089644600,
+      "empty_ns": 1796340016984723400
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/debug-default-2c-2s-stock",
+      "launch_ns": 1796340030905481800,
+      "empty_ns": 1796347041858411800
+    },
+    {
+      "arm": "stock-ports/arms/release-default-stock-r1",
+      "launch_ns": 1796347398394876200,
+      "empty_ns": 1796347858951242400
+    },
+    {
+      "arm": "external-process-wait/output-control/frozen",
+      "launch_ns": 1796347872080507000,
+      "empty_ns": 1796347895837946800
+    },
+    {
+      "arm": "external-process-wait/output-control/yield",
+      "launch_ns": 1796347906446610100,
+      "empty_ns": 1796347930528468600
+    },
+    {
+      "arm": "external-process-wait/output-control/wait",
+      "launch_ns": 1796347941104998400,
+      "empty_ns": 1796347964018596100
+    },
+    {
+      "arm": "release-ci-output-recheck/arms/release-cpu-scheduled-r2",
+      "launch_ns": 1796347976854266000,
+      "empty_ns": 1796348195180052200
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/debug-default-2c-2s-prototype",
+      "launch_ns": 1796348495926218900,
+      "empty_ns": 1796355559981733800
+    },
+    {
+      "arm": "stock-ports/arms/release-default-blocking-r1",
+      "launch_ns": 1796355580113133400,
+      "empty_ns": 1796356027870165700
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/debug-default-2c-2s-scheduled",
+      "launch_ns": 1796356051649178300,
+      "empty_ns": 1796363324356256100
+    },
+    {
+      "arm": "stock-ports/arms/release-default-scheduled-r1",
+      "launch_ns": 1796363336769867700,
+      "empty_ns": 1796363702246196100
+    },
+    {
+      "arm": "external-process-wait/ci/wait/arms/debug-cpu-scheduled-r1",
+      "launch_ns": 1796363719529713000,
+      "empty_ns": 1796364526444279400
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/release-default-1c-1s-scheduled",
+      "launch_ns": 1796364544461685200,
+      "empty_ns": 1796366833431312700
+    },
+    {
+      "arm": "external-process-wait/ci/yield/arms/debug-cpu-scheduled-r1",
+      "launch_ns": 1796369757703287400,
+      "empty_ns": 1796370630672495400
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/release-default-1c-1s-stock",
+      "launch_ns": 1796370643919296800,
+      "empty_ns": 1796373407344707400
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/release-default-1c-1s-prototype",
+      "launch_ns": 1796374037919752800,
+      "empty_ns": 1796376217685590500
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/debug-default-1c-1s-scheduled",
+      "launch_ns": 1796376288080262400,
+      "empty_ns": 1796389416169241900
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/debug-default-1c-1s-prototype",
+      "launch_ns": 1796389836324137800,
+      "empty_ns": 1796402870502303100
+    },
+    {
+      "arm": "stock-ports-default-core-sweep/arms/debug-default-1c-1s-stock",
+      "launch_ns": 1796402900622581300,
+      "empty_ns": 1796417020536480100
+    }
+  ]
+}
