@@ -1,0 +1,291 @@
+{
+  "product": "tests/serialization/obfuscated-serialized-module.slang-module",
+  "method": "Verify each of the two staged source paths occurs exactly once immediately after that original source file's complete contents. Require exactly two fixture-root occurrences, replace both by the same number of @ bytes, and compare the entire file byte-for-byte to a stock module produced with the same fixture-root width.",
+  "builds": {
+    "release": {
+      "full_suite_stock": {
+        "arm": "stock-ports-default-core-sweep/arms/release-default-4c-4s-stock",
+        "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+        "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-21rpf8ht\\suite",
+        "fixture_bytes": 68,
+        "module_bytes": 6444,
+        "raw_sha256": "6da52e767e12064efac137f2d3de36c4f984de968a1c9adb3b0e35f8f25f38b7",
+        "normalized_sha256": "bf4a98b6935a212d322f1a69f9f0b9848607e46434723281c9f16b31795c7608",
+        "sources": [
+          {
+            "path": "tests/serialization/obfuscated-serialized-module-shared.slang",
+            "source_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+            "path_offset": 3241
+          },
+          {
+            "path": "tests/serialization/obfuscated-serialized-module.slang",
+            "source_sha256": "8bfe874a289793bc15a488301a929bf6066789ea8a8d71b348c4e131b05d9d22",
+            "path_offset": 3563
+          }
+        ]
+      },
+      "cpu_stock": [
+        {
+          "arm": "rollout-corrections/arms/release-nogpu-4c-4s-stock/primary",
+          "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+          "fixture": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-ci-profile-7w8v7kf1\\suite",
+          "fixture_bytes": 72,
+          "module_bytes": 6452,
+          "raw_sha256": "c8c8e3dd9706bed9c6d12b9312d9430ec9bb017e1f9190b7bcb9df0cd92cc793",
+          "normalized_sha256": "572dcead59842ee3bbbd2dc0e9b0fd90e2565e1076881ee7121d43e40f71e7be",
+          "sources": [
+            {
+              "path": "tests/serialization/obfuscated-serialized-module-shared.slang",
+              "source_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+              "path_offset": 3241
+            },
+            {
+              "path": "tests/serialization/obfuscated-serialized-module.slang",
+              "source_sha256": "8bfe874a289793bc15a488301a929bf6066789ea8a8d71b348c4e131b05d9d22",
+              "path_offset": 3567
+            }
+          ]
+        },
+        {
+          "arm": "rollout-corrections/arms/release-nogpu-4c-8s-stock/primary",
+          "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+          "fixture": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-ci-profile-kwlcyg6n\\suite",
+          "fixture_bytes": 72,
+          "module_bytes": 6452,
+          "raw_sha256": "d8f2a93cfe30eadcf30475e17a989381fd8dd8db15776b0661f91054d57dc404",
+          "normalized_sha256": "572dcead59842ee3bbbd2dc0e9b0fd90e2565e1076881ee7121d43e40f71e7be",
+          "sources": [
+            {
+              "path": "tests/serialization/obfuscated-serialized-module-shared.slang",
+              "source_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+              "path_offset": 3241
+            },
+            {
+              "path": "tests/serialization/obfuscated-serialized-module.slang",
+              "source_sha256": "8bfe874a289793bc15a488301a929bf6066789ea8a8d71b348c4e131b05d9d22",
+              "path_offset": 3567
+            }
+          ]
+        }
+      ],
+      "cpu_candidates": [
+        {
+          "arm": "stock-ports/arms/release-cpu-blocking-r1",
+          "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-4zhxh71y\\suite",
+          "fixture_bytes": 68,
+          "module_bytes": 6444,
+          "raw_sha256": "d2e06f29af2aa30bec2657d0802f0dce6df0bc350ef65b76c600a569fcb6730e",
+          "normalized_sha256": "bf4a98b6935a212d322f1a69f9f0b9848607e46434723281c9f16b31795c7608",
+          "sources": [
+            {
+              "path": "tests/serialization/obfuscated-serialized-module-shared.slang",
+              "source_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+              "path_offset": 3241
+            },
+            {
+              "path": "tests/serialization/obfuscated-serialized-module.slang",
+              "source_sha256": "8bfe874a289793bc15a488301a929bf6066789ea8a8d71b348c4e131b05d9d22",
+              "path_offset": 3563
+            }
+          ]
+        },
+        {
+          "arm": "stock-ports/arms/release-cpu-buffer-r1",
+          "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-7n35o6t5\\suite",
+          "fixture_bytes": 68,
+          "module_bytes": 6444,
+          "raw_sha256": "decf8621c0c62852b7b10fd593c8898ebb57d11ab1f1345080c2fa28d8225b1d",
+          "normalized_sha256": "bf4a98b6935a212d322f1a69f9f0b9848607e46434723281c9f16b31795c7608",
+          "sources": [
+            {
+              "path": "tests/serialization/obfuscated-serialized-module-shared.slang",
+              "source_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+              "path_offset": 3241
+            },
+            {
+              "path": "tests/serialization/obfuscated-serialized-module.slang",
+              "source_sha256": "8bfe874a289793bc15a488301a929bf6066789ea8a8d71b348c4e131b05d9d22",
+              "path_offset": 3563
+            }
+          ]
+        },
+        {
+          "arm": "stock-ports/arms/release-cpu-compatible-r1",
+          "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-wikp4js9\\suite",
+          "fixture_bytes": 68,
+          "module_bytes": 6444,
+          "raw_sha256": "8e6b5cbc6590c1df7f78b2e80494e4f37c24ea2bef68e00d561d4f823e668192",
+          "normalized_sha256": "bf4a98b6935a212d322f1a69f9f0b9848607e46434723281c9f16b31795c7608",
+          "sources": [
+            {
+              "path": "tests/serialization/obfuscated-serialized-module-shared.slang",
+              "source_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+              "path_offset": 3241
+            },
+            {
+              "path": "tests/serialization/obfuscated-serialized-module.slang",
+              "source_sha256": "8bfe874a289793bc15a488301a929bf6066789ea8a8d71b348c4e131b05d9d22",
+              "path_offset": 3563
+            }
+          ]
+        },
+        {
+          "arm": "stock-ports/arms/release-cpu-control-r1",
+          "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-8jlrck33\\suite",
+          "fixture_bytes": 68,
+          "module_bytes": 6444,
+          "raw_sha256": "21ecda22783e5e77444e6e2bb92c6ba3f9f44775a2c1fc5c69b2da9624f181ff",
+          "normalized_sha256": "bf4a98b6935a212d322f1a69f9f0b9848607e46434723281c9f16b31795c7608",
+          "sources": [
+            {
+              "path": "tests/serialization/obfuscated-serialized-module-shared.slang",
+              "source_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+              "path_offset": 3241
+            },
+            {
+              "path": "tests/serialization/obfuscated-serialized-module.slang",
+              "source_sha256": "8bfe874a289793bc15a488301a929bf6066789ea8a8d71b348c4e131b05d9d22",
+              "path_offset": 3563
+            }
+          ]
+        },
+        {
+          "arm": "stock-ports/arms/release-cpu-scheduled-r1",
+          "revision": "783706505ad5635cde24d2f59e6f393bc52d4e95",
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-7dps3sl5\\suite",
+          "fixture_bytes": 68,
+          "module_bytes": 6444,
+          "raw_sha256": "dafa6fbf509757614ec966a439a650ce1100eaa49dd39c651f279c5cfee23ebb",
+          "normalized_sha256": "bf4a98b6935a212d322f1a69f9f0b9848607e46434723281c9f16b31795c7608",
+          "sources": [
+            {
+              "path": "tests/serialization/obfuscated-serialized-module-shared.slang",
+              "source_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+              "path_offset": 3241
+            },
+            {
+              "path": "tests/serialization/obfuscated-serialized-module.slang",
+              "source_sha256": "8bfe874a289793bc15a488301a929bf6066789ea8a8d71b348c4e131b05d9d22",
+              "path_offset": 3563
+            }
+          ]
+        }
+      ]
+    },
+    "debug": {
+      "full_suite_stock": {
+        "arm": "stock-ports-default-core-sweep/arms/debug-default-4c-4s-stock",
+        "revision": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+        "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-80oqg61v\\suite",
+        "fixture_bytes": 68,
+        "module_bytes": 6452,
+        "raw_sha256": "25eb013333d7f0b24f8f8c0b55f8feffd51511ce6915faa2a619497e5030252c",
+        "normalized_sha256": "01e554c5ffbb067b6ad151fe5169c72c71f9bbca30153666d535e21b56e3498b",
+        "sources": [
+          {
+            "path": "tests/serialization/obfuscated-serialized-module-shared.slang",
+            "source_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+            "path_offset": 3249
+          },
+          {
+            "path": "tests/serialization/obfuscated-serialized-module.slang",
+            "source_sha256": "8bfe874a289793bc15a488301a929bf6066789ea8a8d71b348c4e131b05d9d22",
+            "path_offset": 3571
+          }
+        ]
+      },
+      "cpu_stock": [
+        {
+          "arm": "rollout-corrections/arms/debug-nogpu-4c-4s-stock/primary",
+          "revision": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+          "fixture": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-ci-profile-a8g5rshf\\suite",
+          "fixture_bytes": 72,
+          "module_bytes": 6460,
+          "raw_sha256": "6c8102b013c8636266652326e1247768bbb4389f19bf341c5f5c1d8366d08d69",
+          "normalized_sha256": "3baef5c1cb21a8f82810fc914b304b8e4c5be39e2304c55336ea184bb036027e",
+          "sources": [
+            {
+              "path": "tests/serialization/obfuscated-serialized-module-shared.slang",
+              "source_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+              "path_offset": 3249
+            },
+            {
+              "path": "tests/serialization/obfuscated-serialized-module.slang",
+              "source_sha256": "8bfe874a289793bc15a488301a929bf6066789ea8a8d71b348c4e131b05d9d22",
+              "path_offset": 3575
+            }
+          ]
+        },
+        {
+          "arm": "rollout-corrections/arms/debug-nogpu-4c-8s-stock/primary",
+          "revision": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+          "fixture": "C:\\Users\\jvepsalainen\\AppData\\Local\\Temp\\slang-ci-profile-lyyfwwsu\\suite",
+          "fixture_bytes": 72,
+          "module_bytes": 6460,
+          "raw_sha256": "a46c065f90897065d33efee79961f643de13fb8c72cb497ac5470b1d91c2f7d1",
+          "normalized_sha256": "3baef5c1cb21a8f82810fc914b304b8e4c5be39e2304c55336ea184bb036027e",
+          "sources": [
+            {
+              "path": "tests/serialization/obfuscated-serialized-module-shared.slang",
+              "source_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+              "path_offset": 3249
+            },
+            {
+              "path": "tests/serialization/obfuscated-serialized-module.slang",
+              "source_sha256": "8bfe874a289793bc15a488301a929bf6066789ea8a8d71b348c4e131b05d9d22",
+              "path_offset": 3575
+            }
+          ]
+        }
+      ],
+      "cpu_candidates": [
+        {
+          "arm": "stock-ports/arms/debug-cpu-blocking-r1",
+          "revision": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-3dbpfoox\\suite",
+          "fixture_bytes": 68,
+          "module_bytes": 6452,
+          "raw_sha256": "83b1c940b58cc94c86d8e27047958cddc0a8f38093507b53f382c740c46e44a2",
+          "normalized_sha256": "01e554c5ffbb067b6ad151fe5169c72c71f9bbca30153666d535e21b56e3498b",
+          "sources": [
+            {
+              "path": "tests/serialization/obfuscated-serialized-module-shared.slang",
+              "source_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+              "path_offset": 3249
+            },
+            {
+              "path": "tests/serialization/obfuscated-serialized-module.slang",
+              "source_sha256": "8bfe874a289793bc15a488301a929bf6066789ea8a8d71b348c4e131b05d9d22",
+              "path_offset": 3571
+            }
+          ]
+        },
+        {
+          "arm": "stock-ports/arms/debug-cpu-scheduled-r1",
+          "revision": "d1e043f56df51cbc5b8d574eaf590c74e8326f26",
+          "fixture": "C:\\Users\\JVEPSA~1\\AppData\\Local\\Temp\\slang-stock-port-5l6qb9al\\suite",
+          "fixture_bytes": 68,
+          "module_bytes": 6452,
+          "raw_sha256": "948a302fcb0480f805a5d3cbcc56d58acf74a02069c5839d2c6f008f5cf1e66e",
+          "normalized_sha256": "01e554c5ffbb067b6ad151fe5169c72c71f9bbca30153666d535e21b56e3498b",
+          "sources": [
+            {
+              "path": "tests/serialization/obfuscated-serialized-module-shared.slang",
+              "source_sha256": "2f5fbbeb6cec37ed3b3e8736a61034486cc13e47c0a0309c76aef06f3a259757",
+              "path_offset": 3249
+            },
+            {
+              "path": "tests/serialization/obfuscated-serialized-module.slang",
+              "source_sha256": "8bfe874a289793bc15a488301a929bf6066789ea8a8d71b348c4e131b05d9d22",
+              "path_offset": 3571
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

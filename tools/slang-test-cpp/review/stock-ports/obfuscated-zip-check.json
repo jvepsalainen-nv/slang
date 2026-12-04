@@ -1,0 +1,167 @@
+{
+  "source_archive": "fixture-outputs.zip",
+  "method": "For each stock and port pair, verify all ZIP names and uncompressed member hashes and reject duplicate names. The embedded module must equal the corresponding stand-alone file and its audited SHA-256. Compare the successful native module dumps and all remaining ZIP entry payloads.",
+  "comparisons": {
+    "debug-cpu-blocking-r1": {
+      "stock": {
+        "module_sha256": "3dcfffeb4d7af94c35a6a88e38f183b62db99354be686bf14fe248e23e2aa262",
+        "native_dump": {
+          "exit": 0,
+          "output_sha256": "255fd6298485642ad811b40aef886470b580d798e6f48660818244a0c78f498b",
+          "bytes": 2534
+        }
+      },
+      "port": {
+        "module_sha256": "288b188e4054a3200ce249d80ffd5f1592f1e804e8975b543d5f5bbd967164d3",
+        "native_dump": {
+          "exit": 0,
+          "output_sha256": "255fd6298485642ad811b40aef886470b580d798e6f48660818244a0c78f498b",
+          "bytes": 2534
+        }
+      },
+      "matching_other_member_hashes": {
+        "associated/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "associated/b0f25dbb-obfuscated/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "associated/b0f25dbb-obfuscated/b0f25dbb-obfuscated.map": "40a21444a654659b860dd4f2d28879beab150fbfa2f624e7e63f9c8204ffd059"
+      }
+    },
+    "debug-cpu-scheduled-r1": {
+      "stock": {
+        "module_sha256": "3dcfffeb4d7af94c35a6a88e38f183b62db99354be686bf14fe248e23e2aa262",
+        "native_dump": {
+          "exit": 0,
+          "output_sha256": "255fd6298485642ad811b40aef886470b580d798e6f48660818244a0c78f498b",
+          "bytes": 2534
+        }
+      },
+      "port": {
+        "module_sha256": "06cda2ad01771acc391ec4538ffb44af557e08954bcd179f435a65124b2a291d",
+        "native_dump": {
+          "exit": 0,
+          "output_sha256": "255fd6298485642ad811b40aef886470b580d798e6f48660818244a0c78f498b",
+          "bytes": 2534
+        }
+      },
+      "matching_other_member_hashes": {
+        "associated/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "associated/b0f25dbb-obfuscated/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "associated/b0f25dbb-obfuscated/b0f25dbb-obfuscated.map": "40a21444a654659b860dd4f2d28879beab150fbfa2f624e7e63f9c8204ffd059"
+      }
+    },
+    "release-cpu-blocking-r1": {
+      "stock": {
+        "module_sha256": "3b13cced49c11e95cb585bc097c9695d59a0cfde028c3c0d888744414d7e566d",
+        "native_dump": {
+          "exit": 0,
+          "output_sha256": "255fd6298485642ad811b40aef886470b580d798e6f48660818244a0c78f498b",
+          "bytes": 2534
+        }
+      },
+      "port": {
+        "module_sha256": "694a5e719632f81cbd3d4eee7baa75650c1813f52acd58fe6ba08e45b7b613b1",
+        "native_dump": {
+          "exit": 0,
+          "output_sha256": "255fd6298485642ad811b40aef886470b580d798e6f48660818244a0c78f498b",
+          "bytes": 2534
+        }
+      },
+      "matching_other_member_hashes": {
+        "associated/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "associated/b0f25dbb-obfuscated/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "associated/b0f25dbb-obfuscated/b0f25dbb-obfuscated.map": "40a21444a654659b860dd4f2d28879beab150fbfa2f624e7e63f9c8204ffd059"
+      }
+    },
+    "release-cpu-buffer-r1": {
+      "stock": {
+        "module_sha256": "3b13cced49c11e95cb585bc097c9695d59a0cfde028c3c0d888744414d7e566d",
+        "native_dump": {
+          "exit": 0,
+          "output_sha256": "255fd6298485642ad811b40aef886470b580d798e6f48660818244a0c78f498b",
+          "bytes": 2534
+        }
+      },
+      "port": {
+        "module_sha256": "81d956b314ff8932c172e1b1d95cb9ee8f8d01b4dee8f3913750888d4be2bfb8",
+        "native_dump": {
+          "exit": 0,
+          "output_sha256": "255fd6298485642ad811b40aef886470b580d798e6f48660818244a0c78f498b",
+          "bytes": 2534
+        }
+      },
+      "matching_other_member_hashes": {
+        "associated/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "associated/b0f25dbb-obfuscated/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "associated/b0f25dbb-obfuscated/b0f25dbb-obfuscated.map": "40a21444a654659b860dd4f2d28879beab150fbfa2f624e7e63f9c8204ffd059"
+      }
+    },
+    "release-cpu-compatible-r1": {
+      "stock": {
+        "module_sha256": "3b13cced49c11e95cb585bc097c9695d59a0cfde028c3c0d888744414d7e566d",
+        "native_dump": {
+          "exit": 0,
+          "output_sha256": "255fd6298485642ad811b40aef886470b580d798e6f48660818244a0c78f498b",
+          "bytes": 2534
+        }
+      },
+      "port": {
+        "module_sha256": "5b975139784ce00b35d18bd694faaacb1d2714bbf1e219c7cc71b8df54b2171c",
+        "native_dump": {
+          "exit": 0,
+          "output_sha256": "255fd6298485642ad811b40aef886470b580d798e6f48660818244a0c78f498b",
+          "bytes": 2534
+        }
+      },
+      "matching_other_member_hashes": {
+        "associated/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "associated/b0f25dbb-obfuscated/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "associated/b0f25dbb-obfuscated/b0f25dbb-obfuscated.map": "40a21444a654659b860dd4f2d28879beab150fbfa2f624e7e63f9c8204ffd059"
+      }
+    },
+    "release-cpu-control-r1": {
+      "stock": {
+        "module_sha256": "3b13cced49c11e95cb585bc097c9695d59a0cfde028c3c0d888744414d7e566d",
+        "native_dump": {
+          "exit": 0,
+          "output_sha256": "255fd6298485642ad811b40aef886470b580d798e6f48660818244a0c78f498b",
+          "bytes": 2534
+        }
+      },
+      "port": {
+        "module_sha256": "9a46abe6a170f82ef36afb1afb6b2675d783064e7f49bb5a9586ca68c29c4f21",
+        "native_dump": {
+          "exit": 0,
+          "output_sha256": "255fd6298485642ad811b40aef886470b580d798e6f48660818244a0c78f498b",
+          "bytes": 2534
+        }
+      },
+      "matching_other_member_hashes": {
+        "associated/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "associated/b0f25dbb-obfuscated/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "associated/b0f25dbb-obfuscated/b0f25dbb-obfuscated.map": "40a21444a654659b860dd4f2d28879beab150fbfa2f624e7e63f9c8204ffd059"
+      }
+    },
+    "release-cpu-scheduled-r1": {
+      "stock": {
+        "module_sha256": "3b13cced49c11e95cb585bc097c9695d59a0cfde028c3c0d888744414d7e566d",
+        "native_dump": {
+          "exit": 0,
+          "output_sha256": "255fd6298485642ad811b40aef886470b580d798e6f48660818244a0c78f498b",
+          "bytes": 2534
+        }
+      },
+      "port": {
+        "module_sha256": "d95f9e73dd82fe26d8f7bee318a0a24122e6e9669b01ac28978b01bc6e25b725",
+        "native_dump": {
+          "exit": 0,
+          "output_sha256": "255fd6298485642ad811b40aef886470b580d798e6f48660818244a0c78f498b",
+          "bytes": 2534
+        }
+      },
+      "matching_other_member_hashes": {
+        "associated/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "associated/b0f25dbb-obfuscated/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "associated/b0f25dbb-obfuscated/b0f25dbb-obfuscated.map": "40a21444a654659b860dd4f2d28879beab150fbfa2f624e7e63f9c8204ffd059"
+      }
+    }
+  }
+}

@@ -6,11 +6,11 @@
   "coverage": {
     "System": {
       "oldest_record_utc": "2026-09-22T14:44:47.7669638Z",
-      "latest_record_utc": "2026-12-04T05:01:43.4386765Z"
+      "latest_record_utc": "2026-12-04T05:59:04.1531492Z"
     },
     "Application": {
       "oldest_record_utc": "2026-09-22T14:44:58.2154535Z",
-      "latest_record_utc": "2026-12-04T05:24:13.1094685Z"
+      "latest_record_utc": "2026-12-04T06:03:00.8845801Z"
     }
   },
   "attempts": [
@@ -250,6 +250,40 @@
       "system_records": 0,
       "display_provider_records": 0,
       "application_records": 2,
+      "worker_error_or_wer_records": 0
+    },
+    {
+      "arm": "debug-default-2c-2s-scheduled",
+      "replay": 0,
+      "request": 62,
+      "ordinal": 30,
+      "generation": 5,
+      "worker_pid": 22420,
+      "exit": "3221225477",
+      "reply_bytes": 0,
+      "service_us": 80224511,
+      "dispatch_epoch_ms": 1796359151105,
+      "fault_epoch_ms": 1796359231329,
+      "system_records": 0,
+      "display_provider_records": 0,
+      "application_records": 0,
+      "worker_error_or_wer_records": 0
+    },
+    {
+      "arm": "debug-default-2c-2s-scheduled",
+      "replay": 1,
+      "request": 64,
+      "ordinal": 1,
+      "generation": 8,
+      "worker_pid": 31584,
+      "exit": "3221225477",
+      "reply_bytes": 0,
+      "service_us": 82373771,
+      "dispatch_epoch_ms": 1796359231343,
+      "fault_epoch_ms": 1796359313717,
+      "system_records": 0,
+      "display_provider_records": 0,
+      "application_records": 0,
       "worker_error_or_wer_records": 0
     }
   ]
