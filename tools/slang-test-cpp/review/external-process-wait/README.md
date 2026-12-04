@@ -32,3 +32,5 @@ python -B tools/slang-test-cpp-review/external_process_wait.py "$out/stock-ports
 ## Output and failure checks
 
 The frozen runner and both diagnostic modes each retained all 524,747 stdout bytes and 524,747 stderr bytes after line-ending normalization. The child alternated writes larger than the pipe buffer, closed stderr, wrote a delayed stdout marker and exited with code 17. A separate silent child returned 23 against an expectation of 0. All three runners reported that test failure, returned exit 1 and left zero descendants. [Histories and output hashes](output-control.json) · [Native outputs and process records](output-control.zip) · [Reproduction driver](../../../slang-test-cpp-review/external_wait_output.py)
+
+[Full local Debug CPU CI selection with the same wait switch](debug-cpu/README.md)

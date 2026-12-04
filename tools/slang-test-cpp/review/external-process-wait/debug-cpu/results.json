@@ -1,0 +1,681 @@
+{
+  "records": {
+    "stock": {
+      "wall_s": 920.4170913000125,
+      "mean_cores": 3.2953979817084247,
+      "peak_gib": 8.523818969726562,
+      "exit": 1,
+      "grace": 1,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 11684,
+        "final_counts": {
+          "ignored": 836,
+          "pass": 10808,
+          "fail": 40
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "parent_cpu_s": 178.78125,
+      "tree_cpu_s": 3033.140625,
+      "runner": "8176839d7bafb7d4f81b0c92bc122320dea8cf805ea58d982facf700cbee1480"
+    },
+    "frozen": {
+      "wall_s": 869.1993004999822,
+      "mean_cores": 3.8530432526505107,
+      "peak_gib": 8.17129135131836,
+      "exit": 1,
+      "grace": 0,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 11684,
+        "final_counts": {
+          "ignored": 836,
+          "pass": 10808,
+          "fail": 40
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "parent_cpu_s": 441.046875,
+      "tree_cpu_s": 3349.0625,
+      "runner": "e805aa642d121c9bcba9632509a06537f540f2253e67cbc4838377c2587ea458"
+    },
+    "wait": {
+      "wall_s": 806.9145196999889,
+      "mean_cores": 3.7864140815510003,
+      "peak_gib": 8.020137786865234,
+      "exit": 1,
+      "grace": 0,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 11684,
+        "final_counts": {
+          "ignored": 836,
+          "pass": 10808,
+          "fail": 40
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "parent_cpu_s": 26.03125,
+      "tree_cpu_s": 3055.3125,
+      "runner": "04698b3f013872d29f5e6c32ef71c968384b9fa0a0e8dcb0ae1a86da692cf669",
+      "wait_calls": 69,
+      "empty_polls": 11075,
+      "loop_cpu_s": 0.140625
+    },
+    "yield": {
+      "wall_s": 872.9691583999665,
+      "mean_cores": 3.8219062127179586,
+      "peak_gib": 8.87009048461914,
+      "exit": 1,
+      "grace": 0,
+      "remaining": 0,
+      "intervention": null,
+      "cases": {
+        "unique": 11684,
+        "final_counts": {
+          "ignored": 836,
+          "pass": 10808,
+          "fail": 40
+        },
+        "missing_final": 0,
+        "repeated_final": 0
+      },
+      "parent_cpu_s": 403.03125,
+      "tree_cpu_s": 3336.40625,
+      "runner": "04698b3f013872d29f5e6c32ef71c968384b9fa0a0e8dcb0ae1a86da692cf669",
+      "wait_calls": 69,
+      "empty_polls": 121090521,
+      "loop_cpu_s": 377.15625
+    }
+  },
+  "comparisons": {
+    "stock-vs-yield": {
+      "reference": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\rollout-corrections\\arms\\debug-nogpu-4c-4s-stock\\primary",
+      "case_differences": 0,
+      "products": {
+        "counts": [
+          12,
+          12
+        ],
+        "changed": [
+          {
+            "name": "class-com.exe",
+            "sha256": [
+              "943f17b172d6a1f4781df176340234ef65454d737180d573fda7772f4101a976",
+              "1fd719143c213e2cfd4b2bf32ae0eaa1ac537a43829a88f6fd505564ed83fe2a"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "class-new-single-arg.exe",
+            "sha256": [
+              "8592f22560e772afda544ffdab364b762ff3bccbc720ace5f0a044570b3ef06d",
+              "db24ce4c86c31d0027c90e1f8ac545d0f07cf34d6200caca08a8df08abf95160"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "class.exe",
+            "sha256": [
+              "69c2c498ab43c104a5bc9d694c9336a98ee0abe0b244443fb5b538b834c5aa0c",
+              "0338f4ad082e18a74477c5a0d8194866eb4b8c0fa9702fc745d3a48328e81f44"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "cpu-hello-world-test.exe",
+            "sha256": [
+              "a75387285cfeab6d60c54dde638df76dd809bb43f4b3ec7a2c1ddb08ea337c45",
+              "5806604477d9fdc1435d8cfbdf56046bb95760c58d7b84bc55e651dbd3ff2fde"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "gh-7499.exe",
+            "sha256": [
+              "8932ba284a037e791dcbdecaed4827e549a8670fdbe039d13ba243c387267657",
+              "cb3ca78c9f7bd10819c97c7a1b95ee27df566f7cc81d8a7ede6564bdf548c044"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "interface-lvalue.exe",
+            "sha256": [
+              "946f5ada547350a580288386eac5125a203922b2f5948ff5c881d0bf9441f2ff",
+              "6c08f6c7bb8ffab4eb97b988c8d3bf01043bdce37909d502da1a5aac8c139483"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "pointer-basics.exe",
+            "sha256": [
+              "6e509b1c3096e976e8f6d435b180c73155cf958755841b9ae2e5f3709ad31ace",
+              "0f7d2b911e674a03c73ac11f172e9eaf1e942e8192b33824e6920678e01c3218"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "pointer-deref.exe",
+            "sha256": [
+              "a878ac1050e1cae23ee22e68955594863060f3e9fda9279135820d1ff5346775",
+              "9f3ca180ab7b2410b322b0c58660acca4964b7e1c6ed6c11691b76ee9ec8d1e6"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "ptr-extension.exe",
+            "sha256": [
+              "ca75ea8faac9f3cd16c0febc90e70fbf2c514b053ad838e75de430e0ab20d87c",
+              "309d3cfd06feb80e1aed456423b9228b58c6f8e1e309a54a0a8269fa8e099d2a"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "raw-string-literal.exe",
+            "sha256": [
+              "e765e145b20622fbd4588d94f242c2a3a6c206ef3c1b9a0e29febb7ef8692cd7",
+              "d9c6300fe2b2f83cc156d455928134c68ed4fc1d54358162c42ee4ed79b22749"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "string-passing.exe",
+            "sha256": [
+              "7c901dd8ed288fa92b5f65449f39f299d024da4b5f51fa89f9142b4621dc2685",
+              "fb7948b3ee15a07982325f49f26f99bb00e081599503fbeac6edf00c9344e52b"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "type-prelude.exe",
+            "sha256": [
+              "77e87a13e9f8028715cf5b78af97498157aa9afb560f15716f8ec853677c4f90",
+              "521ef9636305f08db6ca52afcf013b38c9250d0e31fbcced1d0b066eb67a9ecc"
+            ],
+            "equivalent": true
+          }
+        ]
+      },
+      "different_products": [],
+      "matched_sessions": 142,
+      "stock_sessions": 142,
+      "port_sessions": 142,
+      "stock_recording_issues": [],
+      "port_recording_issues": [],
+      "schedule": {
+        "admitted_groups": 6086,
+        "max_queued": 64,
+        "max_active_groups": 4,
+        "max_device_groups": 3,
+        "distinct_reserved_paths": 164,
+        "paths_reserved_by_multiple_groups": 6,
+        "verified_module_inputs": 67,
+        "selected": 11684,
+        "final": 11684,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [],
+      "fixture_counts": {
+        "same bytes and change": 3366,
+        "only unchecked array elements differ": 1,
+        "identical decoded DLL after PE metadata normalization": 1,
+        "identical SPIR-V after debug-path substitution": 31,
+        "two high-level declaration pointers in target IR": 1,
+        "equivalent native module dump": 14,
+        "both match isolated stock producers": 1,
+        "identical RIFF contents after verified SDK dependency relocation": 8,
+        "unresolved": 3,
+        "matching shader and debug pair after paths and linked build identifier": 2
+      }
+    },
+    "stock-vs-wait": {
+      "reference": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\rollout-corrections\\arms\\debug-nogpu-4c-4s-stock\\primary",
+      "case_differences": 0,
+      "products": {
+        "counts": [
+          12,
+          12
+        ],
+        "changed": [
+          {
+            "name": "class-com.exe",
+            "sha256": [
+              "943f17b172d6a1f4781df176340234ef65454d737180d573fda7772f4101a976",
+              "efa3412e62d6890bf6283622163a9c8d2e659c2e14b652841459f4e2e6665446"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "class-new-single-arg.exe",
+            "sha256": [
+              "8592f22560e772afda544ffdab364b762ff3bccbc720ace5f0a044570b3ef06d",
+              "cad458622e86e53fdd387378be13260b38be55fc153fc3ba665aab2d35bee22c"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "class.exe",
+            "sha256": [
+              "69c2c498ab43c104a5bc9d694c9336a98ee0abe0b244443fb5b538b834c5aa0c",
+              "544cba9b9102c64e3ec765abbb97c2fd28cb738f0f49493ca8c1a0acca6d0053"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "cpu-hello-world-test.exe",
+            "sha256": [
+              "a75387285cfeab6d60c54dde638df76dd809bb43f4b3ec7a2c1ddb08ea337c45",
+              "095cad886cbc943aa271d50c5a41c0bd48c1cc135ac779ced0697074b35049dc"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "gh-7499.exe",
+            "sha256": [
+              "8932ba284a037e791dcbdecaed4827e549a8670fdbe039d13ba243c387267657",
+              "e6f7aa9df156df5724f715a73411ea6c997f315f4e959dd92e7be7e29933a56b"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "interface-lvalue.exe",
+            "sha256": [
+              "946f5ada547350a580288386eac5125a203922b2f5948ff5c881d0bf9441f2ff",
+              "3b20318a953b4182667111652e19517a0f4d566f87983dc034678cb740a5a6c8"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "pointer-basics.exe",
+            "sha256": [
+              "6e509b1c3096e976e8f6d435b180c73155cf958755841b9ae2e5f3709ad31ace",
+              "c1b6f9e3bea8defc69ac8e45b2a9d13b7f5c51b95add1c86329bb57203206232"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "pointer-deref.exe",
+            "sha256": [
+              "a878ac1050e1cae23ee22e68955594863060f3e9fda9279135820d1ff5346775",
+              "b71ffb260a802653b0e6bb8748e1f67cdf7de18ac22230dc56384db1ff4277f3"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "ptr-extension.exe",
+            "sha256": [
+              "ca75ea8faac9f3cd16c0febc90e70fbf2c514b053ad838e75de430e0ab20d87c",
+              "3d160b1327580e09121bff9ec8ef7336e1a2239dbdeb65f8439be8332636c4f4"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "raw-string-literal.exe",
+            "sha256": [
+              "e765e145b20622fbd4588d94f242c2a3a6c206ef3c1b9a0e29febb7ef8692cd7",
+              "9a3988191d6e72f3697682f9159b4989098cd3bceab46b29513bc03e5fe281f0"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "string-passing.exe",
+            "sha256": [
+              "7c901dd8ed288fa92b5f65449f39f299d024da4b5f51fa89f9142b4621dc2685",
+              "fb2c74c3cbc9b136960feddd9a766edeb52953bbbbc8f932435abd4bc714fde0"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "type-prelude.exe",
+            "sha256": [
+              "77e87a13e9f8028715cf5b78af97498157aa9afb560f15716f8ec853677c4f90",
+              "45c7fbc4f86b36365c16e413638f2086f75ee4b14e22e43ad3bbefa18b70b3df"
+            ],
+            "equivalent": true
+          }
+        ]
+      },
+      "different_products": [],
+      "matched_sessions": 142,
+      "stock_sessions": 142,
+      "port_sessions": 142,
+      "stock_recording_issues": [],
+      "port_recording_issues": [],
+      "schedule": {
+        "admitted_groups": 6086,
+        "max_queued": 64,
+        "max_active_groups": 4,
+        "max_device_groups": 2,
+        "distinct_reserved_paths": 164,
+        "paths_reserved_by_multiple_groups": 6,
+        "verified_module_inputs": 67,
+        "selected": 11684,
+        "final": 11684,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [],
+      "fixture_counts": {
+        "same bytes and change": 3367,
+        "identical decoded DLL after PE metadata normalization": 1,
+        "identical SPIR-V after debug-path substitution": 31,
+        "two high-level declaration pointers in target IR": 1,
+        "equivalent native module dump": 14,
+        "both match isolated stock producers": 1,
+        "identical RIFF contents after verified SDK dependency relocation": 8,
+        "unresolved": 3,
+        "matching shader and debug pair after paths and linked build identifier": 2
+      }
+    },
+    "frozen-vs-yield": {
+      "reference": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\stock-ports\\arms\\debug-cpu-scheduled-r1",
+      "case_differences": 0,
+      "products": {
+        "counts": [
+          12,
+          12
+        ],
+        "changed": [
+          {
+            "name": "class-com.exe",
+            "sha256": [
+              "d204ed10b4303bd815a36ac484ac909dd44406ce682e2572c34993b0b1b4ca46",
+              "1fd719143c213e2cfd4b2bf32ae0eaa1ac537a43829a88f6fd505564ed83fe2a"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "class-new-single-arg.exe",
+            "sha256": [
+              "20ddc8d93972ce4898a12f25ad55db21b4c6261771aa107896060857295b554d",
+              "db24ce4c86c31d0027c90e1f8ac545d0f07cf34d6200caca08a8df08abf95160"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "class.exe",
+            "sha256": [
+              "90044ed2c82a58ec581aac5f13bd178c3544eecfc7b2a28ca14cb629677f6a1c",
+              "0338f4ad082e18a74477c5a0d8194866eb4b8c0fa9702fc745d3a48328e81f44"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "cpu-hello-world-test.exe",
+            "sha256": [
+              "0ec9426df10b6661e9d28a73ad7ff56e765ce2aff25df118e1ed2c2aa8e43d45",
+              "5806604477d9fdc1435d8cfbdf56046bb95760c58d7b84bc55e651dbd3ff2fde"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "gh-7499.exe",
+            "sha256": [
+              "3f75c5dd351949d3f00868f0d87395e86e0155cfa6377108c266e8b31cc0ec30",
+              "cb3ca78c9f7bd10819c97c7a1b95ee27df566f7cc81d8a7ede6564bdf548c044"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "interface-lvalue.exe",
+            "sha256": [
+              "7b932d6ee01ba08f46f34a2181ecc1accbcdc363e497058de0d11032933e3a1d",
+              "6c08f6c7bb8ffab4eb97b988c8d3bf01043bdce37909d502da1a5aac8c139483"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "pointer-basics.exe",
+            "sha256": [
+              "15c87c00e1b2c5d2a0bc0e85f60ac92d15cd3d84ef74597100635b0c84206116",
+              "0f7d2b911e674a03c73ac11f172e9eaf1e942e8192b33824e6920678e01c3218"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "pointer-deref.exe",
+            "sha256": [
+              "cfad57de5d9a602ca760ba9a63dbd342149a35a1c27c7095c413b0e65a86c8a5",
+              "9f3ca180ab7b2410b322b0c58660acca4964b7e1c6ed6c11691b76ee9ec8d1e6"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "ptr-extension.exe",
+            "sha256": [
+              "294540d15beb9937af8d5906e3050d5f46472a018b04f68b7393af931192c542",
+              "309d3cfd06feb80e1aed456423b9228b58c6f8e1e309a54a0a8269fa8e099d2a"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "raw-string-literal.exe",
+            "sha256": [
+              "77fde38898fbd84912fe813b55c6be32971f17e3d0591591294d90876755beb8",
+              "d9c6300fe2b2f83cc156d455928134c68ed4fc1d54358162c42ee4ed79b22749"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "string-passing.exe",
+            "sha256": [
+              "44001d4b985fc65d215f75d137be314ca03c5ba82413017de51b9bcc7929e02e",
+              "fb7948b3ee15a07982325f49f26f99bb00e081599503fbeac6edf00c9344e52b"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "type-prelude.exe",
+            "sha256": [
+              "348458a23a53b9591ad01368ea817fe89d0d89e6d51d663bfc66d1e633561dc7",
+              "521ef9636305f08db6ca52afcf013b38c9250d0e31fbcced1d0b066eb67a9ecc"
+            ],
+            "equivalent": true
+          }
+        ]
+      },
+      "different_products": [],
+      "matched_sessions": 142,
+      "stock_sessions": 142,
+      "port_sessions": 142,
+      "stock_recording_issues": [],
+      "port_recording_issues": [],
+      "schedule": {
+        "admitted_groups": 6086,
+        "max_queued": 64,
+        "max_active_groups": 4,
+        "max_device_groups": 3,
+        "distinct_reserved_paths": 164,
+        "paths_reserved_by_multiple_groups": 6,
+        "verified_module_inputs": 67,
+        "selected": 11684,
+        "final": 11684,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [],
+      "fixture_counts": {
+        "same bytes and change": 3367,
+        "only unchecked array elements differ": 1,
+        "identical decoded DLL after PE metadata normalization": 1,
+        "identical SPIR-V after debug-path substitution": 31,
+        "two high-level declaration pointers in target IR": 1,
+        "equivalent native module dump": 14,
+        "identical RIFF contents after verified SDK dependency relocation": 8,
+        "module bytes agree after exact fixture-path substitution": 2,
+        "identical decoded module after fixture path substitution": 1,
+        "matching shader and debug pair after paths and linked build identifier": 2
+      },
+      "different_native_sequences": {}
+    },
+    "yield-vs-wait": {
+      "reference": "C:\\Users\\jvepsalainen\\github\\prototypes\\output\\cpp-runner\\external-process-wait\\ci\\yield\\arms\\debug-cpu-scheduled-r1",
+      "case_differences": 0,
+      "products": {
+        "counts": [
+          12,
+          12
+        ],
+        "changed": [
+          {
+            "name": "class-com.exe",
+            "sha256": [
+              "1fd719143c213e2cfd4b2bf32ae0eaa1ac537a43829a88f6fd505564ed83fe2a",
+              "efa3412e62d6890bf6283622163a9c8d2e659c2e14b652841459f4e2e6665446"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "class-new-single-arg.exe",
+            "sha256": [
+              "db24ce4c86c31d0027c90e1f8ac545d0f07cf34d6200caca08a8df08abf95160",
+              "cad458622e86e53fdd387378be13260b38be55fc153fc3ba665aab2d35bee22c"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "class.exe",
+            "sha256": [
+              "0338f4ad082e18a74477c5a0d8194866eb4b8c0fa9702fc745d3a48328e81f44",
+              "544cba9b9102c64e3ec765abbb97c2fd28cb738f0f49493ca8c1a0acca6d0053"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "cpu-hello-world-test.exe",
+            "sha256": [
+              "5806604477d9fdc1435d8cfbdf56046bb95760c58d7b84bc55e651dbd3ff2fde",
+              "095cad886cbc943aa271d50c5a41c0bd48c1cc135ac779ced0697074b35049dc"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "gh-7499.exe",
+            "sha256": [
+              "cb3ca78c9f7bd10819c97c7a1b95ee27df566f7cc81d8a7ede6564bdf548c044",
+              "e6f7aa9df156df5724f715a73411ea6c997f315f4e959dd92e7be7e29933a56b"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "interface-lvalue.exe",
+            "sha256": [
+              "6c08f6c7bb8ffab4eb97b988c8d3bf01043bdce37909d502da1a5aac8c139483",
+              "3b20318a953b4182667111652e19517a0f4d566f87983dc034678cb740a5a6c8"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "pointer-basics.exe",
+            "sha256": [
+              "0f7d2b911e674a03c73ac11f172e9eaf1e942e8192b33824e6920678e01c3218",
+              "c1b6f9e3bea8defc69ac8e45b2a9d13b7f5c51b95add1c86329bb57203206232"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "pointer-deref.exe",
+            "sha256": [
+              "9f3ca180ab7b2410b322b0c58660acca4964b7e1c6ed6c11691b76ee9ec8d1e6",
+              "b71ffb260a802653b0e6bb8748e1f67cdf7de18ac22230dc56384db1ff4277f3"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "ptr-extension.exe",
+            "sha256": [
+              "309d3cfd06feb80e1aed456423b9228b58c6f8e1e309a54a0a8269fa8e099d2a",
+              "3d160b1327580e09121bff9ec8ef7336e1a2239dbdeb65f8439be8332636c4f4"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "raw-string-literal.exe",
+            "sha256": [
+              "d9c6300fe2b2f83cc156d455928134c68ed4fc1d54358162c42ee4ed79b22749",
+              "9a3988191d6e72f3697682f9159b4989098cd3bceab46b29513bc03e5fe281f0"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "string-passing.exe",
+            "sha256": [
+              "fb7948b3ee15a07982325f49f26f99bb00e081599503fbeac6edf00c9344e52b",
+              "fb2c74c3cbc9b136960feddd9a766edeb52953bbbbc8f932435abd4bc714fde0"
+            ],
+            "equivalent": true
+          },
+          {
+            "name": "type-prelude.exe",
+            "sha256": [
+              "521ef9636305f08db6ca52afcf013b38c9250d0e31fbcced1d0b066eb67a9ecc",
+              "45c7fbc4f86b36365c16e413638f2086f75ee4b14e22e43ad3bbefa18b70b3df"
+            ],
+            "equivalent": true
+          }
+        ]
+      },
+      "different_products": [],
+      "matched_sessions": 142,
+      "stock_sessions": 142,
+      "port_sessions": 142,
+      "stock_recording_issues": [],
+      "port_recording_issues": [],
+      "schedule": {
+        "admitted_groups": 6086,
+        "max_queued": 64,
+        "max_active_groups": 4,
+        "max_device_groups": 2,
+        "distinct_reserved_paths": 164,
+        "paths_reserved_by_multiple_groups": 6,
+        "verified_module_inputs": 67,
+        "selected": 11684,
+        "final": 11684,
+        "errors": {},
+        "examples": []
+      },
+      "faults": [],
+      "fixture_counts": {
+        "same bytes and change": 3367,
+        "only unchecked array elements differ": 1,
+        "identical decoded DLL after PE metadata normalization": 1,
+        "identical SPIR-V after debug-path substitution": 31,
+        "two high-level declaration pointers in target IR": 1,
+        "equivalent native module dump": 14,
+        "identical RIFF contents after verified SDK dependency relocation": 8,
+        "module bytes agree after exact fixture-path substitution": 2,
+        "identical decoded module after fixture path substitution": 1,
+        "matching shader and debug pair after paths and linked build identifier": 2
+      },
+      "different_native_sequences": {}
+    }
+  },
+  "archives": [
+    {
+      "bundle": "yield.zip",
+      "files": 24,
+      "bytes": 2427377,
+      "sha256": "dfa36b0a7bf005b4a6d87ee426cb995d0ce394224bd67cae3e33aa4a6762cc3b"
+    },
+    {
+      "bundle": "wait.zip",
+      "files": 24,
+      "bytes": 2421183,
+      "sha256": "082debbb6b9a816f90f56933f7428e7f191fdc184e208ff67c02588038eadc85"
+    },
+    {
+      "bundle": "comparisons.zip",
+      "files": 20,
+      "bytes": 467206,
+      "sha256": "f337a4942ccd394444fbe1bc0c482edb2d494b1ca8ad2a37b4625dffa7e52016"
+    }
+  ]
+}
