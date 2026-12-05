@@ -1,0 +1,53 @@
+{
+  "path": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\nvrtc-ir-comparison\\fresh-cache-9fde2955",
+  "processes": [
+    [
+      {
+        "api_ms": 152.15,
+        "bytes": 79430,
+        "command_ms": 228.42559998389333
+      },
+      {
+        "api_ms": 8.0159,
+        "bytes": 79430,
+        "command_ms": 15.630000038072467
+      },
+      {
+        "api_ms": 7.2949,
+        "bytes": 79430,
+        "command_ms": 7.8563999850302935
+      },
+      {
+        "api_ms": 8.4415,
+        "bytes": 79430,
+        "command_ms": 11.154399951919913
+      }
+    ],
+    [
+      {
+        "api_ms": 43.3,
+        "bytes": 79430,
+        "command_ms": 118.40779997874051
+      },
+      {
+        "api_ms": 8.673,
+        "bytes": 79430,
+        "command_ms": 11.58190006390214
+      },
+      {
+        "api_ms": 7.5588,
+        "bytes": 79430,
+        "command_ms": 8.56680003926158
+      },
+      {
+        "api_ms": 8.36,
+        "bytes": 79430,
+        "command_ms": 8.999899961054325
+      }
+    ]
+  ],
+  "cache_files": [
+    "index",
+    "a\\e\\d786c90f85e247"
+  ]
+}

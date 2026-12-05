@@ -1,0 +1,170 @@
+{
+  "original": [
+    {
+      "validated": true,
+      "compiler": "2026.18.3-445-ge627c299d",
+      "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+      "gpu_ms": [
+        7.1135,
+        7.108625,
+        7.110875,
+        7.12625,
+        7.11175,
+        7.133625,
+        7.125625,
+        7.123375,
+        7.12575,
+        7.12425
+      ],
+      "adapter": "NVIDIA GeForce RTX 4090",
+      "timestamp_frequency": 1000000,
+      "round": 0
+    },
+    {
+      "validated": true,
+      "compiler": "2026.18.3-445-ge627c299d",
+      "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+      "gpu_ms": [
+        7.125375,
+        7.124375,
+        7.125375,
+        7.12375,
+        7.123,
+        7.12275,
+        7.124125,
+        7.1275,
+        7.1235,
+        7.122625
+      ],
+      "adapter": "NVIDIA GeForce RTX 4090",
+      "timestamp_frequency": 1000000,
+      "round": 1
+    }
+  ],
+  "no_unroll_init": [
+    {
+      "validated": true,
+      "compiler": "2026.18.3-445-ge627c299d",
+      "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+      "gpu_ms": [
+        6.921375,
+        6.921875,
+        6.92575,
+        6.92575,
+        6.92,
+        6.92575,
+        6.923625,
+        6.9255,
+        6.92025,
+        6.924375
+      ],
+      "adapter": "NVIDIA GeForce RTX 4090",
+      "timestamp_frequency": 1000000,
+      "round": 0
+    },
+    {
+      "validated": true,
+      "compiler": "2026.18.3-445-ge627c299d",
+      "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+      "gpu_ms": [
+        7.347625,
+        7.35375,
+        7.351875,
+        7.344,
+        7.3095,
+        7.3375,
+        7.34975,
+        7.13925,
+        6.922375,
+        7.13225
+      ],
+      "adapter": "NVIDIA GeForce RTX 4090",
+      "timestamp_frequency": 1000000,
+      "round": 1
+    }
+  ],
+  "no_unroll_update": [
+    {
+      "validated": true,
+      "compiler": "2026.18.3-445-ge627c299d",
+      "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+      "gpu_ms": [
+        7.431625,
+        7.422125,
+        7.42525,
+        7.42325,
+        7.421875,
+        7.422,
+        7.42025,
+        7.41925,
+        7.420125,
+        7.42
+      ],
+      "adapter": "NVIDIA GeForce RTX 4090",
+      "timestamp_frequency": 1000000,
+      "round": 0
+    },
+    {
+      "validated": true,
+      "compiler": "2026.18.3-445-ge627c299d",
+      "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+      "gpu_ms": [
+        7.42625,
+        7.419,
+        7.42075,
+        7.41975,
+        7.828625,
+        7.814625,
+        7.8235,
+        7.81175,
+        7.81275,
+        7.81325
+      ],
+      "adapter": "NVIDIA GeForce RTX 4090",
+      "timestamp_frequency": 1000000,
+      "round": 1
+    }
+  ],
+  "no_unroll_both": [
+    {
+      "validated": true,
+      "compiler": "2026.18.3-445-ge627c299d",
+      "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+      "gpu_ms": [
+        7.790375,
+        7.787,
+        7.836,
+        7.825,
+        7.623,
+        7.367625,
+        7.355625,
+        7.3715,
+        7.389625,
+        7.366
+      ],
+      "adapter": "NVIDIA GeForce RTX 4090",
+      "timestamp_frequency": 1000000,
+      "round": 0
+    },
+    {
+      "validated": true,
+      "compiler": "2026.18.3-445-ge627c299d",
+      "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+      "gpu_ms": [
+        7.3675,
+        7.359375,
+        7.361625,
+        7.36275,
+        7.3595,
+        7.359125,
+        7.361,
+        7.358,
+        7.35875,
+        7.3575
+      ],
+      "adapter": "NVIDIA GeForce RTX 4090",
+      "timestamp_frequency": 1000000,
+      "round": 1
+    }
+  ]
+}

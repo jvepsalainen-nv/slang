@@ -1,0 +1,254 @@
+[
+  {
+    "impl": "nvrtc",
+    "cache": "default",
+    "samples": [
+      {
+        "api_ms": 76.9936,
+        "bytes": 79430,
+        "command_ms": 157.0836000610143
+      },
+      {
+        "api_ms": 8.1795,
+        "bytes": 79430,
+        "command_ms": 11.109899962320924
+      },
+      {
+        "api_ms": 7.919,
+        "bytes": 79430,
+        "command_ms": 8.907400071620941
+      },
+      {
+        "api_ms": 8.0467,
+        "bytes": 79430,
+        "command_ms": 9.04700008686632
+      },
+      {
+        "api_ms": 7.7873,
+        "bytes": 79430,
+        "command_ms": 10.010899975895882
+      },
+      {
+        "api_ms": 7.9685,
+        "bytes": 79430,
+        "command_ms": 9.108300087973475
+      },
+      {
+        "api_ms": 8.1636,
+        "bytes": 79430,
+        "command_ms": 9.34869993943721
+      }
+    ],
+    "ptx_sha256": "dd26f722147790fbed8fa4fe0ecc95a7703fdcb6bda6dcb9424b26cfd350c38d"
+  },
+  {
+    "impl": "nvrtc",
+    "cache": "disabled",
+    "samples": [
+      {
+        "api_ms": 150.078,
+        "bytes": 79430,
+        "command_ms": 252.99880001693964
+      },
+      {
+        "api_ms": 111.319,
+        "bytes": 79430,
+        "command_ms": 112.50209994614124
+      },
+      {
+        "api_ms": 113.208,
+        "bytes": 79430,
+        "command_ms": 114.29149995092303
+      },
+      {
+        "api_ms": 113.532,
+        "bytes": 79430,
+        "command_ms": 114.55719999503344
+      },
+      {
+        "api_ms": 110.825,
+        "bytes": 79430,
+        "command_ms": 111.82079999707639
+      },
+      {
+        "api_ms": 112.266,
+        "bytes": 79430,
+        "command_ms": 113.22709999512881
+      },
+      {
+        "api_ms": 121.998,
+        "bytes": 79430,
+        "command_ms": 122.92180000804365
+      }
+    ],
+    "ptx_sha256": "dd26f722147790fbed8fa4fe0ecc95a7703fdcb6bda6dcb9424b26cfd350c38d"
+  },
+  {
+    "impl": "slang",
+    "cache": "default",
+    "samples": [
+      {
+        "api_ms": 459.615,
+        "bytes": 94554,
+        "command_ms": 541.0606999648735
+      },
+      {
+        "api_ms": 37.7034,
+        "bytes": 94554,
+        "command_ms": 38.43740001320839
+      },
+      {
+        "api_ms": 38.1723,
+        "bytes": 94554,
+        "command_ms": 38.894800003618
+      },
+      {
+        "api_ms": 36.605,
+        "bytes": 94554,
+        "command_ms": 37.162400083616376
+      },
+      {
+        "api_ms": 36.9207,
+        "bytes": 94554,
+        "command_ms": 37.5832999125123
+      },
+      {
+        "api_ms": 38.1471,
+        "bytes": 94554,
+        "command_ms": 38.80780003964901
+      },
+      {
+        "api_ms": 36.9467,
+        "bytes": 94554,
+        "command_ms": 37.72629995364696
+      }
+    ],
+    "ptx_sha256": "a9c100248c590cad770ae2074878ff64e355d0c8f03ab4fc1c1c1bf064797770"
+  },
+  {
+    "impl": "slang",
+    "cache": "disabled",
+    "samples": [
+      {
+        "api_ms": 520.281,
+        "bytes": 94554,
+        "command_ms": 596.7310999985784
+      },
+      {
+        "api_ms": 95.8368,
+        "bytes": 94554,
+        "command_ms": 97.13740006554872
+      },
+      {
+        "api_ms": 95.21,
+        "bytes": 94554,
+        "command_ms": 96.30829992238432
+      },
+      {
+        "api_ms": 96.5668,
+        "bytes": 94554,
+        "command_ms": 97.58689999580383
+      },
+      {
+        "api_ms": 96.7637,
+        "bytes": 94554,
+        "command_ms": 97.61709999293089
+      },
+      {
+        "api_ms": 95.1084,
+        "bytes": 94554,
+        "command_ms": 96.25539998523891
+      },
+      {
+        "api_ms": 97.5949,
+        "bytes": 94554,
+        "command_ms": 98.65089994855225
+      }
+    ],
+    "ptx_sha256": "a9c100248c590cad770ae2074878ff64e355d0c8f03ab4fc1c1c1bf064797770"
+  },
+  {
+    "impl": "slang-nvvm",
+    "cache": "default",
+    "samples": [
+      {
+        "api_ms": 692.719,
+        "bytes": 79537,
+        "command_ms": 778.572199982591
+      },
+      {
+        "api_ms": 242.624,
+        "bytes": 79537,
+        "command_ms": 243.89150005299598
+      },
+      {
+        "api_ms": 240.538,
+        "bytes": 79537,
+        "command_ms": 241.7260999791324
+      },
+      {
+        "api_ms": 240.68,
+        "bytes": 79537,
+        "command_ms": 242.18719999771565
+      },
+      {
+        "api_ms": 241.576,
+        "bytes": 79537,
+        "command_ms": 242.50369996298105
+      },
+      {
+        "api_ms": 241.289,
+        "bytes": 79537,
+        "command_ms": 242.57909995503724
+      },
+      {
+        "api_ms": 239.168,
+        "bytes": 79537,
+        "command_ms": 240.3620999539271
+      }
+    ],
+    "ptx_sha256": "bb36efe25b51522f9a103f36805349f73f00673622b8862efb44dd5d0250a33d"
+  },
+  {
+    "impl": "slang-nvvm",
+    "cache": "disabled",
+    "samples": [
+      {
+        "api_ms": 732.63,
+        "bytes": 79537,
+        "command_ms": 808.7404000107199
+      },
+      {
+        "api_ms": 241.835,
+        "bytes": 79537,
+        "command_ms": 242.91899998206645
+      },
+      {
+        "api_ms": 245.453,
+        "bytes": 79537,
+        "command_ms": 246.6699000215158
+      },
+      {
+        "api_ms": 245.326,
+        "bytes": 79537,
+        "command_ms": 246.4099999051541
+      },
+      {
+        "api_ms": 244.168,
+        "bytes": 79537,
+        "command_ms": 245.04319997504354
+      },
+      {
+        "api_ms": 244.249,
+        "bytes": 79537,
+        "command_ms": 245.6421999959275
+      },
+      {
+        "api_ms": 240.048,
+        "bytes": 79537,
+        "command_ms": 241.2152000470087
+      }
+    ],
+    "ptx_sha256": "bb36efe25b51522f9a103f36805349f73f00673622b8862efb44dd5d0250a33d"
+  }
+]

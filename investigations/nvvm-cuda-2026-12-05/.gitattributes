@@ -1,0 +1,7 @@
+# Preserve exact captured bytes and hashes on all platforms.
+* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.ptx -whitespace
+*.bin -whitespace
+*.ll -whitespace
+*.log -whitespace
+*.patch -whitespace

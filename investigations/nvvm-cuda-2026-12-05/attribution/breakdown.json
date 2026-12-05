@@ -1,0 +1,32 @@
+{
+  "registers_48": {
+    "Slang link and optimize": 1.0009,
+    "Slang lower, legalize, validate": 0.13472,
+    "Provider and device-library lookup": 0.00022,
+    "NVVM IR emission / serialization": 0.5407500000000001,
+    "libNVVM create / add module": 0.00525,
+    "libNVVM verification": 0.45292,
+    "libNVVM compile to PTX": 235.93032,
+    "Remaining dispatch, copies, cleanup, probe I/O": 0.2838600000000014
+  },
+  "registers_16": {
+    "Slang link and optimize": 1.0065600000000001,
+    "Slang lower, legalize, validate": 0.13422,
+    "Provider and device-library lookup": 0.00025,
+    "NVVM IR emission / serialization": 0.54396,
+    "libNVVM create / add module": 0.00314,
+    "libNVVM verification": 0.45659,
+    "libNVVM compile to PTX": 16.49901,
+    "Remaining dispatch, copies, cleanup, probe I/O": 0.26865999999999984
+  },
+  "loops_8": {
+    "Slang link and optimize": 0.95283,
+    "Slang lower, legalize, validate": 0.11975,
+    "Provider and device-library lookup": 0.00019,
+    "NVVM IR emission / serialization": 0.50781,
+    "libNVVM create / add module": 0.00412,
+    "libNVVM verification": 0.39263,
+    "libNVVM compile to PTX": 10.4352,
+    "Remaining dispatch, copies, cleanup, probe I/O": 0.23747000000000024
+  }
+}

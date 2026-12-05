@@ -1,0 +1,12 @@
+{
+  "options": [
+    "--gpu-architecture=compute_89",
+    "--std=c++17",
+    "--fmad=true",
+    "-w",
+    "--no-cache",
+    "--dlink-time-opt"
+  ],
+  "log": "",
+  "bytes": 3168
+}

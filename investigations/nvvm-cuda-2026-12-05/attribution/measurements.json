@@ -1,0 +1,1712 @@
+[
+  {
+    "case": "registers_48",
+    "variant": "original",
+    "cold": [
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 362.799,
+          "composition": 0.008,
+          "dll_load": 283.1677,
+          "entry_point": 0.0008,
+          "global_session": 108.4955,
+          "link": 0.0032,
+          "module_load": 10.8194,
+          "other": 0.0634,
+          "output_copy": 0.0326,
+          "request_cleanup": 0.0961,
+          "session_create": 0.0266
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 765.5123,
+        "bytes": 79537
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 348.0993,
+          "composition": 0.0077,
+          "dll_load": 275.904,
+          "entry_point": 0.0006,
+          "global_session": 95.4516,
+          "link": 0.0029,
+          "module_load": 9.1676,
+          "other": 0.0546000000002,
+          "output_copy": 0.0285,
+          "request_cleanup": 0.1025,
+          "session_create": 0.023
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 728.8423,
+        "bytes": 79537
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 338.3771,
+          "composition": 0.0085,
+          "dll_load": 277.9226,
+          "entry_point": 0.0008,
+          "global_session": 103.8819,
+          "link": 0.0035,
+          "module_load": 9.7857,
+          "other": 0.0561,
+          "output_copy": 0.02,
+          "request_cleanup": 0.0761,
+          "session_create": 0.025
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 730.1573,
+        "bytes": 79537
+      }
+    ],
+    "warm": [
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 242.9674,
+          "composition": 0.0034,
+          "entry_point": 0.0007,
+          "link": 0.0008,
+          "module_load": 3.6934,
+          "other": 0.0135,
+          "output_copy": 0.1711,
+          "request_cleanup": 0.0772,
+          "session_create": 0.0155
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 246.943,
+        "bytes": 79537,
+        "command_ms": 248.25430009514093
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 259.8826,
+          "composition": 0.003,
+          "entry_point": 0.0007,
+          "link": 0.0006,
+          "module_load": 3.0712,
+          "other": 0.013,
+          "output_copy": 0.0296,
+          "request_cleanup": 0.0879,
+          "session_create": 0.0178
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 263.1064,
+        "bytes": 79537,
+        "command_ms": 263.95640010014176
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 269.2469,
+          "composition": 0.0035,
+          "entry_point": 0.0006,
+          "link": 0.0009,
+          "module_load": 3.3626,
+          "other": 0.0129,
+          "output_copy": 0.0264,
+          "request_cleanup": 0.0966,
+          "session_create": 0.0199
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 272.7703,
+        "bytes": 79537,
+        "command_ms": 273.5298000043258
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 256.3989,
+          "composition": 0.0036,
+          "entry_point": 0.0008,
+          "link": 0.0007,
+          "module_load": 3.4872,
+          "other": 0.016,
+          "output_copy": 0.0303,
+          "request_cleanup": 0.081,
+          "session_create": 0.0216
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 260.0401,
+        "bytes": 79537,
+        "command_ms": 261.0094000119716
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 256.7512,
+          "composition": 0.0033,
+          "entry_point": 0.0007,
+          "link": 0.0007,
+          "module_load": 3.3417,
+          "other": 0.0140000000001,
+          "output_copy": 0.0302,
+          "request_cleanup": 0.0951,
+          "session_create": 0.0198
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 260.2567,
+        "bytes": 79537,
+        "command_ms": 261.0827999887988
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 252.9188,
+          "composition": 0.0041,
+          "entry_point": 0.0007,
+          "link": 0.001,
+          "module_load": 3.538,
+          "other": 0.0158,
+          "output_copy": 0.0304,
+          "request_cleanup": 0.0801,
+          "session_create": 0.0221
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 256.611,
+        "bytes": 79537,
+        "command_ms": 257.59629998356104
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 249.8815,
+          "composition": 0.0033,
+          "entry_point": 0.0005,
+          "link": 0.0007,
+          "module_load": 3.7828,
+          "other": 0.0132,
+          "output_copy": 0.0302,
+          "request_cleanup": 0.0947,
+          "session_create": 0.0195
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 253.8264,
+        "bytes": 79537,
+        "command_ms": 255.00719994306564
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 244.8582,
+          "composition": 0.0033,
+          "entry_point": 0.0006,
+          "link": 0.0007,
+          "module_load": 3.129,
+          "other": 0.0136,
+          "output_copy": 0.0291,
+          "request_cleanup": 0.0918,
+          "session_create": 0.0191
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 248.1454,
+        "bytes": 79537,
+        "command_ms": 249.17460000142455
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 241.6773,
+          "composition": 0.0031,
+          "entry_point": 0.0007,
+          "link": 0.0007,
+          "module_load": 3.1363,
+          "other": 0.0126,
+          "output_copy": 0.0286,
+          "request_cleanup": 0.0909,
+          "session_create": 0.0205
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 244.9707,
+        "bytes": 79537,
+        "command_ms": 246.26779998652637
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 242.7315,
+          "composition": 0.003,
+          "entry_point": 0.0007,
+          "link": 0.0008,
+          "module_load": 3.2878,
+          "other": 0.013,
+          "output_copy": 0.0266,
+          "request_cleanup": 0.0695,
+          "session_create": 0.0197
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 246.1526,
+        "bytes": 79537,
+        "command_ms": 247.32269998639822
+      }
+    ],
+    "compiler_sha256": "75d48a22b9a2e4721cd83ce3dc841d72af03ae0d9b87adda49d9c64e0fe8e1ba"
+  },
+  {
+    "case": "registers_48",
+    "variant": "diagnostic",
+    "cold": [
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 348.3491,
+          "composition": 0.0128,
+          "dll_load": 341.2788,
+          "entry_point": 0.0009,
+          "global_session": 103.3884,
+          "link": 0.0043,
+          "module_load": 11.5442,
+          "other": 0.1263,
+          "output_copy": 0.0294,
+          "request_cleanup": 0.0818,
+          "session_create": 0.0305
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 804.8465,
+        "bytes": 79537
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 342.9247,
+          "composition": 0.0082,
+          "dll_load": 272.6103,
+          "entry_point": 0.0009,
+          "global_session": 100.1925,
+          "link": 0.0022,
+          "module_load": 10.2704,
+          "other": 0.0583,
+          "output_copy": 0.0293,
+          "request_cleanup": 0.0962,
+          "session_create": 0.0252
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 726.2182,
+        "bytes": 79537
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 350.5242,
+          "composition": 0.0076,
+          "dll_load": 270.9613,
+          "entry_point": 0.0011,
+          "global_session": 102.6202,
+          "link": 0.0022,
+          "module_load": 9.4251,
+          "other": 0.0608000000001,
+          "output_copy": 0.0283,
+          "request_cleanup": 0.1005,
+          "session_create": 0.0235
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 733.7548,
+        "bytes": 79537
+      }
+    ],
+    "warm": [
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 250.2662,
+          "composition": 0.0032,
+          "entry_point": 0.0006,
+          "link": 0.0008,
+          "module_load": 3.8905,
+          "other": 0.0133,
+          "output_copy": 0.0268,
+          "request_cleanup": 0.1403,
+          "session_create": 0.0156
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 254.3573,
+        "bytes": 79537,
+        "command_ms": 255.72680006735027
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 245.7268,
+          "composition": 0.003,
+          "entry_point": 0.0007,
+          "link": 0.0007,
+          "module_load": 3.2286,
+          "other": 0.0139,
+          "output_copy": 0.0334,
+          "request_cleanup": 0.0912,
+          "session_create": 0.0181
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 249.1164,
+        "bytes": 79537,
+        "command_ms": 250.26419991627336
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 244.1774,
+          "composition": 0.0035,
+          "entry_point": 0.0007,
+          "link": 0.0007,
+          "module_load": 3.3806,
+          "other": 0.0141,
+          "output_copy": 0.0286,
+          "request_cleanup": 0.1058,
+          "session_create": 0.0204
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 247.7318,
+        "bytes": 79537,
+        "command_ms": 248.83960001170635
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 238.4548,
+          "composition": 0.0027,
+          "entry_point": 0.0007,
+          "link": 0.0009,
+          "module_load": 3.2314,
+          "other": 0.0125,
+          "output_copy": 0.0222,
+          "request_cleanup": 0.0834,
+          "session_create": 0.0186
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 241.8272,
+        "bytes": 79537,
+        "command_ms": 243.2610000250861
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 238.356,
+          "composition": 0.0034,
+          "entry_point": 0.001,
+          "link": 0.0007,
+          "module_load": 3.3528,
+          "other": 0.0134,
+          "output_copy": 0.0267,
+          "request_cleanup": 0.0896,
+          "session_create": 0.02
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 241.8636,
+        "bytes": 79537,
+        "command_ms": 243.13550000078976
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 223.1582,
+          "composition": 0.0035,
+          "entry_point": 0.0006,
+          "link": 0.0006,
+          "module_load": 3.6955,
+          "other": 0.0139,
+          "output_copy": 0.0207,
+          "request_cleanup": 0.0779,
+          "session_create": 0.02
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 226.9909,
+        "bytes": 79537,
+        "command_ms": 227.9466000618413
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 223.0696,
+          "composition": 0.0031,
+          "entry_point": 0.0005,
+          "link": 0.0006,
+          "module_load": 3.0455,
+          "other": 0.0132,
+          "output_copy": 0.0215,
+          "request_cleanup": 0.0817,
+          "session_create": 0.0156
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 226.2513,
+        "bytes": 79537,
+        "command_ms": 227.6922999881208
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 236.7828,
+          "composition": 0.0032,
+          "entry_point": 0.0007,
+          "link": 0.0007,
+          "module_load": 3.4137,
+          "other": 0.0143,
+          "output_copy": 0.0254,
+          "request_cleanup": 0.0703,
+          "session_create": 0.0197
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 240.3308,
+        "bytes": 79537,
+        "command_ms": 241.36960005853325
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 242.2707,
+          "composition": 0.0034,
+          "entry_point": 0.0007,
+          "link": 0.0006,
+          "module_load": 3.3388,
+          "other": 0.0139,
+          "output_copy": 0.0292,
+          "request_cleanup": 0.0992,
+          "session_create": 0.0193
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 245.7758,
+        "bytes": 79537,
+        "command_ms": 246.91029998939484
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 241.2269,
+          "composition": 0.0035,
+          "entry_point": 0.001,
+          "link": 0.0007,
+          "module_load": 3.4904,
+          "other": 0.0138,
+          "output_copy": 0.026,
+          "request_cleanup": 0.0653,
+          "session_create": 0.0194
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 244.847,
+        "bytes": 79537,
+        "command_ms": 245.94349996186793
+      }
+    ],
+    "compiler_sha256": "d3d0e6567e59147309568cfdfef8858a8644eade6933299c32cd0a710fcddc21"
+  },
+  {
+    "case": "registers_16",
+    "variant": "original",
+    "cold": [
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 123.7035,
+          "composition": 0.0085,
+          "dll_load": 274.717,
+          "entry_point": 0.0008,
+          "global_session": 103.4646,
+          "link": 0.0032,
+          "module_load": 10.4942,
+          "other": 0.0577999999999,
+          "output_copy": 0.0034,
+          "request_cleanup": 0.0767,
+          "session_create": 0.0265
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 512.5562,
+        "bytes": 12455
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 118.1777,
+          "composition": 0.0078,
+          "dll_load": 280.4126,
+          "entry_point": 0.0009,
+          "global_session": 102.4169,
+          "link": 0.0032,
+          "module_load": 10.2617,
+          "other": 0.0581999999999,
+          "output_copy": 0.0038,
+          "request_cleanup": 0.091,
+          "session_create": 0.0253
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 511.4591,
+        "bytes": 12455
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 118.59,
+          "composition": 0.0084,
+          "dll_load": 275.5598,
+          "entry_point": 0.0007,
+          "global_session": 101.1054,
+          "link": 0.0032,
+          "module_load": 10.4365,
+          "other": 0.0693000000001,
+          "output_copy": 0.0034,
+          "request_cleanup": 0.0968,
+          "session_create": 0.0253
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 505.8988,
+        "bytes": 12455
+      }
+    ],
+    "warm": [
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 18.7908,
+          "composition": 0.0031,
+          "entry_point": 0.0006,
+          "link": 0.0006,
+          "module_load": 3.25,
+          "other": 0.011,
+          "output_copy": 0.0012,
+          "request_cleanup": 0.0868,
+          "session_create": 0.0123
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 22.1564,
+        "bytes": 12455,
+        "command_ms": 23.242300027050078
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 18.8513,
+          "composition": 0.0035,
+          "entry_point": 0.0008,
+          "link": 0.0006,
+          "module_load": 3.1979,
+          "other": 0.0122,
+          "output_copy": 0.0009,
+          "request_cleanup": 0.0768,
+          "session_create": 0.0174
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 22.1614,
+        "bytes": 12455,
+        "command_ms": 26.138099958188832
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 19.7313,
+          "composition": 0.0032,
+          "entry_point": 0.0005,
+          "link": 0.0008,
+          "module_load": 3.3531,
+          "other": 0.0108,
+          "output_copy": 0.0007,
+          "request_cleanup": 0.0789,
+          "session_create": 0.0162
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 23.1955,
+        "bytes": 12455,
+        "command_ms": 24.174900026991963
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 19.3634,
+          "composition": 0.0037,
+          "entry_point": 0.0006,
+          "link": 0.0009,
+          "module_load": 3.5278,
+          "other": 0.0122,
+          "output_copy": 0.0023,
+          "request_cleanup": 0.0733,
+          "session_create": 0.0157
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 22.9999,
+        "bytes": 12455,
+        "command_ms": 23.980599944479764
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 19.283,
+          "composition": 0.0035,
+          "entry_point": 0.0007,
+          "link": 0.0007,
+          "module_load": 3.3365,
+          "other": 0.0115,
+          "output_copy": 0.0041,
+          "request_cleanup": 0.0835,
+          "session_create": 0.017
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 22.7405,
+        "bytes": 12455,
+        "command_ms": 23.966999957337976
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 19.2221,
+          "composition": 0.0034,
+          "entry_point": 0.0005,
+          "link": 0.0007,
+          "module_load": 3.4705,
+          "other": 0.0125,
+          "output_copy": 0.0007,
+          "request_cleanup": 0.0696,
+          "session_create": 0.0167
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 22.7967,
+        "bytes": 12455,
+        "command_ms": 23.93250004388392
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 19.4577,
+          "composition": 0.0039,
+          "entry_point": 0.0007,
+          "link": 0.0007,
+          "module_load": 3.7671,
+          "other": 0.0134,
+          "output_copy": 0.0012,
+          "request_cleanup": 0.0741,
+          "session_create": 0.0218
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 23.3406,
+        "bytes": 12455,
+        "command_ms": 24.307100102305412
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 18.5779,
+          "composition": 0.0034,
+          "entry_point": 0.0006,
+          "link": 0.0008,
+          "module_load": 3.3729,
+          "other": 0.0111,
+          "output_copy": 0.0025,
+          "request_cleanup": 0.0542,
+          "session_create": 0.0175
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 22.0409,
+        "bytes": 12455,
+        "command_ms": 22.9738000780344
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 19.2927,
+          "composition": 0.0033,
+          "entry_point": 0.0006,
+          "link": 0.0008,
+          "module_load": 3.2656,
+          "other": 0.0114,
+          "output_copy": 0.0007,
+          "request_cleanup": 0.0681,
+          "session_create": 0.0159
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 22.6591,
+        "bytes": 12455,
+        "command_ms": 24.086100049316883
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 18.6594,
+          "composition": 0.0034,
+          "entry_point": 0.0005,
+          "link": 0.0006,
+          "module_load": 3.1866,
+          "other": 0.0109,
+          "output_copy": 0.0041,
+          "request_cleanup": 0.0509,
+          "session_create": 0.0183
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 21.9347,
+        "bytes": 12455,
+        "command_ms": 23.074200027622283
+      }
+    ],
+    "compiler_sha256": "75d48a22b9a2e4721cd83ce3dc841d72af03ae0d9b87adda49d9c64e0fe8e1ba"
+  },
+  {
+    "case": "registers_16",
+    "variant": "diagnostic",
+    "cold": [
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 121.2478,
+          "composition": 0.0081,
+          "dll_load": 275.7759,
+          "entry_point": 0.0009,
+          "global_session": 108.2235,
+          "link": 0.002,
+          "module_load": 10.9358,
+          "other": 0.0686000000001,
+          "output_copy": 0.0009,
+          "request_cleanup": 0.0764,
+          "session_create": 0.0336
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 516.3735,
+        "bytes": 12455
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 127.2956,
+          "composition": 0.0101,
+          "dll_load": 297.6937,
+          "entry_point": 0.0019,
+          "global_session": 106.1891,
+          "link": 0.0024,
+          "module_load": 11.4099,
+          "other": 0.0651000000001,
+          "output_copy": 0.001,
+          "request_cleanup": 0.0943,
+          "session_create": 0.0219
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 542.785,
+        "bytes": 12455
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 124.517,
+          "composition": 0.0076,
+          "dll_load": 276.7282,
+          "entry_point": 0.0007,
+          "global_session": 106.4609,
+          "link": 0.0023,
+          "module_load": 10.3974,
+          "other": 0.0584000000001,
+          "output_copy": 0.0072,
+          "request_cleanup": 0.0801,
+          "session_create": 0.0236
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 518.2834,
+        "bytes": 12455
+      }
+    ],
+    "warm": [
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 18.3975,
+          "composition": 0.0033,
+          "entry_point": 0.0006,
+          "link": 0.0007,
+          "module_load": 3.3736,
+          "other": 0.0113,
+          "output_copy": 0.0042,
+          "request_cleanup": 0.0866,
+          "session_create": 0.0131
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 21.8909,
+        "bytes": 12455,
+        "command_ms": 22.99289999064058
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 18.4657,
+          "composition": 0.003,
+          "entry_point": 0.0007,
+          "link": 0.0006,
+          "module_load": 3.1925,
+          "other": 0.0114,
+          "output_copy": 0.0048,
+          "request_cleanup": 0.0724,
+          "session_create": 0.0225
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 21.7736,
+        "bytes": 12455,
+        "command_ms": 22.91309996508062
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 18.7675,
+          "composition": 0.0033,
+          "entry_point": 0.0004,
+          "link": 0.0008,
+          "module_load": 3.1052,
+          "other": 0.0116,
+          "output_copy": 0.0013,
+          "request_cleanup": 0.0906,
+          "session_create": 0.0158
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 21.9965,
+        "bytes": 12455,
+        "command_ms": 23.025100002996624
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 19.1814,
+          "composition": 0.0036,
+          "entry_point": 0.0007,
+          "link": 0.0008,
+          "module_load": 3.41,
+          "other": 0.0129,
+          "output_copy": 0.0043,
+          "request_cleanup": 0.0813,
+          "session_create": 0.0205
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 22.7155,
+        "bytes": 12455,
+        "command_ms": 23.49349996075034
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 18.9255,
+          "composition": 0.0036,
+          "entry_point": 0.0006,
+          "link": 0.0005,
+          "module_load": 3.341,
+          "other": 0.0122,
+          "output_copy": 0.0059,
+          "request_cleanup": 0.0847,
+          "session_create": 0.0184
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 22.3924,
+        "bytes": 12455,
+        "command_ms": 23.259100038558245
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 19.0108,
+          "composition": 0.0036,
+          "entry_point": 0.001,
+          "link": 0.0008,
+          "module_load": 3.4243,
+          "other": 0.0113,
+          "output_copy": 0.0007,
+          "request_cleanup": 0.0766,
+          "session_create": 0.0163
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 22.5454,
+        "bytes": 12455,
+        "command_ms": 23.41829997021705
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 19.124,
+          "composition": 0.0033,
+          "entry_point": 0.0006,
+          "link": 0.0008,
+          "module_load": 3.3856,
+          "other": 0.0145,
+          "output_copy": 0.0009,
+          "request_cleanup": 0.0929,
+          "session_create": 0.0207
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 22.6433,
+        "bytes": 12455,
+        "command_ms": 23.41809996869415
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 19.117,
+          "composition": 0.0035,
+          "entry_point": 0.0009,
+          "link": 0.0008,
+          "module_load": 3.4166,
+          "other": 0.0131,
+          "output_copy": 0.0046,
+          "request_cleanup": 0.0796,
+          "session_create": 0.0202
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 22.6563,
+        "bytes": 12455,
+        "command_ms": 23.552700062282383
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 18.6405,
+          "composition": 0.0033,
+          "entry_point": 0.0007,
+          "link": 0.0009,
+          "module_load": 3.3094,
+          "other": 0.0122,
+          "output_copy": 0.0043,
+          "request_cleanup": 0.085,
+          "session_create": 0.0181
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 22.0744,
+        "bytes": 12455,
+        "command_ms": 22.950400016270578
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 19.494,
+          "composition": 0.0034,
+          "entry_point": 0.0007,
+          "link": 0.001,
+          "module_load": 3.3896,
+          "other": 0.0136,
+          "output_copy": 0.0011,
+          "request_cleanup": 0.0813,
+          "session_create": 0.0214
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 23.0061,
+        "bytes": 12455,
+        "command_ms": 23.84619996882975
+      }
+    ],
+    "compiler_sha256": "d3d0e6567e59147309568cfdfef8858a8644eade6933299c32cd0a710fcddc21"
+  },
+  {
+    "case": "loops_8",
+    "variant": "original",
+    "cold": [
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 112.208,
+          "composition": 0.0083,
+          "dll_load": 300.3789,
+          "entry_point": 0.0008,
+          "global_session": 100.1819,
+          "link": 0.0034,
+          "module_load": 9.2448,
+          "other": 0.0599999999998,
+          "output_copy": 0.0006,
+          "request_cleanup": 0.1146,
+          "session_create": 0.0265
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 522.2278,
+        "bytes": 4115
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 117.4791,
+          "composition": 0.0089,
+          "dll_load": 269.4012,
+          "entry_point": 0.0013,
+          "global_session": 100.9948,
+          "link": 0.0036,
+          "module_load": 9.5317,
+          "other": 0.06,
+          "output_copy": 0.0021,
+          "request_cleanup": 0.0858,
+          "session_create": 0.0245
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 497.593,
+        "bytes": 4115
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 118.0868,
+          "composition": 0.0086,
+          "dll_load": 274.6523,
+          "entry_point": 0.0007,
+          "global_session": 102.887,
+          "link": 0.0032,
+          "module_load": 8.9692,
+          "other": 0.0568,
+          "output_copy": 0.0003,
+          "request_cleanup": 0.0851,
+          "session_create": 0.0251
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 504.7751,
+        "bytes": 4115
+      }
+    ],
+    "warm": [
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.0567,
+          "composition": 0.0035,
+          "entry_point": 0.0006,
+          "link": 0.0005,
+          "module_load": 2.9785,
+          "other": 0.0094,
+          "output_copy": 0.0003,
+          "request_cleanup": 0.0796,
+          "session_create": 0.0139
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.143,
+        "bytes": 4115,
+        "command_ms": 15.948500018566847
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 13.1125,
+          "composition": 0.0028,
+          "entry_point": 0.0007,
+          "link": 0.0006,
+          "module_load": 2.7384,
+          "other": 0.0101,
+          "output_copy": 0.0003,
+          "request_cleanup": 0.0794,
+          "session_create": 0.0118
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.9566,
+        "bytes": 4115,
+        "command_ms": 16.86939992941916
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.1864,
+          "composition": 0.0032,
+          "entry_point": 0.0005,
+          "link": 0.0005,
+          "module_load": 2.8459,
+          "other": 0.0089,
+          "output_copy": 0.0003,
+          "request_cleanup": 0.0822,
+          "session_create": 0.0127
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.1406,
+        "bytes": 4115,
+        "command_ms": 16.23680000193417
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.9896,
+          "composition": 0.0032,
+          "entry_point": 0.0005,
+          "link": 0.0007,
+          "module_load": 2.7914,
+          "other": 0.0098,
+          "output_copy": 0.0004,
+          "request_cleanup": 0.0873,
+          "session_create": 0.0109
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.8938,
+        "bytes": 4115,
+        "command_ms": 16.64280006662011
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.6334,
+          "composition": 0.0034,
+          "entry_point": 0.0007,
+          "link": 0.0005,
+          "module_load": 3.0957,
+          "other": 0.0117,
+          "output_copy": 0.0004,
+          "request_cleanup": 0.1106,
+          "session_create": 0.012
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.8684,
+        "bytes": 4115,
+        "command_ms": 16.689499956555665
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 13.0367,
+          "composition": 0.0037,
+          "entry_point": 0.0008,
+          "link": 0.0006,
+          "module_load": 2.9911,
+          "other": 0.0102,
+          "output_copy": 0.0004,
+          "request_cleanup": 0.074,
+          "session_create": 0.0146
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 16.1321,
+        "bytes": 4115,
+        "command_ms": 17.14970008470118
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.3955,
+          "composition": 0.0029,
+          "entry_point": 0.0005,
+          "link": 0.0005,
+          "module_load": 2.8886,
+          "other": 0.0117,
+          "output_copy": 0.0004,
+          "request_cleanup": 0.0868,
+          "session_create": 0.0115
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.3984,
+        "bytes": 4115,
+        "command_ms": 16.52149995788932
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.4066,
+          "composition": 0.0029,
+          "entry_point": 0.0006,
+          "link": 0.0006,
+          "module_load": 2.9261,
+          "other": 0.0089,
+          "output_copy": 0.0025,
+          "request_cleanup": 0.0681,
+          "session_create": 0.0122
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.4285,
+        "bytes": 4115,
+        "command_ms": 16.516100033186376
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.8478,
+          "composition": 0.0028,
+          "entry_point": 0.0005,
+          "link": 0.0006,
+          "module_load": 2.929,
+          "other": 0.0111,
+          "output_copy": 0.0003,
+          "request_cleanup": 0.091,
+          "session_create": 0.0114
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.8945,
+        "bytes": 4115,
+        "command_ms": 17.122099990956485
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.1202,
+          "composition": 0.003,
+          "entry_point": 0.0005,
+          "link": 0.0006,
+          "module_load": 3.0133,
+          "other": 0.0098,
+          "output_copy": 0.0003,
+          "request_cleanup": 0.0689,
+          "session_create": 0.0135
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.2301,
+        "bytes": 4115,
+        "command_ms": 16.04859996587038
+      }
+    ],
+    "compiler_sha256": "75d48a22b9a2e4721cd83ce3dc841d72af03ae0d9b87adda49d9c64e0fe8e1ba"
+  },
+  {
+    "case": "loops_8",
+    "variant": "diagnostic",
+    "cold": [
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 109.0807,
+          "composition": 0.0074,
+          "dll_load": 269.6991,
+          "entry_point": 0.0006,
+          "global_session": 101.0359,
+          "link": 0.0022,
+          "module_load": 8.7888,
+          "other": 0.0589,
+          "output_copy": 0.0019,
+          "request_cleanup": 0.1014,
+          "session_create": 0.0235
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 488.8004,
+        "bytes": 4115
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 113.4792,
+          "composition": 0.0129,
+          "dll_load": 274.3327,
+          "entry_point": 0.0013,
+          "global_session": 111.6118,
+          "link": 0.0027,
+          "module_load": 10.4581,
+          "other": 0.0666,
+          "output_copy": 0.0018,
+          "request_cleanup": 0.1081,
+          "session_create": 0.0296
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 510.1048,
+        "bytes": 4115
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 117.0169,
+          "composition": 0.0085,
+          "dll_load": 280.6845,
+          "entry_point": 0.0011,
+          "global_session": 106.4453,
+          "link": 0.0024,
+          "module_load": 10.4431,
+          "other": 0.0721,
+          "output_copy": 0.0019,
+          "request_cleanup": 0.0907,
+          "session_create": 0.0397
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 514.8062,
+        "bytes": 4115
+      }
+    ],
+    "warm": [
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.7222,
+          "composition": 0.0033,
+          "entry_point": 0.0006,
+          "link": 0.0006,
+          "module_load": 2.7572,
+          "other": 0.0092,
+          "output_copy": 0.0003,
+          "request_cleanup": 0.0933,
+          "session_create": 0.0107
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.5974,
+        "bytes": 4115,
+        "command_ms": 16.56570006161928
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.1333,
+          "composition": 0.0032,
+          "entry_point": 0.0007,
+          "link": 0.0004,
+          "module_load": 2.7662,
+          "other": 0.0088,
+          "output_copy": 0.0004,
+          "request_cleanup": 0.0532,
+          "session_create": 0.0099
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 14.9761,
+        "bytes": 4115,
+        "command_ms": 15.651199966669083
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 13.4144,
+          "composition": 0.003,
+          "entry_point": 0.0004,
+          "link": 0.0005,
+          "module_load": 2.8316,
+          "other": 0.0091,
+          "output_copy": 0.0003,
+          "request_cleanup": 0.0953,
+          "session_create": 0.0098
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 16.3644,
+        "bytes": 4115,
+        "command_ms": 17.212999984622
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.4277,
+          "composition": 0.0027,
+          "entry_point": 0.0005,
+          "link": 0.0007,
+          "module_load": 2.758,
+          "other": 0.0089,
+          "output_copy": 0.0003,
+          "request_cleanup": 0.0737,
+          "session_create": 0.0121
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.2846,
+        "bytes": 4115,
+        "command_ms": 16.258500050753355
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.9051,
+          "composition": 0.0029,
+          "entry_point": 0.0005,
+          "link": 0.0004,
+          "module_load": 2.7648,
+          "other": 0.0092,
+          "output_copy": 0.0003,
+          "request_cleanup": 0.0806,
+          "session_create": 0.0113
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.7751,
+        "bytes": 4115,
+        "command_ms": 16.661699977703393
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.539,
+          "composition": 0.0025,
+          "entry_point": 0.0005,
+          "link": 0.0004,
+          "module_load": 2.7202,
+          "other": 0.009,
+          "output_copy": 0.0004,
+          "request_cleanup": 0.0626,
+          "session_create": 0.0106
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.3452,
+        "bytes": 4115,
+        "command_ms": 16.236299998126924
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.5371,
+          "composition": 0.003,
+          "entry_point": 0.0005,
+          "link": 0.0005,
+          "module_load": 2.7585,
+          "other": 0.0083,
+          "output_copy": 0.0004,
+          "request_cleanup": 0.0716,
+          "session_create": 0.0111
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.391,
+        "bytes": 4115,
+        "command_ms": 16.45620004273951
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.5483,
+          "composition": 0.0028,
+          "entry_point": 0.0005,
+          "link": 0.0006,
+          "module_load": 2.5602,
+          "other": 0.0093,
+          "output_copy": 0.0003,
+          "request_cleanup": 0.0766,
+          "session_create": 0.0092
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.2078,
+        "bytes": 4115,
+        "command_ms": 16.20259997434914
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.6479,
+          "composition": 0.0028,
+          "entry_point": 0.0005,
+          "link": 0.0005,
+          "module_load": 3.2129,
+          "other": 0.0098,
+          "output_copy": 0.0004,
+          "request_cleanup": 0.0818,
+          "session_create": 0.0127
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.9693,
+        "bytes": 4115,
+        "command_ms": 23.71440001297742
+      },
+      {
+        "mode": "compiler_lifecycle",
+        "phases_ms": {
+          "code_generation": 12.625,
+          "composition": 0.0033,
+          "entry_point": 0.0007,
+          "link": 0.0008,
+          "module_load": 3.0081,
+          "other": 0.0113,
+          "output_copy": 0.0004,
+          "request_cleanup": 0.0927,
+          "session_create": 0.0201
+        },
+        "compiler_kind": "slang-nvvm",
+        "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\attribution\\package\\bin\\slang-compiler.dll",
+        "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+        "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+        "api_ms": 15.7624,
+        "bytes": 4115,
+        "command_ms": 16.835200018249452
+      }
+    ],
+    "compiler_sha256": "d3d0e6567e59147309568cfdfef8858a8644eade6933299c32cd0a710fcddc21"
+  }
+]

@@ -1,0 +1,696 @@
+{
+  "schema": "nvvm-investigation-1",
+  "created": "2026-12-05T14:24:39.481300+00:00",
+  "complete": true,
+  "smoke": true,
+  "revision": "e627c299d391ec4d7e765b6be30686eeea4a4155",
+  "compiler": "2026.18.3-445-ge627c299d",
+  "environment": {
+    "host": "JVEPSALAINENDT3",
+    "os": "Windows-11-10.0.26200-SP0",
+    "gpu_driver": "610.88"
+  },
+  "policy": {
+    "arch": "89",
+    "optimization": "O3",
+    "floating_point": "default: FTZ off; precise div/sqrt; FMA allowed",
+    "compile_samples_per_round": 1,
+    "rounds": 1,
+    "gpu_samples_per_round": 3,
+    "profile_samples": 3,
+    "min_batch_ms": 20,
+    "max_mad": 0.05
+  },
+  "sources": {
+    "loops_32/main.slang": "0db6a973a1b485d762a92cc12aeb15ccddfeac5a5b54a2b20917a8167e113223",
+    "loops_32/reference.cu": "347b5d44972a43444dcdd429177d028fe74d352287e88cd1ef6fd235ccadc180",
+    "loops_32/reference.hlsl": "6c7bb3ef08664bc4298e7e52729b49cb16c6e7a03d438cdf23bc04b55b6768ae",
+    "loops_8/main.slang": "2270568e89af58e1d2275a29455981366851b3d7f1562f1b478433f573347853",
+    "loops_8/reference.cu": "5a3ae3280482a9832d88cd74d8596f4311620a2931460b390d2867760650c53e",
+    "loops_8/reference.hlsl": "d7fc0fbd5558fc4af363dc000ef0695dca79bf64bb527d6735c81c57d0d3ce25",
+    "material_32/main.slang": "15848c2c5f334f2f6a4c2d20fe1a4f4cf7c5373567aac6f9938307594e011835",
+    "material_32/reference.cu": "6464c8abd0cf4dc3b3e4db510a4af207a4d9be394d71b8d007c1a07e35c7938d",
+    "material_32/reference.hlsl": "35c6fcfc799d09b08455462118db6c28cde9d72e2033540b6a2e61516983d8de",
+    "material_8/main.slang": "bbdf0a9a39f77456fc2c456d6235d4e4dd46fce4fc064e52e57b9fe92a06c624",
+    "material_8/reference.cu": "53971734e88420690c7fd0d76511be229f69f82e5a8f842afcb51a3fd754f621",
+    "material_8/reference.hlsl": "60bf417d2c48d2f53a04e23a34a41afd46218033fe327ffa34bfed482b555154",
+    "registers_16/main.slang": "d7196c520cd9e0d17ad8465e594db632e5c86a5a04b2f47817bbb7c7a316dea1",
+    "registers_16/reference.cu": "80242ce09a649087f8536baa2700038ba45d1202ca6f67deab8a087f36faf1d0",
+    "registers_16/reference.hlsl": "5757aa01cac2e23eea68aea6097258059f48d70b27b83ed96bfe16663e9f28ec",
+    "registers_48/main.slang": "5f6b7cdb01329a82bb6f2147df864e1351694bc3953edd399855f4a4df5c1b3d",
+    "registers_48/reference.cu": "ae6cc472d53c16d6f482cf8cd61a7f39e04cf2e73903cd2f56d4d2eceb08f809",
+    "registers_48/reference.hlsl": "a4df6de403dc01f9d59713fea5c41d46a3514b96ff06a76c2e11bf7db2d4238c"
+  },
+  "binaries": {
+    "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll": "75d48a22b9a2e4721cd83ce3dc841d72af03ae0d9b87adda49d9c64e0fe8e1ba",
+    "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll": "37d2195bcdc5db37a838a8eb4f286f502ea94d82319bb7de68751ad672f4ad6d",
+    "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll": "0c116703e4a417e4a21e3c1a5d8f40051d0bbb600332bb6a2fe9b4f8deae3962",
+    "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll": "11c5ab73aa4b0c02b11f22645cea6a2bacdf7626a67d52c976db141b26166f50",
+    "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\harness-build\\Release\\compare-compile.exe": "a761dceb0a99ed77dad6739a62f04c8c2ffbdddf46de7f3f115cbbd7b4b5140c",
+    "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\harness-build\\Release\\compare-runtime.exe": "4b4f75c6a59740e2d215473fb55718a0e55257e892170749464245c90b59f457",
+    "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\harness-build\\Release\\compare-profile.exe": "d5fc2ef57aa13412ec869e299b8ffaf0d0b915be934c459dd019b2b0bd79fd21"
+  },
+  "harness": {
+    "binary-cache.h": "15f749829d046567f4fbc065f5517e6e634fb2c8238605f71ee6479d4dad84eb",
+    "compile.cpp": "0ec5810673681b70e63700fb2dad8b3ab18b49ec2e5d86349373a5ded18c3c4c",
+    "runtime.cpp": "6a70be56786489fcc45a439ef0d69850bb94373bf8b627bb916eba94715f48e5"
+  },
+  "rows": [
+    {
+      "case": "loops_8",
+      "complete": true,
+      "batch": 256,
+      "elements": 2097152,
+      "compile": {
+        "slang-nvvm": {
+          "cold": {
+            "samples": [
+              {
+                "api_ms": 510.139,
+                "bytes": 4115,
+                "command_ms": 1745.4205999383703,
+                "round": 0
+              }
+            ],
+            "hashes": [
+              "2f4607e844dfb940236e63a28c27ecf4c65eb0bca05fe93cb4ddc1f38e010e2e"
+            ],
+            "timers": {
+              "api_ms": {
+                "samples": [
+                  510.139
+                ],
+                "median": 510.139,
+                "relative_mad": 0.0
+              },
+              "command_ms": {
+                "samples": [
+                  1745.4205999383703
+                ],
+                "median": 1745.4205999383703,
+                "relative_mad": 0.0
+              }
+            }
+          },
+          "warm": {
+            "samples": [
+              {
+                "api_ms": 15.9825,
+                "bytes": 4115,
+                "command_ms": 17.07709999755025,
+                "round": 0
+              }
+            ],
+            "hashes": [
+              "2f4607e844dfb940236e63a28c27ecf4c65eb0bca05fe93cb4ddc1f38e010e2e"
+            ],
+            "timers": {
+              "api_ms": {
+                "samples": [
+                  15.9825
+                ],
+                "median": 15.9825,
+                "relative_mad": 0.0
+              },
+              "command_ms": {
+                "samples": [
+                  17.07709999755025
+                ],
+                "median": 17.07709999755025,
+                "relative_mad": 0.0
+              }
+            }
+          }
+        },
+        "slang": {
+          "cold": {
+            "samples": [
+              {
+                "api_ms": 508.579,
+                "bytes": 12929,
+                "command_ms": 1269.7780000744388,
+                "round": 0
+              }
+            ],
+            "hashes": [
+              "5002a21ac41f1690bdf74ca0e5915718f3a5bf9b6c326d839e3c51455a8198dc"
+            ],
+            "timers": {
+              "api_ms": {
+                "samples": [
+                  508.579
+                ],
+                "median": 508.579,
+                "relative_mad": 0.0
+              },
+              "command_ms": {
+                "samples": [
+                  1269.7780000744388
+                ],
+                "median": 1269.7780000744388,
+                "relative_mad": 0.0
+              }
+            }
+          },
+          "warm": {
+            "samples": [
+              {
+                "api_ms": 36.6831,
+                "bytes": 12929,
+                "command_ms": 37.57240006234497,
+                "round": 0
+              }
+            ],
+            "hashes": [
+              "5002a21ac41f1690bdf74ca0e5915718f3a5bf9b6c326d839e3c51455a8198dc"
+            ],
+            "timers": {
+              "api_ms": {
+                "samples": [
+                  36.6831
+                ],
+                "median": 36.6831,
+                "relative_mad": 0.0
+              },
+              "command_ms": {
+                "samples": [
+                  37.57240006234497
+                ],
+                "median": 37.57240006234497,
+                "relative_mad": 0.0
+              }
+            }
+          }
+        },
+        "nvrtc": {
+          "cold": {
+            "samples": [
+              {
+                "api_ms": 63.5436,
+                "bytes": 4143,
+                "command_ms": 866.9210000662133,
+                "round": 0
+              }
+            ],
+            "hashes": [
+              "12b663924dbdc38a82a523eea07aa18a2212eb790a8f93a66ed683f0251b7d93"
+            ],
+            "timers": {
+              "api_ms": {
+                "samples": [
+                  63.5436
+                ],
+                "median": 63.5436,
+                "relative_mad": 0.0
+              },
+              "command_ms": {
+                "samples": [
+                  866.9210000662133
+                ],
+                "median": 866.9210000662133,
+                "relative_mad": 0.0
+              }
+            }
+          },
+          "warm": {
+            "samples": [
+              {
+                "api_ms": 8.3739,
+                "bytes": 4143,
+                "command_ms": 9.048799984157085,
+                "round": 0
+              }
+            ],
+            "hashes": [
+              "12b663924dbdc38a82a523eea07aa18a2212eb790a8f93a66ed683f0251b7d93"
+            ],
+            "timers": {
+              "api_ms": {
+                "samples": [
+                  8.3739
+                ],
+                "median": 8.3739,
+                "relative_mad": 0.0
+              },
+              "command_ms": {
+                "samples": [
+                  9.048799984157085
+                ],
+                "median": 9.048799984157085,
+                "relative_mad": 0.0
+              }
+            }
+          }
+        }
+      },
+      "runtime": {
+        "slang-nvvm": [
+          {
+            "validated": true,
+            "compiler": "2026.18.3-445-ge627c299d",
+            "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+            "gpu_ms": [
+              0.121714844,
+              0.121488281,
+              0.121882813
+            ],
+            "adapter": "NVIDIA GeForce RTX 4090",
+            "timestamp_frequency": 1000000,
+            "round": 0
+          }
+        ],
+        "slang": [
+          {
+            "validated": true,
+            "compiler": "2026.18.3-445-ge627c299d",
+            "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+            "gpu_ms": [
+              0.124753906,
+              0.124300781,
+              0.125375
+            ],
+            "adapter": "NVIDIA GeForce RTX 4090",
+            "timestamp_frequency": 1000000,
+            "round": 0
+          }
+        ],
+        "nvrtc": [
+          {
+            "validated": true,
+            "compiler": "2026.18.3-445-ge627c299d",
+            "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+            "gpu_ms": [
+              0.126964844,
+              0.127777344,
+              0.126648437
+            ],
+            "adapter": "NVIDIA GeForce RTX 4090",
+            "timestamp_frequency": 1000000,
+            "round": 0
+          }
+        ]
+      },
+      "runtime_summary": {
+        "slang-nvvm": {
+          "samples": [
+            0.121714844,
+            0.121488281,
+            0.121882813
+          ],
+          "median": 0.121714844,
+          "relative_mad": 0.0013800206653512526
+        },
+        "slang": {
+          "samples": [
+            0.124753906,
+            0.124300781,
+            0.125375
+          ],
+          "median": 0.124753906,
+          "relative_mad": 0.003632150804159981
+        },
+        "nvrtc": {
+          "samples": [
+            0.126964844,
+            0.127777344,
+            0.126648437
+          ],
+          "median": 0.126964844,
+          "relative_mad": 0.0024920835566102912
+        }
+      },
+      "lifecycle": {
+        "slang-nvvm": {
+          "cold": [
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 116.0518,
+                "composition": 0.0081,
+                "dll_load": 279.3656,
+                "entry_point": 0.0006,
+                "global_session": 93.1107,
+                "link": 0.0032,
+                "module_load": 8.4969,
+                "other": 0.0645000000001,
+                "output_copy": 0.0017,
+                "request_cleanup": 0.0823,
+                "session_create": 0.0243
+              },
+              "compiler_kind": "slang-nvvm",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+              "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+              "api_ms": 497.2097,
+              "bytes": 4115,
+              "command_ms": 1166.337399976328
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 121.1091,
+                "composition": 0.0081,
+                "dll_load": 288.5494,
+                "entry_point": 0.0008,
+                "global_session": 100.7745,
+                "link": 0.0034,
+                "module_load": 10.4791,
+                "other": 0.0751,
+                "output_copy": 0.0003,
+                "request_cleanup": 0.0993,
+                "session_create": 0.0321
+              },
+              "compiler_kind": "slang-nvvm",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+              "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+              "api_ms": 521.1312,
+              "bytes": 4115,
+              "command_ms": 1437.48860002961
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 118.9959,
+                "composition": 0.0085,
+                "dll_load": 280.8948,
+                "entry_point": 0.001,
+                "global_session": 101.8191,
+                "link": 0.0037,
+                "module_load": 9.942,
+                "other": 0.0568,
+                "output_copy": 0.0004,
+                "request_cleanup": 0.0873,
+                "session_create": 0.0237
+              },
+              "compiler_kind": "slang-nvvm",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+              "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+              "api_ms": 511.8332,
+              "bytes": 4115,
+              "command_ms": 1270.89090005029
+            }
+          ],
+          "warm": [
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 12.6639,
+                "composition": 0.003,
+                "entry_point": 0.0003,
+                "link": 0.0006,
+                "module_load": 2.7253,
+                "other": 0.0096,
+                "output_copy": 0.0004,
+                "request_cleanup": 0.095,
+                "session_create": 0.0123
+              },
+              "compiler_kind": "slang-nvvm",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+              "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+              "api_ms": 15.5104,
+              "bytes": 4115,
+              "command_ms": 16.720299958251417
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 12.6321,
+                "composition": 0.0029,
+                "entry_point": 0.0005,
+                "link": 0.0007,
+                "module_load": 2.7515,
+                "other": 0.0095,
+                "output_copy": 0.0003,
+                "request_cleanup": 0.0498,
+                "session_create": 0.0122
+              },
+              "compiler_kind": "slang-nvvm",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+              "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+              "api_ms": 15.4595,
+              "bytes": 4115,
+              "command_ms": 16.448299982585013
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 12.483,
+                "composition": 0.0031,
+                "entry_point": 0.0005,
+                "link": 0.0006,
+                "module_load": 2.9962,
+                "other": 0.0087,
+                "output_copy": 0.0004,
+                "request_cleanup": 0.0533,
+                "session_create": 0.0132
+              },
+              "compiler_kind": "slang-nvvm",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+              "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+              "api_ms": 15.559,
+              "bytes": 4115,
+              "command_ms": 16.438000020571053
+            }
+          ]
+        },
+        "slang": {
+          "cold": [
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 68.4735,
+                "composition": 0.0076,
+                "dll_load": 277.2164,
+                "entry_point": 0.0007,
+                "global_session": 104.5559,
+                "link": 0.0034,
+                "module_load": 9.5274,
+                "other": 0.0884,
+                "output_copy": 0.0127,
+                "request_cleanup": 0.0864,
+                "session_create": 0.0296
+              },
+              "compiler_kind": "slang",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 460.002,
+              "bytes": 12929,
+              "command_ms": 1239.7173999343067
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 67.9449,
+                "composition": 0.0079,
+                "dll_load": 278.871,
+                "entry_point": 0.0007,
+                "global_session": 104.1194,
+                "link": 0.0031,
+                "module_load": 9.3466,
+                "other": 0.0586,
+                "output_copy": 0.0053,
+                "request_cleanup": 0.074,
+                "session_create": 0.026
+              },
+              "compiler_kind": "slang",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 460.4575,
+              "bytes": 12929,
+              "command_ms": 1131.6754999570549
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 66.7399,
+                "composition": 0.0091,
+                "dll_load": 271.8599,
+                "entry_point": 0.0013,
+                "global_session": 100.8226,
+                "link": 0.0036,
+                "module_load": 9.8634,
+                "other": 0.071,
+                "output_copy": 0.0053,
+                "request_cleanup": 0.0794,
+                "session_create": 0.0245
+              },
+              "compiler_kind": "slang",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 449.48,
+              "bytes": 12929,
+              "command_ms": 1311.0018000006676
+            }
+          ],
+          "warm": [
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 32.9074,
+                "composition": 0.0033,
+                "entry_point": 0.0006,
+                "link": 0.0007,
+                "module_load": 2.996,
+                "other": 0.0113,
+                "output_copy": 0.0036,
+                "request_cleanup": 0.0797,
+                "session_create": 0.0149
+              },
+              "compiler_kind": "slang",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 36.0175,
+              "bytes": 12929,
+              "command_ms": 36.80140001233667
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 33.242,
+                "composition": 0.0034,
+                "entry_point": 0.0006,
+                "link": 0.0007,
+                "module_load": 2.9576,
+                "other": 0.0125,
+                "output_copy": 0.0038,
+                "request_cleanup": 0.0923,
+                "session_create": 0.018
+              },
+              "compiler_kind": "slang",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 36.3309,
+              "bytes": 12929,
+              "command_ms": 37.02400007750839
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 34.4666,
+                "composition": 0.0034,
+                "entry_point": 0.0009,
+                "link": 0.0007,
+                "module_load": 3.1907,
+                "other": 0.0141,
+                "output_copy": 0.0039,
+                "request_cleanup": 0.0807,
+                "session_create": 0.0195
+              },
+              "compiler_kind": "slang",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 37.7805,
+              "bytes": 12929,
+              "command_ms": 38.55900000780821
+            }
+          ]
+        },
+        "nvrtc": {
+          "cold": [
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 38.8004,
+                "dll_load": 8.876,
+                "other": 0.0258,
+                "output_copy": 0.0004,
+                "program_create": 0.0047,
+                "request_cleanup": 0.0011
+              },
+              "compiler_kind": "nvrtc",
+              "compiler_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 47.7084,
+              "bytes": 4143,
+              "command_ms": 791.6751999873668
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 36.2096,
+                "dll_load": 9.1111,
+                "other": 0.0259,
+                "output_copy": 0.0003,
+                "program_create": 0.0055,
+                "request_cleanup": 0.0012
+              },
+              "compiler_kind": "nvrtc",
+              "compiler_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 45.3536,
+              "bytes": 4143,
+              "command_ms": 752.4650999112055
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 37.5141,
+                "dll_load": 8.2205,
+                "other": 0.027,
+                "output_copy": 0.0003,
+                "program_create": 0.005,
+                "request_cleanup": 0.0016
+              },
+              "compiler_kind": "nvrtc",
+              "compiler_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 45.7685,
+              "bytes": 4143,
+              "command_ms": 796.587299904786
+            }
+          ],
+          "warm": [
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 7.6069,
+                "other": 0.0033,
+                "output_copy": 0.0001,
+                "program_create": 0.0019,
+                "request_cleanup": 0.0011
+              },
+              "compiler_kind": "nvrtc",
+              "compiler_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 7.6133,
+              "bytes": 4143,
+              "command_ms": 8.15190002322197
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 7.8376,
+                "other": 0.0029,
+                "output_copy": 0.0001,
+                "program_create": 0.0027,
+                "request_cleanup": 0.0007
+              },
+              "compiler_kind": "nvrtc",
+              "compiler_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 7.844,
+              "bytes": 4143,
+              "command_ms": 8.513099979609251
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 7.0643,
+                "other": 0.0025,
+                "output_copy": 0.0001,
+                "program_create": 0.0019,
+                "request_cleanup": 0.0012
+              },
+              "compiler_kind": "nvrtc",
+              "compiler_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 7.07,
+              "bytes": 4143,
+              "command_ms": 7.5468000723049045
+            }
+          ]
+        }
+      },
+      "stable": true
+    }
+  ]
+}

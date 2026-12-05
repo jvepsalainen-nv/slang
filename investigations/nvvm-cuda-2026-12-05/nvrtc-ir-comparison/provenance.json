@@ -1,0 +1,9 @@
+{
+  "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll": "75d48a22b9a2e4721cd83ce3dc841d72af03ae0d9b87adda49d9c64e0fe8e1ba",
+  "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll": "11c5ab73aa4b0c02b11f22645cea6a2bacdf7626a67d52c976db141b26166f50",
+  "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\nvrtc-ir-comparison\\narrow\\original.ptx": "bb36efe25b51522f9a103f36805349f73f00673622b8862efb44dd5d0250a33d",
+  "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\nvrtc-ir-comparison\\narrow\\update_gep_zext.ptx": "bb36efe25b51522f9a103f36805349f73f00673622b8862efb44dd5d0250a33d",
+  "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\nvrtc-ir-comparison\\frontend.bc": "ee8c67be3b0a72b82f1b02183c66d258ba326fef53d9f1428867c0338b654b68",
+  "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\nvrtc-ir-comparison\\optimized.bc": "88e28d97873547adea011c110cbf12b7f2cb1baeae7ea72721f8235819b2bffe",
+  "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\nvvm-provider\\llvm-build\\Release\\bin\\opt.exe": "7f296869b3a0bf75ef2eb9c4bb891d4627d10479ae696553ffd502ca4594dd0b"
+}

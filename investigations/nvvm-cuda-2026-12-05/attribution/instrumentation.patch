@@ -1,0 +1,179 @@
+diff --git a/source/compiler-core/slang-nvvm-compiler.cpp b/source/compiler-core/slang-nvvm-compiler.cpp
+index cdc29a366..0e3a9493f 100644
+--- a/source/compiler-core/slang-nvvm-compiler.cpp
++++ b/source/compiler-core/slang-nvvm-compiler.cpp
+@@ -1,3 +1,4 @@
++#include "core/slang-investigation-timer.h"
+ // slang-nvvm-compiler.cpp
+ #include "slang-nvvm-compiler.h"
+ 
+@@ -685,8 +686,20 @@ SlangResult NVVMDownstreamCompiler::compile(
+         }
+     }
+ 
++    if (const char* path = std::getenv("SLANG_INVESTIGATION_CAPTURE"))
++    {
++        if (FILE* file = std::fopen(path, "wb"))
++        {
++            std::fwrite(sourceBlob->getBufferPointer(), 1, sourceBlob->getBufferSize(), file);
++            std::fclose(file);
++        }
++        for (const auto& arg : commandLine.m_args)
++            std::fprintf(stderr, "INVESTIGATION_OPTION %s\n", arg.getBuffer());
++    }
++    InvestigationTimer investigation("libnvvm");
+     nvvmProgram program = nullptr;
+     nvvmResult nvvmResultCode = m_nvvmCreateProgram(&program);
++    investigation.mark("create");
+     if (nvvmResultCode != NVVM_SUCCESS)
+     {
+         _setNVVMFailure(diagnostics, "program creation", nvvmResultCode, String());
+@@ -708,6 +721,7 @@ SlangResult NVVMDownstreamCompiler::compile(
+         static_cast<const char*>(sourceBlob->getBufferPointer()),
+         sourceBlob->getBufferSize(),
+         "slang-nvvm-input");
++    investigation.mark("add_module");
+     if (nvvmResultCode != NVVM_SUCCESS)
+     {
+         String log;
+@@ -739,6 +753,7 @@ SlangResult NVVMDownstreamCompiler::compile(
+         }
+     }
+ 
++    investigation.mark("add_libdevice");
+     List<const char*> optionPointers;
+     optionPointers.setCount(commandLine.m_args.getCount());
+     for (Index i = 0; i < commandLine.m_args.getCount(); ++i)
+@@ -746,6 +761,7 @@ SlangResult NVVMDownstreamCompiler::compile(
+ 
+     nvvmResultCode =
+         m_nvvmVerifyProgram(program, int(optionPointers.getCount()), optionPointers.getBuffer());
++    investigation.mark("verify");
+     String verifierLog;
+     SlangResult verifierLogResult = _getProgramLog(program, verifierLog);
+     if (nvvmResultCode != NVVM_SUCCESS)
+@@ -766,8 +782,10 @@ SlangResult NVVMDownstreamCompiler::compile(
+     if (verifierLog.getLength())
+         _appendRawDiagnostics(diagnostics, verifierLog.getUnownedSlice());
+ 
++    investigation.mark("verify_log");
+     nvvmResultCode =
+         m_nvvmCompileProgram(program, int(optionPointers.getCount()), optionPointers.getBuffer());
++    investigation.mark("compile");
+     String compilerLog;
+     SlangResult compilerLogResult = _getProgramLog(program, compilerLog);
+     if (nvvmResultCode != NVVM_SUCCESS)
+diff --git a/source/slang/slang-emit.cpp b/source/slang/slang-emit.cpp
+index 8a3e105f5..75f13c784 100644
+--- a/source/slang/slang-emit.cpp
++++ b/source/slang/slang-emit.cpp
+@@ -1,3 +1,4 @@
++#include "core/slang-investigation-timer.h"
+ // slang-emit.cpp
+ 
+ #include "compiler-core/slang-artifact-associated-impl.h"
+@@ -3900,6 +3901,7 @@ SlangResult emitSPIRVForEntryPointsDirectly(
+ 
+ SlangResult CodeGenContext::emitNVVMForEntryPoints(ComPtr<IArtifact>& outArtifact)
+ {
++    InvestigationTimer investigation("nvvm_route");
+     outArtifact.setNull();
+ 
+     // Consider this example:
+@@ -3920,22 +3922,27 @@ SlangResult CodeGenContext::emitNVVMForEntryPoints(ComPtr<IArtifact>& outArtifac
+     LinkingAndOptimizationOptions linkingAndOptimizationOptions;
+     linkingAndOptimizationOptions.shouldLegalizeExistentialAndResourceTypes = false;
+     SLANG_RETURN_ON_FAIL(linkAndOptimizeIR(this, linkingAndOptimizationOptions, linkedIR));
++    investigation.mark("link_optimize");
+ 
+     // Any-value marshalling is generated after the common lowering-pass inventory is calculated,
+     // and it can introduce aggregate bit casts that were therefore absent from that inventory.
+     // Normalize those generated helpers at the direct-NVVM handoff so the emitter sees the same
+     // leaf-level casts promised by lowerBitCast's canonical form.
+     lowerBitCast(linkedIR.module, getTargetProgram(), getSink());
++    investigation.mark("lower_bitcast");
+     if (getSink()->getErrorCount() != 0)
+         return SLANG_FAIL;
+ 
+     SLANG_RETURN_ON_FAIL(legalizeIRForNVVM(this, linkedIR));
++    investigation.mark("legalize");
+     NVVMOperationRequirements requirements;
+     SLANG_RETURN_ON_FAIL(validateNVVMSupportedIR(this, linkedIR, requirements));
++    investigation.mark("validate_plan");
+ 
+     NVVMIRBuilder* builder = nullptr;
+     String builderSearchPath;
+     SlangResult loadResult = getSession()->getOrLoadNVVMIRBuilder(builder, &builderSearchPath);
++    investigation.mark("provider_load");
+     if (SLANG_FAILED(loadResult) || !builder || !builder->isInitialized())
+     {
+         StringBuilder location;
+@@ -3983,6 +3990,7 @@ SlangResult CodeGenContext::emitNVVMForEntryPoints(ComPtr<IArtifact>& outArtifac
+             return result;
+         }
+     }
++    investigation.mark("device_library");
+     ComPtr<IArtifact> sourceArtifact;
+     SLANG_RETURN_ON_FAIL(emitNVVMIRFromLinkedIR(
+         this,
+@@ -3991,9 +3999,11 @@ SlangResult CodeGenContext::emitNVVMForEntryPoints(ComPtr<IArtifact>& outArtifac
+         requirements,
+         sourceArtifact,
+         deviceLibrary ? deviceLibrary->getContents() : nullptr));
++    investigation.mark("emit_ir");
+     maybeDumpIntermediate(sourceArtifact);
++    investigation.mark("dump");
+ 
+-    return emitWithDownstreamForEntryPoints(
++    auto downstreamResult = emitWithDownstreamForEntryPoints(
+         outArtifact,
+         PassThroughMode::NVVM,
+         sourceArtifact,
+@@ -4001,6 +4011,8 @@ SlangResult CodeGenContext::emitNVVMForEntryPoints(ComPtr<IArtifact>& outArtifac
+         requirements.requiresCUDADeviceLibrary,
+         compiler,
+         deviceLibrary);
++    investigation.mark("downstream");
++    return downstreamResult;
+ }
+ 
+ SlangResult emitHostVMCode(CodeGenContext* codeGenContext, ComPtr<IArtifact>& outArtifact)
+diff --git a/source/core/slang-investigation-timer.h b/source/core/slang-investigation-timer.h
+new file mode 100644
+--- /dev/null
++++ b/source/core/slang-investigation-timer.h
+@@ -0,0 +1,34 @@
++#pragma once
++#include <chrono>
++#include <cstdio>
++#include <cstdlib>
++
++// Temporary, investigation-only checkpoints. No production behavior changes.
++struct InvestigationTimer
++{
++    using Clock = std::chrono::steady_clock;
++    const char* scope;
++    bool enabled = std::getenv("SLANG_INVESTIGATION_TIMING") != nullptr;
++    Clock::time_point last = Clock::now();
++    const char* names[32];
++    double values[32];
++    int count = 0;
++    InvestigationTimer(const char* name) : scope(name) {}
++    void mark(const char* name)
++    {
++        if (!enabled) return;
++        auto now = Clock::now();
++        names[count] = name;
++        values[count++] = std::chrono::duration<double, std::milli>(now - last).count();
++        last = now;
++    }
++    ~InvestigationTimer()
++    {
++        if (!enabled) return;
++        mark("cleanup");
++        std::fprintf(stderr, "INVESTIGATION %s", scope);
++        for (int i = 0; i < count; ++i)
++            std::fprintf(stderr, " %s=%.6f", names[i], values[i]);
++        std::fprintf(stderr, "\n");
++    }
++};

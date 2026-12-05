@@ -1,0 +1,190 @@
+{
+  "passed": true,
+  "totals": {
+    "lean_compile_samples": 540,
+    "gpu_samples": 540,
+    "profile_samples": 108
+  },
+  "comparisons": [
+    {
+      "case": "registers_16",
+      "implementation": "slang-nvvm",
+      "attempt": "ee0773cd154d",
+      "batch": 32,
+      "cold_api_ms": 514.103,
+      "warm_api_ms": 22.2141,
+      "gpu_us": 1404.0625,
+      "relative_mad": 0.02167816603605609
+    },
+    {
+      "case": "registers_16",
+      "implementation": "slang",
+      "attempt": "ee0773cd154d",
+      "batch": 32,
+      "cold_api_ms": 468.359,
+      "warm_api_ms": 36.8829,
+      "gpu_us": 1446.0625,
+      "relative_mad": 0.020789212084539908
+    },
+    {
+      "case": "registers_16",
+      "implementation": "nvrtc",
+      "attempt": "ee0773cd154d",
+      "batch": 32,
+      "cold_api_ms": 46.6818,
+      "warm_api_ms": 7.7402,
+      "gpu_us": 1417.71875,
+      "relative_mad": 0.03040756497013256
+    },
+    {
+      "case": "registers_48",
+      "implementation": "slang-nvvm",
+      "attempt": "ee0773cd154d",
+      "batch": 8,
+      "cold_api_ms": 731.498,
+      "warm_api_ms": 245.126,
+      "gpu_us": 7574.1875,
+      "relative_mad": 0.005033543201828574
+    },
+    {
+      "case": "registers_48",
+      "implementation": "slang",
+      "attempt": "ee0773cd154d",
+      "batch": 8,
+      "cold_api_ms": 461.853,
+      "warm_api_ms": 37.1087,
+      "gpu_us": 7579.0,
+      "relative_mad": 0.004799445837181634
+    },
+    {
+      "case": "registers_48",
+      "implementation": "nvrtc",
+      "attempt": "ee0773cd154d",
+      "batch": 8,
+      "cold_api_ms": 45.8531,
+      "warm_api_ms": 8.1897,
+      "gpu_us": 7628.8125,
+      "relative_mad": 0.0015729839998034365
+    },
+    {
+      "case": "loops_8",
+      "implementation": "slang-nvvm",
+      "attempt": "ee0773cd154d",
+      "batch": 256,
+      "cold_api_ms": 501.214,
+      "warm_api_ms": 15.8559,
+      "gpu_us": 122.496094,
+      "relative_mad": 0.009853632557459375
+    },
+    {
+      "case": "loops_8",
+      "implementation": "slang",
+      "attempt": "ee0773cd154d",
+      "batch": 256,
+      "cold_api_ms": 456.325,
+      "warm_api_ms": 36.644,
+      "gpu_us": 125.988281,
+      "relative_mad": 0.012960038719791588
+    },
+    {
+      "case": "loops_8",
+      "implementation": "nvrtc",
+      "attempt": "ee0773cd154d",
+      "batch": 256,
+      "cold_api_ms": 45.0406,
+      "warm_api_ms": 8.0913,
+      "gpu_us": 122.513672,
+      "relative_mad": 0.03255376673388748
+    },
+    {
+      "case": "loops_32",
+      "implementation": "slang-nvvm",
+      "attempt": "ee0773cd154d",
+      "batch": 64,
+      "cold_api_ms": 501.433,
+      "warm_api_ms": 16.0412,
+      "gpu_us": 465.9609375,
+      "relative_mad": 0.006019147259527551
+    },
+    {
+      "case": "loops_32",
+      "implementation": "slang",
+      "attempt": "ee0773cd154d",
+      "batch": 64,
+      "cold_api_ms": 459.79,
+      "warm_api_ms": 35.8049,
+      "gpu_us": 483.15625,
+      "relative_mad": 0.006484056658689603
+    },
+    {
+      "case": "loops_32",
+      "implementation": "nvrtc",
+      "attempt": "ee0773cd154d",
+      "batch": 64,
+      "cold_api_ms": 44.0035,
+      "warm_api_ms": 7.6482,
+      "gpu_us": 468.4609375,
+      "relative_mad": 0.005686840218134534
+    },
+    {
+      "case": "material_8",
+      "implementation": "slang-nvvm",
+      "attempt": "ee0773cd154d",
+      "batch": 2048,
+      "cold_api_ms": 497.352,
+      "warm_api_ms": 15.3748,
+      "gpu_us": 21.78613285,
+      "relative_mad": 0.02096687388923178
+    },
+    {
+      "case": "material_8",
+      "implementation": "slang",
+      "attempt": "ee0773cd154d",
+      "batch": 2048,
+      "cold_api_ms": 463.34,
+      "warm_api_ms": 38.5965,
+      "gpu_us": 21.79956055,
+      "relative_mad": 0.024660939782109464
+    },
+    {
+      "case": "material_8",
+      "implementation": "nvrtc",
+      "attempt": "ee0773cd154d",
+      "batch": 2048,
+      "cold_api_ms": 44.9278,
+      "warm_api_ms": 8.1039,
+      "gpu_us": 21.8696289,
+      "relative_mad": 0.030241800307823263
+    },
+    {
+      "case": "material_32",
+      "implementation": "slang-nvvm",
+      "attempt": "acdb4e958b26",
+      "batch": 2048,
+      "cold_api_ms": 506.145,
+      "warm_api_ms": 17.4775,
+      "gpu_us": 47.7163086,
+      "relative_mad": 0.005899327887237325
+    },
+    {
+      "case": "material_32",
+      "implementation": "slang",
+      "attempt": "acdb4e958b26",
+      "batch": 2048,
+      "cold_api_ms": 457.42,
+      "warm_api_ms": 37.3894,
+      "gpu_us": 47.7429199,
+      "relative_mad": 0.00810513686239788
+    },
+    {
+      "case": "material_32",
+      "implementation": "nvrtc",
+      "attempt": "acdb4e958b26",
+      "batch": 2048,
+      "cold_api_ms": 45.1374,
+      "warm_api_ms": 7.9514,
+      "gpu_us": 59.01733395,
+      "relative_mad": 0.003735496594725454
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+INVESTIGATION libnvvm create=0.000800 add_module=0.001800 add_libdevice=0.000000 verify=1.345100 verify_log=0.001100 compile=18.843800 cleanup=0.029800
+INVESTIGATION nvvm_route link_optimize=1.165300 lower_bitcast=0.014700 legalize=0.043500 validate_plan=0.121700 provider_load=98.432100 device_library=0.000100 emit_ir=0.850300 dump=0.001000 downstream=23.614600 cleanup=0.029800

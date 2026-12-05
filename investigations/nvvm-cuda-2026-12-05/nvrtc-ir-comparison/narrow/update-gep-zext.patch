@@ -1,0 +1,17 @@
+--- original.ll
++++ update_gep_zext.ll
+@@ -92,10 +92,12 @@
+   %53 = urem i32 %52, 48
+   %54 = add i32 %53, 3
+   %55 = urem i32 %54, 48
+-  %56 = getelementptr [48 x float], [48 x float]* %slangLocal, i32 0, i32 %53
++  %index53 = zext i32 %53 to i64
++  %56 = getelementptr [48 x float], [48 x float]* %slangLocal, i64 0, i64 %index53
+   %57 = load float, float* %56, align 4
+   %58 = fmul float %57, 0x3FED1EB860000000
+-  %59 = getelementptr [48 x float], [48 x float]* %slangLocal, i32 0, i32 %55
++  %index55 = zext i32 %55 to i64
++  %59 = getelementptr [48 x float], [48 x float]* %slangLocal, i64 0, i64 %index55
+   %60 = load float, float* %59, align 4
+   %61 = fmul float %60, 0x3FB1EB8520000000
+   %62 = fadd float %58, %61

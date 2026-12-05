@@ -1,0 +1,1683 @@
+{
+  "schema": "nvvm-investigation-1",
+  "created": "2026-12-05T14:38:45.713734+00:00",
+  "complete": true,
+  "smoke": false,
+  "revision": "e627c299d391ec4d7e765b6be30686eeea4a4155",
+  "compiler": "2026.18.3-445-ge627c299d",
+  "environment": {
+    "host": "JVEPSALAINENDT3",
+    "os": "Windows-11-10.0.26200-SP0",
+    "gpu_driver": "610.88"
+  },
+  "policy": {
+    "arch": "89",
+    "optimization": "O3",
+    "floating_point": "default: FTZ off; precise div/sqrt; FMA allowed",
+    "compile_samples_per_round": 5,
+    "rounds": 3,
+    "gpu_samples_per_round": 10,
+    "profile_samples": 3,
+    "min_batch_ms": 20,
+    "max_mad": 0.05
+  },
+  "sources": {
+    "loops_32/main.slang": "0db6a973a1b485d762a92cc12aeb15ccddfeac5a5b54a2b20917a8167e113223",
+    "loops_32/reference.cu": "347b5d44972a43444dcdd429177d028fe74d352287e88cd1ef6fd235ccadc180",
+    "loops_32/reference.hlsl": "6c7bb3ef08664bc4298e7e52729b49cb16c6e7a03d438cdf23bc04b55b6768ae",
+    "loops_8/main.slang": "2270568e89af58e1d2275a29455981366851b3d7f1562f1b478433f573347853",
+    "loops_8/reference.cu": "5a3ae3280482a9832d88cd74d8596f4311620a2931460b390d2867760650c53e",
+    "loops_8/reference.hlsl": "d7fc0fbd5558fc4af363dc000ef0695dca79bf64bb527d6735c81c57d0d3ce25",
+    "material_32/main.slang": "15848c2c5f334f2f6a4c2d20fe1a4f4cf7c5373567aac6f9938307594e011835",
+    "material_32/reference.cu": "6464c8abd0cf4dc3b3e4db510a4af207a4d9be394d71b8d007c1a07e35c7938d",
+    "material_32/reference.hlsl": "35c6fcfc799d09b08455462118db6c28cde9d72e2033540b6a2e61516983d8de",
+    "material_8/main.slang": "bbdf0a9a39f77456fc2c456d6235d4e4dd46fce4fc064e52e57b9fe92a06c624",
+    "material_8/reference.cu": "53971734e88420690c7fd0d76511be229f69f82e5a8f842afcb51a3fd754f621",
+    "material_8/reference.hlsl": "60bf417d2c48d2f53a04e23a34a41afd46218033fe327ffa34bfed482b555154",
+    "registers_16/main.slang": "d7196c520cd9e0d17ad8465e594db632e5c86a5a04b2f47817bbb7c7a316dea1",
+    "registers_16/reference.cu": "80242ce09a649087f8536baa2700038ba45d1202ca6f67deab8a087f36faf1d0",
+    "registers_16/reference.hlsl": "5757aa01cac2e23eea68aea6097258059f48d70b27b83ed96bfe16663e9f28ec",
+    "registers_48/main.slang": "5f6b7cdb01329a82bb6f2147df864e1351694bc3953edd399855f4a4df5c1b3d",
+    "registers_48/reference.cu": "ae6cc472d53c16d6f482cf8cd61a7f39e04cf2e73903cd2f56d4d2eceb08f809",
+    "registers_48/reference.hlsl": "a4df6de403dc01f9d59713fea5c41d46a3514b96ff06a76c2e11bf7db2d4238c"
+  },
+  "source_suite_revision": "b77fd63e49bc790d91ef0683f40c352624183c2d",
+  "dependencies": {
+    "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc-builtins64_130.dll": "65813a86fbe8fe9ab6adff04275c7e9be9d4ca67fccdb868bb18a4f497155a6b",
+    "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\libdevice\\libdevice.10.bc": "9b9aa33c257f8b70e3d2033842affaf4c7ab45305007d10f5e96cb788c8dc3ad"
+  },
+  "collector": {
+    "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\run.py": "1b5942d81022d849c4c0d6369984b62007b819a10bf6a06b5d601e3e690e0905",
+    "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\harness\\measure.py": "0f0aef0838eb496b8554c762fc10dfb8fd2ae6b7b90060f13560e0db77d8d202"
+  },
+  "binaries": {
+    "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll": "75d48a22b9a2e4721cd83ce3dc841d72af03ae0d9b87adda49d9c64e0fe8e1ba",
+    "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll": "37d2195bcdc5db37a838a8eb4f286f502ea94d82319bb7de68751ad672f4ad6d",
+    "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll": "0c116703e4a417e4a21e3c1a5d8f40051d0bbb600332bb6a2fe9b4f8deae3962",
+    "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll": "11c5ab73aa4b0c02b11f22645cea6a2bacdf7626a67d52c976db141b26166f50",
+    "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\harness-build\\Release\\compare-compile.exe": "a761dceb0a99ed77dad6739a62f04c8c2ffbdddf46de7f3f115cbbd7b4b5140c",
+    "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\harness-build\\Release\\compare-runtime.exe": "4b4f75c6a59740e2d215473fb55718a0e55257e892170749464245c90b59f457",
+    "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\harness-build\\Release\\compare-profile.exe": "d5fc2ef57aa13412ec869e299b8ffaf0d0b915be934c459dd019b2b0bd79fd21"
+  },
+  "harness": {
+    "binary-cache.h": "15f749829d046567f4fbc065f5517e6e634fb2c8238605f71ee6479d4dad84eb",
+    "compile.cpp": "0ec5810673681b70e63700fb2dad8b3ab18b49ec2e5d86349373a5ded18c3c4c",
+    "runtime.cpp": "6a70be56786489fcc45a439ef0d69850bb94373bf8b627bb916eba94715f48e5"
+  },
+  "rows": [
+    {
+      "case": "material_32",
+      "complete": true,
+      "batch": 2048,
+      "elements": 2097152,
+      "compile": {
+        "slang-nvvm": {
+          "cold": {
+            "samples": [
+              {
+                "api_ms": 500.519,
+                "bytes": 4890,
+                "command_ms": 1699.8581999214366,
+                "round": 0
+              },
+              {
+                "api_ms": 491.827,
+                "bytes": 4890,
+                "command_ms": 1210.8136999886483,
+                "round": 0
+              },
+              {
+                "api_ms": 513.684,
+                "bytes": 4890,
+                "command_ms": 1551.4461999991909,
+                "round": 0
+              },
+              {
+                "api_ms": 499.47,
+                "bytes": 4890,
+                "command_ms": 1754.875799990259,
+                "round": 0
+              },
+              {
+                "api_ms": 496.216,
+                "bytes": 4890,
+                "command_ms": 1313.1134998984635,
+                "round": 0
+              },
+              {
+                "api_ms": 512.443,
+                "bytes": 4890,
+                "command_ms": 1183.4299999754876,
+                "round": 1
+              },
+              {
+                "api_ms": 521.475,
+                "bytes": 4890,
+                "command_ms": 1243.4880000073463,
+                "round": 1
+              },
+              {
+                "api_ms": 507.103,
+                "bytes": 4890,
+                "command_ms": 1256.045400048606,
+                "round": 1
+              },
+              {
+                "api_ms": 507.986,
+                "bytes": 4890,
+                "command_ms": 1365.5927000800148,
+                "round": 1
+              },
+              {
+                "api_ms": 506.145,
+                "bytes": 4890,
+                "command_ms": 1292.5138999707997,
+                "round": 1
+              },
+              {
+                "api_ms": 508.918,
+                "bytes": 4890,
+                "command_ms": 1268.8909000717103,
+                "round": 2
+              },
+              {
+                "api_ms": 499.187,
+                "bytes": 4890,
+                "command_ms": 1292.316900100559,
+                "round": 2
+              },
+              {
+                "api_ms": 489.458,
+                "bytes": 4890,
+                "command_ms": 1358.1573000410572,
+                "round": 2
+              },
+              {
+                "api_ms": 500.298,
+                "bytes": 4890,
+                "command_ms": 1382.6776000205427,
+                "round": 2
+              },
+              {
+                "api_ms": 506.989,
+                "bytes": 4890,
+                "command_ms": 1407.9541999381036,
+                "round": 2
+              }
+            ],
+            "hashes": [
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650"
+            ],
+            "timers": {
+              "api_ms": {
+                "samples": [
+                  500.519,
+                  491.827,
+                  513.684,
+                  499.47,
+                  496.216,
+                  512.443,
+                  521.475,
+                  507.103,
+                  507.986,
+                  506.145,
+                  508.918,
+                  499.187,
+                  489.458,
+                  500.298,
+                  506.989
+                ],
+                "median": 506.145,
+                "relative_mad": 0.012443074613006158
+              },
+              "command_ms": {
+                "samples": [
+                  1699.8581999214366,
+                  1210.8136999886483,
+                  1551.4461999991909,
+                  1754.875799990259,
+                  1313.1134998984635,
+                  1183.4299999754876,
+                  1243.4880000073463,
+                  1256.045400048606,
+                  1365.5927000800148,
+                  1292.5138999707997,
+                  1268.8909000717103,
+                  1292.316900100559,
+                  1358.1573000410572,
+                  1382.6776000205427,
+                  1407.9541999381036
+                ],
+                "median": 1313.1134998984635,
+                "relative_mad": 0.052976456435379196
+              }
+            }
+          },
+          "warm": {
+            "samples": [
+              {
+                "api_ms": 17.9319,
+                "bytes": 4890,
+                "command_ms": 19.151699962094426,
+                "round": 0
+              },
+              {
+                "api_ms": 17.9644,
+                "bytes": 4890,
+                "command_ms": 18.951799953356385,
+                "round": 0
+              },
+              {
+                "api_ms": 17.6016,
+                "bytes": 4890,
+                "command_ms": 21.34549990296364,
+                "round": 0
+              },
+              {
+                "api_ms": 17.22,
+                "bytes": 4890,
+                "command_ms": 18.18979997187853,
+                "round": 0
+              },
+              {
+                "api_ms": 18.5198,
+                "bytes": 4890,
+                "command_ms": 19.30059993173927,
+                "round": 0
+              },
+              {
+                "api_ms": 17.312,
+                "bytes": 4890,
+                "command_ms": 18.07689992710948,
+                "round": 1
+              },
+              {
+                "api_ms": 16.9646,
+                "bytes": 4890,
+                "command_ms": 18.055399996228516,
+                "round": 1
+              },
+              {
+                "api_ms": 17.7405,
+                "bytes": 4890,
+                "command_ms": 18.76119989901781,
+                "round": 1
+              },
+              {
+                "api_ms": 17.1627,
+                "bytes": 4890,
+                "command_ms": 18.08449998497963,
+                "round": 1
+              },
+              {
+                "api_ms": 17.212,
+                "bytes": 4890,
+                "command_ms": 18.172700074501336,
+                "round": 1
+              },
+              {
+                "api_ms": 17.2023,
+                "bytes": 4890,
+                "command_ms": 18.166599911637604,
+                "round": 2
+              },
+              {
+                "api_ms": 18.0218,
+                "bytes": 4890,
+                "command_ms": 19.230600097216666,
+                "round": 2
+              },
+              {
+                "api_ms": 17.208,
+                "bytes": 4890,
+                "command_ms": 18.19259999319911,
+                "round": 2
+              },
+              {
+                "api_ms": 17.4775,
+                "bytes": 4890,
+                "command_ms": 18.362600007094443,
+                "round": 2
+              },
+              {
+                "api_ms": 17.5949,
+                "bytes": 4890,
+                "command_ms": 18.553900066763163,
+                "round": 2
+              }
+            ],
+            "hashes": [
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650",
+              "f41b71b7597003749b9b48713f8c5e3411e0ff60829645512cb33e7686843650"
+            ],
+            "timers": {
+              "api_ms": {
+                "samples": [
+                  17.9319,
+                  17.9644,
+                  17.6016,
+                  17.22,
+                  18.5198,
+                  17.312,
+                  16.9646,
+                  17.7405,
+                  17.1627,
+                  17.212,
+                  17.2023,
+                  18.0218,
+                  17.208,
+                  17.4775,
+                  17.5949
+                ],
+                "median": 17.4775,
+                "relative_mad": 0.01541982548991565
+              },
+              "command_ms": {
+                "samples": [
+                  19.151699962094426,
+                  18.951799953356385,
+                  21.34549990296364,
+                  18.18979997187853,
+                  19.30059993173927,
+                  18.07689992710948,
+                  18.055399996228516,
+                  18.76119989901781,
+                  18.08449998497963,
+                  18.172700074501336,
+                  18.166599911637604,
+                  19.230600097216666,
+                  18.19259999319911,
+                  18.362600007094443,
+                  18.553900066763163
+                ],
+                "median": 18.362600007094443,
+                "relative_mad": 0.015558803212757556
+              }
+            }
+          }
+        },
+        "slang": {
+          "cold": {
+            "samples": [
+              {
+                "api_ms": 471.723,
+                "bytes": 13769,
+                "command_ms": 1165.8153999596834,
+                "round": 0
+              },
+              {
+                "api_ms": 453.235,
+                "bytes": 13769,
+                "command_ms": 1551.3246998889372,
+                "round": 0
+              },
+              {
+                "api_ms": 451.496,
+                "bytes": 13769,
+                "command_ms": 1641.9609000440687,
+                "round": 0
+              },
+              {
+                "api_ms": 464.187,
+                "bytes": 13769,
+                "command_ms": 1180.597500060685,
+                "round": 0
+              },
+              {
+                "api_ms": 483.102,
+                "bytes": 13769,
+                "command_ms": 1325.4093000432476,
+                "round": 0
+              },
+              {
+                "api_ms": 470.368,
+                "bytes": 13769,
+                "command_ms": 1242.8162000142038,
+                "round": 1
+              },
+              {
+                "api_ms": 455.605,
+                "bytes": 13769,
+                "command_ms": 1259.237900027074,
+                "round": 1
+              },
+              {
+                "api_ms": 445.829,
+                "bytes": 13769,
+                "command_ms": 1299.7876999434084,
+                "round": 1
+              },
+              {
+                "api_ms": 468.648,
+                "bytes": 13769,
+                "command_ms": 1524.6711999643594,
+                "round": 1
+              },
+              {
+                "api_ms": 472.986,
+                "bytes": 13769,
+                "command_ms": 1223.8747000228614,
+                "round": 1
+              },
+              {
+                "api_ms": 457.42,
+                "bytes": 13769,
+                "command_ms": 1286.0485999844968,
+                "round": 2
+              },
+              {
+                "api_ms": 448.55,
+                "bytes": 13769,
+                "command_ms": 1130.5967000080273,
+                "round": 2
+              },
+              {
+                "api_ms": 451.826,
+                "bytes": 13769,
+                "command_ms": 1256.0050000902265,
+                "round": 2
+              },
+              {
+                "api_ms": 477.952,
+                "bytes": 13769,
+                "command_ms": 1671.643599984236,
+                "round": 2
+              },
+              {
+                "api_ms": 446.654,
+                "bytes": 13769,
+                "command_ms": 1305.4689000127837,
+                "round": 2
+              }
+            ],
+            "hashes": [
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3"
+            ],
+            "timers": {
+              "api_ms": {
+                "samples": [
+                  471.723,
+                  453.235,
+                  451.496,
+                  464.187,
+                  483.102,
+                  470.368,
+                  455.605,
+                  445.829,
+                  468.648,
+                  472.986,
+                  457.42,
+                  448.55,
+                  451.826,
+                  477.952,
+                  446.654
+                ],
+                "median": 457.42,
+                "relative_mad": 0.023536356084124042
+              },
+              "command_ms": {
+                "samples": [
+                  1165.8153999596834,
+                  1551.3246998889372,
+                  1641.9609000440687,
+                  1180.597500060685,
+                  1325.4093000432476,
+                  1242.8162000142038,
+                  1259.237900027074,
+                  1299.7876999434084,
+                  1524.6711999643594,
+                  1223.8747000228614,
+                  1286.0485999844968,
+                  1130.5967000080273,
+                  1256.0050000902265,
+                  1671.643599984236,
+                  1305.4689000127837
+                ],
+                "median": 1286.0485999844968,
+                "relative_mad": 0.0483449069983708
+              }
+            }
+          },
+          "warm": {
+            "samples": [
+              {
+                "api_ms": 39.584,
+                "bytes": 13769,
+                "command_ms": 40.36220000125468,
+                "round": 0
+              },
+              {
+                "api_ms": 38.7589,
+                "bytes": 13769,
+                "command_ms": 39.53650000039488,
+                "round": 0
+              },
+              {
+                "api_ms": 39.2722,
+                "bytes": 13769,
+                "command_ms": 40.09180003777146,
+                "round": 0
+              },
+              {
+                "api_ms": 37.4738,
+                "bytes": 13769,
+                "command_ms": 38.197900052182376,
+                "round": 0
+              },
+              {
+                "api_ms": 39.158,
+                "bytes": 13769,
+                "command_ms": 39.91569997742772,
+                "round": 0
+              },
+              {
+                "api_ms": 37.0405,
+                "bytes": 13769,
+                "command_ms": 37.935700034722686,
+                "round": 1
+              },
+              {
+                "api_ms": 37.3341,
+                "bytes": 13769,
+                "command_ms": 38.156299968250096,
+                "round": 1
+              },
+              {
+                "api_ms": 37.6413,
+                "bytes": 13769,
+                "command_ms": 38.448299979791045,
+                "round": 1
+              },
+              {
+                "api_ms": 34.9738,
+                "bytes": 13769,
+                "command_ms": 35.8159999595955,
+                "round": 1
+              },
+              {
+                "api_ms": 36.8262,
+                "bytes": 13769,
+                "command_ms": 37.89989999495447,
+                "round": 1
+              },
+              {
+                "api_ms": 37.3525,
+                "bytes": 13769,
+                "command_ms": 38.12869999092072,
+                "round": 2
+              },
+              {
+                "api_ms": 37.3894,
+                "bytes": 13769,
+                "command_ms": 38.31229999195784,
+                "round": 2
+              },
+              {
+                "api_ms": 35.9387,
+                "bytes": 13769,
+                "command_ms": 36.82720009237528,
+                "round": 2
+              },
+              {
+                "api_ms": 38.2277,
+                "bytes": 13769,
+                "command_ms": 39.13389996159822,
+                "round": 2
+              },
+              {
+                "api_ms": 36.9049,
+                "bytes": 13769,
+                "command_ms": 37.70210000220686,
+                "round": 2
+              }
+            ],
+            "hashes": [
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3",
+              "a3cd2272072044f768076f4aac1a06e9cba827bc8795d0b5bdd48c196e2739a3"
+            ],
+            "timers": {
+              "api_ms": {
+                "samples": [
+                  39.584,
+                  38.7589,
+                  39.2722,
+                  37.4738,
+                  39.158,
+                  37.0405,
+                  37.3341,
+                  37.6413,
+                  34.9738,
+                  36.8262,
+                  37.3525,
+                  37.3894,
+                  35.9387,
+                  38.2277,
+                  36.9049
+                ],
+                "median": 37.3894,
+                "relative_mad": 0.01506309274821211
+              },
+              "command_ms": {
+                "samples": [
+                  40.36220000125468,
+                  39.53650000039488,
+                  40.09180003777146,
+                  38.197900052182376,
+                  39.91569997742772,
+                  37.935700034722686,
+                  38.156299968250096,
+                  38.448299979791045,
+                  35.8159999595955,
+                  37.89989999495447,
+                  38.12869999092072,
+                  38.31229999195784,
+                  36.82720009237528,
+                  39.13389996159822,
+                  37.70210000220686
+                ],
+                "median": 38.197900052182376,
+                "relative_mad": 0.01297977242985083
+              }
+            }
+          }
+        },
+        "nvrtc": {
+          "cold": {
+            "samples": [
+              {
+                "api_ms": 44.0554,
+                "bytes": 3523,
+                "command_ms": 813.1250001024455,
+                "round": 0
+              },
+              {
+                "api_ms": 44.0912,
+                "bytes": 3523,
+                "command_ms": 818.9440000569448,
+                "round": 0
+              },
+              {
+                "api_ms": 52.3332,
+                "bytes": 3523,
+                "command_ms": 751.0020000627264,
+                "round": 0
+              },
+              {
+                "api_ms": 51.5377,
+                "bytes": 3523,
+                "command_ms": 1101.7650000285357,
+                "round": 0
+              },
+              {
+                "api_ms": 45.4042,
+                "bytes": 3523,
+                "command_ms": 885.9349999111146,
+                "round": 0
+              },
+              {
+                "api_ms": 46.4615,
+                "bytes": 3523,
+                "command_ms": 873.7736999755725,
+                "round": 1
+              },
+              {
+                "api_ms": 44.6081,
+                "bytes": 3523,
+                "command_ms": 1056.2221000436693,
+                "round": 1
+              },
+              {
+                "api_ms": 45.2618,
+                "bytes": 3523,
+                "command_ms": 770.3409000532702,
+                "round": 1
+              },
+              {
+                "api_ms": 45.4153,
+                "bytes": 3523,
+                "command_ms": 762.942900066264,
+                "round": 1
+              },
+              {
+                "api_ms": 45.2015,
+                "bytes": 3523,
+                "command_ms": 827.0300000440329,
+                "round": 1
+              },
+              {
+                "api_ms": 44.5668,
+                "bytes": 3523,
+                "command_ms": 879.0977000026032,
+                "round": 2
+              },
+              {
+                "api_ms": 45.1374,
+                "bytes": 3523,
+                "command_ms": 912.8361000912264,
+                "round": 2
+              },
+              {
+                "api_ms": 44.8487,
+                "bytes": 3523,
+                "command_ms": 684.7899999702349,
+                "round": 2
+              },
+              {
+                "api_ms": 43.0438,
+                "bytes": 3523,
+                "command_ms": 929.9575999611989,
+                "round": 2
+              },
+              {
+                "api_ms": 44.0023,
+                "bytes": 3523,
+                "command_ms": 1035.399799933657,
+                "round": 2
+              }
+            ],
+            "hashes": [
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1"
+            ],
+            "timers": {
+              "api_ms": {
+                "samples": [
+                  44.0554,
+                  44.0912,
+                  52.3332,
+                  51.5377,
+                  45.4042,
+                  46.4615,
+                  44.6081,
+                  45.2618,
+                  45.4153,
+                  45.2015,
+                  44.5668,
+                  45.1374,
+                  44.8487,
+                  43.0438,
+                  44.0023
+                ],
+                "median": 45.1374,
+                "relative_mad": 0.012641401587153865
+              },
+              "command_ms": {
+                "samples": [
+                  813.1250001024455,
+                  818.9440000569448,
+                  751.0020000627264,
+                  1101.7650000285357,
+                  885.9349999111146,
+                  873.7736999755725,
+                  1056.2221000436693,
+                  770.3409000532702,
+                  762.942900066264,
+                  827.0300000440329,
+                  879.0977000026032,
+                  912.8361000912264,
+                  684.7899999702349,
+                  929.9575999611989,
+                  1035.399799933657
+                ],
+                "median": 873.7736999755725,
+                "relative_mad": 0.06941007708840694
+              }
+            }
+          },
+          "warm": {
+            "samples": [
+              {
+                "api_ms": 8.3438,
+                "bytes": 3523,
+                "command_ms": 9.009100031107664,
+                "round": 0
+              },
+              {
+                "api_ms": 8.4429,
+                "bytes": 3523,
+                "command_ms": 9.158100001513958,
+                "round": 0
+              },
+              {
+                "api_ms": 8.7073,
+                "bytes": 3523,
+                "command_ms": 9.27019992377609,
+                "round": 0
+              },
+              {
+                "api_ms": 8.1063,
+                "bytes": 3523,
+                "command_ms": 8.83019994944334,
+                "round": 0
+              },
+              {
+                "api_ms": 7.5467,
+                "bytes": 3523,
+                "command_ms": 8.18709994200617,
+                "round": 0
+              },
+              {
+                "api_ms": 7.7956,
+                "bytes": 3523,
+                "command_ms": 8.387099951505661,
+                "round": 1
+              },
+              {
+                "api_ms": 7.3676,
+                "bytes": 3523,
+                "command_ms": 7.964899996295571,
+                "round": 1
+              },
+              {
+                "api_ms": 7.4591,
+                "bytes": 3523,
+                "command_ms": 8.14010004978627,
+                "round": 1
+              },
+              {
+                "api_ms": 7.6388,
+                "bytes": 3523,
+                "command_ms": 8.293100050650537,
+                "round": 1
+              },
+              {
+                "api_ms": 7.9296,
+                "bytes": 3523,
+                "command_ms": 8.477100054733455,
+                "round": 1
+              },
+              {
+                "api_ms": 8.1804,
+                "bytes": 3523,
+                "command_ms": 8.840899914503098,
+                "round": 2
+              },
+              {
+                "api_ms": 7.9514,
+                "bytes": 3523,
+                "command_ms": 8.726199972443283,
+                "round": 2
+              },
+              {
+                "api_ms": 8.4518,
+                "bytes": 3523,
+                "command_ms": 9.137800079770386,
+                "round": 2
+              },
+              {
+                "api_ms": 7.8773,
+                "bytes": 3523,
+                "command_ms": 8.474600035697222,
+                "round": 2
+              },
+              {
+                "api_ms": 7.9885,
+                "bytes": 3523,
+                "command_ms": 8.690299931913614,
+                "round": 2
+              }
+            ],
+            "hashes": [
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1",
+              "e8b357c2a55765e38cc29dc642d56c993bc56ee8e1477ffcdd0595cb757188d1"
+            ],
+            "timers": {
+              "api_ms": {
+                "samples": [
+                  8.3438,
+                  8.4429,
+                  8.7073,
+                  8.1063,
+                  7.5467,
+                  7.7956,
+                  7.3676,
+                  7.4591,
+                  7.6388,
+                  7.9296,
+                  8.1804,
+                  7.9514,
+                  8.4518,
+                  7.8773,
+                  7.9885
+                ],
+                "median": 7.9514,
+                "relative_mad": 0.0393138315265236
+              },
+              "command_ms": {
+                "samples": [
+                  9.009100031107664,
+                  9.158100001513958,
+                  9.27019992377609,
+                  8.83019994944334,
+                  8.18709994200617,
+                  8.387099951505661,
+                  7.964899996295571,
+                  8.14010004978627,
+                  8.293100050650537,
+                  8.477100054733455,
+                  8.840899914503098,
+                  8.726199972443283,
+                  9.137800079770386,
+                  8.474600035697222,
+                  8.690299931913614
+                ],
+                "median": 8.690299931913614,
+                "relative_mad": 0.03668459106035132
+              }
+            }
+          }
+        }
+      },
+      "runtime": {
+        "slang-nvvm": [
+          {
+            "validated": true,
+            "compiler": "2026.18.3-445-ge627c299d",
+            "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+            "gpu_ms": [
+              0.047690918,
+              0.0477416992,
+              0.0473823242,
+              0.0484560547,
+              0.0482612305,
+              0.0476308594,
+              0.0478969727,
+              0.0484423828,
+              0.0476704102,
+              0.0479619141
+            ],
+            "adapter": "NVIDIA GeForce RTX 4090",
+            "timestamp_frequency": 1000000,
+            "round": 0
+          },
+          {
+            "validated": true,
+            "compiler": "2026.18.3-445-ge627c299d",
+            "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+            "gpu_ms": [
+              0.0465708008,
+              0.0446352539,
+              0.0447382812,
+              0.0447426758,
+              0.0448178711,
+              0.0448320313,
+              0.0481689453,
+              0.0482338867,
+              0.0475864258,
+              0.0477539062
+            ],
+            "adapter": "NVIDIA GeForce RTX 4090",
+            "timestamp_frequency": 1000000,
+            "round": 1
+          },
+          {
+            "validated": true,
+            "compiler": "2026.18.3-445-ge627c299d",
+            "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+            "gpu_ms": [
+              0.0477832031,
+              0.0475981445,
+              0.0476743164,
+              0.0480336914,
+              0.0478842773,
+              0.0467836914,
+              0.0476816406,
+              0.0479560547,
+              0.0478344727,
+              0.0482680664
+            ],
+            "adapter": "NVIDIA GeForce RTX 4090",
+            "timestamp_frequency": 1000000,
+            "round": 2
+          }
+        ],
+        "slang": [
+          {
+            "validated": true,
+            "compiler": "2026.18.3-445-ge627c299d",
+            "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+            "gpu_ms": [
+              0.0448222656,
+              0.0448105469,
+              0.0449248047,
+              0.0449443359,
+              0.045862793,
+              0.0481455078,
+              0.0482260742,
+              0.0481142578,
+              0.0477128906,
+              0.0477280273
+            ],
+            "adapter": "NVIDIA GeForce RTX 4090",
+            "timestamp_frequency": 1000000,
+            "round": 0
+          },
+          {
+            "validated": true,
+            "compiler": "2026.18.3-445-ge627c299d",
+            "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+            "gpu_ms": [
+              0.0474360352,
+              0.0494863281,
+              0.0478701172,
+              0.047621582,
+              0.0490268555,
+              0.0466337891,
+              0.0477412109,
+              0.0476621094,
+              0.0476918945,
+              0.0468085938
+            ],
+            "adapter": "NVIDIA GeForce RTX 4090",
+            "timestamp_frequency": 1000000,
+            "round": 1
+          },
+          {
+            "validated": true,
+            "compiler": "2026.18.3-445-ge627c299d",
+            "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+            "gpu_ms": [
+              0.0467802734,
+              0.0477446289,
+              0.0487958984,
+              0.0484018555,
+              0.0477929687,
+              0.0480585938,
+              0.0480141602,
+              0.0482382813,
+              0.0479638672,
+              0.0480629883
+            ],
+            "adapter": "NVIDIA GeForce RTX 4090",
+            "timestamp_frequency": 1000000,
+            "round": 2
+          }
+        ],
+        "nvrtc": [
+          {
+            "validated": true,
+            "compiler": "2026.18.3-445-ge627c299d",
+            "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+            "gpu_ms": [
+              0.0590073242,
+              0.059012207,
+              0.0593642578,
+              0.0590639648,
+              0.0591464844,
+              0.0587646484,
+              0.0588637695,
+              0.0592163086,
+              0.0593676758,
+              0.0592348633
+            ],
+            "adapter": "NVIDIA GeForce RTX 4090",
+            "timestamp_frequency": 1000000,
+            "round": 0
+          },
+          {
+            "validated": true,
+            "compiler": "2026.18.3-445-ge627c299d",
+            "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+            "gpu_ms": [
+              0.0588476562,
+              0.058965332,
+              0.0588300781,
+              0.0589086914,
+              0.0594208984,
+              0.0590224609,
+              0.0593154297,
+              0.0583261719,
+              0.0591542969,
+              0.0591259766
+            ],
+            "adapter": "NVIDIA GeForce RTX 4090",
+            "timestamp_frequency": 1000000,
+            "round": 1
+          },
+          {
+            "validated": true,
+            "compiler": "2026.18.3-445-ge627c299d",
+            "rhi": "b856e6350ea09f63a16a6c7497faa1d741fdd735",
+            "gpu_ms": [
+              0.0552338867,
+              0.0552460938,
+              0.0552597656,
+              0.0570141602,
+              0.0593105469,
+              0.0592407227,
+              0.0593481445,
+              0.0594570313,
+              0.0590053711,
+              0.0582802734
+            ],
+            "adapter": "NVIDIA GeForce RTX 4090",
+            "timestamp_frequency": 1000000,
+            "round": 2
+          }
+        ]
+      },
+      "runtime_summary": {
+        "slang-nvvm": {
+          "samples": [
+            0.047690918,
+            0.0477416992,
+            0.0473823242,
+            0.0484560547,
+            0.0482612305,
+            0.0476308594,
+            0.0478969727,
+            0.0484423828,
+            0.0476704102,
+            0.0479619141,
+            0.0465708008,
+            0.0446352539,
+            0.0447382812,
+            0.0447426758,
+            0.0448178711,
+            0.0448320313,
+            0.0481689453,
+            0.0482338867,
+            0.0475864258,
+            0.0477539062,
+            0.0477832031,
+            0.0475981445,
+            0.0476743164,
+            0.0480336914,
+            0.0478842773,
+            0.0467836914,
+            0.0476816406,
+            0.0479560547,
+            0.0478344727,
+            0.0482680664
+          ],
+          "median": 0.0477163086,
+          "relative_mad": 0.005899327887237325
+        },
+        "slang": {
+          "samples": [
+            0.0448222656,
+            0.0448105469,
+            0.0449248047,
+            0.0449443359,
+            0.045862793,
+            0.0481455078,
+            0.0482260742,
+            0.0481142578,
+            0.0477128906,
+            0.0477280273,
+            0.0474360352,
+            0.0494863281,
+            0.0478701172,
+            0.047621582,
+            0.0490268555,
+            0.0466337891,
+            0.0477412109,
+            0.0476621094,
+            0.0476918945,
+            0.0468085938,
+            0.0467802734,
+            0.0477446289,
+            0.0487958984,
+            0.0484018555,
+            0.0477929687,
+            0.0480585938,
+            0.0480141602,
+            0.0482382813,
+            0.0479638672,
+            0.0480629883
+          ],
+          "median": 0.0477429199,
+          "relative_mad": 0.00810513686239788
+        },
+        "nvrtc": {
+          "samples": [
+            0.0590073242,
+            0.059012207,
+            0.0593642578,
+            0.0590639648,
+            0.0591464844,
+            0.0587646484,
+            0.0588637695,
+            0.0592163086,
+            0.0593676758,
+            0.0592348633,
+            0.0588476562,
+            0.058965332,
+            0.0588300781,
+            0.0589086914,
+            0.0594208984,
+            0.0590224609,
+            0.0593154297,
+            0.0583261719,
+            0.0591542969,
+            0.0591259766,
+            0.0552338867,
+            0.0552460938,
+            0.0552597656,
+            0.0570141602,
+            0.0593105469,
+            0.0592407227,
+            0.0593481445,
+            0.0594570313,
+            0.0590053711,
+            0.0582802734
+          ],
+          "median": 0.05901733395,
+          "relative_mad": 0.003735496594725454
+        }
+      },
+      "lifecycle": {
+        "slang-nvvm": {
+          "cold": [
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 115.3778,
+                "composition": 0.0085,
+                "dll_load": 284.8358,
+                "entry_point": 0.0009,
+                "global_session": 105.3006,
+                "link": 0.0036,
+                "module_load": 8.7579,
+                "other": 0.0688000000001,
+                "output_copy": 0.0004,
+                "request_cleanup": 0.0793,
+                "session_create": 0.0242
+              },
+              "compiler_kind": "slang-nvvm",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+              "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+              "api_ms": 514.4578,
+              "bytes": 4890,
+              "command_ms": 1373.4925999306142
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 116.4095,
+                "composition": 0.0077,
+                "dll_load": 278.9357,
+                "entry_point": 0.0009,
+                "global_session": 102.6145,
+                "link": 0.003,
+                "module_load": 9.5894,
+                "other": 0.0590999999999,
+                "output_copy": 0.0017,
+                "request_cleanup": 0.0783,
+                "session_create": 0.023
+              },
+              "compiler_kind": "slang-nvvm",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+              "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+              "api_ms": 507.7228,
+              "bytes": 4890,
+              "command_ms": 1375.6118000019342
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 101.7018,
+                "composition": 0.0078,
+                "dll_load": 282.7369,
+                "entry_point": 0.0009,
+                "global_session": 100.6227,
+                "link": 0.0032,
+                "module_load": 9.1213,
+                "other": 0.0716,
+                "output_copy": 0.0004,
+                "request_cleanup": 0.0947,
+                "session_create": 0.0254
+              },
+              "compiler_kind": "slang-nvvm",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+              "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+              "api_ms": 494.3867,
+              "bytes": 4890,
+              "command_ms": 1710.1267999969423
+            }
+          ],
+          "warm": [
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 13.3237,
+                "composition": 0.0028,
+                "entry_point": 0.0007,
+                "link": 0.0008,
+                "module_load": 2.968,
+                "other": 0.0096,
+                "output_copy": 0.0026,
+                "request_cleanup": 0.0576,
+                "session_create": 0.013
+              },
+              "compiler_kind": "slang-nvvm",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+              "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+              "api_ms": 16.3788,
+              "bytes": 4890,
+              "command_ms": 17.19270006287843
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 14.3437,
+                "composition": 0.0032,
+                "entry_point": 0.0004,
+                "link": 0.0007,
+                "module_load": 3.0837,
+                "other": 0.0106,
+                "output_copy": 0.0059,
+                "request_cleanup": 0.0855,
+                "session_create": 0.0098
+              },
+              "compiler_kind": "slang-nvvm",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+              "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+              "api_ms": 17.5435,
+              "bytes": 4890,
+              "command_ms": 18.57620000373572
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 13.6422,
+                "composition": 0.0028,
+                "entry_point": 0.0005,
+                "link": 0.0005,
+                "module_load": 3.0181,
+                "other": 0.0102,
+                "output_copy": 0.0003,
+                "request_cleanup": 0.0751,
+                "session_create": 0.0155
+              },
+              "compiler_kind": "slang-nvvm",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\cuda\\libnvvm-windows-x86_64-13.0.48-archive\\nvvm\\bin\\x64\\nvvm64_40_0.dll",
+              "provider_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-llvm-nvvm.dll",
+              "api_ms": 16.7652,
+              "bytes": 4890,
+              "command_ms": 17.66510005109012
+            }
+          ]
+        },
+        "slang": {
+          "cold": [
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 70.5749,
+                "composition": 0.0076,
+                "dll_load": 277.4442,
+                "entry_point": 0.0007,
+                "global_session": 102.4995,
+                "link": 0.003,
+                "module_load": 8.2524,
+                "other": 0.0582,
+                "output_copy": 0.0052,
+                "request_cleanup": 0.0925,
+                "session_create": 0.0265
+              },
+              "compiler_kind": "slang",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 458.9647,
+              "bytes": 13769,
+              "command_ms": 1313.9152000658214
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 68.2559,
+                "composition": 0.0076,
+                "dll_load": 276.8333,
+                "entry_point": 0.0006,
+                "global_session": 108.9014,
+                "link": 0.0034,
+                "module_load": 9.4527,
+                "other": 0.0760999999999,
+                "output_copy": 0.0059,
+                "request_cleanup": 0.106,
+                "session_create": 0.038
+              },
+              "compiler_kind": "slang",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 463.6809,
+              "bytes": 13769,
+              "command_ms": 1134.2188999988139
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 61.4062,
+                "composition": 0.0077,
+                "dll_load": 299.2254,
+                "entry_point": 0.0009,
+                "global_session": 104.018,
+                "link": 0.003,
+                "module_load": 8.3401,
+                "other": 0.0549,
+                "output_copy": 0.0034,
+                "request_cleanup": 0.0778,
+                "session_create": 0.0238
+              },
+              "compiler_kind": "slang",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 473.1612,
+              "bytes": 13769,
+              "command_ms": 1238.6759999208152
+            }
+          ],
+          "warm": [
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 34.7043,
+                "composition": 0.0033,
+                "entry_point": 0.0004,
+                "link": 0.0006,
+                "module_load": 3.7637,
+                "other": 0.0123,
+                "output_copy": 0.004,
+                "request_cleanup": 0.0766,
+                "session_create": 0.0151
+              },
+              "compiler_kind": "slang",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 38.5803,
+              "bytes": 13769,
+              "command_ms": 39.380399975925684
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 34.0172,
+                "composition": 0.0033,
+                "entry_point": 0.0007,
+                "link": 0.0007,
+                "module_load": 3.0797,
+                "other": 0.0129,
+                "output_copy": 0.0041,
+                "request_cleanup": 0.0988,
+                "session_create": 0.0186
+              },
+              "compiler_kind": "slang",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 37.236,
+              "bytes": 13769,
+              "command_ms": 38.08919992297888
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 33.4958,
+                "composition": 0.0033,
+                "entry_point": 0.0006,
+                "link": 0.0007,
+                "module_load": 3.4588,
+                "other": 0.0127,
+                "output_copy": 0.0039,
+                "request_cleanup": 0.0913,
+                "session_create": 0.0192
+              },
+              "compiler_kind": "slang",
+              "compiler_library": "C:\\Users\\jvepsalainen\\github\\jvepsalainen-nv\\slang-nvvm-comparison\\build\\investigation\\package\\bin\\slang-compiler.dll",
+              "downstream_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 37.0863,
+              "bytes": 13769,
+              "command_ms": 38.094400078989565
+            }
+          ]
+        },
+        "nvrtc": {
+          "cold": [
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 36.7695,
+                "dll_load": 8.7713,
+                "other": 0.0231,
+                "output_copy": 0.0003,
+                "program_create": 0.0048,
+                "request_cleanup": 0.0015
+              },
+              "compiler_kind": "nvrtc",
+              "compiler_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 45.5705,
+              "bytes": 3523,
+              "command_ms": 890.334099996835
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 36.022,
+                "dll_load": 8.9729,
+                "other": 0.0235,
+                "output_copy": 0.0003,
+                "program_create": 0.005,
+                "request_cleanup": 0.0013
+              },
+              "compiler_kind": "nvrtc",
+              "compiler_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 45.025,
+              "bytes": 3523,
+              "command_ms": 953.9873000467196
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 36.2083,
+                "dll_load": 8.8524,
+                "other": 0.0263,
+                "output_copy": 0.0003,
+                "program_create": 0.0065,
+                "request_cleanup": 0.0012
+              },
+              "compiler_kind": "nvrtc",
+              "compiler_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 45.095,
+              "bytes": 3523,
+              "command_ms": 719.7672999463975
+            }
+          ],
+          "warm": [
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 7.9658,
+                "other": 0.0028,
+                "output_copy": 0.0001,
+                "program_create": 0.0021,
+                "request_cleanup": 0.0006
+              },
+              "compiler_kind": "nvrtc",
+              "compiler_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 7.9714,
+              "bytes": 3523,
+              "command_ms": 8.479999960400164
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 7.4155,
+                "other": 0.0025,
+                "output_copy": 0.0001,
+                "program_create": 0.0022,
+                "request_cleanup": 0.0008
+              },
+              "compiler_kind": "nvrtc",
+              "compiler_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 7.4211,
+              "bytes": 3523,
+              "command_ms": 8.017300046049058
+            },
+            {
+              "mode": "compiler_lifecycle",
+              "phases_ms": {
+                "code_generation": 6.9793,
+                "other": 0.0021,
+                "output_copy": 0.0002,
+                "program_create": 0.0019,
+                "request_cleanup": 0.0008
+              },
+              "compiler_kind": "nvrtc",
+              "compiler_library": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\x64\\nvrtc64_130_0.dll",
+              "api_ms": 6.9843,
+              "bytes": 3523,
+              "command_ms": 7.466499926522374
+            }
+          ]
+        }
+      },
+      "stable": true
+    }
+  ]
+}

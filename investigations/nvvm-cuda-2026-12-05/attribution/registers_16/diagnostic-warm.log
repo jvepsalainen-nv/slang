@@ -1,0 +1,24 @@
+INVESTIGATION libnvvm create=0.000600 add_module=0.003400 add_libdevice=0.000100 verify=1.212300 verify_log=0.000800 compile=18.558600 cleanup=0.027600
+INVESTIGATION nvvm_route link_optimize=1.137200 lower_bitcast=0.014500 legalize=0.044100 validate_plan=0.121400 provider_load=95.668600 device_library=0.000300 emit_ir=0.825500 dump=0.000900 downstream=23.200800 cleanup=0.034700
+INVESTIGATION libnvvm create=0.000700 add_module=0.000900 add_libdevice=0.000000 verify=0.392400 verify_log=0.000500 compile=16.558000 cleanup=0.007900
+INVESTIGATION nvvm_route link_optimize=0.960700 lower_bitcast=0.012500 legalize=0.035300 validate_plan=0.081800 provider_load=0.000200 device_library=0.000000 emit_ir=0.494200 dump=0.000100 downstream=17.072700 cleanup=0.037300
+INVESTIGATION libnvvm create=0.001300 add_module=0.001200 add_libdevice=0.000000 verify=0.415400 verify_log=0.000500 compile=16.133200 cleanup=0.007600
+INVESTIGATION nvvm_route link_optimize=0.953900 lower_bitcast=0.012500 legalize=0.034500 validate_plan=0.082400 provider_load=0.000200 device_library=0.000000 emit_ir=0.505300 dump=0.000200 downstream=16.620100 cleanup=0.041900
+INVESTIGATION libnvvm create=0.001200 add_module=0.002300 add_libdevice=0.000000 verify=0.421100 verify_log=0.000600 compile=16.102300 cleanup=0.019500
+INVESTIGATION nvvm_route link_optimize=1.021800 lower_bitcast=0.012400 legalize=0.034900 validate_plan=0.081700 provider_load=0.000300 device_library=0.000000 emit_ir=0.510700 dump=0.000100 downstream=16.606700 cleanup=0.041400
+INVESTIGATION libnvvm create=0.000800 add_module=0.001200 add_libdevice=0.000000 verify=0.416200 verify_log=0.000500 compile=16.504200 cleanup=0.009000
+INVESTIGATION nvvm_route link_optimize=0.939100 lower_bitcast=0.012500 legalize=0.035200 validate_plan=0.082800 provider_load=0.000200 device_library=0.000000 emit_ir=0.518800 dump=0.000100 downstream=16.993800 cleanup=0.033400
+INVESTIGATION libnvvm create=0.001900 add_module=0.002900 add_libdevice=0.000000 verify=0.485900 verify_log=0.000900 compile=16.683500 cleanup=0.023100
+INVESTIGATION nvvm_route link_optimize=1.025300 lower_bitcast=0.013700 legalize=0.037100 validate_plan=0.086600 provider_load=0.000300 device_library=0.000100 emit_ir=0.560600 dump=0.000200 downstream=17.259800 cleanup=0.035600
+INVESTIGATION libnvvm create=0.001500 add_module=0.001600 add_libdevice=0.000000 verify=0.501200 verify_log=0.000900 compile=16.460600 cleanup=0.007300
+INVESTIGATION nvvm_route link_optimize=1.004200 lower_bitcast=0.013500 legalize=0.036800 validate_plan=0.085900 provider_load=0.000200 device_library=0.000000 emit_ir=0.561400 dump=0.000100 downstream=17.033400 cleanup=0.031800
+INVESTIGATION libnvvm create=0.001400 add_module=0.001400 add_libdevice=0.000000 verify=0.455300 verify_log=0.000500 compile=16.529800 cleanup=0.008700
+INVESTIGATION nvvm_route link_optimize=1.074900 lower_bitcast=0.013500 legalize=0.036200 validate_plan=0.086700 provider_load=0.000200 device_library=0.000100 emit_ir=0.551100 dump=0.000100 downstream=17.057700 cleanup=0.032700
+INVESTIGATION libnvvm create=0.001700 add_module=0.001600 add_libdevice=0.000100 verify=0.481800 verify_log=0.001600 compile=16.662200 cleanup=0.008400
+INVESTIGATION nvvm_route link_optimize=1.013300 lower_bitcast=0.013500 legalize=0.036900 validate_plan=0.086500 provider_load=0.000200 device_library=0.000000 emit_ir=0.562600 dump=0.000200 downstream=17.218800 cleanup=0.035400
+INVESTIGATION libnvvm create=0.001600 add_module=0.001700 add_libdevice=0.000000 verify=0.462800 verify_log=0.000800 compile=16.679200 cleanup=0.008400
+INVESTIGATION nvvm_route link_optimize=1.021900 lower_bitcast=0.013500 legalize=0.036400 validate_plan=0.086100 provider_load=0.000200 device_library=0.000000 emit_ir=0.550100 dump=0.000100 downstream=17.213700 cleanup=0.036200
+INVESTIGATION libnvvm create=0.001400 add_module=0.001500 add_libdevice=0.000000 verify=0.455400 verify_log=0.000900 compile=16.182800 cleanup=0.022100
+INVESTIGATION nvvm_route link_optimize=1.005400 lower_bitcast=0.013400 legalize=0.036300 validate_plan=0.085200 provider_load=0.000200 device_library=0.000100 emit_ir=0.554900 dump=0.000100 downstream=16.722000 cleanup=0.033000
+INVESTIGATION libnvvm create=0.001500 add_module=0.001500 add_libdevice=0.000100 verify=0.470800 verify_log=0.000700 compile=17.052300 cleanup=0.009700
+INVESTIGATION nvvm_route link_optimize=1.005800 lower_bitcast=0.013300 legalize=0.035300 validate_plan=0.086900 provider_load=0.000200 device_library=0.000000 emit_ir=0.564100 dump=0.000200 downstream=17.596600 cleanup=0.034500

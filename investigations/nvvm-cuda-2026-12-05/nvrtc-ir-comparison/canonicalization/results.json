@@ -1,0 +1,586 @@
+{
+  "mem2reg": {
+    "args": [
+      "-mem2reg"
+    ],
+    "opt_process_ms": 1423.8709999481216,
+    "log": "",
+    "samples": [
+      {
+        "nvvmCreateProgram": 0.004400033503770828,
+        "nvvmAddModuleToProgram": 0.006299931555986404,
+        "nvvmVerifyProgram": 0.43050001841038465,
+        "nvvmCompileProgram": 234.6657000016421,
+        "nvvmGetCompiledResultSize": 0.00909995287656784,
+        "nvvmGetCompiledResult": 0.00300002284348011,
+        "nvvmDestroyProgram": 0.003200024366378784
+      },
+      {
+        "nvvmCreateProgram": 0.004299916326999664,
+        "nvvmAddModuleToProgram": 0.007200054824352264,
+        "nvvmVerifyProgram": 0.4233999643474817,
+        "nvvmCompileProgram": 231.3872000668198,
+        "nvvmGetCompiledResultSize": 0.00970007386058569,
+        "nvvmGetCompiledResult": 0.003600027412176132,
+        "nvvmDestroyProgram": 0.003600027412176132
+      },
+      {
+        "nvvmCreateProgram": 0.004200031980872154,
+        "nvvmAddModuleToProgram": 0.0037999125197529793,
+        "nvvmVerifyProgram": 0.41370000690221786,
+        "nvvmCompileProgram": 231.16620001383126,
+        "nvvmGetCompiledResultSize": 0.010199961252510548,
+        "nvvmGetCompiledResult": 0.003100023604929447,
+        "nvvmDestroyProgram": 0.003400025889277458
+      },
+      {
+        "nvvmCreateProgram": 0.009300070814788342,
+        "nvvmAddModuleToProgram": 0.008300063200294971,
+        "nvvmVerifyProgram": 0.4377000732347369,
+        "nvvmCompileProgram": 233.60889998730272,
+        "nvvmGetCompiledResultSize": 0.008899951353669167,
+        "nvvmGetCompiledResult": 0.003200024366378784,
+        "nvvmDestroyProgram": 0.002400018274784088
+      },
+      {
+        "nvvmCreateProgram": 0.0034999102354049683,
+        "nvvmAddModuleToProgram": 0.00400003045797348,
+        "nvvmVerifyProgram": 0.4059000639244914,
+        "nvvmCompileProgram": 232.25619993172586,
+        "nvvmGetCompiledResultSize": 0.009299954399466515,
+        "nvvmGetCompiledResult": 0.0031999079510569572,
+        "nvvmDestroyProgram": 0.003400025889277458
+      },
+      {
+        "nvvmCreateProgram": 0.005300040356814861,
+        "nvvmAddModuleToProgram": 0.01109996810555458,
+        "nvvmVerifyProgram": 0.3989000106230378,
+        "nvvmCompileProgram": 235.74520007241517,
+        "nvvmGetCompiledResultSize": 0.009999959729611874,
+        "nvvmGetCompiledResult": 0.002700020559132099,
+        "nvvmDestroyProgram": 0.0030999071896076202
+      },
+      {
+        "nvvmCreateProgram": 0.004999921657145023,
+        "nvvmAddModuleToProgram": 0.00400003045797348,
+        "nvvmVerifyProgram": 0.44410000555217266,
+        "nvvmCompileProgram": 232.74400003720075,
+        "nvvmGetCompiledResultSize": 0.009300070814788342,
+        "nvvmGetCompiledResult": 0.00300002284348011,
+        "nvvmDestroyProgram": 0.003500026650726795
+      }
+    ],
+    "vendor_compile_median_ms": 232.74400003720075
+  },
+  "instcombine": {
+    "args": [
+      "-instcombine"
+    ],
+    "opt_process_ms": 1465.3898999094963,
+    "log": "",
+    "samples": [
+      {
+        "nvvmCreateProgram": 0.006800051778554916,
+        "nvvmAddModuleToProgram": 0.003999914042651653,
+        "nvvmVerifyProgram": 0.42129994835704565,
+        "nvvmCompileProgram": 101.84889996889979,
+        "nvvmGetCompiledResultSize": 0.008599949069321156,
+        "nvvmGetCompiledResult": 0.003300025127828121,
+        "nvvmDestroyProgram": 0.002800021320581436
+      },
+      {
+        "nvvmCreateProgram": 0.005299923941493034,
+        "nvvmAddModuleToProgram": 0.00400003045797348,
+        "nvvmVerifyProgram": 0.4328999202698469,
+        "nvvmCompileProgram": 101.98190005030483,
+        "nvvmGetCompiledResultSize": 0.008999952115118504,
+        "nvvmGetCompiledResult": 0.002900022082030773,
+        "nvvmDestroyProgram": 0.003100023604929447
+      },
+      {
+        "nvvmCreateProgram": 0.005100038833916187,
+        "nvvmAddModuleToProgram": 0.0037999125197529793,
+        "nvvmVerifyProgram": 0.5807999987155199,
+        "nvvmCompileProgram": 96.88850003294647,
+        "nvvmGetCompiledResultSize": 0.0097999582067132,
+        "nvvmGetCompiledResult": 0.004100031219422817,
+        "nvvmDestroyProgram": 0.003200024366378784
+      },
+      {
+        "nvvmCreateProgram": 0.004699919372797012,
+        "nvvmAddModuleToProgram": 0.003700028173625469,
+        "nvvmVerifyProgram": 0.4113999893888831,
+        "nvvmCompileProgram": 98.07800000999123,
+        "nvvmGetCompiledResultSize": 0.010399962775409222,
+        "nvvmGetCompiledResult": 0.0033999094739556313,
+        "nvvmDestroyProgram": 0.002600019797682762
+      },
+      {
+        "nvvmCreateProgram": 0.005500041879713535,
+        "nvvmAddModuleToProgram": 0.003800028935074806,
+        "nvvmVerifyProgram": 0.4358000587671995,
+        "nvvmCompileProgram": 100.39069992490113,
+        "nvvmGetCompiledResultSize": 0.008999952115118504,
+        "nvvmGetCompiledResult": 0.00300002284348011,
+        "nvvmDestroyProgram": 0.002400018274784088
+      },
+      {
+        "nvvmCreateProgram": 0.0038999132812023163,
+        "nvvmAddModuleToProgram": 0.003500026650726795,
+        "nvvmVerifyProgram": 0.40200003422796726,
+        "nvvmCompileProgram": 98.6397999804467,
+        "nvvmGetCompiledResultSize": 0.010199961252510548,
+        "nvvmGetCompiledResult": 0.003300025127828121,
+        "nvvmDestroyProgram": 0.00300002284348011
+      },
+      {
+        "nvvmCreateProgram": 0.004800036549568176,
+        "nvvmAddModuleToProgram": 0.003500026650726795,
+        "nvvmVerifyProgram": 0.390700064599514,
+        "nvvmCompileProgram": 98.51339994929731,
+        "nvvmGetCompiledResultSize": 0.009100069291889668,
+        "nvvmGetCompiledResult": 0.002700020559132099,
+        "nvvmDestroyProgram": 0.002200016751885414
+      }
+    ],
+    "vendor_compile_median_ms": 98.6397999804467
+  },
+  "simplifycfg": {
+    "args": [
+      "-simplifycfg"
+    ],
+    "opt_process_ms": 1492.8620000137016,
+    "log": "",
+    "samples": [
+      {
+        "nvvmCreateProgram": 0.005900044925510883,
+        "nvvmAddModuleToProgram": 0.008399947546422482,
+        "nvvmVerifyProgram": 0.4382000770419836,
+        "nvvmCompileProgram": 230.5089000146836,
+        "nvvmGetCompiledResultSize": 0.009399955160915852,
+        "nvvmGetCompiledResult": 0.003100023604929447,
+        "nvvmDestroyProgram": 0.002900022082030773
+      },
+      {
+        "nvvmCreateProgram": 0.004700035788118839,
+        "nvvmAddModuleToProgram": 0.00600004568696022,
+        "nvvmVerifyProgram": 0.4104999825358391,
+        "nvvmCompileProgram": 236.74149997532368,
+        "nvvmGetCompiledResultSize": 0.010299962013959885,
+        "nvvmGetCompiledResult": 0.0032999087125062943,
+        "nvvmDestroyProgram": 0.002900022082030773
+      },
+      {
+        "nvvmCreateProgram": 0.006100046448409557,
+        "nvvmAddModuleToProgram": 0.01409999094903469,
+        "nvvmVerifyProgram": 0.5331001011654735,
+        "nvvmCompileProgram": 236.57319997437298,
+        "nvvmGetCompiledResultSize": 0.010499963536858559,
+        "nvvmGetCompiledResult": 0.0034999102354049683,
+        "nvvmDestroyProgram": 0.019000028260052204
+      },
+      {
+        "nvvmCreateProgram": 0.005499925464391708,
+        "nvvmAddModuleToProgram": 0.004800036549568176,
+        "nvvmVerifyProgram": 0.4411000991240144,
+        "nvvmCompileProgram": 231.74129996914417,
+        "nvvmGetCompiledResultSize": 0.009200070053339005,
+        "nvvmGetCompiledResult": 0.002900022082030773,
+        "nvvmDestroyProgram": 0.00200001522898674
+      },
+      {
+        "nvvmCreateProgram": 0.005499925464391708,
+        "nvvmAddModuleToProgram": 0.004300032742321491,
+        "nvvmVerifyProgram": 0.4409999819472432,
+        "nvvmCompileProgram": 234.6782999811694,
+        "nvvmGetCompiledResultSize": 0.008699949830770493,
+        "nvvmGetCompiledResult": 0.003300025127828121,
+        "nvvmDestroyProgram": 0.002800021320581436
+      },
+      {
+        "nvvmCreateProgram": 0.0038999132812023163,
+        "nvvmAddModuleToProgram": 0.006100046448409557,
+        "nvvmVerifyProgram": 0.43810007628053427,
+        "nvvmCompileProgram": 231.74429999198765,
+        "nvvmGetCompiledResultSize": 0.010299962013959885,
+        "nvvmGetCompiledResult": 0.003200024366378784,
+        "nvvmDestroyProgram": 0.002300017513334751
+      },
+      {
+        "nvvmCreateProgram": 0.005199923180043697,
+        "nvvmAddModuleToProgram": 0.003800028935074806,
+        "nvvmVerifyProgram": 0.42090006172657013,
+        "nvvmCompileProgram": 240.64869992434978,
+        "nvvmGetCompiledResultSize": 0.009899958968162537,
+        "nvvmGetCompiledResult": 0.003500026650726795,
+        "nvvmDestroyProgram": 0.001800013706088066
+      }
+    ],
+    "vendor_compile_median_ms": 234.6782999811694
+  },
+  "simplify": {
+    "args": [
+      "-mem2reg",
+      "-instcombine",
+      "-simplifycfg"
+    ],
+    "opt_process_ms": 1320.6496000057086,
+    "log": "",
+    "samples": [
+      {
+        "nvvmCreateProgram": 0.00600004568696022,
+        "nvvmAddModuleToProgram": 0.00870006624609232,
+        "nvvmVerifyProgram": 0.6470000371336937,
+        "nvvmCompileProgram": 101.83049994520843,
+        "nvvmGetCompiledResultSize": 0.010899966582655907,
+        "nvvmGetCompiledResult": 0.003500026650726795,
+        "nvvmDestroyProgram": 0.00409991480410099
+      },
+      {
+        "nvvmCreateProgram": 0.005699926987290382,
+        "nvvmAddModuleToProgram": 0.007900060154497623,
+        "nvvmVerifyProgram": 0.43100002221763134,
+        "nvvmCompileProgram": 100.54479993414134,
+        "nvvmGetCompiledResultSize": 0.00909995287656784,
+        "nvvmGetCompiledResult": 0.003300025127828121,
+        "nvvmDestroyProgram": 0.004200031980872154
+      },
+      {
+        "nvvmCreateProgram": 0.0039000296965241432,
+        "nvvmAddModuleToProgram": 0.0033999094739556313,
+        "nvvmVerifyProgram": 0.4023000365123153,
+        "nvvmCompileProgram": 98.93040009774268,
+        "nvvmGetCompiledResultSize": 0.01009996049106121,
+        "nvvmGetCompiledResult": 0.0035999109968543053,
+        "nvvmDestroyProgram": 0.003700028173625469
+      },
+      {
+        "nvvmCreateProgram": 0.003700028173625469,
+        "nvvmAddModuleToProgram": 0.003400025889277458,
+        "nvvmVerifyProgram": 0.3860999131575227,
+        "nvvmCompileProgram": 97.7360000833869,
+        "nvvmGetCompiledResultSize": 0.0078000593930482864,
+        "nvvmGetCompiledResult": 0.003400025889277458,
+        "nvvmDestroyProgram": 0.003800028935074806
+      },
+      {
+        "nvvmCreateProgram": 0.009600073099136353,
+        "nvvmAddModuleToProgram": 0.008300063200294971,
+        "nvvmVerifyProgram": 0.4523000679910183,
+        "nvvmCompileProgram": 99.10140000283718,
+        "nvvmGetCompiledResultSize": 0.008999952115118504,
+        "nvvmGetCompiledResult": 0.002699904143810272,
+        "nvvmDestroyProgram": 0.002600019797682762
+      },
+      {
+        "nvvmCreateProgram": 0.003999914042651653,
+        "nvvmAddModuleToProgram": 0.003600027412176132,
+        "nvvmVerifyProgram": 0.3912000684067607,
+        "nvvmCompileProgram": 96.45670000463724,
+        "nvvmGetCompiledResultSize": 0.009500072337687016,
+        "nvvmGetCompiledResult": 0.00300002284348011,
+        "nvvmDestroyProgram": 0.002800021320581436
+      },
+      {
+        "nvvmCreateProgram": 0.004699919372797012,
+        "nvvmAddModuleToProgram": 0.003800028935074806,
+        "nvvmVerifyProgram": 0.4018999170511961,
+        "nvvmCompileProgram": 96.51260008104146,
+        "nvvmGetCompiledResultSize": 0.00909995287656784,
+        "nvvmGetCompiledResult": 0.002800021320581436,
+        "nvvmDestroyProgram": 0.002100015990436077
+      }
+    ],
+    "vendor_compile_median_ms": 98.93040009774268
+  },
+  "rotate": {
+    "args": [
+      "-mem2reg",
+      "-instcombine",
+      "-simplifycfg",
+      "-loop-rotate"
+    ],
+    "opt_process_ms": 1372.264700010419,
+    "log": "",
+    "samples": [
+      {
+        "nvvmCreateProgram": 0.005600042641162872,
+        "nvvmAddModuleToProgram": 0.004399917088449001,
+        "nvvmVerifyProgram": 0.42209995444864035,
+        "nvvmCompileProgram": 102.67459996975958,
+        "nvvmGetCompiledResultSize": 0.009199953638017178,
+        "nvvmGetCompiledResult": 0.003100023604929447,
+        "nvvmDestroyProgram": 0.00870006624609232
+      },
+      {
+        "nvvmCreateProgram": 0.005299923941493034,
+        "nvvmAddModuleToProgram": 0.004400033503770828,
+        "nvvmVerifyProgram": 0.4384000785648823,
+        "nvvmCompileProgram": 97.92879992164671,
+        "nvvmGetCompiledResultSize": 0.009299954399466515,
+        "nvvmGetCompiledResult": 0.003300025127828121,
+        "nvvmDestroyProgram": 0.002500019036233425
+      },
+      {
+        "nvvmCreateProgram": 0.005399924702942371,
+        "nvvmAddModuleToProgram": 0.006500049494206905,
+        "nvvmVerifyProgram": 0.4021000349894166,
+        "nvvmCompileProgram": 100.2357000252232,
+        "nvvmGetCompiledResultSize": 0.009400071576237679,
+        "nvvmGetCompiledResult": 0.0037999125197529793,
+        "nvvmDestroyProgram": 0.003400025889277458
+      },
+      {
+        "nvvmCreateProgram": 0.004900037311017513,
+        "nvvmAddModuleToProgram": 0.008800067007541656,
+        "nvvmVerifyProgram": 0.39549998473376036,
+        "nvvmCompileProgram": 96.72919998411089,
+        "nvvmGetCompiledResultSize": 0.009599956683814526,
+        "nvvmGetCompiledResult": 0.002900022082030773,
+        "nvvmDestroyProgram": 0.00200001522898674
+      },
+      {
+        "nvvmCreateProgram": 0.004799920134246349,
+        "nvvmAddModuleToProgram": 0.003700028173625469,
+        "nvvmVerifyProgram": 0.4330999217927456,
+        "nvvmCompileProgram": 96.25629999209195,
+        "nvvmGetCompiledResultSize": 0.00909995287656784,
+        "nvvmGetCompiledResult": 0.003300025127828121,
+        "nvvmDestroyProgram": 0.003200024366378784
+      },
+      {
+        "nvvmCreateProgram": 0.0036999117583036423,
+        "nvvmAddModuleToProgram": 0.003500026650726795,
+        "nvvmVerifyProgram": 0.40689995512366295,
+        "nvvmCompileProgram": 100.2267999574542,
+        "nvvmGetCompiledResultSize": 0.009699957445263863,
+        "nvvmGetCompiledResult": 0.003100023604929447,
+        "nvvmDestroyProgram": 0.002700020559132099
+      },
+      {
+        "nvvmCreateProgram": 0.005199923180043697,
+        "nvvmAddModuleToProgram": 0.004600035026669502,
+        "nvvmVerifyProgram": 0.430600019171834,
+        "nvvmCompileProgram": 97.96439995989203,
+        "nvvmGetCompiledResultSize": 0.008899951353669167,
+        "nvvmGetCompiledResult": 0.003100023604929447,
+        "nvvmDestroyProgram": 0.003700028173625469
+      }
+    ],
+    "vendor_compile_median_ms": 97.96439995989203
+  },
+  "o1": {
+    "args": [
+      "-O1"
+    ],
+    "opt_process_ms": 1264.187699998729,
+    "log": "",
+    "samples": [
+      {
+        "nvvmCreateProgram": 0.003700028173625469,
+        "nvvmAddModuleToProgram": 0.006600050255656242,
+        "nvvmVerifyProgram": 0.38570002652704716,
+        "nvvmCompileProgram": 101.22940002474934,
+        "nvvmGetCompiledResultSize": 0.009499955922365189,
+        "nvvmGetCompiledResult": 0.003100023604929447,
+        "nvvmDestroyProgram": 0.0029999064281582832
+      },
+      {
+        "nvvmCreateProgram": 0.004399917088449001,
+        "nvvmAddModuleToProgram": 0.003800028935074806,
+        "nvvmVerifyProgram": 0.38890005089342594,
+        "nvvmCompileProgram": 99.38010002952069,
+        "nvvmGetCompiledResultSize": 0.010399962775409222,
+        "nvvmGetCompiledResult": 0.003300025127828121,
+        "nvvmDestroyProgram": 0.003800028935074806
+      },
+      {
+        "nvvmCreateProgram": 0.005300040356814861,
+        "nvvmAddModuleToProgram": 0.004200031980872154,
+        "nvvmVerifyProgram": 0.3922999603673816,
+        "nvvmCompileProgram": 97.37219999078661,
+        "nvvmGetCompiledResultSize": 0.00909995287656784,
+        "nvvmGetCompiledResult": 0.002900022082030773,
+        "nvvmDestroyProgram": 0.002400018274784088
+      },
+      {
+        "nvvmCreateProgram": 0.003600027412176132,
+        "nvvmAddModuleToProgram": 0.00400003045797348,
+        "nvvmVerifyProgram": 0.37070002872496843,
+        "nvvmCompileProgram": 97.20449999440461,
+        "nvvmGetCompiledResultSize": 0.00900006853044033,
+        "nvvmGetCompiledResult": 0.002800021320581436,
+        "nvvmDestroyProgram": 0.002900022082030773
+      },
+      {
+        "nvvmCreateProgram": 0.005200039595365524,
+        "nvvmAddModuleToProgram": 0.00400003045797348,
+        "nvvmVerifyProgram": 0.40719995740801096,
+        "nvvmCompileProgram": 99.08359998371452,
+        "nvvmGetCompiledResultSize": 0.009100069291889668,
+        "nvvmGetCompiledResult": 0.003100023604929447,
+        "nvvmDestroyProgram": 0.002300017513334751
+      },
+      {
+        "nvvmCreateProgram": 0.004899920895695686,
+        "nvvmAddModuleToProgram": 0.004600035026669502,
+        "nvvmVerifyProgram": 0.3809001063928008,
+        "nvvmCompileProgram": 96.19959990959615,
+        "nvvmGetCompiledResultSize": 0.010899966582655907,
+        "nvvmGetCompiledResult": 0.003600027412176132,
+        "nvvmDestroyProgram": 0.004400033503770828
+      },
+      {
+        "nvvmCreateProgram": 0.004700035788118839,
+        "nvvmAddModuleToProgram": 0.003600027412176132,
+        "nvvmVerifyProgram": 0.3706000279635191,
+        "nvvmCompileProgram": 99.93829997256398,
+        "nvvmGetCompiledResultSize": 0.010300078429281712,
+        "nvvmGetCompiledResult": 0.003100023604929447,
+        "nvvmDestroyProgram": 0.002100015990436077
+      }
+    ],
+    "vendor_compile_median_ms": 99.08359998371452
+  },
+  "o2": {
+    "args": [
+      "-O2"
+    ],
+    "opt_process_ms": 1488.8574000215158,
+    "log": "",
+    "samples": [
+      {
+        "nvvmCreateProgram": 0.004200031980872154,
+        "nvvmAddModuleToProgram": 0.003300025127828121,
+        "nvvmVerifyProgram": 0.3657999914139509,
+        "nvvmCompileProgram": 83.58710003085434,
+        "nvvmGetCompiledResultSize": 0.009200070053339005,
+        "nvvmGetCompiledResult": 0.003500026650726795,
+        "nvvmDestroyProgram": 0.0039000296965241432
+      },
+      {
+        "nvvmCreateProgram": 0.0075999414548277855,
+        "nvvmAddModuleToProgram": 0.005400041118264198,
+        "nvvmVerifyProgram": 0.3782999701797962,
+        "nvvmCompileProgram": 82.97810005024076,
+        "nvvmGetCompiledResultSize": 0.009300070814788342,
+        "nvvmGetCompiledResult": 0.003200024366378784,
+        "nvvmDestroyProgram": 0.004300032742321491
+      },
+      {
+        "nvvmCreateProgram": 0.004200031980872154,
+        "nvvmAddModuleToProgram": 0.003800028935074806,
+        "nvvmVerifyProgram": 0.35669992212206125,
+        "nvvmCompileProgram": 77.6968999998644,
+        "nvvmGetCompiledResultSize": 0.009299954399466515,
+        "nvvmGetCompiledResult": 0.003300025127828121,
+        "nvvmDestroyProgram": 0.00400003045797348
+      },
+      {
+        "nvvmCreateProgram": 0.0039000296965241432,
+        "nvvmAddModuleToProgram": 0.003400025889277458,
+        "nvvmVerifyProgram": 0.36289996933192015,
+        "nvvmCompileProgram": 79.13500000722706,
+        "nvvmGetCompiledResultSize": 0.00879995059221983,
+        "nvvmGetCompiledResult": 0.00300002284348011,
+        "nvvmDestroyProgram": 0.002300017513334751
+      },
+      {
+        "nvvmCreateProgram": 0.005600042641162872,
+        "nvvmAddModuleToProgram": 0.0038999132812023163,
+        "nvvmVerifyProgram": 0.3497999859973788,
+        "nvvmCompileProgram": 78.71839997824281,
+        "nvvmGetCompiledResultSize": 0.009900075383484364,
+        "nvvmGetCompiledResult": 0.003999914042651653,
+        "nvvmDestroyProgram": 0.0037999125197529793
+      },
+      {
+        "nvvmCreateProgram": 0.004600035026669502,
+        "nvvmAddModuleToProgram": 0.006400048732757568,
+        "nvvmVerifyProgram": 0.35880005452781916,
+        "nvvmCompileProgram": 79.43440007511526,
+        "nvvmGetCompiledResultSize": 0.00870006624609232,
+        "nvvmGetCompiledResult": 0.0027999049052596092,
+        "nvvmDestroyProgram": 0.002500019036233425
+      },
+      {
+        "nvvmCreateProgram": 0.0039000296965241432,
+        "nvvmAddModuleToProgram": 0.003300025127828121,
+        "nvvmVerifyProgram": 0.35770004615187645,
+        "nvvmCompileProgram": 77.7084999717772,
+        "nvvmGetCompiledResultSize": 0.00900006853044033,
+        "nvvmGetCompiledResult": 0.003500026650726795,
+        "nvvmDestroyProgram": 0.00400003045797348
+      }
+    ],
+    "vendor_compile_median_ms": 79.13500000722706
+  },
+  "original": {
+    "samples": [
+      {
+        "nvvmCreateProgram": 0.0010998919606208801,
+        "nvvmAddModuleToProgram": 0.003500026650726795,
+        "nvvmVerifyProgram": 0.40229992009699345,
+        "nvvmCompileProgram": 235.2212000405416,
+        "nvvmGetCompiledResultSize": 0.00970007386058569,
+        "nvvmGetCompiledResult": 0.003100023604929447,
+        "nvvmDestroyProgram": 0.00300002284348011
+      },
+      {
+        "nvvmCreateProgram": 0.00400003045797348,
+        "nvvmAddModuleToProgram": 0.006299931555986404,
+        "nvvmVerifyProgram": 0.41009997949004173,
+        "nvvmCompileProgram": 234.6585999475792,
+        "nvvmGetCompiledResultSize": 0.00970007386058569,
+        "nvvmGetCompiledResult": 0.003700028173625469,
+        "nvvmDestroyProgram": 0.002800021320581436
+      },
+      {
+        "nvvmCreateProgram": 0.00509992241859436,
+        "nvvmAddModuleToProgram": 0.007500057108700275,
+        "nvvmVerifyProgram": 0.42200007010251284,
+        "nvvmCompileProgram": 233.74589998275042,
+        "nvvmGetCompiledResultSize": 0.008999952115118504,
+        "nvvmGetCompiledResult": 0.003200024366378784,
+        "nvvmDestroyProgram": 0.002400018274784088
+      },
+      {
+        "nvvmCreateProgram": 0.005700043402612209,
+        "nvvmAddModuleToProgram": 0.004300032742321491,
+        "nvvmVerifyProgram": 0.41229999624192715,
+        "nvvmCompileProgram": 238.0534999538213,
+        "nvvmGetCompiledResultSize": 0.009299954399466515,
+        "nvvmGetCompiledResult": 0.003400025889277458,
+        "nvvmDestroyProgram": 0.003800028935074806
+      },
+      {
+        "nvvmCreateProgram": 0.00400003045797348,
+        "nvvmAddModuleToProgram": 0.0072999391704797745,
+        "nvvmVerifyProgram": 0.4037999315187335,
+        "nvvmCompileProgram": 233.50119998212904,
+        "nvvmGetCompiledResultSize": 0.009699957445263863,
+        "nvvmGetCompiledResult": 0.002800021320581436,
+        "nvvmDestroyProgram": 0.002199900336563587
+      },
+      {
+        "nvvmCreateProgram": 0.005200039595365524,
+        "nvvmAddModuleToProgram": 0.0038999132812023163,
+        "nvvmVerifyProgram": 0.41450001299381256,
+        "nvvmCompileProgram": 239.69379998743534,
+        "nvvmGetCompiledResultSize": 0.009499955922365189,
+        "nvvmGetCompiledResult": 0.003400025889277458,
+        "nvvmDestroyProgram": 0.003500026650726795
+      },
+      {
+        "nvvmCreateProgram": 0.005200039595365524,
+        "nvvmAddModuleToProgram": 0.006500049494206905,
+        "nvvmVerifyProgram": 0.41259999852627516,
+        "nvvmCompileProgram": 233.32050000317395,
+        "nvvmGetCompiledResultSize": 0.010499963536858559,
+        "nvvmGetCompiledResult": 0.00300002284348011,
+        "nvvmDestroyProgram": 0.002200016751885414
+      }
+    ],
+    "vendor_compile_median_ms": 234.6585999475792
+  }
+}
